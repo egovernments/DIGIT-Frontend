@@ -196,6 +196,21 @@ const AddAttributeField = React.memo(({
   const isDropdownValue = selectedAttribute?.valuesSchema ||
     (typeof attribute?.value === "string" && /^[a-zA-Z]+$/.test(attribute?.value));
 
+  // Screen-reader names for the fields below.
+  // Every condition shows the same labels (Attribute, Operator, From, To, Value), so on their own
+  // the fields all sound alike. Each name starts with the visible label and adds which condition
+  // and attribute it belongs to, e.g. "From (Delivery condition 1, Age)". Nothing on screen changes.
+  // Passed as ariaLabel: TextInput's `label` is its visible label, and the visible labels here come
+  // from the CardLabels.
+  const attributeLabel = t(I18N_KEYS.COMPONENTS.CAMPAIGN_ATTRIBUTE_LABEL);
+  const attributeRowNumber = rule.attributes.findIndex((attr) => attr.key === attribute.key) + 1;
+  const conditionName = `${t(I18N_KEYS.PAGES.CAMPAIGN_DELIVERY_RULE_LABEL)} ${rule.ruleKey}`;
+  // Name the row by its chosen attribute; before one is chosen, use "Attribute <row number>".
+  const attributeContext = selectedAttribute?.i18nKey
+    ? t(selectedAttribute.i18nKey)
+    : `${attributeLabel} ${attributeRowNumber}`;
+  const fieldName = (visibleLabel) => `${visibleLabel} (${conditionName}, ${attributeContext})`;
+
 
   return (
     <div className="attribute-field-wrapper">
@@ -206,7 +221,7 @@ const AddAttributeField = React.memo(({
         <Dropdown
           className="form-field"
           showToolTip
-          ariaLabel={t(I18N_KEYS.COMPONENTS.CAMPAIGN_ATTRIBUTE_LABEL)}
+          ariaLabel={`${attributeLabel} ${attributeRowNumber} (${conditionName})`}
           selected={selectedAttribute}
           disable={false}
           isMandatory
@@ -223,7 +238,7 @@ const AddAttributeField = React.memo(({
         </CardLabel>
         <Dropdown
           className="form-field"
-          ariaLabel={t(I18N_KEYS.COMPONENTS.CAMPAIGN_OPERATOR_LABEL)}
+          ariaLabel={fieldName(t(I18N_KEYS.COMPONENTS.CAMPAIGN_OPERATOR_LABEL))}
           selected={selectedOperator}
           isMandatory
           option={allowedOperators}
@@ -265,7 +280,7 @@ const AddAttributeField = React.memo(({
               ) : (
                 <Dropdown
                   className="form-field"
-                  ariaLabel={t(I18N_KEYS.COMPONENTS.CAMPAIGN_VALUE_LABEL)}
+                  ariaLabel={fieldName(t(I18N_KEYS.COMPONENTS.CAMPAIGN_VALUE_LABEL))}
                   selected={selectedDropdownValue}
                   disable={false}
                   isMandatory
