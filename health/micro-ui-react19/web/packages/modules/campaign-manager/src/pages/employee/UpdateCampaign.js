@@ -3,7 +3,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router-dom";
 import { Toast, Stepper, Loader ,SVG} from "@egovernments/digit-ui-components";
-import _ from "lodash";
+import isEqual from "lodash/isEqual";
 import { UpdateBoundaryConfig } from "../../configs/UpdateBoundaryConfig";
 import { CONSOLE_MDMS_MODULENAME } from "../../Module";
 import { compareIdentical, groupByTypeRemap, resourceData, updateUrlParams } from "../../utils/setupCampaignHelpers";
@@ -673,7 +673,7 @@ const UpdateCampaign = () => {
             return false;
           }
           setShowToast(null);
-          const checkEqual = _.isEqual(
+          const checkEqual = isEqual(
             formData?.boundaryType?.selectedData,
             totalFormData?.HCM_CAMPAIGN_SELECTING_BOUNDARY_DATA?.boundaryType?.selectedData
           );

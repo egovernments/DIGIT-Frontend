@@ -352,7 +352,7 @@ const FullConfigWrapper = ({ path, location: propsLocation }) => {
   if (isLoading) {
     return (
       <main style={{ display: "contents" }}>
-        <h1 style={srOnlyStyle}>{t(I18N_KEYS.APP_CONFIGURATION.APP_CONFIGURATION)}</h1>
+        <h1 style={srOnlyStyle}>{t(I18N_KEYS.PAGES.APP_CONFIGURATION)}</h1>
         <div className="full-config-wrapper__loader-container">
           <Loader />
         </div>
@@ -364,7 +364,7 @@ const FullConfigWrapper = ({ path, location: propsLocation }) => {
   if (error || !flowConfig) {
     return (
       <main style={{ display: "contents" }}>
-        <h1 style={srOnlyStyle}>{t(I18N_KEYS.APP_CONFIGURATION.APP_CONFIGURATION)}</h1>
+        <h1 style={srOnlyStyle}>{t(I18N_KEYS.PAGES.APP_CONFIGURATION)}</h1>
         <div className="full-config-wrapper__error-container">
           <h2>{t(I18N_KEYS.APP_CONFIGURATION.APP_CONFIG_ERROR)}</h2>
           <p>{error || t(I18N_KEYS.APP_CONFIGURATION.APP_CONFIG_FAILED_TO_LOAD_FLOW_CONFIG)}</p>
