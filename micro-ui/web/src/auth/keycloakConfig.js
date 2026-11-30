@@ -33,7 +33,8 @@ export function getKeycloakBaseUrl() {
   return (
     fromGlobalConfig("KEYCLOAK_URL") ||
     fromEnv(() => process.env.REACT_APP_KEYCLOAK_URL) ||
-    "https://test-lts.digit.org/keycloak"
+    // No setting: Keycloak on the same host the UI is served from (no environment baked in).
+    `${window.location.origin}/keycloak`
   );
 }
 
