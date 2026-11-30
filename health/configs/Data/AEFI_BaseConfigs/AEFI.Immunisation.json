@@ -250,6 +250,10 @@
                     {
                       "key": "outsideHouseholdPlacesType",
                       "value": "OUTSIDE_HOUSEHOLD_PLACES"
+                    },
+                    {
+                      "key": "isCdd",
+                      "value": "{{fn:hasRole('DISTRIBUTOR')}}"
                     }
                   ],
                   "name": "AEFI_CREATE",
@@ -435,8 +439,7 @@
                     "primary": "facility",
                     "valueKey": "clientReferenceId",
                     "displayKey": ["name"],
-                    "resultModel": "facility",
-                    "labelControl": "locationNameLabel"
+                    "resultModel": "facility"
                   }
                 },
                 "validations": [
@@ -452,20 +455,6 @@
               },
               {
                 "type": "string",
-                "label": "AEFI_LOCATION_NAME_LABEL",
-                "order": 4,
-                "value": "",
-                "format": "text",
-                "hidden": true,
-                "readOnly": true,
-                "fieldName": "locationNameLabel",
-                "mandatory": false,
-                "validations": [],
-                "includeInForm": true,
-                "includeInSummary": false
-              },
-              {
-                "type": "string",
                 "label": "AEFI_REFERRED_BY_LABEL",
                 "order": 5,
                 "value": "",
@@ -477,7 +466,13 @@
                 "mandatory": false,
                 "validations": [],
                 "isMultiSelect": false,
-                "includeInSummary": false
+                "includeInSummary": false,
+                "autoFillCondition": [
+                  {
+                    "value": "{{loggedInUserName}}",
+                    "expression": "navigation.isCdd==true || navigation.isTransitPostVaccinator==true || navigation.isCommunityCreator==true"
+                  }
+                ]
               }
             ],
             "actionLabel": "AEFI_NEXT",
@@ -519,22 +514,16 @@
                 "format": "text",
                 "hidden": false,
                 "readOnly": false,
-                "required": true,
+                "required": false,
                 "fieldName": "childName",
-                "mandatory": true,
+                "mandatory": false,
                 "validations": [
-                  {
-                    "type": "required",
-                    "value": true,
-                    "message": "AEFI_CHILD_NAME_REQUIRED_ERROR"
-                  },
                   {
                     "type": "maxLength",
                     "value": "200",
                     "message": "AEFI_VALIDATION_MAX_200"
                   }
                 ],
-                "errorMessage": "AEFI_CHILD_NAME_REQUIRED_ERROR",
                 "isMultiSelect": false,
                 "textCapitalization": "words"
               },
@@ -574,7 +563,7 @@
                   }
                 ],
                 "errorMessage": "AEFI_CHILD_DOB_OR_AGE_REQUIRED_ERROR",
-                "includeInSummary": true
+                "includeInSummary": false
               },
               {
                 "type": "string",
@@ -658,8 +647,7 @@
                     "primary": "projectResource",
                     "valueKey": "id",
                     "displayKey": ["sku"],
-                    "resultModel": "productVariant",
-                    "labelControl": "vaccineAdministeredName"
+                    "resultModel": "productVariant"
                   }
                 },
                 "validations": [
@@ -670,22 +658,8 @@
                   }
                 ],
                 "errorMessage": "AEFI_VACCINE_REQUIRED_ERROR",
-                "isMultiSelect": false,
+                "isMultiSelect": true,
                 "includeInSummary": false
-              },
-              {
-                "type": "string",
-                "label": "AEFI_VACCINE_LABEL",
-                "order": 2,
-                "value": "",
-                "format": "text",
-                "hidden": true,
-                "readOnly": true,
-                "fieldName": "vaccineAdministeredName",
-                "mandatory": false,
-                "validations": [],
-                "includeInForm": true,
-                "includeInSummary": true
               },
               {
                 "type": "string",
@@ -790,6 +764,11 @@
                     "type": "required",
                     "value": true,
                     "message": "AEFI_DESCRIPTION_REQUIRED_ERROR"
+                  },
+                  {
+                    "type": "maxLength",
+                    "value": "200",
+                    "message": "AEFI_VALIDATION_MAX_200"
                   }
                 ],
                 "errorMessage": "AEFI_DESCRIPTION_REQUIRED_ERROR",
@@ -804,7 +783,7 @@
           }
         ],
         "project": "CMP-2026-10-30-011277",
-        "summary": true,
+        "summary": false,
         "version": 1,
         "category": "AEFI_REPORTING",
         "disabled": false,
@@ -878,6 +857,16 @@
                 {
                   "actionType": "NAVIGATION",
                   "properties": {
+                    "data": [],
+                    "name": "aefiOverview",
+                    "type": "TEMPLATE",
+                    "navigationMode": "popUntilAndReplace",
+                    "popUntilPageName": "aefiOverview"
+                  }
+                },
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
                     "data": [
                       {
                         "key": "minAgeMonths",
@@ -902,6 +891,10 @@
                       {
                         "key": "outsideHouseholdPlacesType",
                         "value": "OUTSIDE_HOUSEHOLD_PLACES"
+                      },
+                      {
+                        "key": "isCdd",
+                        "value": "{{fn:hasRole('DISTRIBUTOR')}}"
                       }
                     ],
                     "name": "AEFI_CREATE",
@@ -966,8 +959,8 @@
   "isActive": true,
   "auditDetails": {
     "createdBy": "github:JatinS-eGov",
-    "lastModifiedBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
+    "lastModifiedBy": "github:JatinS-eGov",
     "createdTime": 1795167312742,
-    "lastModifiedTime": 1795508633038
+    "lastModifiedTime": 1795692432454
   }
 }
