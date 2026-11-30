@@ -40,6 +40,20 @@ const UserActivityMetrics = ({ data }) => {
     return String(Digit.Utils.dss.formatter(safeNum, "number", "Unit", true, t));
   };
 
+  // Round numeric description params to 2 decimals and format them like card values;
+  // non-numeric params (text, null) are passed through unchanged.
+  const formatDescriptionParams = (params) =>
+    Object.fromEntries(
+      Object.entries(params || {}).map(([key, raw]) => {
+        const isNumeric =
+          typeof raw === "number" || (typeof raw === "string" && raw.trim() !== "" && Number.isFinite(Number(raw.replace(/,/g, ""))));
+        if (!isNumeric) return [key, raw];
+        const num = typeof raw === "number" ? raw : Number(raw.replace(/,/g, ""));
+        if (!Number.isFinite(num)) return [key, raw];
+        return [key, String(Digit.Utils.dss.formatter(Number(num.toFixed(2)), "number", "Unit", true, t))];
+      })
+    );
+
   const chart = data?.charts?.[0];
   const aggregationRequestDto = {
     visualizationCode: chart?.id ,
@@ -96,7 +110,7 @@ const UserActivityMetrics = ({ data }) => {
       {cards.map((card, index) => {
         const labelKey = card?.labelKey || card?.label;
         const descKey = labelKey ? `${labelKey}_DESCRIPTION` : "";
-        const descriptionParams = card?.descriptionParams || {};
+        const descriptionParams = formatDescriptionParams(card?.descriptionParams);
         const translated = descKey ? t(descKey, descriptionParams) : "";
         const description = translated === descKey ? "" : translated;
         const valueColor = card?.color || (index >= 3 ? "#C84C0E" : "#0B4B66");
