@@ -682,11 +682,6 @@ const CampaignSummary = (props) => {
     { schemaCode: "HCM-PROJECT-TYPES.projectTypes" }
   );
 
-  if (isLoading) {
-    // The flow already shows its overlay loader while saving - do not stack a second loader
-    if (isParentSubmitting) return null;
-    return <Loader page={true} variant={"PageLoader"} />
-  }
   const closeToast = () => {
     setShowToast(null);
   };
@@ -737,12 +732,22 @@ const CampaignSummary = (props) => {
   const updatedObject = { ...data };
 
   useEffect(() => {
+    // Runs before the loading check below (hooks must not follow an early return), so the
+    // query data may not be here yet.
+    if (!updatedObject?.data) return;
     // Update startDate and endDate in the `data` object
     updatedObject.data.startDate = startDate;
     updatedObject.data.endDate = endDate;
-    updatedObject.cards[0].sections[0].values[2].value = Digit.Utils.date.convertEpochToDate(startDate);
-    updatedObject.cards[0].sections[0].values[3].value = Digit.Utils.date.convertEpochToDate(endDate);
+    const dateValues = updatedObject?.cards?.[0]?.sections?.[0]?.values;
+    if (dateValues?.[2]) dateValues[2].value = Digit.Utils.date.convertEpochToDate(startDate);
+    if (dateValues?.[3]) dateValues[3].value = Digit.Utils.date.convertEpochToDate(endDate);
   }, [startDate, endDate]);
+
+  if (isLoading) {
+    // The flow already shows its overlay loader while saving - do not stack a second loader
+    if (isParentSubmitting) return null;
+    return <Loader page={true} variant={"PageLoader"} />
+  }
 
   if (updatedObject?.cards?.[1]?.sections?.[0]?.values?.[0]?.value == t(I18N_KEYS.COMPONENTS["MR-DN"])) {
     updatedObject.cards.forEach((card) => {
