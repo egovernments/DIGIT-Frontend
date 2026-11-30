@@ -1,5 +1,328 @@
 [
   {
+    "id": "a9159063-9a5e-4741-b9b5-50d2ea66ef82",
+    "tenantId": "qa",
+    "schemaCode": "HCM-PROJECT-TYPES.projectTypes",
+    "uniqueIdentifier": "AZT",
+    "data": {
+      "id": "AZT",
+      "code": "AZT",
+      "name": "configuration for Campaign",
+      "type": "multiround",
+      "group": "MALARIA",
+      "cycles": [
+        {
+          "id": 1,
+          "endDate": 1715279400000,
+          "startDate": 1714329000000,
+          "deliveries": [
+            {
+              "id": 1,
+              "doseCriteria": [
+                {
+                  "condition": "1<=ageandage<=2",
+                  "ProductVariants": [
+                    {
+                      "name": "AZM",
+                      "quantity": 2,
+                      "productVariantId": "PVAR-2026-11-30-002065"
+                    }
+                  ]
+                },
+                {
+                  "condition": "3<=ageandage<=4",
+                  "ProductVariants": [
+                    {
+                      "name": "AZM",
+                      "quantity": 3,
+                      "productVariantId": "PVAR-2026-11-30-002065"
+                    }
+                  ]
+                },
+                {
+                  "condition": "5<=ageandage<=11",
+                  "ProductVariants": [
+                    {
+                      "name": "AZM",
+                      "quantity": 4,
+                      "productVariantId": "PVAR-2026-11-30-002065"
+                    }
+                  ]
+                },
+                {
+                  "condition": "12<=ageandage<=59and50<=heightandheight<=53",
+                  "ProductVariants": [
+                    {
+                      "name": "AZM",
+                      "quantity": 2,
+                      "productVariantId": "PVAR-2026-11-30-002065"
+                    }
+                  ]
+                },
+                {
+                  "condition": "12<=ageandage<=59and54<=heightandheight<=64",
+                  "ProductVariants": [
+                    {
+                      "name": "AZM",
+                      "quantity": 4,
+                      "productVariantId": "PVAR-2026-11-30-002065"
+                    }
+                  ]
+                },
+                {
+                  "condition": "12<=ageandage<=59and65<=heightandheight<=75",
+                  "ProductVariants": [
+                    {
+                      "name": "AZM",
+                      "quantity": 6,
+                      "productVariantId": "PVAR-2026-11-30-002065"
+                    }
+                  ]
+                },
+                {
+                  "condition": "12<=ageandage<=59and76<=heightandheight<=86",
+                  "ProductVariants": [
+                    {
+                      "name": "AZM",
+                      "quantity": 8,
+                      "productVariantId": "PVAR-2026-11-30-002065"
+                    }
+                  ]
+                },
+                {
+                  "condition": "12<=ageandage<=59and87<=heightandheight<=97",
+                  "ProductVariants": [
+                    {
+                      "name": "AZM",
+                      "quantity": 10,
+                      "productVariantId": "PVAR-2026-11-30-002065"
+                    }
+                  ]
+                },
+                {
+                  "condition": "12<=ageandage<=59and98<=heightandheight<=109",
+                  "ProductVariants": [
+                    {
+                      "name": "AZM",
+                      "quantity": 12,
+                      "productVariantId": "PVAR-2026-11-30-002065"
+                    }
+                  ]
+                },
+                {
+                  "condition": "12<=ageandage<=59and110<=heightandheight<=121",
+                  "ProductVariants": [
+                    {
+                      "name": "AZM",
+                      "quantity": 14,
+                      "productVariantId": "PVAR-2026-11-30-002065"
+                    }
+                  ]
+                },
+                {
+                  "condition": "12<=ageandage<=59and122<=heightandheight<=129",
+                  "ProductVariants": [
+                    {
+                      "name": "AZM",
+                      "quantity": 16,
+                      "productVariantId": "PVAR-2026-11-30-002065"
+                    }
+                  ]
+                },
+                {
+                  "condition": "12<=ageandage<=59and130<=heightandheight<=136",
+                  "ProductVariants": [
+                    {
+                      "name": "AZM",
+                      "quantity": 19,
+                      "productVariantId": "PVAR-2026-11-30-002065"
+                    }
+                  ]
+                },
+                {
+                  "condition": "12<=ageandage<=59and137<=heightandheight<=140",
+                  "ProductVariants": [
+                    {
+                      "name": "AZM",
+                      "quantity": 25,
+                      "productVariantId": "PVAR-2026-11-30-002065"
+                    }
+                  ]
+                }
+              ],
+              "deliveryStrategy": "DIRECT"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "endDate": 1715711400000,
+          "startDate": 1715279400000,
+          "deliveries": [
+            {
+              "id": 1,
+              "doseCriteria": [
+                {
+                  "condition": "1<=ageandage<=2",
+                  "ProductVariants": [
+                    {
+                      "name": "AZM",
+                      "quantity": 2,
+                      "productVariantId": "PVAR-2026-11-30-002065"
+                    }
+                  ]
+                },
+                {
+                  "condition": "3<=ageandage<=4",
+                  "ProductVariants": [
+                    {
+                      "name": "AZM",
+                      "quantity": 3,
+                      "productVariantId": "PVAR-2026-11-30-002065"
+                    }
+                  ]
+                },
+                {
+                  "condition": "5<=ageandage<=11",
+                  "ProductVariants": [
+                    {
+                      "name": "AZM",
+                      "quantity": 4,
+                      "productVariantId": "PVAR-2026-11-30-002065"
+                    }
+                  ]
+                },
+                {
+                  "condition": "12<=ageandage<=59and50<=heightandheight<=53",
+                  "ProductVariants": [
+                    {
+                      "name": "AZM",
+                      "quantity": 2,
+                      "productVariantId": "PVAR-2026-11-30-002065"
+                    }
+                  ]
+                },
+                {
+                  "condition": "12<=ageandage<=59and54<=heightandheight<=64",
+                  "ProductVariants": [
+                    {
+                      "name": "AZM",
+                      "quantity": 4,
+                      "productVariantId": "PVAR-2026-11-30-002065"
+                    }
+                  ]
+                },
+                {
+                  "condition": "12<=ageandage<=59and65<=heightandheight<=75",
+                  "ProductVariants": [
+                    {
+                      "name": "AZM",
+                      "quantity": 6,
+                      "productVariantId": "PVAR-2026-11-30-002065"
+                    }
+                  ]
+                },
+                {
+                  "condition": "12<=ageandage<=59and76<=heightandheight<=86",
+                  "ProductVariants": [
+                    {
+                      "name": "AZM",
+                      "quantity": 8,
+                      "productVariantId": "PVAR-2026-11-30-002065"
+                    }
+                  ]
+                },
+                {
+                  "condition": "12<=ageandage<=59and87<=heightandheight<=97",
+                  "ProductVariants": [
+                    {
+                      "name": "AZM",
+                      "quantity": 10,
+                      "productVariantId": "PVAR-2026-11-30-002065"
+                    }
+                  ]
+                },
+                {
+                  "condition": "12<=ageandage<=59and98<=heightandheight<=109",
+                  "ProductVariants": [
+                    {
+                      "name": "AZM",
+                      "quantity": 12,
+                      "productVariantId": "PVAR-2026-11-30-002065"
+                    }
+                  ]
+                },
+                {
+                  "condition": "12<=ageandage<=59and110<=heightandheight<=121",
+                  "ProductVariants": [
+                    {
+                      "name": "AZM",
+                      "quantity": 14,
+                      "productVariantId": "PVAR-2026-11-30-002065"
+                    }
+                  ]
+                },
+                {
+                  "condition": "12<=ageandage<=59and122<=heightandheight<=129",
+                  "ProductVariants": [
+                    {
+                      "name": "AZM",
+                      "quantity": 16,
+                      "productVariantId": "PVAR-2026-11-30-002065"
+                    }
+                  ]
+                },
+                {
+                  "condition": "12<=ageandage<=59and130<=heightandheight<=136",
+                  "ProductVariants": [
+                    {
+                      "name": "AZM",
+                      "quantity": 19,
+                      "productVariantId": "PVAR-2026-11-30-002065"
+                    }
+                  ]
+                },
+                {
+                  "condition": "12<=ageandage<=59and137<=heightandheight<=140",
+                  "ProductVariants": [
+                    {
+                      "name": "AZM",
+                      "quantity": 25,
+                      "productVariantId": "PVAR-2026-11-30-002065"
+                    }
+                  ]
+                }
+              ],
+              "deliveryStrategy": "INDIRECT"
+            }
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "name": "AZM",
+          "productVariantId": "PVAR-2026-11-30-002065",
+          "isBaseUnitVariant": false
+        }
+      ],
+      "roundTypes": ["SINGLE_ROUND", "MULTI_ROUND"],
+      "dashboardUrls": {
+        "DISTRICT_SUPERVISOR": "2",
+        "NATIONAL_SUPERVISOR": "1",
+        "PROVINCIAL_SUPERVISOR": "1"
+      },
+      "beneficiaryType": "INDIVIDUAL",
+      "observationStrategy": "DOT1"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
+      "lastModifiedBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
+      "createdTime": 1796018349849,
+      "lastModifiedTime": 1796021065337
+    }
+  },
+  {
     "id": "5a1cca8f-d805-4ff9-95d5-70a79c547d3a",
     "tenantId": "qa",
     "schemaCode": "HCM-PROJECT-TYPES.projectTypes",

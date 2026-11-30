@@ -1,5 +1,1038 @@
 [
   {
+    "id": "23b874c7-70aa-4ad3-9a86-8f3ffed6999b",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.campaignTemplates",
+    "uniqueIdentifier": "BauchiOncho",
+    "data": {
+      "id": "BauchiOncho",
+      "name": "Oncho - Bauchi UAT",
+      "group": "MALARIA",
+      "usedIn": "Bauchi",
+      "disease": "MALARIA",
+      "modules": ["Registration", "Delivery", "Inventory", "Attendance"],
+      "duration": {
+        "endDate": 1741132200000,
+        "startDate": 1740959400000
+      },
+      "description": "BAUCHIONCHO_DESCRIPTION",
+      "diseaseCode": "MALARIA",
+      "partnerName": "eGov Foundation",
+      "projectType": {
+        "id": "Oncho",
+        "code": "Oncho",
+        "name": "Oncho",
+        "cycles": [
+          {
+            "id": 1,
+            "endDate": 1715279400000,
+            "startDate": 1714329000000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "60<=age<=180and90<=height<=119and12<=weight<=45",
+                    "ProductVariants": [
+                      {
+                        "name": "Ivermectin - 100g",
+                        "quantity": 1,
+                        "productVariantId": ""
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "60<=age<=180and120<=height<=139and12<=weight<=45",
+                    "ProductVariants": [
+                      {
+                        "name": "Ivermectin - 100g",
+                        "quantity": 1,
+                        "productVariantId": ""
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "age>=180and140<=height<=159and45<=weight<=75",
+                    "ProductVariants": [
+                      {
+                        "name": "Albendazole - 400g",
+                        "quantity": 1,
+                        "productVariantId": ""
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "age>=180andheight>=159andweight>=75",
+                    "ProductVariants": [
+                      {
+                        "name": "Albendazole - 400g",
+                        "quantity": 1,
+                        "productVariantId": ""
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT"
+              }
+            ]
+          }
+        ],
+        "resources": [
+          {
+            "name": "Ivermectin - 100g",
+            "quantity": 1,
+            "productVariantId": "",
+            "isBaseUnitVariant": false
+          },
+          {
+            "name": "Albendazole - 400g",
+            "quantity": 1,
+            "productVariantId": "",
+            "isBaseUnitVariant": false
+          }
+        ],
+        "roundTypes": ["MULTI_ROUND"],
+        "beneficiaryType": "INDIVIDUAL"
+      },
+      "imageDetails": {
+        "url": "https://egov-qa-assets.s3.ap-south-1.amazonaws.com/health/NTD.png",
+        "altText": "Illustration for the onchocerciasis campaign"
+      },
+      "projectTypeCode": "Oncho"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
+      "lastModifiedBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
+      "createdTime": 1795782926298,
+      "lastModifiedTime": 1796014482612
+    }
+  },
+  {
+    "id": "d2199910-9b72-4621-9fe3-6cf59c36adb9",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.campaignTemplates",
+    "uniqueIdentifier": "AbiaBednet",
+    "data": {
+      "id": "AbiaBednet",
+      "name": "Bednet - Abia",
+      "group": "MALARIA",
+      "usedIn": "Abia",
+      "disease": "MALARIA",
+      "modules": ["Registration", "Delivery", "Inventory", "Attendance"],
+      "duration": {
+        "endDate": 1741132200000,
+        "startDate": 1740959400000
+      },
+      "description": "ABIABEDNET_DESCRIPTION",
+      "diseaseCode": "MALARIA",
+      "partnerName": "eGov Foundation",
+      "projectType": {
+        "id": "Bednet",
+        "code": "Bednet",
+        "name": "ITN",
+        "cycles": [
+          {
+            "id": 1,
+            "endDate": 1715279400000,
+            "startDate": 1714329000000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "memberCount>=1andmaxCount<=3",
+                    "ProductVariants": [
+                      {
+                        "name": "ITN - Grade - 1",
+                        "quantity": 1,
+                        "productVariantId": ""
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT"
+              }
+            ]
+          }
+        ],
+        "resources": [
+          {
+            "name": "ITN - Grade - 1",
+            "quantity": 1,
+            "productVariantId": "",
+            "isBaseUnitVariant": false
+          }
+        ],
+        "beneficiaryType": "HOUSEHOLD"
+      },
+      "imageDetails": {
+        "url": "https://egov-qa-assets.s3.ap-south-1.amazonaws.com/health/bednet.png",
+        "altText": "Illustration for the bednet distribution campaign"
+      },
+      "projectTypeCode": "Bednet"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
+      "lastModifiedBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
+      "createdTime": 1795782905481,
+      "lastModifiedTime": 1795782905481
+    }
+  },
+  {
+    "id": "82321257-f15f-4ebd-8c84-f4ef1872559e",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.campaignTemplates",
+    "uniqueIdentifier": "OyoMRDN",
+    "data": {
+      "id": "OyoMRDN",
+      "name": "SMC/MR-DN - Oyo",
+      "group": "MALARIA",
+      "usedIn": "Oyo",
+      "disease": "MALARIA",
+      "modules": ["Registration", "Delivery", "Inventory", "Attendance"],
+      "duration": {
+        "endDate": 1741132200000,
+        "startDate": 1740959400000
+      },
+      "description": "OYOMRDN_DESCRIPTION",
+      "diseaseCode": "MALARIA",
+      "partnerName": "eGov Foundation",
+      "projectType": {
+        "id": "MR-DN",
+        "code": "MR-DN",
+        "name": "Configuration for Multi Round Campaigns",
+        "cycles": [
+          {
+            "id": 1,
+            "endDate": 1715279400000,
+            "startDate": 1714329000000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=age<11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": ""
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=age<59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": ""
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=age<11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": ""
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=age<59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": ""
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=age<11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": ""
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=age<59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": ""
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              }
+            ],
+            "roundNumber": 1
+          },
+          {
+            "id": 2,
+            "endDate": 1718908200000,
+            "startDate": 1716143400000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=age<11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": ""
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=age<64",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": ""
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=age<11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": ""
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=age<64",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": ""
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=age<11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": ""
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=age<64",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": ""
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              }
+            ],
+            "roundNumber": 2,
+            "mandatoryWaitSinceLastCycleInDays": "30"
+          }
+        ],
+        "resources": [
+          {
+            "name": "SPAQ 1",
+            "quantity": 1,
+            "productVariantId": "",
+            "isBaseUnitVariant": false
+          },
+          {
+            "name": "SPAQ 2",
+            "quantity": 1,
+            "productVariantId": "",
+            "isBaseUnitVariant": false
+          }
+        ],
+        "beneficiaryType": "INDIVIDUAL",
+        "observationStrategy": "DOT1"
+      },
+      "imageDetails": {
+        "url": "https://egov-qa-assets.s3.ap-south-1.amazonaws.com/health/MR-DN.png",
+        "altText": "Illustration of mosquito for malaria campaign"
+      },
+      "projectTypeCode": "MR-DN"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
+      "lastModifiedBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
+      "createdTime": 1795782894936,
+      "lastModifiedTime": 1795782894936
+    }
+  },
+  {
+    "id": "ab11d6a8-e938-4560-93dc-8ab72e2f682f",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.campaignTemplates",
+    "uniqueIdentifier": "KebbiAZM",
+    "data": {
+      "id": "KebbiAZM",
+      "name": "Azithromycin - Kebbi AZM",
+      "group": "MALARIA",
+      "usedIn": "Kebbi",
+      "disease": "MALARIA",
+      "modules": ["Registration", "Delivery", "Inventory", "Attendance"],
+      "duration": {
+        "endDate": 1741132200000,
+        "startDate": 1740959400000
+      },
+      "description": "KEBBIAZM_DESCRIPTION",
+      "diseaseCode": "MALARIA",
+      "partnerName": "eGov Foundation",
+      "projectType": {
+        "id": "AZT",
+        "code": "AZT",
+        "name": "Configuration for Multi Round Campaigns",
+        "cycles": [
+          {
+            "id": 1,
+            "endDate": 1787336999000,
+            "startDate": 1780511400000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "1<=ageandage<=2",
+                    "ProductVariants": [
+                      {
+                        "name": "AZM",
+                        "quantity": 2,
+                        "productVariantId": "PVAR-2026-11-30-002065"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "3<=ageandage<=4",
+                    "ProductVariants": [
+                      {
+                        "name": "AZM",
+                        "quantity": 3,
+                        "productVariantId": "PVAR-2026-11-30-002065"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "5<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "AZM",
+                        "quantity": 4,
+                        "productVariantId": "PVAR-2026-11-30-002065"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59and50<=heightandheight<=53",
+                    "ProductVariants": [
+                      {
+                        "name": "AZM",
+                        "quantity": 2,
+                        "productVariantId": "PVAR-2026-11-30-002065"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59and54<=heightandheight<=64",
+                    "ProductVariants": [
+                      {
+                        "name": "AZM",
+                        "quantity": 4,
+                        "productVariantId": "PVAR-2026-11-30-002065"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59and65<=heightandheight<=75",
+                    "ProductVariants": [
+                      {
+                        "name": "AZM",
+                        "quantity": 6,
+                        "productVariantId": "PVAR-2026-11-30-002065"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59and76<=heightandheight<=86",
+                    "ProductVariants": [
+                      {
+                        "name": "AZM",
+                        "quantity": 8,
+                        "productVariantId": "PVAR-2026-11-30-002065"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59and87<=heightandheight<=97",
+                    "ProductVariants": [
+                      {
+                        "name": "AZM",
+                        "quantity": 10,
+                        "productVariantId": "PVAR-2026-11-30-002065"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59and98<=heightandheight<=109",
+                    "ProductVariants": [
+                      {
+                        "name": "AZM",
+                        "quantity": 12,
+                        "productVariantId": "PVAR-2026-11-30-002065"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59and110<=heightandheight<=121",
+                    "ProductVariants": [
+                      {
+                        "name": "AZM",
+                        "quantity": 14,
+                        "productVariantId": "PVAR-2026-11-30-002065"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59and122<=heightandheight<=129",
+                    "ProductVariants": [
+                      {
+                        "name": "AZM",
+                        "quantity": 16,
+                        "productVariantId": "PVAR-2026-11-30-002065"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59and130<=heightandheight<=136",
+                    "ProductVariants": [
+                      {
+                        "name": "AZM",
+                        "quantity": 19,
+                        "productVariantId": "PVAR-2026-11-30-002065"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59and137<=heightandheight<=140",
+                    "ProductVariants": [
+                      {
+                        "name": "AZM",
+                        "quantity": 25,
+                        "productVariantId": "PVAR-2026-11-30-002065"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT"
+              }
+            ]
+          }
+        ],
+        "resources": [
+          {
+            "name": "AZM",
+            "productVariantId": "PVAR-2026-11-30-002065",
+            "isBaseUnitVariant": false
+          }
+        ],
+        "beneficiaryType": "INDIVIDUAL",
+        "observationStrategy": "DOT1"
+      },
+      "imageDetails": {
+        "url": "https://egov-qa-assets.s3.ap-south-1.amazonaws.com/health/AZM.png",
+        "altText": "Illustration for the azithromycin campaign"
+      },
+      "projectTypeCode": "AZT"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
+      "lastModifiedBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
+      "createdTime": 1795782884153,
+      "lastModifiedTime": 1796020712401
+    }
+  },
+  {
+    "id": "bb9492e9-4124-4be2-917d-5f850fb6949a",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.campaignTemplates",
+    "uniqueIdentifier": "ChadPolio",
+    "data": {
+      "id": "ChadPolio",
+      "name": "Polio - WHO Afro Chad",
+      "group": "MALARIA",
+      "usedIn": "Chad",
+      "disease": "Immunization",
+      "modules": ["Enumeration", "Immunisation", "Team Level Vaccine Data"],
+      "duration": {
+        "endDate": 1741132200000,
+        "startDate": 1740959400000
+      },
+      "description": "CHADPOLIO_DESCRIPTION",
+      "diseaseCode": "POLIO",
+      "partnerName": "WHO AFRO",
+      "projectType": {
+        "id": "POLIO",
+        "code": "POLIO",
+        "name": "configuration for Campaign",
+        "cycles": [
+          {
+            "id": 1,
+            "endDate": 1715279400000,
+            "startDate": 1714329000000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "0<=age<59",
+                    "ProductVariants": [
+                      {
+                        "name": "nOPV2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-10-05-001327"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT"
+              }
+            ]
+          }
+        ],
+        "resources": [
+          {
+            "name": "nOPV2",
+            "productVariantId": "PVAR-2026-10-05-001327",
+            "isBaseUnitVariant": true
+          },
+          {
+            "name": "bOPV2",
+            "productVariantId": "",
+            "isBaseUnitVariant": false
+          }
+        ],
+        "roundTypes": ["MULTI_ROUND"],
+        "beneficiaryType": "INDIVIDUAL",
+        "deliveryMethods": [
+          {
+            "code": "HOUSEHOLDSTRATEGY",
+            "order": 1,
+            "i18nKey": "CAMPAIGN_DELIVERY_METHOD_HOUSEHOLD",
+            "isDefault": true,
+            "descriptionI18nKey": "CAMPAIGN_DELIVERY_METHOD_HOUSEHOLD_DESC"
+          },
+          {
+            "code": "OUTSIDEHOUSEHOLD",
+            "order": 2,
+            "i18nKey": "CAMPAIGN_DELIVERY_METHOD_OUTSIDEHOUSEHOLD",
+            "isDefault": true,
+            "descriptionI18nKey": "CAMPAIGN_DELIVERY_METHOD_OUTSIDEHOUSEHOLD_DESC"
+          }
+        ]
+      },
+      "imageDetails": {
+        "url": "https://egov-qa-assets.s3.ap-south-1.amazonaws.com/health/polio.png",
+        "altText": "Illustration of polio vaccination campaign"
+      },
+      "projectTypeCode": "POLIO"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
+      "lastModifiedBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
+      "createdTime": 1795782053285,
+      "lastModifiedTime": 1795782053285
+    }
+  },
+  {
+    "id": "69f0c41b-fa28-434d-a0ca-994abca75486",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.campaignTemplates",
+    "uniqueIdentifier": "NamibiaImmunization",
+    "data": {
+      "id": "NamibiaImmunization",
+      "name": "Immunization - Namibia",
+      "group": "POLIO",
+      "usedIn": "Namibia",
+      "disease": "Immunization",
+      "modules": ["Enumeration", "Immunisation", "Team Level Vaccine Data"],
+      "duration": {
+        "endDate": 1741132200000,
+        "startDate": 1740959400000
+      },
+      "description": "NAMIBIAIMMUNIZATION_DESCRIPTION",
+      "diseaseCode": "POLIO",
+      "partnerName": "eGov Foundation",
+      "projectType": {
+        "id": "Immunisation",
+        "code": "Immunisation",
+        "name": "configuration for Campaign",
+        "cycles": [
+          {
+            "id": 1,
+            "endDate": 1796581799000,
+            "startDate": 1793817000000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "6<=ageandage<=120",
+                    "ProductVariants": [
+                      {
+                        "name": "MR - 0.5 ml",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-11-04-001625"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "6<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "Blue capsule - 100,000 IU (Vit A)",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-11-04-001626"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "Red capsule - 200,000 IU (Vit A)",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-11-04-001627"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryMethod": "HOUSEHOLDSTRATEGY",
+                "deliveryStrategy": "DIRECT"
+              }
+            ]
+          }
+        ],
+        "resources": [
+          {
+            "name": "MR - 0.5 ml",
+            "quantity": 1,
+            "productVariantId": "PVAR-2026-11-04-001625",
+            "isBaseUnitVariant": false
+          },
+          {
+            "name": "Blue capsule - 100,000 IU (Vit A)",
+            "quantity": 1,
+            "productVariantId": "PVAR-2026-11-04-001626",
+            "isBaseUnitVariant": false
+          },
+          {
+            "name": "Red capsule - 200,000 IU (Vit A)",
+            "quantity": 1,
+            "productVariantId": "PVAR-2026-11-04-001627",
+            "isBaseUnitVariant": false
+          }
+        ],
+        "roundTypes": ["SINGLE_ROUND"],
+        "beneficiaryType": "INDIVIDUAL",
+        "deliveryMethods": [
+          {
+            "code": "HOUSEHOLDSTRATEGY",
+            "order": 1,
+            "i18nKey": "CAMPAIGN_DELIVERY_METHOD_HOUSEHOLD",
+            "isDefault": true,
+            "descriptionI18nKey": "CAMPAIGN_DELIVERY_METHOD_HOUSEHOLD_DESC"
+          },
+          {
+            "code": "OUTSIDEHOUSEHOLD",
+            "order": 2,
+            "i18nKey": "CAMPAIGN_DELIVERY_METHOD_OUTSIDEHOUSEHOLD",
+            "isDefault": true,
+            "descriptionI18nKey": "CAMPAIGN_DELIVERY_METHOD_OUTSIDEHOUSEHOLD_DESC"
+          }
+        ]
+      },
+      "imageDetails": {
+        "url": "https://egov-qa-assets.s3.ap-south-1.amazonaws.com/health/immunisation.png",
+        "altText": "Illustration of an immunisation campaign"
+      },
+      "projectTypeCode": "Immunisation"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
+      "lastModifiedBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
+      "createdTime": 1795782007588,
+      "lastModifiedTime": 1795782007588
+    }
+  },
+  {
+    "id": "de1ea955-d051-4764-8a9b-c5fd8475a7b0",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.campaignTemplates",
+    "uniqueIdentifier": "PolioNID2025",
+    "data": {
+      "id": "PolioNID2025",
+      "name": "Nationwide nOPV2 administration",
+      "group": "POLIO",
+      "usedIn": "N'djamena - Chad",
+      "disease": "Immunization",
+      "modules": ["Enumeration", "Immunisation", "Team Level Vaccine Data"],
+      "duration": {
+        "endDate": 1741132200000,
+        "startDate": 1740959400000
+      },
+      "description": "POLIONID2025_DESCRIPTION",
+      "diseaseCode": "POLIO",
+      "partnerName": "WHO AFRO",
+      "projectType": {
+        "id": "POLIO",
+        "code": "POLIO",
+        "name": "configuration for Campaign",
+        "cycles": [
+          {
+            "id": 1,
+            "endDate": 1715279400000,
+            "startDate": 1714329000000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "0<=age<59",
+                    "ProductVariants": [
+                      {
+                        "name": "nOPV2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-10-05-001327"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT"
+              }
+            ]
+          }
+        ],
+        "resources": [
+          {
+            "name": "nOPV2",
+            "productVariantId": "PVAR-2026-10-05-001327",
+            "isBaseUnitVariant": true
+          }
+        ],
+        "roundTypes": ["SINGLE_ROUND"],
+        "beneficiaryType": "INDIVIDUAL",
+        "deliveryMethods": [
+          {
+            "code": "HOUSEHOLDSTRATEGY",
+            "order": 1,
+            "i18nKey": "CAMPAIGN_DELIVERY_METHOD_HOUSEHOLD",
+            "isDefault": true,
+            "descriptionI18nKey": "CAMPAIGN_DELIVERY_METHOD_HOUSEHOLD_DESC"
+          },
+          {
+            "code": "OUTSIDEHOUSEHOLD",
+            "order": 2,
+            "i18nKey": "CAMPAIGN_DELIVERY_METHOD_OUTSIDEHOUSEHOLD",
+            "isDefault": true,
+            "descriptionI18nKey": "CAMPAIGN_DELIVERY_METHOD_OUTSIDEHOUSEHOLD_DESC"
+          }
+        ]
+      },
+      "imageDetails": {
+        "url": "https://egov-qa-assets.s3.ap-south-1.amazonaws.com/health/polio.png",
+        "altText": "Illustration of polio vaccination campaign"
+      },
+      "projectTypeCode": "POLIO"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "lastModifiedBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "createdTime": 1795684332615,
+      "lastModifiedTime": 1795684332615
+    }
+  },
+  {
+    "id": "6a60b5b9-3445-4e05-867e-b205b2172c99",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.campaignTemplates",
+    "uniqueIdentifier": "Immunisation2026",
+    "data": {
+      "id": "Immunisation2026",
+      "name": "Measles-Rubella and Vitamin A immunisation",
+      "group": "POLIO",
+      "usedIn": "Demo",
+      "disease": "Immunization",
+      "modules": ["Enumeration", "Immunisation", "Team Level Vaccine Data"],
+      "duration": {
+        "endDate": 1741132200000,
+        "startDate": 1740959400000
+      },
+      "description": "IMMUNISATION2026_DESCRIPTION",
+      "diseaseCode": "POLIO",
+      "partnerName": "eGov Foundation",
+      "projectType": {
+        "id": "Immunisation",
+        "code": "Immunisation",
+        "name": "configuration for Campaign",
+        "cycles": [
+          {
+            "id": 1,
+            "endDate": 1796581799000,
+            "startDate": 1793817000000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "6<=ageandage<=120",
+                    "ProductVariants": [
+                      {
+                        "name": "MR - 0.5 ml",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-11-04-001625"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "6<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "Blue capsule - 100,000 IU (Vit A)",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-11-04-001626"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "Red capsule - 200,000 IU (Vit A)",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-11-04-001627"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryMethod": "HOUSEHOLDSTRATEGY",
+                "deliveryStrategy": "DIRECT"
+              }
+            ]
+          }
+        ],
+        "resources": [
+          {
+            "name": "MR - 0.5 ml",
+            "quantity": 1,
+            "productVariantId": "PVAR-2026-11-04-001625",
+            "isBaseUnitVariant": false
+          },
+          {
+            "name": "Blue capsule - 100,000 IU (Vit A)",
+            "quantity": 1,
+            "productVariantId": "PVAR-2026-11-04-001626",
+            "isBaseUnitVariant": false
+          },
+          {
+            "name": "Red capsule - 200,000 IU (Vit A)",
+            "quantity": 1,
+            "productVariantId": "PVAR-2026-11-04-001627",
+            "isBaseUnitVariant": false
+          }
+        ],
+        "roundTypes": ["SINGLE_ROUND"],
+        "beneficiaryType": "INDIVIDUAL",
+        "deliveryMethods": [
+          {
+            "code": "HOUSEHOLDSTRATEGY",
+            "order": 1,
+            "i18nKey": "CAMPAIGN_DELIVERY_METHOD_HOUSEHOLD",
+            "isDefault": true,
+            "descriptionI18nKey": "CAMPAIGN_DELIVERY_METHOD_HOUSEHOLD_DESC"
+          },
+          {
+            "code": "OUTSIDEHOUSEHOLD",
+            "order": 2,
+            "i18nKey": "CAMPAIGN_DELIVERY_METHOD_OUTSIDEHOUSEHOLD",
+            "isDefault": true,
+            "descriptionI18nKey": "CAMPAIGN_DELIVERY_METHOD_OUTSIDEHOUSEHOLD_DESC"
+          }
+        ]
+      },
+      "imageDetails": {
+        "url": "https://egov-qa-assets.s3.ap-south-1.amazonaws.com/health/immunisation.png",
+        "altText": "Illustration of an immunisation campaign"
+      },
+      "projectTypeCode": "Immunisation"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "lastModifiedBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "createdTime": 1795683920422,
+      "lastModifiedTime": 1795684281723
+    }
+  },
+  {
     "id": "a949bf6a-d72f-4574-b3a0-f7145c44a3a7",
     "tenantId": "qa",
     "schemaCode": "HCM-ADMIN-CONSOLE.campaignTemplates",
@@ -360,7 +1393,7 @@
         "observationStrategy": "DOT1"
       },
       "imageDetails": {
-        "url": "https://egov-qa-assets.s3.ap-south-1.amazonaws.com/health/malaria.png",
+        "url": "https://egov-qa-assets.s3.ap-south-1.amazonaws.com/health/MR-DN.png",
         "altText": "Illustration of mosquito for malaria campaign"
       },
       "projectTypeCode": "MR-DN"
@@ -368,9 +1401,9 @@
     "isActive": true,
     "auditDetails": {
       "createdBy": "db842ca9-25c5-4419-a72f-459443d38feb",
-      "lastModifiedBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
+      "lastModifiedBy": "db842ca9-25c5-4419-a72f-459443d38feb",
       "createdTime": 1795671001241,
-      "lastModifiedTime": 1795679048539
+      "lastModifiedTime": 1795686207605
     }
   }
 ]
