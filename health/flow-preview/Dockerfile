@@ -8,31 +8,28 @@
 # Keep the build steps in sync with apps/flow_preview/docker/Dockerfile there.
 #
 # Build args (set in build/build-config.yml):
-#   HCM_REF   branch of health-campaign-field-worker-app to build
+#   HCM_REF   commit SHA of health-campaign-field-worker-app to build
 #   HCM_REPO  repository URL (default: the egovernments repository)
 
 ARG HCM_REPO=https://github.com/egovernments/health-campaign-field-worker-app
-ARG HCM_REF=master
+ARG HCM_REF
 
 # --- Build ------------------------------------------------------------------
 FROM ghcr.io/cirruslabs/flutter:3.22.2 AS build
 ARG HCM_REPO
 ARG HCM_REF
 
-# The branch's current commit. ADD of a URL is re-checked on every build, so
-# a new commit on HCM_REF invalidates the cached clone below; a plain
-# `git clone` layer would otherwise be reused from the build cache.
-ADD https://api.github.com/repos/egovernments/health-campaign-field-worker-app/commits/${HCM_REF} /tmp/hcm-commit.json
-
+# HCM_REF is a commit SHA, so a new commit is a new build arg value and the
+# layers below are rebuilt; no lookup of a branch's commit is needed (that
+# used the GitHub API, whose anonymous rate limit failed builds with 403).
 RUN set -eu; \
-    # The response's first "sha" is the commit's (compact or pretty JSON).
-    sha=$(grep -o '"sha": *"[0-9a-f]\{40\}"' /tmp/hcm-commit.json | head -n 1 | grep -o '[0-9a-f]\{40\}'); \
-    test -n "$sha" || { echo "Could not read the commit of ${HCM_REF}"; cat /tmp/hcm-commit.json; exit 1; }; \
+    echo "${HCM_REF}" | grep -qx '[0-9a-f]\{40\}' \
+      || { echo "HCM_REF must be a full commit SHA, got: ${HCM_REF}"; exit 1; }; \
     git init -q /src; \
-    git -C /src fetch -q --depth 1 "${HCM_REPO}.git" "$sha"; \
+    git -C /src fetch -q --depth 1 "${HCM_REPO}.git" "${HCM_REF}"; \
     git -C /src checkout -q FETCH_HEAD; \
-    echo "Building health-campaign-field-worker-app ${HCM_REF} at $sha"; \
-    echo "$sha" > /src/HCM_COMMIT
+    echo "Building health-campaign-field-worker-app at ${HCM_REF}"; \
+    echo "${HCM_REF}" > /src/HCM_COMMIT
 
 WORKDIR /src/apps/flow_preview
 # Exactly what pubspec.lock pins (including the digit_ui_components git
