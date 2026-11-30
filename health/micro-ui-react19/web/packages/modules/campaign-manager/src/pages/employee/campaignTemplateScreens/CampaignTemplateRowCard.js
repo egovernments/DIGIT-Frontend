@@ -186,8 +186,12 @@ const CampaignTemplateRowCard = ({ key, rowData, tabData }) => {
         </div>
 
 <div className="campaign-template-tit-des-wrap">
-        {/* Title */}
-        <div className="typography heading-m campaign-template-title">{t(templateName)}</div>
+        {/* Title. role="heading" lets screen-reader users jump between templates by heading; it is
+            kept a <div> because the health CSS restyles real <h2> elements. Level 2: the page's h1
+            is "Campaign templates". */}
+        <div className="typography heading-m campaign-template-title" role="heading" aria-level={2}>
+          {t(templateName)}
+        </div>
 
         {/* Description */}
         <CardText className="typography body-xs campaign-template-description">
