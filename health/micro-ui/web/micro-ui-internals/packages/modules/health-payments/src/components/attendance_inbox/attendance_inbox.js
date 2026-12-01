@@ -37,6 +37,11 @@ const AttendanceInboxComponent = ({ fromBill = false }) => {
     url: `/${attendanceContextPath}/v1/_search`,
   });
 
+  // Empty table state; tab labels read PENDINGFORAPPROVAL/APPROVED, so keep them as 0 rather than undefined
+  const clearTableData = () => {
+    setchildrenData({ data: [], totalCount: 0, statusCount: { PENDINGFORAPPROVAL: 0, APPROVED: 0 } });
+  };
+
   /**
    * Triggers the API call to fetch attendance registers based on the provided filter criteria,
    * selected project, and status. Updates the state variables accordingly.
@@ -83,6 +88,7 @@ const AttendanceInboxComponent = ({ fromBill = false }) => {
       // Skip the search when no boundary is resolved; the API rejects a missing localityCode with 400
       if (!params.localityCode) {
         setChildrenDataLoading(false);
+        clearTableData();
         return;
       }
 
@@ -128,6 +134,8 @@ const AttendanceInboxComponent = ({ fromBill = false }) => {
           onError: (error) => {
             setCard(true);
             setChildrenDataLoading(false);
+            // Don't leave the previous search's rows/counts on screen after a failed search
+            clearTableData();
             setShowToast({ key: "error", label: t("HCM_AM_ATTENDANCE_REGISTER_FETCH_FAILED"), transitionTime: 3000 });
           },
         }
