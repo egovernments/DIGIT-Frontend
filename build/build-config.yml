@@ -58,7 +58,7 @@ config:
         dockerfile: health/flow-preview/Dockerfile
         image-name: hcm-flow-preview
         build-args:
-          HCM_REF: 21489a0e629e0e4a0c3f110420c06a44349e4862  # feature/flow-preview-console-embed
+          HCM_REF: 9659eb1ab52a8e0d983702515d5b7aa3dbadbd43  # feature/flow-preview-console-embed
 
   - name: builds/Digit-Frontend/health/microplan-ui
     build:
