@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { Tag, Button, CardText, Card, Toast } from "@egovernments/digit-ui-components";
 import getMDMSUrl from "../../../utils/getMDMSUrl";
 import useCampaignStore from "../../../hooks/useCampaignStore";
-import { getTemplateCycles } from "../../../utils/campaignTemplate";
+import { getTemplateCycles, getTemplateDurationInDays } from "../../../utils/campaignTemplate";
 
 /**
  * The round type a template sets up, in the form the round-type step would have recorded.
@@ -69,9 +69,13 @@ const CampaignTemplateRowCard = ({ key, rowData, tabData }) => {
 
   // A template's rounds are the cycles of the campaign type it carries, so the chip reads them
   // from there. A separate list of its own could disagree with what the template actually sets up.
+  //
+  // The days shown are the whole campaign, every round added together - rounds can differ in
+  // length, so the first one's does not speak for the rest.
   const deliveryCycles = getTemplateCycles(rowData?.data);
+  const durationInDays = getTemplateDurationInDays(deliveryCycles);
   const duration = deliveryCycles.length > 0
-    ? `${deliveryCycles.length} ${deliveryCycles.length > 1 ? t(I18N_KEYS.COMPONENTS.ROUND_PLURAL) : t(I18N_KEYS.COMPONENTS.ROUND_SINGLE)} | ${deliveryCycles[0]?.durationInDays || 0} ${t(I18N_KEYS.COMPONENTS.DAYS)}`
+    ? `${deliveryCycles.length} ${deliveryCycles.length > 1 ? t(I18N_KEYS.COMPONENTS.ROUND_PLURAL) : t(I18N_KEYS.COMPONENTS.ROUND_SINGLE)} | ${durationInDays} ${t(I18N_KEYS.COMPONENTS.DAYS)}`
     : "NA";
 
   const createdBy = rowData?.data?.partnerName || "NA";

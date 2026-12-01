@@ -50,3 +50,19 @@ export const mergeTemplateProjectType = (projectTypeRecord, templateProjectType)
 
 /** The cycles a template declares. One cycle is one round, so this also says how many rounds it runs. */
 export const getTemplateCycles = (templateData) => (Array.isArray(templateData?.projectType?.cycles) ? templateData.projectType.cycles : []);
+
+/**
+ * How long a template runs in all: every round's length added together.
+ *
+ * A round's length is its cycle's `durationInDays`. Rounds need not be the same length, so a
+ * 4-day round followed by a 6-day one is 10 days. A cycle that does not state a length adds
+ * nothing, and a template whose cycles state no lengths at all comes to 0.
+ *
+ * The cycle dates are deliberately not used. They are the example window a template was written
+ * around, not how long a round takes, and the two can disagree.
+ */
+export const getTemplateDurationInDays = (cycles) =>
+  (Array.isArray(cycles) ? cycles : []).reduce((total, cycle) => {
+    const days = Number(cycle?.durationInDays);
+    return Number.isFinite(days) ? total + days : total;
+  }, 0);
