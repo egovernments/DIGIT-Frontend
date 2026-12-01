@@ -93,6 +93,14 @@ const RoleWageTable = ({
         };
       });
 
+      // Keep an existing headCodeMapping; otherwise map each rate column to itself
+      // so reviewer flows can resolve rateMaxLimitSchema keys to head codes.
+      const existingHeadCodeMapping = existingRatesData?.data?.headCodeMapping;
+      const headCodeMapping =
+        existingHeadCodeMapping && Object.keys(existingHeadCodeMapping).length > 0
+          ? existingHeadCodeMapping
+          : Object.fromEntries(rateColumns.map((column) => [column.key, column.key]));
+
       return {
         Mdms: {
           schemaCode: "HCM.WORKER_RATES",
@@ -103,6 +111,7 @@ const RoleWageTable = ({
             currency: "XOF",//ONLY for Gabon tenant
             rates,
             campaignId,
+            headCodeMapping,
           },
           isActive: true,
           ...(existingRatesData && { auditDetails: existingRatesData.auditDetails }),
@@ -110,7 +119,7 @@ const RoleWageTable = ({
         },
       };
     },
-    [rateColumns, campaignId, campaignName]
+    [rateColumns, campaignId, campaignName, existingRatesData]
   );
 
   /**  Compute error flag */
