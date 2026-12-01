@@ -80,6 +80,12 @@ const AttendanceInboxComponent = ({ fromBill = false }) => {
         params.staffId = Digit.SessionStorage.get("UserIndividual")?.[0]?.id;
       }
 
+      // Skip the search when no boundary is resolved; the API rejects a missing localityCode with 400
+      if (!params.localityCode) {
+        setChildrenDataLoading(false);
+        return;
+      }
+
       fetchRegisters.mutateAsync(
         {
           params: {
@@ -138,7 +144,8 @@ const AttendanceInboxComponent = ({ fromBill = false }) => {
 
     const selectedPeriod = Digit.SessionStorage.get("selectedPeriod");
 
-    if (data && selectedPeriod) {
+    // Only auto-search when a real boundary was stored; BoundaryDropdown can leave an empty `{}` here
+    if (data?.code && selectedPeriod) {
 
       triggerAttendanceSearch(data);
     } else if (selectedArea) {
