@@ -510,8 +510,10 @@ const L1Main = () => {
           </div>
         ) : null}
         {dashboardConfig?.[0]?.visualizations.map((row, key) => {
+          // Rows made only of cards-list use the same 16px gap as the cards inside them
+          const isCardsListRow = row.vizArray.length > 0 && row.vizArray.every((viz) => viz?.vizType === "cards-list");
           return (
-            <div className={`digit-dss-card add-margin`} key={key}>
+            <div className={`digit-dss-card add-margin`} key={key} style={isCardsListRow ? { gap: "16px" } : undefined}>
               {row.vizArray.map((item, index) => {
                 if (item?.vizType === "cards-list") {
                   // Checked first so the card's chartType (e.g. "metric") can't route it into another branch.
