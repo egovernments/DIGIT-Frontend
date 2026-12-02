@@ -156,7 +156,27 @@ const generateConfig = (data) => {
     return generateConfig(data?.cycles?.[0], projectType);
   };
 
+  /**
+   * The delivery defaults of every round, in cycle order - but only when the rounds disagree.
+   *
+   * Rounds are allowed to differ: a template can give round 2 a wider age range than round 1.
+   * `deliveryConfig` above has no room to say so, being a flat list of one cycle's deliveries,
+   * so the delivery rules screen reads this when it is here and falls back to `deliveryConfig`
+   * when it is not.
+   *
+   * Rounds that all say the same thing produce nothing. This config is saved onto the campaign,
+   * and every campaign type today repeats itself across its cycles - handing them an identical
+   * copy per round would add kilobytes to the stored campaign and change nothing at all.
+   */
+  const cycleDeliveryConfig = ({ data, projectType }) => {
+    if (!Array.isArray(data?.cycles) || data.cycles.length < 2) return undefined;
+    const perCycle = data.cycles.map((cycle) => generateConfig(cycle, projectType));
+    const first = JSON.stringify(perCycle[0]);
+    return perCycle.some((entry) => JSON.stringify(entry) !== first) ? perCycle : undefined;
+  };
+
   function convertToConfig(data) {
+    const perCycle = cycleDeliveryConfig({ data, projectType: data?.code });
     return {
       beneficiaryType: data?.beneficiaryType,
       code: data?.code,
@@ -179,6 +199,10 @@ const generateConfig = (data) => {
         IsDisable: data?.IsCycleDisable || false,
       },
       deliveryConfig: deliveryConfig({ data, projectType: data?.code }),
+      // Left off the object entirely rather than set to undefined. This config is saved onto the
+      // campaign and compared against the stored draft to decide whether a save is needed, and
+      // that comparison counts a key holding undefined as a difference from no key at all.
+      ...(perCycle ? { cycleDeliveryConfig: perCycle } : {}),
     };
   }
   return convertToConfig(record || data?.projectTypes?.filter((e) => e.code == projectType)?.[0]);
