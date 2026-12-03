@@ -1,6 +1,6 @@
 {
-  "id": "ae20c240-b858-44f9-99ab-8a83114f317a",
-  "tenantId": "demo",
+  "id": "1503ceca-9745-44be-8e05-bc7ef8d894fb",
+  "tenantId": "qa",
   "schemaCode": "HCM-ADMIN-CONSOLE.FormConfigTemplate",
   "uniqueIdentifier": "OUTSIDEHOUSEHOLD.POLIO",
   "data": {
@@ -18,6 +18,7 @@
               "alignment": "center",
               "iconPosition": "top"
             },
+            "visible": "{{fn:hasRole('TRANSIT_POST_VACCINATOR')}} == true",
             "onAction": [
               {
                 "actionType": "NAVIGATION",
@@ -45,6 +46,7 @@
               "alignment": "center",
               "iconPosition": "top"
             },
+            "visible": "{{fn:hasRole('COMMUNITY_CREATOR')}} == true",
             "onAction": [
               {
                 "actionType": "NAVIGATION",
@@ -1826,19 +1828,6 @@
                         "type": "template",
                         "label": "GV_TRANSIT_SESSIONS_NEARBY_SEARCH",
                         "format": "proximitySearch",
-                        "properties": {
-                          "isLabelFirst": true,
-                          "containerStyle": {
-                            "width": "100%",
-                            "boxSizing": "border-box",
-                            "justifyContent": "space-between",
-                            "gap": "12px",
-                            "padding": "12px",
-                            "border": "1px solid var(--digitv2-lightTheme-generic-divider)",
-                            "borderRadius": "4px",
-                            "background": "var(--digitv2-lightTheme-paper-secondary)"
-                          }
-                        },
                         "onAction": [
                           {
                             "actionType": "field.value==true ? SEARCH_EVENT : CLEAR_STATE",
@@ -1857,6 +1846,19 @@
                           }
                         ],
                         "fieldName": "siteProximity",
+                        "properties": {
+                          "isLabelFirst": true,
+                          "containerStyle": {
+                            "gap": "12px",
+                            "width": "100%",
+                            "border": "1px solid var(--digitv2-lightTheme-generic-divider)",
+                            "padding": "12px",
+                            "boxSizing": "border-box",
+                            "background": "var(--digitv2-lightTheme-paper-secondary)",
+                            "borderRadius": "4px",
+                            "justifyContent": "space-between"
+                          }
+                        },
                         "validations": [
                           {
                             "key": "proximityRadius",
@@ -1971,7 +1973,6 @@
                 }
               }
             ],
-            "mandatory": true,
             "properties": {
               "gap": 16
             }
@@ -2316,19 +2317,6 @@
                         "type": "template",
                         "label": "GV_CLF_SESSIONS_NEARBY_SEARCH",
                         "format": "proximitySearch",
-                        "properties": {
-                          "isLabelFirst": true,
-                          "containerStyle": {
-                            "width": "100%",
-                            "boxSizing": "border-box",
-                            "justifyContent": "space-between",
-                            "gap": "12px",
-                            "padding": "12px",
-                            "border": "1px solid var(--digitv2-lightTheme-generic-divider)",
-                            "borderRadius": "4px",
-                            "background": "var(--digitv2-lightTheme-paper-secondary)"
-                          }
-                        },
                         "onAction": [
                           {
                             "actionType": "field.value==true ? SEARCH_EVENT : CLEAR_STATE",
@@ -2461,7 +2449,6 @@
                 }
               }
             ],
-            "mandatory": true,
             "properties": {
               "gap": 16
             }
@@ -4304,9 +4291,9 @@
   },
   "isActive": true,
   "auditDetails": {
-    "createdBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
-    "lastModifiedBy": "0efe1027-d8bd-4e1e-97d4-0039ee5d3b6b",
-    "createdTime": 1793904362604,
-    "lastModifiedTime": 1793959483506
+    "createdBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
+    "lastModifiedBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
+    "createdTime": 1791788949610,
+    "lastModifiedTime": 1796289609741
   }
 }

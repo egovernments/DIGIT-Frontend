@@ -1853,80 +1853,86 @@
                       {
                         "key": 1,
                         "type": "template",
-                        "format": "card",
-                        "children": [
+                        "label": "PROXIMITY_SEARCH_REGISTRATION",
+                        "format": "proximitySearch",
+                        "onAction": [
                           {
-                            "type": "template",
-                            "label": "PROXIMITY_SEARCH_REGISTRATION",
-                            "format": "proximitySearch",
-                            "onAction": [
-                              {
-                                "actionType": "field.value==true ? SEARCH_EVENT : CLEAR_STATE",
-                                "properties": {
-                                  "data": [
-                                    {
-                                      "key": "",
-                                      "value": 5,
-                                      "operation": "within"
-                                    },
-                                    {
-                                      "key": "localityBoundaryCode",
-                                      "root": "address",
-                                      "value": "{{singleton.boundary.code}}",
-                                      "operation": "equals"
-                                    }
-                                  ],
-                                  "name": "address",
-                                  "type": "field.value==true ? SEARCH_EVENT : CLEAR_STATE"
+                            "actionType": "field.value==true ? SEARCH_EVENT : CLEAR_STATE",
+                            "properties": {
+                              "data": [
+                                {
+                                  "key": "",
+                                  "value": 5,
+                                  "operation": "within"
+                                },
+                                {
+                                  "key": "localityBoundaryCode",
+                                  "root": "address",
+                                  "value": "{{singleton.boundary.code}}",
+                                  "operation": "equals"
                                 }
-                              }
-                            ],
-                            "fieldName": "proximitySearchRegistration",
-                            "mandatory": true,
-                            "schemaCode": null,
-                            "validations": [
-                              {
-                                "key": "proximityRadius",
-                                "value": 5,
-                                "errorMessage": "PROXIMITY_RADIUS_ERROR_MESSAGE"
-                              }
-                            ]
+                              ],
+                              "name": "address",
+                              "type": "field.value==true ? SEARCH_EVENT : CLEAR_STATE"
+                            }
                           }
                         ],
-                        "fieldName": "card",
+                        "fieldName": "proximitySearchRegistration",
+                        "mandatory": true,
                         "properties": {
-                          "type": "secondary"
-                        }
+                          "isLabelFirst": true,
+                          "containerStyle": {
+                            "gap": "12px",
+                            "width": "100%",
+                            "border": "1px solid var(--digitv2-lightTheme-generic-divider)",
+                            "padding": "12px",
+                            "boxSizing": "border-box",
+                            "background": "var(--digitv2-lightTheme-paper-secondary)",
+                            "borderRadius": "4px",
+                            "justifyContent": "space-between"
+                          }
+                        },
+                        "schemaCode": null,
+                        "validations": [
+                          {
+                            "key": "proximityRadius",
+                            "value": 5,
+                            "errorMessage": "PROXIMITY_RADIUS_ERROR_MESSAGE"
+                          }
+                        ]
                       },
                       {
                         "key": 2,
                         "type": "template",
-                        "format": "card",
-                        "children": [
+                        "label": "ID_SEARCH_REGISTRATION",
+                        "format": "switch",
+                        "onAction": [
                           {
-                            "type": "template",
-                            "label": "ID_SEARCH_REGISTRATION",
-                            "format": "switch",
-                            "onAction": [
-                              {
-                                "actionType": "CLEAR_STATE",
-                                "properties": {
-                                  "filterKeys": ["givenName", "identifierId"],
-                                  "widgetKeys": ["searchBar"],
-                                  "triggerSearch": true
-                                }
-                              }
-                            ],
-                            "fieldName": "idSearch",
-                            "mandatory": true,
-                            "schemaCode": null,
-                            "validations": []
+                            "actionType": "CLEAR_STATE",
+                            "properties": {
+                              "filterKeys": ["givenName", "identifierId"],
+                              "widgetKeys": ["searchBar"],
+                              "triggerSearch": true
+                            }
                           }
                         ],
-                        "fieldName": "card",
+                        "fieldName": "idSearch",
+                        "mandatory": true,
                         "properties": {
-                          "type": "secondary"
-                        }
+                          "isLabelFirst": true,
+                          "containerStyle": {
+                            "gap": "12px",
+                            "width": "100%",
+                            "border": "1px solid var(--digitv2-lightTheme-generic-divider)",
+                            "padding": "12px",
+                            "boxSizing": "border-box",
+                            "background": "var(--digitv2-lightTheme-paper-secondary)",
+                            "borderRadius": "4px",
+                            "justifyContent": "space-between"
+                          }
+                        },
+                        "schemaCode": null,
+                        "validations": []
                       },
                       {
                         "type": "template",
@@ -2143,6 +2149,7 @@
                         }
                       }
                     ],
+                    "titleIconFill": "#C84C0E",
                     "showCloseButton": true,
                     "barrierDismissible": true
                   },
@@ -6781,6 +6788,6 @@
     "createdBy": "f4dd0b5d-5ed0-4633-80ec-d8c760cbc5f6",
     "lastModifiedBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
     "createdTime": 1793774439903,
-    "lastModifiedTime": 1795591020294
+    "lastModifiedTime": 1796289627342
   }
 }
