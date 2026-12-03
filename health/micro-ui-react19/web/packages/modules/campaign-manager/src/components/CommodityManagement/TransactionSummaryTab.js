@@ -345,6 +345,8 @@ const TransactionSummaryTab = ({ rawStockData, stockLoading, stockSummary, tenan
         return projectFacilityIds.has(senderId) || projectFacilityIds.has(receiverId);
       })
       .map(stock => transformStock(stock, facilityNameMap, productNameMap, stockDetailsById))
+      // Hide rows whose stockEntryType is neither ISSUED nor RETURNED (status resolves to "N/A")
+      .filter(row => row.status !== "N/A")
       .sort((a, b) => (b.createdTime || 0) - (a.createdTime || 0));
   }, [rawStockData, facilityNameMap, productNameMap, projectFacilityIds, stockDetailsById]);
 
