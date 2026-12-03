@@ -111,9 +111,14 @@ const NewAppModule = () => {
     return orderA - orderB;
   });
 
+  // The campaign type travels with the link. The configuration screen at the end of it names its
+  // page tabs by campaign type, and this screen has already read it, so sending it on spares that
+  // screen a second read of the campaign.
   const handleCardClick = (moduleName, version) => {
     navigate(
-      `/${window.contextPath}/employee/campaign/app-config-init?campaignNumber=${campaignNumber}&flow=${moduleName}&version=${version}${viewMode ? "&viewMode=true" : ""}`
+      `/${window.contextPath}/employee/campaign/app-config-init?campaignNumber=${campaignNumber}&flow=${moduleName}&version=${version}${
+        campaignProjectType ? `&projectType=${encodeURIComponent(campaignProjectType)}` : ""
+      }${viewMode ? "&viewMode=true" : ""}`
     );
   };
 
@@ -191,9 +196,21 @@ const NewAppModule = () => {
                     }}
                   />
                 )}
-                <HeaderComponent className={`detail-header ${isActive ? "selected-header" : ""}`}>{t(item?.data?.name)}</HeaderComponent>
+                {/* A card's title and description are named per campaign type. The module names
+                    they are built from are the same for every type, so on their own they would
+                    name this card in every campaign, and renaming it for one would rename it for
+                    all. getTransformedLocale is what keeps the hyphenated types - CO-DELIVERY,
+                    MR-DN - to the same code spelling the page tabs use. */}
+                <HeaderComponent className={`detail-header ${isActive ? "selected-header" : ""}`}>
+                  {t(Digit.Utils.locale.getTransformedLocale(`${campaignProjectType}_${item?.data?.name}`))}
+                </HeaderComponent>
                 <hr style={{ border: "1px solid #D6D5D4", width: "100%", margin: "0" }} />
-                <p className="module-description">{item?.data?.description || t(`MODULE_DESCRIPTION_${item?.data?.name}`)}</p>
+                {/* A description on the record itself still wins and is shown as it stands: it is
+                    text rather than a code, and nothing translates it. */}
+                <p className="module-description">
+                  {item?.data?.description ||
+                    t(Digit.Utils.locale.getTransformedLocale(`MODULE_DESCRIPTION_${campaignProjectType}_${item?.data?.name}`))}
+                </p>
 
                 {/* The edit icon and the primary styling both follow the button being usable, so a
                     module that was configured earlier but is disabled now does not invite a click. */}

@@ -14,6 +14,7 @@ const AppConfigInitializer = () => {
   const campaignNumber = searchParams.get("campaignNumber");
   const version = searchParams.get("version");
   const flow = searchParams.get("flow");
+  const projectType = searchParams.get("projectType");
   const tenantId = searchParams.get("tenantId") || Digit?.ULBService?.getCurrentTenantId();
   const viewMode = searchParams.get("viewMode") === "true";
 
@@ -67,11 +68,14 @@ const AppConfigInitializer = () => {
       });
 
     const processData = async () => {
+      // projectType is only passed along. This screen makes no use of it; the configuration
+      // screen it hands over to names its page tabs by campaign type, and carrying it there
+      // saves that screen reading the campaign again to learn the same thing.
       const goToConfig = () =>
         navigate(
           `/${window?.contextPath}/employee/campaign/new-app-configuration-redesign?campaignNumber=${campaignNumber}&flow=${flow}&version=${version}${
-            viewMode ? "&viewMode=true" : ""
-          }`
+            projectType ? `&projectType=${encodeURIComponent(projectType)}` : ""
+          }${viewMode ? "&viewMode=true" : ""}`
         );
 
       try {

@@ -33,6 +33,14 @@ const FullConfigWrapper = ({ path, location: propsLocation }) => {
   const campaignNumber = searchParams.get("campaignNumber");
   const version = searchParams.get("version");
   const flowModule = searchParams.get("flow");
+  // Names the page tabs below. Page ids are shared by every campaign type - `beneficiaryLocation`
+  // belongs to six of them - so without the type in the code, renaming one type's tab renames it
+  // for all of them.
+  //
+  // Carried on the link rather than read from the campaign, because the modules screen looked it
+  // up already. The flow configuration cannot supply it: a base record holds the type in
+  // `project`, but the copy taken for a campaign overwrites that field with the campaign number.
+  const campaignProjectType = searchParams.get("projectType");
   const tenantId = searchParams.get("tenantId") || Digit?.ULBService?.getCurrentTenantId();
   const viewMode = searchParams.get("viewMode") === "true";
 
@@ -810,7 +818,7 @@ const FullConfigWrapper = ({ path, location: propsLocation }) => {
                 onClick={() => handlePageClick(page)}
                 onKeyDown={activateOnKey}
               >
-                {campaignT(Digit.Utils.locale.getTransformedLocale(`APP_CONFIG_PAGE_${page.name}`))}
+                {campaignT(Digit.Utils.locale.getTransformedLocale(`APP_CONFIG_PAGE_${campaignProjectType}_${page.name}`))}
               </div>
             ))}
           </div>
