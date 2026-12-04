@@ -33,8 +33,8 @@ const WorkerDetailsPopUp = ({ onClose, onSubmit, row, isSaving = false, isEditab
         //     e.payeeMobileNumber = t("HCM_AM_INVALID_MOBILE_NUMBER_ERROR") || "Phone number must be exactly 10 digits.";
         // }
         if (isBank) {
-            if (!/^[0-9]{10}$/.test(trimmed.bankAccount)) {
-                e.bankAccount = t("HCM_AM_INVALID_BANK_ACCOUNT_ERROR") || "Bank account must be exactly 10 digits.";
+            if (!/^[0-9]{9}$/.test(trimmed.bankAccount)) {
+                e.bankAccount = t("HCM_AM_INVALID_BANK_ACCOUNT_ERROR") || "Bank account must be exactly 9 digits."; //gabon specific 9 digit
             }
             if (!/^(?:[0-9]{3}|[0-9]{9})$/.test(trimmed.bankCode)) {
                 e.bankCode = t("HCM_AM_INVALID_BANK_CODE_ERROR") || "Bank code must be 3 or 9 digits.";
