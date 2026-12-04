@@ -7,7 +7,8 @@ import AppConfigurationStore from "./AppConfigurationStore";
 import { Loader, Button, Toast, Tag, Footer } from "@egovernments/digit-ui-components";
 import { useTranslation } from "react-i18next";
 import { checkValidationErrorsAndShowToast } from "./utils/configUtils";
-import { SVG ,CustomSVG} from "@egovernments/digit-ui-components";
+import { SVG ,CustomSVG,Card} from "@egovernments/digit-ui-components";
+import { FormErrorIllustration } from "@egovernments/digit-ui-svg-components";
 import { ConversionPath, Earbuds } from "./svg/Flows";
 import { deselectField } from "./redux/remoteConfigSlice";
 // Parked: the "Default preview" tag is not wanted for now. Uncomment this and the three
@@ -373,19 +374,35 @@ const FullConfigWrapper = ({ path, location: propsLocation }) => {
     return (
       <main style={{ display: "contents" }}>
         <h1 style={srOnlyStyle}>{t(I18N_KEYS.PAGES.APP_CONFIGURATION)}</h1>
-        <div className="full-config-wrapper__error-container">
-          <h2>{t(I18N_KEYS.APP_CONFIGURATION.APP_CONFIG_ERROR)}</h2>
-          <p>{error || t(I18N_KEYS.APP_CONFIGURATION.APP_CONFIG_FAILED_TO_LOAD_FLOW_CONFIG)}</p>
-          {/* This screen used to end here, with the browser back button as the only way out.
-              Retry goes through the initializer rather than refetching here: the usual reason for
-              landing on this screen is a missing AppFlowConfig record, and the initializer is what
-              creates it. Refetching alone would just report the same thing again. */}
-          <div style={{ display: "flex", gap: "1rem", marginTop: "1.5rem" }}>
+        <Card className="full-config-wrapper__error-container">
+          <div className="full-config-wrapper__error-illustration" aria-hidden="true">
+            <FormErrorIllustration />
+          </div>
+          <h2 className="full-config-wrapper__error-heading">{t(I18N_KEYS.APP_CONFIGURATION.APP_CONFIG_MODULE_LOAD_FAILED_HEADING)}</h2>
+          <p className="full-config-wrapper__error-description">{t(I18N_KEYS.APP_CONFIGURATION.APP_CONFIG_MODULE_LOAD_FAILED_DESCRIPTION)}</p>
+          {/* Try again goes to the initializer instead of refetching here, because this screen
+              usually means the AppFlowConfig record is missing and the initializer creates it. */}
+          <div className="full-config-wrapper__error-actions">
+            <Button
+              variation="secondary"
+              icon="ArrowBack"
+              label={t(I18N_KEYS.APP_CONFIGURATION.BACK_TO_MODULES)}
+              title={t(I18N_KEYS.APP_CONFIGURATION.BACK_TO_MODULES)}
+              size="large"
+              onClick={() =>
+                navigate(
+                  `/${window?.contextPath}/employee/campaign/new-app-modules?campaignNumber=${campaignNumber}&tenantId=${tenantId}${
+                    viewMode ? "&viewMode=true" : ""
+                  }`
+                )
+              }
+            />
             <Button
               variation="primary"
+              icon="Refresh"
               label={t(I18N_KEYS.APP_CONFIGURATION.APP_CONFIG_RETRY)}
               title={t(I18N_KEYS.APP_CONFIGURATION.APP_CONFIG_RETRY)}
-              size="medium"
+              size="large"
               onClick={() =>
                 navigate(
                   `/${window?.contextPath}/employee/campaign/app-config-init?campaignNumber=${campaignNumber}&flow=${flowModule}&version=${version}&tenantId=${tenantId}${
@@ -395,22 +412,8 @@ const FullConfigWrapper = ({ path, location: propsLocation }) => {
               }
               textStyles={{color:"#FFFFFF"}}
             />
-            <Button
-              variation="secondary"
-              icon="ArrowBack"
-              label={t(I18N_KEYS.APP_CONFIGURATION.BACK_TO_MODULES)}
-              title={t(I18N_KEYS.APP_CONFIGURATION.BACK_TO_MODULES)}
-              size="medium"
-              onClick={() =>
-                navigate(
-                  `/${window?.contextPath}/employee/campaign/new-app-modules?campaignNumber=${campaignNumber}&tenantId=${tenantId}${
-                    viewMode ? "&viewMode=true" : ""
-                  }`
-                )
-              }
-            />
           </div>
-        </div>
+        </Card>
       </main>
     );
   }
