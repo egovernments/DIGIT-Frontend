@@ -478,8 +478,16 @@ const employeeTenantFromSession = () => {
       if (v) params.set(k, v);
     });
     const tenantId = urlObj.searchParams.get("tenantId") || fallbackTenantId();
+    // 3.0 answers `tenantBoundary` (lowercase); every caller (HierarchyDropdown, dashboard boundary
+    // filter) reads the 2.x `TenantBoundary`. Node fields (code/boundaryType/children) already match.
+    // Both keys are returned, so a caller already reading the 3.0 casing keeps working.
     fetch(`/boundary/v3/relationship?${params.toString()}`, { headers: authHeaders(tenantId) })
-      .then((r) => r.json().then((parsed) => completeXhr(xhr, r.status, parsed)))
+      .then((r) =>
+        r.json().then((parsed) => {
+          const tenantBoundary = parsed?.TenantBoundary || parsed?.tenantBoundary;
+          completeXhr(xhr, r.status, tenantBoundary ? { ...parsed, TenantBoundary: tenantBoundary, tenantBoundary } : parsed);
+        })
+      )
       .catch(() => completeXhr(xhr, 0, {}));
   }
 
@@ -498,11 +506,22 @@ const employeeTenantFromSession = () => {
   //      `BoundaryHierarchy` (old) to lowercase `hierarchy` (new). Rename it
   //      back so DrawerFieldComposer's existing `data?.BoundaryHierarchy`
   //      read keeps working unchanged.
+  // Correction (Dec 2026, checked live on test-lts STUDIO): a tenant CAN hold several hierarchies
+  // (hierarchyType is unique per tenant; PENNSYLVANIA and MOZAMBIQUE both exist there). Without a
+  // hierarchyType the endpoint returns all of them, so a caller asking for one type (HierarchyDropdown
+  // reads BoundaryHierarchy[0]) got whichever came first. Pass the requested type through when there is
+  // one; with none (e.g. a list of all hierarchies) the call is unchanged. `hierarchy` is an array, but
+  // accept a single object too.
   function handleBoundaryHierarchySearch(xhr, body) {
-    const tenantId = body?.BoundaryTypeHierarchySearchCriteria?.tenantId || fallbackTenantId();
-    fetch(`/boundary/v3/hierarchy`, { headers: authHeaders(tenantId) })
+    const criteria = body?.BoundaryTypeHierarchySearchCriteria || {};
+    const tenantId = criteria.tenantId || fallbackTenantId();
+    const query = criteria.hierarchyType ? `?${new URLSearchParams({ hierarchyType: criteria.hierarchyType })}` : "";
+    fetch(`/boundary/v3/hierarchy${query}`, { headers: authHeaders(tenantId) })
       .then((r) =>
-        r.json().then((parsed) => completeXhr(xhr, r.status, { BoundaryHierarchy: parsed?.hierarchy || [] }))
+        r.json().then((parsed) => {
+          const h = parsed?.hierarchy;
+          completeXhr(xhr, r.status, { BoundaryHierarchy: Array.isArray(h) ? h : h ? [h] : [] });
+        })
       )
       .catch(() => completeXhr(xhr, 0, { BoundaryHierarchy: [] }));
   }
