@@ -50,6 +50,14 @@ const DERIVED = {
   MDMS_CONTEXT_PATH: () => mdmsRoute(),
   MDMS_V1_CONTEXT_PATH: () => mdmsRoute(),
   MDMS_V2_CONTEXT_PATH: () => mdmsRoute(),
+  // Read at startup, before the MDMS record loads (index.js's tenant-from-URL and citizen
+  // routing set themselves up only when it's on), so it can't wait for MDMS: on unless the
+  // record says otherwise. Without this a non-default tenant (e.g. STUDIOB) fell back to
+  // DEFAULT_TENANT everywhere.
+  KEYCLOAK_ENABLED: () => {
+    const configured = mdmsConfig.KEYCLOAK_ENABLED;
+    return configured === undefined || configured === null ? true : configured;
+  },
 };
 
 let mdmsConfig = {};
