@@ -84,7 +84,14 @@
                       "value": "{{ headIndividual.0.name.givenName }}",
                       "format": "textTemplate",
                       "fieldName": "headOfHousehold",
-                      "mandatory": true
+                      "mandatory": true,
+                      "properties": {
+                        "textStyle": {
+                          "fontSize": "16px",
+                          "fontWeight": 700
+                        },
+                        "isFieldValue": false
+                      }
                     },
                     {
                       "type": "template",
@@ -1119,7 +1126,14 @@
                           "type": "template",
                           "value": "{{ individual.0.name.givenName }}",
                           "format": "textTemplate",
-                          "fieldName": "individualName"
+                          "fieldName": "individualName",
+                          "properties": {
+                            "textStyle": {
+                              "fontSize": "16px",
+                              "fontWeight": 700
+                            },
+                            "isFieldValue": false
+                          }
                         }
                       ],
                       "properties": {
@@ -1131,7 +1145,10 @@
                       "type": "template",
                       "value": "{{individual.0.gender }} | {{fn:formatDate(individual.0.dateOfBirth, 'age')}}",
                       "format": "textTemplate",
-                      "fieldName": "genderAge"
+                      "fieldName": "genderAge",
+                      "properties": {
+                        "isFieldValue": false
+                      }
                     },
                     {
                       "type": "template",

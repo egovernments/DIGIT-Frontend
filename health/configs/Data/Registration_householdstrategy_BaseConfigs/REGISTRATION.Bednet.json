@@ -216,7 +216,14 @@
                           "type": "template",
                           "value": "{{ item.individual.0.name.givenName }}",
                           "format": "textTemplate",
-                          "fieldName": "individualName"
+                          "fieldName": "individualName",
+                          "properties": {
+                            "textStyle": {
+                              "fontSize": "16px",
+                              "fontWeight": 700
+                            },
+                            "isFieldValue": false
+                          }
                         },
                         {
                           "type": "template",
@@ -281,7 +288,10 @@
                       "type": "template",
                       "value": "{{item.individual.0.gender }} | {{fn:formatDate(item.individual.0.dateOfBirth, 'age')}}",
                       "format": "textTemplate",
-                      "fieldName": "genderAge"
+                      "fieldName": "genderAge",
+                      "properties": {
+                        "isFieldValue": false
+                      }
                     },
                     {
                       "type": "template",
@@ -948,6 +958,7 @@
                     "format": "textTemplate",
                     "fieldName": "insufficientStockMessageText",
                     "properties": {
+                      "isFieldValue": false,
                       "replaceAll": [
                         {
                           "searchValue": "::",
@@ -1771,7 +1782,14 @@
                       "value": "{{ item.headIndividual.0.name.givenName }}",
                       "format": "textTemplate",
                       "fieldName": "headOfHousehold",
-                      "mandatory": true
+                      "mandatory": true,
+                      "properties": {
+                        "textStyle": {
+                          "fontSize": "16px",
+                          "fontWeight": 700
+                        },
+                        "isFieldValue": false
+                      }
                     },
                     {
                       "type": "template",

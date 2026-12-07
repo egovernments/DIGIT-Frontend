@@ -325,6 +325,7 @@
                           "format": "textTemplate",
                           "fieldName": "cycleNumber",
                           "properties": {
+                            "isFieldValue": false,
                             "style": "headingS"
                           }
                         },
@@ -408,6 +409,7 @@
                     "format": "textTemplate",
                     "fieldName": "insufficientStockMessageText",
                     "properties": {
+                      "isFieldValue": false,
                       "replaceAll": [
                         {
                           "searchValue": "::",
@@ -1169,6 +1171,11 @@
                       "format": "textTemplate",
                       "fieldName": "individualName",
                       "properties": {
+                        "textStyle": {
+                          "fontSize": "16px",
+                          "fontWeight": 700
+                        },
+                        "isFieldValue": false,
                         "bottomGap": 16
                       }
                     },
@@ -1178,6 +1185,7 @@
                       "format": "textTemplate",
                       "fieldName": "genderAge",
                       "properties": {
+                        "isFieldValue": false,
                         "bottomGap": 16
                       }
                     },
@@ -1524,6 +1532,7 @@
                               "format": "textTemplate",
                               "fieldName": "insufficientStockMessageText",
                               "properties": {
+                                "isFieldValue": false,
                                 "replaceAll": [
                                   {
                                     "searchValue": "::",
@@ -2455,7 +2464,14 @@
                       "type": "template",
                       "value": "{{ item.headIndividual.0.name.givenName }} {{ item.headIndividual.0.name.familyName }}",
                       "format": "textTemplate",
-                      "fieldName": "headOfHousehold"
+                      "fieldName": "headOfHousehold",
+                      "properties": {
+                        "textStyle": {
+                          "fontSize": "16px",
+                          "fontWeight": 700
+                        },
+                        "isFieldValue": false
+                      }
                     },
                     {
                       "type": "template",
@@ -5662,6 +5678,7 @@
                 "format": "textTemplate",
                 "fieldName": "acknowledgementIdentifierText",
                 "properties": {
+                  "isFieldValue": false,
                   "style": "bodyS",
                   "replaceAll": [
                     {

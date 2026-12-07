@@ -198,6 +198,7 @@
                           "format": "textTemplate",
                           "fieldName": "cycleNumber",
                           "properties": {
+                            "isFieldValue": false,
                             "style": "headingS"
                           }
                         },
@@ -768,7 +769,14 @@
                           "type": "template",
                           "value": "{{ item.individual.0.name.givenName }}",
                           "format": "textTemplate",
-                          "fieldName": "individualName"
+                          "fieldName": "individualName",
+                          "properties": {
+                            "textStyle": {
+                              "fontSize": "16px",
+                              "fontWeight": 700
+                            },
+                            "isFieldValue": false
+                          }
                         },
                         {
                           "type": "template",
@@ -843,6 +851,7 @@
                       "format": "textTemplate",
                       "fieldName": "genderAge",
                       "properties": {
+                        "isFieldValue": false,
                         "bottomGap": 16
                       }
                     },
@@ -2194,7 +2203,14 @@
                       "value": "{{ item.headIndividual.0.name.givenName }}",
                       "format": "textTemplate",
                       "fieldName": "headOfHousehold",
-                      "mandatory": true
+                      "mandatory": true,
+                      "properties": {
+                        "textStyle": {
+                          "fontSize": "16px",
+                          "fontWeight": 700
+                        },
+                        "isFieldValue": false
+                      }
                     },
                     {
                       "type": "template",

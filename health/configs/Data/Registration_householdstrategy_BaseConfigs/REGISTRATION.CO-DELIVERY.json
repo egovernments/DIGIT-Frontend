@@ -307,6 +307,7 @@
                           "format": "textTemplate",
                           "fieldName": "cycleNumber",
                           "properties": {
+                            "isFieldValue": false,
                             "style": "headingS"
                           }
                         },
@@ -1110,6 +1111,11 @@
                           "format": "textTemplate",
                           "fieldName": "individualName",
                           "properties": {
+                            "textStyle": {
+                              "fontSize": "16px",
+                              "fontWeight": 700
+                            },
+                            "isFieldValue": false,
                             "color": "inputBorder",
                             "style": "headingM"
                           }
@@ -1185,6 +1191,7 @@
                       "format": "textTemplate",
                       "fieldName": "genderAge",
                       "properties": {
+                        "isFieldValue": false,
                         "bottomGap": 16
                       }
                     },
@@ -2507,6 +2514,11 @@
                       "fieldName": "headOfHousehold",
                       "mandatory": true,
                       "properties": {
+                        "textStyle": {
+                          "fontSize": "16px",
+                          "fontWeight": 700
+                        },
+                        "isFieldValue": false,
                         "color": "textSecondary",
                         "style": "headingM"
                       }
