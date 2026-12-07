@@ -1,3 +1,5 @@
+// Must be first: installs window.globalConfigs before any library reads it.
+import { loadAppConfig } from "./config/appConfig";
 import React, { useEffect, useState, lazy, Suspense } from "react";
 import ReactDOM from "react-dom/client";
 import { Hooks } from "@egovernments/digit-ui-libraries";
@@ -13,7 +15,8 @@ window.Digit = window.Digit || {};
 window.Digit.Hooks = Hooks;
 const DigitUILazy = lazy(() => import("@egovernments/digit-ui-module-core").then((module) => ({ default: module.DigitUI })));
 
-// isKeycloakEnabled() (./auth/keycloakConfig) reads KEYCLOAK_ENABLED from globalConfigs, .env as fallback.
+// Config comes from ./config/appConfig: Keycloak, tenant and context path from the URL, everything
+// else from the tenant's MDMS record (env.GlobalConfig), loaded before the app renders.
 
 // ---------------------------------------------------------------------------
 // Citizen tenant from the URL (skill 08: tenant = Keycloak realm, known from the URL before sign-in).
@@ -149,7 +152,8 @@ const employeeTenantFromSession = () => {
 // gap, not specific to the 3 services currently handled here).
 // ---------------------------------------------------------------------------
 (function patchXhrForMdmsV3Compat() {
-  const MDMS_CONTEXT = "mdms-v2"; // matches globalConfigsStudioLTS.js's mdmsContext
+  // mdms-v2 or egov-mdms-service, whichever this environment exposes (see ./config/appConfig).
+  const mdmsContext = () => window.globalConfigs.getConfig("MDMS_V2_CONTEXT_PATH") || "mdms-v2";
   const CLIENT_ID = "digit-studio";
 
   const originalOpen = window.XMLHttpRequest.prototype.open;
@@ -254,7 +258,7 @@ const employeeTenantFromSession = () => {
     Object.entries(c.filters || {}).forEach(([k, v]) => params.set(k, v));
 
     if (!isSignedIn()) params.set("tenantId", tenantId);
-    const url = isSignedIn() ? `/${MDMS_CONTEXT}/v2?${params.toString()}` : `${PUBLIC_READS}/mdms/v2?${params.toString()}`;
+    const url = isSignedIn() ? `/${mdmsContext()}/v2?${params.toString()}` : `${PUBLIC_READS}/mdms/v2?${params.toString()}`;
     fetch(url, { headers: authHeaders(tenantId) })
       .then((r) => r.json().then((parsed) => completeXhr(xhr, r.status, parsed)))
       .catch(() => completeXhr(xhr, 0, {}));
@@ -294,7 +298,7 @@ const employeeTenantFromSession = () => {
     const tenantId = record.tenantId || fallbackTenantId();
     if (!record.schemaCode && schemaCodeFromUrl) record.schemaCode = schemaCodeFromUrl;
     record = stampDraftOwner(record);
-    fetch(`/${MDMS_CONTEXT}/v2`, {
+    fetch(`/${mdmsContext()}/v2`, {
       method: isUpdate ? "PUT" : "POST",
       headers: { ...authHeaders(tenantId), "Content-Type": "application/json" },
       body: JSON.stringify({ Mdms: [record] }),
@@ -318,7 +322,7 @@ const employeeTenantFromSession = () => {
         if (code) params.set("code", code);
         if (c.offset !== undefined) params.set("offset", c.offset);
         if (c.limit !== undefined) params.set("limit", c.limit);
-        return fetch(`/${MDMS_CONTEXT}/v1/schema?${params.toString()}`, { headers: authHeaders(tenantId) })
+        return fetch(`/${mdmsContext()}/v1/schema?${params.toString()}`, { headers: authHeaders(tenantId) })
           .then((r) => r.json())
           .catch(() => ({ SchemaDefinitions: [] }));
       })
@@ -369,7 +373,7 @@ const employeeTenantFromSession = () => {
     Promise.all(
       pairs.map(({ moduleName, masterName, filter }) => {
         const params = new URLSearchParams({ tenantId, moduleName, masterName });
-        const url = publicRead ? `${PUBLIC_READS}/mdms/v1?${params.toString()}` : `/${MDMS_CONTEXT}/v1/mdms?${params.toString()}`;
+        const url = publicRead ? `${PUBLIC_READS}/mdms/v1?${params.toString()}` : `/${mdmsContext()}/v1/mdms?${params.toString()}`;
         return fetch(url, { headers: authHeaders(tenantId) })
           .then((r) =>
             r.json().then((parsed) => {
@@ -762,16 +766,16 @@ const employeeTenantFromSession = () => {
             parsedBody = null; // not JSON — not one of ours, fall through untouched.
           }
           if (parsedBody) {
-            if (pathname.endsWith(`/${MDMS_CONTEXT}/v2/_search`)) return void handleV2Search(this, parsedBody);
-            if (pathname.endsWith(`/${MDMS_CONTEXT}/v1/schema/_search`)) return void handleSchemaSearch(this, parsedBody);
-            if (pathname.endsWith(`/${MDMS_CONTEXT}/v1/_search`)) return void handleLegacyBatchSearch(this, parsedBody);
+            if (pathname.endsWith(`/${mdmsContext()}/v2/_search`)) return void handleV2Search(this, parsedBody);
+            if (pathname.endsWith(`/${mdmsContext()}/v1/schema/_search`)) return void handleSchemaSearch(this, parsedBody);
+            if (pathname.endsWith(`/${mdmsContext()}/v1/_search`)) return void handleLegacyBatchSearch(this, parsedBody);
             if (pathname.endsWith("/user/_search") && tryHandleSelfUserSearch(this, parsedBody)) return;
             if (pathname.endsWith("/user/profile/_update")) return void handleProfileUpdate(this, parsedBody);
             if (tryHandleOwnIndividual(this, pathname, parsedBody)) return;
 
-            const createMatch = pathname.match(new RegExp(`/${MDMS_CONTEXT}/v2/_create(?:/([^/]+))?$`));
+            const createMatch = pathname.match(new RegExp(`/${mdmsContext()}/v2/_create(?:/([^/]+))?$`));
             if (createMatch) return void handleV2CreateOrUpdate(this, parsedBody, createMatch[1] && decodeURIComponent(createMatch[1]), false);
-            const updateMatch = pathname.match(new RegExp(`/${MDMS_CONTEXT}/v2/_update(?:/([^/]+))?$`));
+            const updateMatch = pathname.match(new RegExp(`/${mdmsContext()}/v2/_update(?:/([^/]+))?$`));
             if (updateMatch) return void handleV2CreateOrUpdate(this, parsedBody, updateMatch[1] && decodeURIComponent(updateMatch[1]), true);
 
             if (pathname.endsWith("/localization/messages/v1/_upsert")) return void handleLocalizationUpsert(this, parsedBody);
@@ -1225,7 +1229,7 @@ const initDigitUI = () => {
   window.globalPath = getBasePath();
   window.contextPath = window.globalPath;
 
-  const stateCode = window?.globalConfigs?.getConfig("STATE_LEVEL_TENANT_ID") || "mz";
+  const stateCode = window?.globalConfigs?.getConfig("STATE_LEVEL_TENANT_ID") || "STUDIO";
 
   const root = ReactDOM.createRoot(document.getElementById("root"));
 
@@ -1386,4 +1390,9 @@ const MainApp = ({ stateCode, enabledModules }) => {
   );
 };
 
-initDigitUI();
+// Settings the libraries and modules read through getConfig must be in place before anything
+// renders. STATE_LEVEL_TENANT_ID here is already the URL / signed-in tenant (tenantAwareStateTenant).
+loadAppConfig(window.globalConfigs.getConfig("STATE_LEVEL_TENANT_ID")).then(() => {
+  window.startMatomo?.(); // public/index.html — Matomo settings come from the same config
+  initDigitUI();
+});

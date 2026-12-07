@@ -29,14 +29,25 @@
      * ENVIRONMENT CONFIGURATION
      * ============================================
      */
-     window.MATOMO_CONFIG = window.MATOMO_CONFIG || {
-        url: window?.globalConfigs?.getConfig("MATOMO_URL") || "https://studio-demo.digit.org/matomo/",
-        siteId: window?.globalConfigs?.getConfig("MATOMO_SITE_ID") || "1",
-        environment: window?.globalConfigs?.getConfig("ENVIRONMENT") || "uat",
-        countryCode: window?.globalConfigs?.getConfig("COUNTRY_CODE") || "IN",
-        enabled: window?.globalConfigs?.getConfig("MATOMO_ENABLED") !== "false",
-        debug: false
-};
+    // Settings come from the tenant's env.GlobalConfig (MDMS), which loads after this script, so
+    // Matomo starts from window.startMatomo() (called by src/index.js once the config is loaded).
+    // Until then, and on any environment without MATOMO_URL, tracking stays off.
+    window.MATOMO_CONFIG = { enabled: false, debug: false };
+    function buildMatomoConfig() {
+      var get = function (key) {
+        try { return window.globalConfigs && window.globalConfigs.getConfig(key); } catch (e) { return undefined; }
+      };
+      var url = get("MATOMO_URL");
+      var enabled = get("MATOMO_ENABLED");
+      return {
+        url: url,
+        siteId: String(get("MATOMO_SITE_ID") || "1"),
+        environment: get("ENVIRONMENT"),
+        countryCode: get("COUNTRY_CODE") || "IN",
+        enabled: !!url && enabled !== false && enabled !== "false",
+        debug: get("MATOMO_DEBUG") === true
+      };
+    }
 
     /**
      * ============================================
@@ -740,6 +751,10 @@
      * INITIALIZE MATOMO
      * ============================================
      */
+    window.startMatomo = function () {
+    if (window.__matomoStarted) return;
+    window.__matomoStarted = true;
+    window.MATOMO_CONFIG = buildMatomoConfig();
     if (window.MATOMO_CONFIG.enabled) {
       var initialPageTitle = getPageTitle(location.href);
       document.title = initialPageTitle;
@@ -843,6 +858,7 @@
 
       logDebug('Matomo initialized with config:', window.MATOMO_CONFIG);
     }
+    };
   </script>
   <!-- End Matomo Code -->
 

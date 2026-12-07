@@ -67,7 +67,7 @@ export const applyThemeOverrides = (overrides = DEFAULT_OVERRIDES) => {
 export const fetchAndApplyThemeOverrides = async () => {
   try {
     const mdmsContextPath = window?.globalConfigs?.getConfig("MDMS_V2_CONTEXT_PATH") || "mdms-v2";
-    const tenantId = window?.globalConfigs?.getConfig("STATE_LEVEL_TENANT_ID") || "mz";
+    const tenantId = window?.globalConfigs?.getConfig("STATE_LEVEL_TENANT_ID") || "STUDIO";
 
     const response = await window.Digit.CustomService.getResponse({
       url: `/${mdmsContextPath}/v2/_search`,

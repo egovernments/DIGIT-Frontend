@@ -4,9 +4,9 @@
 // backend's model: realm name = tenant code, UPPER CASE. One Keycloak client
 // config works for any tenant/realm that exists — nothing here is tenant-specific.
 
-// Keycloak settings come from the deployment's globalConfigs (runtime, per environment — no rebuild
-// to switch on/off). The REACT_APP_* .env values are only a fallback for local development.
-//   globalConfigs keys: KEYCLOAK_ENABLED, KEYCLOAK_URL, KEYCLOAK_CLIENT_ID, KEYCLOAK_CITIZEN_CLIENT_ID
+// Keycloak settings come from getConfig, which ../config/appConfig builds in the app: Keycloak on
+// the host the user opened, default client ids. The REACT_APP_* .env values are only a fallback.
+//   keys: KEYCLOAK_ENABLED, KEYCLOAK_URL, KEYCLOAK_CLIENT_ID, KEYCLOAK_CITIZEN_CLIENT_ID
 const fromGlobalConfig = (key) => {
   try {
     return window.globalConfigs?.getConfig?.(key);
