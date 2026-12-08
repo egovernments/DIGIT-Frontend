@@ -1254,7 +1254,7 @@
               }
             }
           ],
-          "fieldKey": "givenName",
+          "fieldKey": "headName",
           "jsonPath": "{{contextData.0.headIndividual.IndividualModel.name.givenName}}",
           "mandatory": "false"
         },
