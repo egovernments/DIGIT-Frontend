@@ -24,7 +24,7 @@
   },
   "dependencies": {
     "@cyntler/react-doc-viewer": "1.17.1",
-    "@egovernments/digit-ui-components": "2.0.0-dev-80",
+    "@egovernments/digit-ui-components": "2.0.0-dev-85",
     "@egovernments/digit-ui-react-components": "2.0.0-dev-22",
     "@egovernments/digit-ui-libraries": "2.0.0-dev-17",
     "@rjsf/core": "5.10.0",

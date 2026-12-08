@@ -161,7 +161,7 @@ const CitizenHome = ({ getCitizenMenu, fetchedCitizen, isLoading }) => {
               >
                 <div className="icon-label-container teritiary medium">
                   {LinkIcon ? <LinkIcon fill="#C84C0E" width="1.25rem" height="1.25rem" className="digit-button-customIcon medium teritiary" /> : (isApplyLink(link) ? renderApplyIcon() : renderMyAppIcon())}
-                  <h2 className="digit-button-label">{link.i18nKey}</h2>
+                  <h2 className="digit-button-label" role="none">{link.i18nKey}</h2>
                 </div>
               </button>
             );
