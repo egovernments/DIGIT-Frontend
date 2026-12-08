@@ -15,6 +15,11 @@
               "TRANSITPOST": {
                 "enabledPages": ["transitSessionOverview"]
               }
+            },
+            {
+              "OUTSIDEHOUSEHOLD": {
+                "enabledPages": ["transitSessionOverview"]
+              }
             }
           ],
           "fieldKey": "gvOverviewLocationName",
@@ -26,6 +31,11 @@
           "modules": [
             {
               "TRANSITPOST": {
+                "enabledPages": ["transitSessionOverview"]
+              }
+            },
+            {
+              "OUTSIDEHOUSEHOLD": {
                 "enabledPages": ["transitSessionOverview"]
               }
             }
@@ -41,6 +51,11 @@
               "CLF": {
                 "enabledPages": ["clfSessionOverview"]
               }
+            },
+            {
+              "OUTSIDEHOUSEHOLD": {
+                "enabledPages": ["clfSessionOverview"]
+              }
             }
           ],
           "fieldKey": "gvOverviewLocationName",
@@ -52,6 +67,11 @@
           "modules": [
             {
               "CLF": {
+                "enabledPages": ["clfSessionOverview"]
+              }
+            },
+            {
+              "OUTSIDEHOUSEHOLD": {
                 "enabledPages": ["clfSessionOverview"]
               }
             }
@@ -86,6 +106,11 @@
               "TRANSITPOST": {
                 "enabledPages": ["transitSessionsList"]
               }
+            },
+            {
+              "OUTSIDEHOUSEHOLD": {
+                "enabledPages": ["transitSessionsList"]
+              }
             }
           ],
           "fieldKey": "gvSummaryLocationType",
@@ -97,6 +122,11 @@
           "modules": [
             {
               "TRANSITPOST": {
+                "enabledPages": ["transitSessionsList"]
+              }
+            },
+            {
+              "OUTSIDEHOUSEHOLD": {
                 "enabledPages": ["transitSessionsList"]
               }
             }
@@ -112,6 +142,11 @@
               "CLF": {
                 "enabledPages": ["clfSessionsList"]
               }
+            },
+            {
+              "OUTSIDEHOUSEHOLD": {
+                "enabledPages": ["clfSessionsList"]
+              }
             }
           ],
           "fieldKey": "gvSummaryLocationType",
@@ -123,6 +158,11 @@
           "modules": [
             {
               "CLF": {
+                "enabledPages": ["clfSessionsList"]
+              }
+            },
+            {
+              "OUTSIDEHOUSEHOLD": {
                 "enabledPages": ["clfSessionsList"]
               }
             }
@@ -155,6 +195,12 @@
           "modules": [
             {
               "REGISTRATION": {
+                "enabledPages": ["beneficiaryDetails"],
+                "projectTypes": ["INT-CAMP"]
+              }
+            },
+            {
+              "HOUSEHOLDSTRATEGY": {
                 "enabledPages": ["beneficiaryDetails"]
               }
             }
@@ -1086,7 +1132,8 @@
           "modules": [
             {
               "REGISTRATION": {
-                "enabledPages": ["householdOverview"]
+                "enabledPages": ["householdOverview"],
+                "excludeProjectTypes": ["INT-CAMP"]
               }
             }
           ],
@@ -1099,7 +1146,8 @@
           "modules": [
             {
               "REGISTRATION": {
-                "enabledPages": ["beneficiaryDetails"]
+                "enabledPages": ["beneficiaryDetails"],
+                "excludeProjectTypes": ["INT-CAMP"]
               }
             }
           ],
@@ -1112,7 +1160,8 @@
           "modules": [
             {
               "REGISTRATION": {
-                "enabledPages": ["beneficiaryDetails", "deliverySuccess"]
+                "enabledPages": ["beneficiaryDetails", "deliverySuccess"],
+                "excludeProjectTypes": ["INT-CAMP"]
               }
             }
           ],
@@ -1125,7 +1174,8 @@
           "modules": [
             {
               "REGISTRATION": {
-                "enabledPages": ["beneficiaryDetails"]
+                "enabledPages": ["beneficiaryDetails"],
+                "excludeProjectTypes": ["INT-CAMP"]
               }
             }
           ],
@@ -1138,7 +1188,8 @@
           "modules": [
             {
               "REGISTRATION": {
-                "enabledPages": ["beneficiaryDetails", "deliverySuccess"]
+                "enabledPages": ["beneficiaryDetails", "deliverySuccess"],
+                "excludeProjectTypes": ["INT-CAMP"]
               }
             }
           ],
@@ -1151,7 +1202,8 @@
           "modules": [
             {
               "REGISTRATION": {
-                "enabledPages": ["beneficiaryDetails", "deliverySuccess"]
+                "enabledPages": ["beneficiaryDetails", "deliverySuccess"],
+                "excludeProjectTypes": ["INT-CAMP"]
               }
             }
           ],
@@ -1164,7 +1216,8 @@
           "modules": [
             {
               "REGISTRATION": {
-                "enabledPages": ["beneficiaryDetails", "deliverySuccess"]
+                "enabledPages": ["beneficiaryDetails", "deliverySuccess"],
+                "excludeProjectTypes": ["INT-CAMP"]
               }
             }
           ],
@@ -1177,7 +1230,8 @@
           "modules": [
             {
               "REGISTRATION": {
-                "enabledPages": ["beneficiaryDetails"]
+                "enabledPages": ["beneficiaryDetails"],
+                "excludeProjectTypes": ["INT-CAMP"]
               }
             }
           ],
@@ -1190,6 +1244,12 @@
           "modules": [
             {
               "REGISTRATION": {
+                "enabledPages": ["householdOverview"],
+                "projectTypes": ["INT-CAMP"]
+              }
+            },
+            {
+              "HOUSEHOLDSTRATEGY": {
                 "enabledPages": ["householdOverview"]
               }
             }
@@ -1203,6 +1263,12 @@
           "modules": [
             {
               "REGISTRATION": {
+                "enabledPages": ["beneficiaryDetails"],
+                "projectTypes": ["INT-CAMP"]
+              }
+            },
+            {
+              "HOUSEHOLDSTRATEGY": {
                 "enabledPages": ["beneficiaryDetails"]
               }
             }
@@ -1216,6 +1282,12 @@
           "modules": [
             {
               "REGISTRATION": {
+                "enabledPages": ["beneficiaryDetails"],
+                "projectTypes": ["INT-CAMP"]
+              }
+            },
+            {
+              "HOUSEHOLDSTRATEGY": {
                 "enabledPages": ["beneficiaryDetails"]
               }
             }
@@ -1229,6 +1301,12 @@
           "modules": [
             {
               "REGISTRATION": {
+                "enabledPages": ["beneficiaryDetails"],
+                "projectTypes": ["INT-CAMP"]
+              }
+            },
+            {
+              "HOUSEHOLDSTRATEGY": {
                 "enabledPages": ["beneficiaryDetails"]
               }
             }
@@ -1261,7 +1339,8 @@
           "modules": [
             {
               "REGISTRATION": {
-                "enabledPages": ["householdOverview"]
+                "enabledPages": ["householdOverview"],
+                "excludeProjectTypes": ["INT-CAMP"]
               }
             }
           ],
@@ -1274,7 +1353,8 @@
           "modules": [
             {
               "REGISTRATION": {
-                "enabledPages": ["householdOverview"]
+                "enabledPages": ["householdOverview"],
+                "excludeProjectTypes": ["INT-CAMP"]
               }
             }
           ],
@@ -1286,7 +1366,7 @@
           "name": "HCM_HOUSEHOLD_OVERVIEW_TOTAL_MEMBERS_LABEL",
           "modules": [
             {
-              "REGISTRATION": {
+              "HOUSEHOLDSTRATEGY": {
                 "enabledPages": ["householdOverview"]
               }
             }
@@ -1300,6 +1380,12 @@
           "modules": [
             {
               "REGISTRATION": {
+                "enabledPages": ["householdOverview"],
+                "projectTypes": ["INT-CAMP"]
+              }
+            },
+            {
+              "HOUSEHOLDSTRATEGY": {
                 "enabledPages": ["householdOverview"]
               }
             }
