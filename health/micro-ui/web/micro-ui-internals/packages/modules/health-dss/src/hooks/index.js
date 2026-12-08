@@ -6,6 +6,8 @@ import useGetChartV2 from "./useGetChartV2";
 import useDSSGeoJson from "./useDSSGeoJson";
 import useUserActivityData from "./useUserActivityData";
 import useSearchCampaign from "./useSearchCampaign";
+import useReportsInProgress from "./useReportsInProgress";
+import useFailedReports from "./useFailedReports";
 
 const DSS = {
   useProjectSearch,
@@ -14,7 +16,9 @@ const DSS = {
   useGetChartV2,
   useDSSGeoJson,
   useUserActivityData,
-  useSearchCampaign
+  useSearchCampaign,
+  useReportsInProgress,
+  useFailedReports
 };
 
 const Hooks = {

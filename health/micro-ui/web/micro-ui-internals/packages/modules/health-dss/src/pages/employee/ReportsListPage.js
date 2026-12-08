@@ -1,11 +1,11 @@
-import React, { useMemo,useEffect } from "react";
+import React, { useMemo, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useHistory, useLocation } from "react-router-dom";
-import { Card, HeaderComponent, SVG, Loader } from "@egovernments/digit-ui-components";
+import { useLocation } from "react-router-dom";
+import { Card, HeaderComponent, Loader } from "@egovernments/digit-ui-components";
+import ReportDetailPage from "./ReportDetailPage";
 
 const ReportsListPage = () => {
   const { t } = useTranslation();
-  const history = useHistory();
   const location = useLocation();
   const searchParams = new URLSearchParams(location.search);
   const campaignNumber = searchParams.get("campaignNumber");
@@ -18,6 +18,7 @@ const ReportsListPage = () => {
     tenantId: tenantId,
     filter: {
       campaignNumber: campaignNumber,
+      
     },
     config: {
       enabled: !!campaignNumber,
@@ -65,43 +66,97 @@ const ReportsListPage = () => {
     }));
   }, [mdmsData, projectType]);
 
-  const handleReportClick = (reportCode) => {
-    history.push(
-      `/${window?.contextPath}/employee/dss/report-detail?campaignNumber=${campaignNumber}&campaignName=${encodeURIComponent(campaignName || "")}&reportType=${reportCode}`
-    );
-  };
+  // One tab per report type (like L2Main.js's hand-rolled switch-tabs) - defaults to the
+  // ?reportType= query param if present (keeps old report-detail?...&reportType=X links
+  // landing on the right tab), else the first report type once MDMS data arrives.
+  const [activeReportCode, setActiveReportCode] = useState(() => searchParams.get("reportType") || "");
+
+  useEffect(() => {
+    if (!activeReportCode && reportTypes.length > 0) {
+      setActiveReportCode(reportTypes[0].code);
+    }
+  }, [reportTypes, activeReportCode]);
 
   if (isCampaignLoading || isMdmsLoading) return <Loader />;
 
   return (
-    <Card>
-      <HeaderComponent className="digit-reports-list__heading">{t("HCM_REPORTS")}</HeaderComponent>
-      <p className="digit-reports-list__description">{t("HCM_REPORTS_SELECT_TYPE_DESC")}</p>
+    <React.Fragment>
+      <Card>
+        <HeaderComponent className="digit-reports-list__heading">{t("HCM_REPORTS")}</HeaderComponent>
+        <p className="digit-reports-list__description">{t("HCM_REPORTS_SELECT_TYPE_DESC")}</p>
 
-      <div className="digit-reports-list__cards">
-        {reportTypes.map((report) => (
-          <Card
-            key={report.code}
-            className="digit-reports-list__row-card"
-            type="secondary"
-            onClick={() => handleReportClick(report.code)}
-          >
-            <div className="digit-reports-list__row">
-              <div className="digit-reports-list__row-icon">
-                <SVG.Description height="24" width="24" fill={"#0B4B66"} />
-              </div>
-              <div className="digit-reports-list__row-content">
-                <div className="digit-reports-list__row-title">{t(report.label)}</div>
-                <div className="digit-reports-list__row-desc">{t(report.description)}</div>
-              </div>
-              <div className="digit-reports-list__row-chevron">
-                <SVG.ChevronRight height="20" width="20" fill={"#0B4B66"} />
-              </div>
+        {reportTypes.length > 0 && (
+          <React.Fragment>
+            <style>{`
+              .digit-reports-list-type-tab {
+                cursor: pointer;
+                padding: 0.625rem 1.25rem;
+                border-radius: 1.5rem;
+                font-family: Roboto, sans-serif;
+                font-size: 1rem;
+                white-space: nowrap;
+                border: 0.094rem solid transparent;
+                transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+              }
+              .digit-reports-list-type-tab.inactive {
+                font-weight: 500 !important;
+                color: #0B0C0C !important;
+                background: #FFFFFF !important;
+                border-width: 0.125rem !important;
+                border-style: solid !important;
+                border-color: #B1B4B6 !important;
+                box-shadow: 0rem 0.063rem 0.125rem 0rem rgba(0, 0, 0, 0.1) !important;
+              }
+              .digit-reports-list-type-tab.inactive:hover {
+                color: #C84C0E !important;
+                border-color: #C84C0E !important;
+                background: #FEEFE7 !important;
+              }
+              .digit-reports-list-type-tab.active {
+                font-weight: 700;
+                color: #FFFFFF;
+                background: #C84C0E;
+                border-color: #C84C0E;
+                box-shadow: 0rem 0.125rem 0.375rem rgba(200, 76, 14, 0.35);
+              }
+              .digit-reports-list-type-tab.active:hover {
+                background: #B0430C;
+                border-color: #B0430C;
+              }
+            `}</style>
+            <div
+              style={{
+                display: "flex",
+                gap: "0.75rem",
+                flexWrap: "wrap",
+                background: "#FAFAFA",
+                border: "0.063rem solid #D6D5D4",
+                borderRadius: "0.75rem",
+                padding: "0.75rem",
+                marginTop: "1.5rem",
+              }}
+            >
+              {reportTypes.map((report) => {
+                const isActive = activeReportCode === report.code;
+                return (
+                  <div
+                    key={report.code}
+                    className={`digit-reports-list-type-tab ${isActive ? "active" : "inactive"}`}
+                    onClick={() => setActiveReportCode(report.code)}
+                  >
+                    {t(report.label)}
+                  </div>
+                );
+              })}
             </div>
-          </Card>
-        ))}
-      </div>
-    </Card>
+          </React.Fragment>
+        )}
+      </Card>
+
+      {activeReportCode && (
+        <ReportDetailPage key={activeReportCode} reportType={activeReportCode} campaignNumber={campaignNumber} campaignName={campaignName} />
+      )}
+    </React.Fragment>
   );
 };
 

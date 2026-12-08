@@ -69,6 +69,7 @@ const CustomHorizontalBarChart = ({
   const [filterStack, setFilterStack] = useState([{ id: id }]);
   const [drillDownFilters, setDrillDownFilters] = useState({});
   const [symbolKeyMap, setSymbolKeyMap] = useState({});
+  const [brushRange, setBrushRange] = useState(null);
   const tenantId = Digit?.ULBService?.getCurrentTenantId();
   const { campaignNumber } = Digit.Hooks.useQueryParams();
 
@@ -272,6 +273,19 @@ const CustomHorizontalBarChart = ({
   };
 
   const chartData = useMemo(() => constructChartData(response?.responseData?.data, value?.denomination), [response, value?.denomination]);
+
+  // Reset the brush to its default window whenever the underlying data changes
+  useEffect(() => {
+    setBrushRange(null);
+  }, [chartData]);
+
+  const lastDataIndex = Math.max((chartData?.length || 0) - 1, 0);
+  // Note: avoid `??` here — webpack 4 in the example app can't parse it in the module's dist output
+  const brushStartIndex = brushRange ? Math.min(brushRange.startIndex, lastDataIndex) : 0;
+  const brushEndIndex = brushRange ? Math.min(brushRange.endIndex, lastDataIndex) : Math.min(14, lastDataIndex);
+  const onBrushChange = ({ startIndex, endIndex }) => {
+    setBrushRange((prev) => (prev?.startIndex === startIndex && prev?.endIndex === endIndex ? prev : { startIndex, endIndex }));
+  };
 
   const renderLegend = (value) => (
     <span style={{ fontSize: "14px", color: "#505A5F" }}>{t(`DSS_LEGEND_${Digit.Utils.locale.getTransformedLocale(value)}`)}</span>
@@ -481,7 +495,15 @@ const CustomHorizontalBarChart = ({
               ))}
               <Legend formatter={renderLegend} iconType="circle" wrapperStyle={{ paddingTop: showOnDownload ? "50px" : "10px" }} />
               {!showOnDownload && chartData.length > 1 ? (
-                <Brush dataKey="name" endIndex={chartData.length > 14 ? 14 : chartData.length - 1} height={24} travellerWidth={5} stroke="#F47738" />
+                <Brush
+                  dataKey="name"
+                  startIndex={brushStartIndex}
+                  endIndex={brushEndIndex}
+                  onChange={onBrushChange}
+                  height={24}
+                  travellerWidth={5}
+                  stroke="#F47738"
+                />
               ) : null}
             </BarChart>
           )}
