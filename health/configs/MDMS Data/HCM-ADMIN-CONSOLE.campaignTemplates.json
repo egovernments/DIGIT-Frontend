@@ -1,22 +1,3615 @@
 [
   {
+    "id": "a5944710-672a-41e4-8de5-5522ec4d833e",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.campaignTemplates",
+    "uniqueIdentifier": "KanoPolioMeaslesOncho2025",
+    "data": {
+      "id": "KanoPolioMeaslesOncho2025",
+      "name": "Polio + Measles + Oncho – Kano, Nigeria",
+      "group": "POLIO",
+      "usedIn": "Kano, Nigeria",
+      "disease": "Polio, Measles, Onchocerciasis",
+      "modules": ["Enumeration", "Immunisation", "Team Level Vaccine Data"],
+      "duration": {
+        "endDate": 1760207399000,
+        "startDate": 1759516200000
+      },
+      "description": "KANOPOLIOMEASLESONCHO2025_DESCRIPTION",
+      "diseaseCode": "POLIO",
+      "partnerName": "CHAI",
+      "projectType": {
+        "id": "POLIO",
+        "code": "POLIO",
+        "name": "configuration for Campaign",
+        "cycles": [
+          {
+            "id": 1,
+            "endDate": 1760207399000,
+            "startDate": 1759516200000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "0<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "nOPV2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-10-05-001327"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "9<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "MR - 0.5 ml",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-11-04-001625"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "MR - 0.5 ml",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-11-04-001625"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "age>=60and90<=heightandheight<=119",
+                    "ProductVariants": [
+                      {
+                        "name": "Ivermectin - 100g",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-11-30-002063"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "age>=60and120<=heightandheight<=140",
+                    "ProductVariants": [
+                      {
+                        "name": "Ivermectin - 100g",
+                        "quantity": 2,
+                        "productVariantId": "PVAR-2026-11-30-002063"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              }
+            ],
+            "roundNumber": 1,
+            "durationInDays": 8,
+            "mandatoryWaitSinceLastCycleInDays": null
+          }
+        ],
+        "resources": [
+          {
+            "name": "nOPV2",
+            "quantity": 1,
+            "productVariantId": "PVAR-2026-10-05-001327",
+            "isBaseUnitVariant": false
+          },
+          {
+            "name": "MR - 0.5 ml",
+            "quantity": 1,
+            "productVariantId": "PVAR-2026-11-04-001625",
+            "isBaseUnitVariant": false
+          },
+          {
+            "name": "Ivermectin - 100g",
+            "quantity": 1,
+            "productVariantId": "PVAR-2026-11-30-002063",
+            "isBaseUnitVariant": false
+          }
+        ],
+        "roundTypes": ["SINGLE_ROUND"],
+        "beneficiaryType": "INDIVIDUAL",
+        "deliveryMethods": [
+          {
+            "code": "HOUSEHOLDSTRATEGY",
+            "order": 1,
+            "i18nKey": "CAMPAIGN_DELIVERY_METHOD_HOUSEHOLD",
+            "isDefault": true,
+            "descriptionI18nKey": "CAMPAIGN_DELIVERY_METHOD_HOUSEHOLD_DESC"
+          },
+          {
+            "code": "OUTSIDEHOUSEHOLD",
+            "order": 2,
+            "i18nKey": "CAMPAIGN_DELIVERY_METHOD_OUTSIDEHOUSEHOLD",
+            "isDefault": true,
+            "descriptionI18nKey": "CAMPAIGN_DELIVERY_METHOD_OUTSIDEHOUSEHOLD_DESC"
+          }
+        ]
+      },
+      "imageDetails": {
+        "url": "https://egov-qa-assets.s3.ap-south-1.amazonaws.com/health/polio.png",
+        "altText": "Illustration of an immunisation campaign"
+      },
+      "projectTypeCode": "POLIO"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "lastModifiedBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
+      "createdTime": 1796712936094,
+      "lastModifiedTime": 1796713381417
+    }
+  },
+  {
+    "id": "86404cd8-1aa6-4804-ad3c-6d090fbb07f5",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.campaignTemplates",
+    "uniqueIdentifier": "TogoSMC2026",
+    "data": {
+      "id": "TogoSMC2026",
+      "name": "SMC – Togo",
+      "group": "MALARIA",
+      "usedIn": "Togo",
+      "disease": "MALARIA",
+      "modules": ["Registration", "Delivery", "Inventory", "Attendance"],
+      "duration": {
+        "endDate": 1824056999000,
+        "startDate": 1814380200000
+      },
+      "description": "TOGOSMC2026_DESCRIPTION",
+      "diseaseCode": "MALARIA",
+      "partnerName": "CRS",
+      "projectType": {
+        "id": "MR-DN",
+        "code": "MR-DN",
+        "name": "Configuration for Multi Round Campaigns",
+        "cycles": [
+          {
+            "id": 1,
+            "endDate": 1816799399000,
+            "startDate": 1814380200000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              }
+            ],
+            "roundNumber": 1,
+            "durationInDays": 7,
+            "mandatoryWaitSinceLastCycleInDays": null
+          },
+          {
+            "id": 2,
+            "endDate": 1819218599000,
+            "startDate": 1816799400000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              }
+            ],
+            "roundNumber": 2,
+            "durationInDays": 4,
+            "mandatoryWaitSinceLastCycleInDays": null
+          },
+          {
+            "id": 3,
+            "endDate": 1821637799000,
+            "startDate": 1819218600000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              }
+            ],
+            "roundNumber": 3,
+            "durationInDays": 4,
+            "mandatoryWaitSinceLastCycleInDays": null
+          },
+          {
+            "id": 4,
+            "endDate": 1824056999000,
+            "startDate": 1821637800000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              }
+            ],
+            "roundNumber": 4,
+            "durationInDays": 7,
+            "mandatoryWaitSinceLastCycleInDays": null
+          },
+          {
+            "id": 5,
+            "endDate": 1824056999000,
+            "startDate": 1821637800000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              }
+            ],
+            "roundNumber": 5,
+            "durationInDays": 4,
+            "mandatoryWaitSinceLastCycleInDays": null
+          }
+        ],
+        "resources": [
+          {
+            "name": "SPAQ 1",
+            "quantity": 1,
+            "productVariantId": "PVAR-2026-12-01-002066",
+            "isBaseUnitVariant": false
+          },
+          {
+            "name": "SPAQ 2",
+            "quantity": 1,
+            "productVariantId": "PVAR-2026-12-01-002067",
+            "isBaseUnitVariant": false
+          }
+        ],
+        "beneficiaryType": "INDIVIDUAL",
+        "observationStrategy": "DOT1"
+      },
+      "imageDetails": {
+        "url": "https://egov-qa-assets.s3.ap-south-1.amazonaws.com/health/MR-DN.png",
+        "altText": "Illustration of mosquito for malaria campaign"
+      },
+      "projectTypeCode": "MR-DN"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "lastModifiedBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "createdTime": 1796641052907,
+      "lastModifiedTime": 1796663012234
+    }
+  },
+  {
+    "id": "9ab8d8d8-2443-46c2-b6f2-0aa310d50b5b",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.campaignTemplates",
+    "uniqueIdentifier": "MozambiqueSMC2026",
+    "data": {
+      "id": "MozambiqueSMC2026",
+      "name": "SMC – Mozambique",
+      "group": "MALARIA",
+      "usedIn": "Mozambique",
+      "disease": "MALARIA",
+      "modules": ["Registration", "Delivery", "Inventory", "Attendance"],
+      "duration": {
+        "endDate": 1821637799000,
+        "startDate": 1814380200000
+      },
+      "description": "MOZAMBIQUESMC2026_DESCRIPTION",
+      "diseaseCode": "MALARIA",
+      "partnerName": "World Vision",
+      "projectType": {
+        "id": "MR-DN",
+        "code": "MR-DN",
+        "name": "Configuration for Multi Round Campaigns",
+        "cycles": [
+          {
+            "id": 1,
+            "endDate": 1766514600000,
+            "startDate": 1766255400000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              }
+            ],
+            "roundNumber": 1,
+            "durationInDays": 4,
+            "mandatoryWaitSinceLastCycleInDays": null
+          },
+          {
+            "id": 2,
+            "endDate": 1769193000000,
+            "startDate": 1768933800000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              }
+            ],
+            "roundNumber": 2,
+            "durationInDays": 4,
+            "mandatoryWaitSinceLastCycleInDays": null
+          },
+          {
+            "id": 3,
+            "endDate": 1771785000000,
+            "startDate": 1771525800000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              }
+            ],
+            "roundNumber": 3,
+            "durationInDays": 4,
+            "mandatoryWaitSinceLastCycleInDays": null
+          },
+          {
+            "id": 4,
+            "endDate": 1774031400000,
+            "startDate": 1773772200000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              }
+            ],
+            "roundNumber": 4,
+            "durationInDays": 4,
+            "mandatoryWaitSinceLastCycleInDays": null
+          }
+        ],
+        "resources": [
+          {
+            "name": "SPAQ 1",
+            "quantity": 1,
+            "productVariantId": "PVAR-2026-12-01-002066",
+            "isBaseUnitVariant": false
+          },
+          {
+            "name": "SPAQ 2",
+            "quantity": 1,
+            "productVariantId": "PVAR-2026-12-01-002067",
+            "isBaseUnitVariant": false
+          }
+        ],
+        "beneficiaryType": "INDIVIDUAL",
+        "observationStrategy": "DOT1"
+      },
+      "imageDetails": {
+        "url": "https://egov-qa-assets.s3.ap-south-1.amazonaws.com/health/MR-DN.png",
+        "altText": "Illustration of mosquito for malaria campaign"
+      },
+      "projectTypeCode": "MR-DN"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "lastModifiedBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "createdTime": 1796641016220,
+      "lastModifiedTime": 1796663470654
+    }
+  },
+  {
+    "id": "cdcf8b0f-14cb-42df-a1d4-f51cfacf391a",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.campaignTemplates",
+    "uniqueIdentifier": "ChadSMC2026",
+    "data": {
+      "id": "ChadSMC2026",
+      "name": "SMC – Chad",
+      "group": "MALARIA",
+      "usedIn": "Chad",
+      "disease": "MALARIA",
+      "modules": ["Registration", "Delivery", "Inventory", "Attendance"],
+      "duration": {
+        "endDate": 1796495399000,
+        "startDate": 1784485800000
+      },
+      "description": "CHADSMC2026_DESCRIPTION",
+      "diseaseCode": "MALARIA",
+      "partnerName": "AMP",
+      "projectType": {
+        "id": "MR-DN",
+        "code": "MR-DN",
+        "name": "Configuration for Multi Round Campaigns",
+        "cycles": [
+          {
+            "id": 1,
+            "endDate": 1785522599000,
+            "startDate": 1784485800000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              }
+            ],
+            "roundNumber": 1,
+            "durationInDays": 12,
+            "mandatoryWaitSinceLastCycleInDays": null
+          },
+          {
+            "id": 2,
+            "endDate": 1788632999000,
+            "startDate": 1786905000000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              }
+            ],
+            "roundNumber": 2,
+            "durationInDays": 20,
+            "mandatoryWaitSinceLastCycleInDays": null
+          },
+          {
+            "id": 3,
+            "endDate": 1790360999000,
+            "startDate": 1789324200000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              }
+            ],
+            "roundNumber": 3,
+            "durationInDays": 12,
+            "mandatoryWaitSinceLastCycleInDays": null
+          },
+          {
+            "id": 4,
+            "endDate": 1792175399000,
+            "startDate": 1791743400000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              }
+            ],
+            "roundNumber": 4,
+            "durationInDays": 5,
+            "mandatoryWaitSinceLastCycleInDays": null
+          },
+          {
+            "id": 5,
+            "endDate": 1796495399000,
+            "startDate": 1794249000000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              }
+            ],
+            "roundNumber": 5,
+            "durationInDays": 26,
+            "mandatoryWaitSinceLastCycleInDays": null
+          }
+        ],
+        "resources": [
+          {
+            "name": "SPAQ 1",
+            "quantity": 1,
+            "productVariantId": "PVAR-2026-12-01-002066",
+            "isBaseUnitVariant": false
+          },
+          {
+            "name": "SPAQ 2",
+            "quantity": 1,
+            "productVariantId": "PVAR-2026-12-01-002067",
+            "isBaseUnitVariant": false
+          }
+        ],
+        "beneficiaryType": "INDIVIDUAL",
+        "observationStrategy": "DOT1"
+      },
+      "imageDetails": {
+        "url": "https://egov-qa-assets.s3.ap-south-1.amazonaws.com/health/MR-DN.png",
+        "altText": "Illustration of mosquito for malaria campaign"
+      },
+      "projectTypeCode": "MR-DN"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "lastModifiedBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "createdTime": 1796640983757,
+      "lastModifiedTime": 1796710363751
+    }
+  },
+  {
+    "id": "071f98cd-0f20-4851-aebe-aff81cf04d0a",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.campaignTemplates",
+    "uniqueIdentifier": "KebbiSMCORSZinc2026",
+    "data": {
+      "id": "KebbiSMCORSZinc2026",
+      "name": "SMC + ORS + Zinc – Kebbi, Nigeria",
+      "group": "MALARIA",
+      "usedIn": "Kebbi, Nigeria",
+      "disease": "MALARIA",
+      "modules": ["Registration", "Delivery", "Inventory", "Attendance"],
+      "duration": {
+        "endDate": 1792175399000,
+        "startDate": 1782930600000
+      },
+      "description": "KEBBISMCORSZINC2026_DESCRIPTION",
+      "diseaseCode": "MALARIA",
+      "partnerName": "eGov Foundation",
+      "projectType": {
+        "id": "CO-DELIVERY",
+        "code": "CO-DELIVERY",
+        "name": "Configuration for Multi Round Campaigns",
+        "cycles": [
+          {
+            "id": 1,
+            "endDate": 1784226599000,
+            "startDate": 1782930600000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              }
+            ],
+            "roundNumber": 1,
+            "durationInDays": 16,
+            "mandatoryWaitSinceLastCycleInDays": null
+          },
+          {
+            "id": 2,
+            "endDate": 1786904999000,
+            "startDate": 1785090600000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=60",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=60",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=60",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              }
+            ],
+            "roundNumber": 2,
+            "durationInDays": 22,
+            "mandatoryWaitSinceLastCycleInDays": null
+          },
+          {
+            "id": 3,
+            "endDate": 1789583399000,
+            "startDate": 1787529601000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=61",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=61",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=61",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              }
+            ],
+            "roundNumber": 3,
+            "durationInDays": 25,
+            "mandatoryWaitSinceLastCycleInDays": null
+          },
+          {
+            "id": 4,
+            "endDate": 1792175399000,
+            "startDate": 1789583400000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=62",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=62",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=62",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              }
+            ],
+            "roundNumber": 4,
+            "durationInDays": 31,
+            "mandatoryWaitSinceLastCycleInDays": null
+          }
+        ],
+        "resources": [
+          {
+            "name": "SPAQ 1",
+            "quantity": 1,
+            "productVariantId": "PVAR-2026-12-01-002066",
+            "isBaseUnitVariant": false
+          },
+          {
+            "name": "SPAQ 2",
+            "quantity": 1,
+            "productVariantId": "PVAR-2026-12-01-002067",
+            "isBaseUnitVariant": false
+          },
+          {
+            "name": "ORS-Zinc",
+            "quantity": 1,
+            "productVariantId": "PVAR-2026-12-07-002069",
+            "isBaseUnitVariant": false
+          }
+        ],
+        "beneficiaryType": "INDIVIDUAL",
+        "observationStrategy": "DOT1"
+      },
+      "imageDetails": {
+        "url": "https://egov-qa-assets.s3.ap-south-1.amazonaws.com/health/codelivery.png",
+        "altText": "Illustration of mosquito for malaria campaign"
+      },
+      "projectTypeCode": "CO-DELIVERY"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "lastModifiedBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "createdTime": 1796634658805,
+      "lastModifiedTime": 1796634658805
+    }
+  },
+  {
+    "id": "b13eaff3-9021-40b3-b234-8e8eff6bf7d5",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.campaignTemplates",
+    "uniqueIdentifier": "SokotoSMCRIORSZinc2026",
+    "data": {
+      "id": "SokotoSMCRIORSZinc2026",
+      "name": "SMC + RI + ORS + Zinc – Sokoto, Nigeria",
+      "group": "MALARIA",
+      "usedIn": "Sokoto, Nigeria",
+      "disease": "MALARIA",
+      "modules": ["Registration", "Delivery", "Inventory", "Attendance"],
+      "duration": {
+        "endDate": 1793471399000,
+        "startDate": 1784592000000
+      },
+      "description": "SOKOTOSMCRIORSZINC2026_DESCRIPTION",
+      "diseaseCode": "MALARIA",
+      "partnerName": "eGov Foundation",
+      "projectType": {
+        "id": "CO-DELIVERY",
+        "code": "CO-DELIVERY",
+        "name": "Configuration for Multi Round Campaigns",
+        "cycles": [
+          {
+            "id": 1,
+            "endDate": 1785954599000,
+            "startDate": 1784592000000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=heightandheight<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "ORS-Zinc",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-07-002069"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=heightandheight<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "ORS-Zinc",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-07-002069"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=heightandheight<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "ORS-Zinc",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-07-002069"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              }
+            ],
+            "roundNumber": 1,
+            "durationInDays": 4,
+            "mandatoryWaitSinceLastCycleInDays": null
+          },
+          {
+            "id": 2,
+            "endDate": 1788632999000,
+            "startDate": 1786519800000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=60",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=heightandheight<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "ORS-Zinc",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-07-002069"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=60",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=heightandheight<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "ORS-Zinc",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-07-002069"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=60",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=heightandheight<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "ORS-Zinc",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-07-002069"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              }
+            ],
+            "roundNumber": 2,
+            "durationInDays": 4,
+            "mandatoryWaitSinceLastCycleInDays": null
+          },
+          {
+            "id": 3,
+            "endDate": 1790792999000,
+            "startDate": 1788825601000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=61",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=heightandheight<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "ORS-Zinc",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-07-002069"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=61",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=heightandheight<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "ORS-Zinc",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-07-002069"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=61",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=heightandheight<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "ORS-Zinc",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-07-002069"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              }
+            ],
+            "roundNumber": 3,
+            "durationInDays": 4,
+            "mandatoryWaitSinceLastCycleInDays": null
+          },
+          {
+            "id": 4,
+            "endDate": 1793471399000,
+            "startDate": 1791849600000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=62",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=heightandheight<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "ORS-Zinc",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-07-002069"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=62",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=heightandheight<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "ORS-Zinc",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-07-002069"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=62",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=heightandheight<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "ORS-Zinc",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-07-002069"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              }
+            ],
+            "roundNumber": 4,
+            "durationInDays": 4,
+            "mandatoryWaitSinceLastCycleInDays": null
+          }
+        ],
+        "resources": [
+          {
+            "name": "SPAQ 1",
+            "quantity": 1,
+            "productVariantId": "PVAR-2026-12-01-002066",
+            "isBaseUnitVariant": false
+          },
+          {
+            "name": "SPAQ 2",
+            "quantity": 1,
+            "productVariantId": "PVAR-2026-12-01-002067",
+            "isBaseUnitVariant": false
+          },
+          {
+            "name": "ORS-Zinc",
+            "quantity": 1,
+            "productVariantId": "PVAR-2026-12-07-002069",
+            "isBaseUnitVariant": false
+          }
+        ],
+        "beneficiaryType": "INDIVIDUAL",
+        "observationStrategy": "DOT1"
+      },
+      "imageDetails": {
+        "url": "https://egov-qa-assets.s3.ap-south-1.amazonaws.com/health/codelivery.png",
+        "altText": "Illustration of mosquito for malaria campaign"
+      },
+      "projectTypeCode": "CO-DELIVERY"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "lastModifiedBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "createdTime": 1796633315895,
+      "lastModifiedTime": 1796648059151
+    }
+  },
+  {
+    "id": "313faf62-8ca1-4291-9fe8-218377d9ff7d",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.campaignTemplates",
+    "uniqueIdentifier": "PlateauSMCRI2026",
+    "data": {
+      "id": "PlateauSMCRI2026",
+      "name": "SMC + Routine Immunisation – Plateau, Nigeria",
+      "group": "MALARIA",
+      "usedIn": "Plateau, Nigeria",
+      "disease": "MALARIA",
+      "modules": ["Registration", "Delivery", "Inventory", "Attendance"],
+      "duration": {
+        "endDate": 1791656999000,
+        "startDate": 1781116200000
+      },
+      "description": "PLATEAUSMCRI2026_DESCRIPTION",
+      "diseaseCode": "MALARIA",
+      "partnerName": "CRS",
+      "projectType": {
+        "id": "CO-DELIVERY",
+        "code": "CO-DELIVERY",
+        "name": "Configuration for Multi Round Campaigns",
+        "cycles": [
+          {
+            "id": 1,
+            "endDate": 1781980199000,
+            "startDate": 1781116200000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              }
+            ],
+            "roundNumber": 1,
+            "durationInDays": 7,
+            "mandatoryWaitSinceLastCycleInDays": null
+          },
+          {
+            "id": 2,
+            "endDate": 1784312999000,
+            "startDate": 1783276200000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=60",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=60",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=60",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              }
+            ],
+            "roundNumber": 2,
+            "durationInDays": 4,
+            "mandatoryWaitSinceLastCycleInDays": null
+          },
+          {
+            "id": 3,
+            "endDate": 1786732199000,
+            "startDate": 1785695400000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=61",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=61",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=61",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              }
+            ],
+            "roundNumber": 3,
+            "durationInDays": 4,
+            "mandatoryWaitSinceLastCycleInDays": null
+          },
+          {
+            "id": 4,
+            "endDate": 1789237799000,
+            "startDate": 1787788801000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=62",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=62",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=62",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              }
+            ],
+            "roundNumber": 4,
+            "durationInDays": 5,
+            "mandatoryWaitSinceLastCycleInDays": null
+          },
+          {
+            "id": 5,
+            "endDate": 1791656999000,
+            "startDate": 1790640000000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=63",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=63",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=63",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT",
+                "mandatoryWaitSinceLastDeliveryInDays": null
+              }
+            ],
+            "roundNumber": 5,
+            "durationInDays": 4,
+            "mandatoryWaitSinceLastCycleInDays": null
+          }
+        ],
+        "resources": [
+          {
+            "name": "SPAQ 1",
+            "quantity": 1,
+            "productVariantId": "PVAR-2026-12-01-002066",
+            "isBaseUnitVariant": false
+          },
+          {
+            "name": "SPAQ 2",
+            "quantity": 1,
+            "productVariantId": "PVAR-2026-12-01-002067",
+            "isBaseUnitVariant": false
+          }
+        ],
+        "beneficiaryType": "INDIVIDUAL",
+        "observationStrategy": "DOT1"
+      },
+      "imageDetails": {
+        "url": "https://egov-qa-assets.s3.ap-south-1.amazonaws.com/health/codelivery.png",
+        "altText": "Illustration of mosquito for malaria campaign"
+      },
+      "projectTypeCode": "CO-DELIVERY"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "lastModifiedBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "createdTime": 1796631856701,
+      "lastModifiedTime": 1796647823767
+    }
+  },
+  {
+    "id": "b0bfe57d-01eb-4e36-a163-b5e9e30d59f2",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.campaignTemplates",
+    "uniqueIdentifier": "BauchiSMCVAS2026",
+    "data": {
+      "id": "BauchiSMCVAS2026",
+      "name": "SMC + Vitamin A Co-delivery – Bauchi, Nigeria",
+      "group": "MALARIA",
+      "usedIn": "Bauchi, Nigeria",
+      "disease": "MALARIA",
+      "modules": ["Registration", "Delivery", "Inventory", "Attendance"],
+      "duration": {
+        "endDate": 1793471399000,
+        "startDate": 1782325800000
+      },
+      "description": "BAUCHISMCVAS2026_DESCRIPTION",
+      "diseaseCode": "MALARIA",
+      "partnerName": "Malaria Consortium",
+      "projectType": {
+        "id": "CO-DELIVERY",
+        "code": "CO-DELIVERY",
+        "name": "Configuration for Multi Round Campaigns",
+        "cycles": [
+          {
+            "id": 1,
+            "endDate": 1784073599000,
+            "startDate": 1782325800000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "6<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "Blue capsule - 100,000 IU (Vit A)",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-11-04-001626"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "Red capsule - 200,000 IU (Vit A)",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-11-04-001627"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT"
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT"
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=59",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT"
+              }
+            ],
+            "roundNumber": 1,
+            "durationInDays": 4
+          },
+          {
+            "id": 2,
+            "endDate": 1786386599000,
+            "startDate": 1784073601000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=60",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT"
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=60",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT"
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=60",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT"
+              }
+            ],
+            "roundNumber": 2,
+            "durationInDays": 4
+          },
+          {
+            "id": 3,
+            "endDate": 1788825599000,
+            "startDate": 1786519800000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=61",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT"
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=61",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT"
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=61",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT"
+              }
+            ],
+            "roundNumber": 3,
+            "durationInDays": 4
+          },
+          {
+            "id": 4,
+            "endDate": 1791656999000,
+            "startDate": 1788825601000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=62",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT"
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=62",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT"
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=62",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT"
+              }
+            ],
+            "roundNumber": 4,
+            "durationInDays": 4
+          },
+          {
+            "id": 5,
+            "endDate": 1793471399000,
+            "startDate": 1791849600000,
+            "deliveries": [
+              {
+                "id": 1,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=63",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "DIRECT"
+              },
+              {
+                "id": 2,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=63",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT"
+              },
+              {
+                "id": 3,
+                "doseCriteria": [
+                  {
+                    "condition": "3<=ageandage<=11",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 1",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002066"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "12<=ageandage<=63",
+                    "ProductVariants": [
+                      {
+                        "name": "SPAQ 2",
+                        "quantity": 1,
+                        "productVariantId": "PVAR-2026-12-01-002067"
+                      }
+                    ]
+                  }
+                ],
+                "deliveryStrategy": "INDIRECT"
+              }
+            ],
+            "roundNumber": 5,
+            "durationInDays": 4
+          }
+        ],
+        "resources": [
+          {
+            "name": "SPAQ 1",
+            "quantity": 1,
+            "productVariantId": "PVAR-2026-12-01-002066",
+            "isBaseUnitVariant": false
+          },
+          {
+            "name": "SPAQ 2",
+            "quantity": 1,
+            "productVariantId": "PVAR-2026-12-01-002067",
+            "isBaseUnitVariant": false
+          },
+          {
+            "name": "Blue capsule - 100,000 IU (Vit A)",
+            "quantity": 1,
+            "productVariantId": "PVAR-2026-11-04-001626",
+            "isBaseUnitVariant": false
+          },
+          {
+            "name": "Red capsule - 200,000 IU (Vit A)",
+            "quantity": 1,
+            "productVariantId": "PVAR-2026-11-04-001627",
+            "isBaseUnitVariant": false
+          }
+        ],
+        "beneficiaryType": "INDIVIDUAL",
+        "observationStrategy": "DOT1"
+      },
+      "imageDetails": {
+        "url": "https://egov-qa-assets.s3.ap-south-1.amazonaws.com/health/codelivery.png",
+        "altText": "Illustration of mosquito for malaria campaign"
+      },
+      "projectTypeCode": "CO-DELIVERY"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "lastModifiedBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "createdTime": 1796626932269,
+      "lastModifiedTime": 1796647465003
+    }
+  },
+  {
     "id": "23b874c7-70aa-4ad3-9a86-8f3ffed6999b",
     "tenantId": "qa",
     "schemaCode": "HCM-ADMIN-CONSOLE.campaignTemplates",
     "uniqueIdentifier": "BauchiOncho",
     "data": {
       "id": "BauchiOncho",
-      "name": "Oncho - Bauchi UAT",
-      "group": "MALARIA",
-      "usedIn": "Bauchi",
-      "disease": "MALARIA",
+      "name": "Mass drug administration for onchocerciasis (river blindness)",
+      "group": "Onchocerciasis",
+      "usedIn": "Bauchi, Nigeria",
+      "disease": "Onchocerciasis",
       "modules": ["Registration", "Delivery", "Inventory", "Attendance"],
       "duration": {
-        "endDate": 1741132200000,
+        "endDate": 1747593000000,
         "startDate": 1740959400000
       },
       "description": "BAUCHIONCHO_DESCRIPTION",
-      "diseaseCode": "MALARIA",
+      "diseaseCode": "NTD",
       "partnerName": "eGov Foundation",
       "projectType": {
         "id": "Oncho",
@@ -37,7 +3630,7 @@
                       {
                         "name": "Ivermectin - 100g",
                         "quantity": 1,
-                        "productVariantId": ""
+                        "productVariantId": "PVAR-2026-11-30-002063"
                       }
                     ]
                   },
@@ -47,7 +3640,7 @@
                       {
                         "name": "Ivermectin - 100g",
                         "quantity": 1,
-                        "productVariantId": ""
+                        "productVariantId": "PVAR-2026-11-30-002063"
                       }
                     ]
                   },
@@ -57,7 +3650,7 @@
                       {
                         "name": "Albendazole - 400g",
                         "quantity": 1,
-                        "productVariantId": ""
+                        "productVariantId": "PVAR-2026-11-30-002064"
                       }
                     ]
                   },
@@ -67,31 +3660,32 @@
                       {
                         "name": "Albendazole - 400g",
                         "quantity": 1,
-                        "productVariantId": ""
+                        "productVariantId": "PVAR-2026-11-30-002064"
                       }
                     ]
                   }
                 ],
                 "deliveryStrategy": "DIRECT"
               }
-            ]
+            ],
+            "durationInDays": 4
           }
         ],
         "resources": [
           {
             "name": "Ivermectin - 100g",
             "quantity": 1,
-            "productVariantId": "",
+            "productVariantId": "PVAR-2026-11-30-002063",
             "isBaseUnitVariant": false
           },
           {
             "name": "Albendazole - 400g",
             "quantity": 1,
-            "productVariantId": "",
+            "productVariantId": "PVAR-2026-11-30-002064",
             "isBaseUnitVariant": false
           }
         ],
-        "roundTypes": ["MULTI_ROUND"],
+        "roundTypes": ["SINGLE_ROUND"],
         "beneficiaryType": "INDIVIDUAL"
       },
       "imageDetails": {
@@ -105,7 +3699,7 @@
       "createdBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
       "lastModifiedBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
       "createdTime": 1795782926298,
-      "lastModifiedTime": 1796014482612
+      "lastModifiedTime": 1796362928541
     }
   },
   {
@@ -115,9 +3709,9 @@
     "uniqueIdentifier": "AbiaBednet",
     "data": {
       "id": "AbiaBednet",
-      "name": "Bednet - Abia",
+      "name": "ITN Distribution – Abia, Nigeria",
       "group": "MALARIA",
-      "usedIn": "Abia",
+      "usedIn": "Abia, Nigeria",
       "disease": "MALARIA",
       "modules": ["Registration", "Delivery", "Inventory", "Attendance"],
       "duration": {
@@ -146,21 +3740,22 @@
                       {
                         "name": "ITN - Grade - 1",
                         "quantity": 1,
-                        "productVariantId": ""
+                        "productVariantId": "PVAR-2026-12-02-002068"
                       }
                     ]
                   }
                 ],
                 "deliveryStrategy": "DIRECT"
               }
-            ]
+            ],
+            "durationInDays": 3
           }
         ],
         "resources": [
           {
             "name": "ITN - Grade - 1",
             "quantity": 1,
-            "productVariantId": "",
+            "productVariantId": "PVAR-2026-12-02-002068",
             "isBaseUnitVariant": false
           }
         ],
@@ -175,9 +3770,9 @@
     "isActive": true,
     "auditDetails": {
       "createdBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
-      "lastModifiedBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
+      "lastModifiedBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
       "createdTime": 1795782905481,
-      "lastModifiedTime": 1795782905481
+      "lastModifiedTime": 1796363627442
     }
   },
   {
@@ -187,9 +3782,9 @@
     "uniqueIdentifier": "OyoMRDN",
     "data": {
       "id": "OyoMRDN",
-      "name": "SMC/MR-DN - Oyo",
+      "name": "SMC – Oyo, Nigeria",
       "group": "MALARIA",
-      "usedIn": "Oyo",
+      "usedIn": "Oyo, Nigeria",
       "disease": "MALARIA",
       "modules": ["Registration", "Delivery", "Inventory", "Attendance"],
       "duration": {
@@ -218,7 +3813,7 @@
                       {
                         "name": "SPAQ 1",
                         "quantity": 1,
-                        "productVariantId": ""
+                        "productVariantId": "PVAR-2026-12-01-002066"
                       }
                     ]
                   },
@@ -228,7 +3823,7 @@
                       {
                         "name": "SPAQ 2",
                         "quantity": 1,
-                        "productVariantId": ""
+                        "productVariantId": "PVAR-2026-12-01-002067"
                       }
                     ]
                   }
@@ -245,7 +3840,7 @@
                       {
                         "name": "SPAQ 1",
                         "quantity": 1,
-                        "productVariantId": ""
+                        "productVariantId": "PVAR-2026-12-01-002066"
                       }
                     ]
                   },
@@ -255,12 +3850,12 @@
                       {
                         "name": "SPAQ 2",
                         "quantity": 1,
-                        "productVariantId": ""
+                        "productVariantId": "PVAR-2026-12-01-002067"
                       }
                     ]
                   }
                 ],
-                "deliveryStrategy": "INDIRECT",
+                "deliveryStrategy": "DIRECT",
                 "mandatoryWaitSinceLastDeliveryInDays": null
               },
               {
@@ -272,7 +3867,7 @@
                       {
                         "name": "SPAQ 1",
                         "quantity": 1,
-                        "productVariantId": ""
+                        "productVariantId": "PVAR-2026-12-01-002066"
                       }
                     ]
                   },
@@ -282,16 +3877,17 @@
                       {
                         "name": "SPAQ 2",
                         "quantity": 1,
-                        "productVariantId": ""
+                        "productVariantId": "PVAR-2026-12-01-002067"
                       }
                     ]
                   }
                 ],
-                "deliveryStrategy": "INDIRECT",
+                "deliveryStrategy": "DIRECT",
                 "mandatoryWaitSinceLastDeliveryInDays": null
               }
             ],
-            "roundNumber": 1
+            "roundNumber": 1,
+            "durationInDays": 3
           },
           {
             "id": 2,
@@ -307,7 +3903,7 @@
                       {
                         "name": "SPAQ 1",
                         "quantity": 1,
-                        "productVariantId": ""
+                        "productVariantId": "PVAR-2026-12-01-002066"
                       }
                     ]
                   },
@@ -317,7 +3913,7 @@
                       {
                         "name": "SPAQ 2",
                         "quantity": 1,
-                        "productVariantId": ""
+                        "productVariantId": "PVAR-2026-12-01-002067"
                       }
                     ]
                   }
@@ -334,7 +3930,7 @@
                       {
                         "name": "SPAQ 1",
                         "quantity": 1,
-                        "productVariantId": ""
+                        "productVariantId": "PVAR-2026-12-01-002066"
                       }
                     ]
                   },
@@ -344,12 +3940,12 @@
                       {
                         "name": "SPAQ 2",
                         "quantity": 1,
-                        "productVariantId": ""
+                        "productVariantId": "PVAR-2026-12-01-002067"
                       }
                     ]
                   }
                 ],
-                "deliveryStrategy": "INDIRECT",
+                "deliveryStrategy": "DIRECT",
                 "mandatoryWaitSinceLastDeliveryInDays": null
               },
               {
@@ -361,7 +3957,7 @@
                       {
                         "name": "SPAQ 1",
                         "quantity": 1,
-                        "productVariantId": ""
+                        "productVariantId": "PVAR-2026-12-01-002066"
                       }
                     ]
                   },
@@ -371,16 +3967,17 @@
                       {
                         "name": "SPAQ 2",
                         "quantity": 1,
-                        "productVariantId": ""
+                        "productVariantId": "PVAR-2026-12-01-002067"
                       }
                     ]
                   }
                 ],
-                "deliveryStrategy": "INDIRECT",
+                "deliveryStrategy": "DIRECT",
                 "mandatoryWaitSinceLastDeliveryInDays": null
               }
             ],
             "roundNumber": 2,
+            "durationInDays": 2,
             "mandatoryWaitSinceLastCycleInDays": "30"
           }
         ],
@@ -388,18 +3985,18 @@
           {
             "name": "SPAQ 1",
             "quantity": 1,
-            "productVariantId": "",
+            "productVariantId": "PVAR-2026-12-01-002066",
             "isBaseUnitVariant": false
           },
           {
             "name": "SPAQ 2",
             "quantity": 1,
-            "productVariantId": "",
+            "productVariantId": "PVAR-2026-12-01-002067",
             "isBaseUnitVariant": false
           }
         ],
         "beneficiaryType": "INDIVIDUAL",
-        "observationStrategy": "DOT1"
+        "observationStrategy": "DOTN"
       },
       "imageDetails": {
         "url": "https://egov-qa-assets.s3.ap-south-1.amazonaws.com/health/MR-DN.png",
@@ -410,9 +4007,9 @@
     "isActive": true,
     "auditDetails": {
       "createdBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
-      "lastModifiedBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
+      "lastModifiedBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
       "createdTime": 1795782894936,
-      "lastModifiedTime": 1795782894936
+      "lastModifiedTime": 1796641559671
     }
   },
   {
@@ -422,17 +4019,17 @@
     "uniqueIdentifier": "KebbiAZM",
     "data": {
       "id": "KebbiAZM",
-      "name": "Azithromycin - Kebbi AZM",
-      "group": "MALARIA",
-      "usedIn": "Kebbi",
-      "disease": "MALARIA",
+      "name": "Azithromycin MDA – Kebbi, Nigeria",
+      "group": "NTD",
+      "usedIn": "Kebbi, Nigeria",
+      "disease": "Child Survival or Trachoma",
       "modules": ["Registration", "Delivery", "Inventory", "Attendance"],
       "duration": {
         "endDate": 1741132200000,
         "startDate": 1740959400000
       },
       "description": "KEBBIAZM_DESCRIPTION",
-      "diseaseCode": "MALARIA",
+      "diseaseCode": "NTD",
       "partnerName": "eGov Foundation",
       "projectType": {
         "id": "AZT",
@@ -580,7 +4177,8 @@
                 ],
                 "deliveryStrategy": "DIRECT"
               }
-            ]
+            ],
+            "durationInDays": 6
           }
         ],
         "resources": [
@@ -604,7 +4202,7 @@
       "createdBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
       "lastModifiedBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
       "createdTime": 1795782884153,
-      "lastModifiedTime": 1796020712401
+      "lastModifiedTime": 1796363002480
     }
   },
   {
@@ -614,10 +4212,10 @@
     "uniqueIdentifier": "ChadPolio",
     "data": {
       "id": "ChadPolio",
-      "name": "Polio - WHO Afro Chad",
-      "group": "MALARIA",
-      "usedIn": "Chad",
-      "disease": "Immunization",
+      "name": "Polio Vaccination – N'Djamena, Chad",
+      "group": "Immunisation",
+      "usedIn": "N'Djamena, Chad",
+      "disease": "Polio",
       "modules": ["Enumeration", "Immunisation", "Team Level Vaccine Data"],
       "duration": {
         "endDate": 1741132200000,
@@ -652,7 +4250,8 @@
                 ],
                 "deliveryStrategy": "DIRECT"
               }
-            ]
+            ],
+            "durationInDays": 3
           }
         ],
         "resources": [
@@ -660,11 +4259,6 @@
             "name": "nOPV2",
             "productVariantId": "PVAR-2026-10-05-001327",
             "isBaseUnitVariant": true
-          },
-          {
-            "name": "bOPV2",
-            "productVariantId": "",
-            "isBaseUnitVariant": false
           }
         ],
         "roundTypes": ["MULTI_ROUND"],
@@ -695,9 +4289,9 @@
     "isActive": true,
     "auditDetails": {
       "createdBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
-      "lastModifiedBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
+      "lastModifiedBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
       "createdTime": 1795782053285,
-      "lastModifiedTime": 1795782053285
+      "lastModifiedTime": 1796363070614
     }
   },
   {
@@ -707,7 +4301,7 @@
     "uniqueIdentifier": "NamibiaImmunization",
     "data": {
       "id": "NamibiaImmunization",
-      "name": "Immunization - Namibia",
+      "name": "Immunization Vaccination – Namibia",
       "group": "POLIO",
       "usedIn": "Namibia",
       "disease": "Immunization",
@@ -766,7 +4360,8 @@
                 "deliveryMethod": "HOUSEHOLDSTRATEGY",
                 "deliveryStrategy": "DIRECT"
               }
-            ]
+            ],
+            "durationInDays": 7
           }
         ],
         "resources": [
@@ -817,9 +4412,9 @@
     "isActive": true,
     "auditDetails": {
       "createdBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
-      "lastModifiedBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
+      "lastModifiedBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
       "createdTime": 1795782007588,
-      "lastModifiedTime": 1795782007588
+      "lastModifiedTime": 1796364076531
     }
   },
   {
@@ -829,10 +4424,10 @@
     "uniqueIdentifier": "PolioNID2025",
     "data": {
       "id": "PolioNID2025",
-      "name": "Nationwide nOPV2 administration",
-      "group": "POLIO",
-      "usedIn": "N'djamena - Chad",
-      "disease": "Immunization",
+      "name": "nOPV2 Polio Vaccination – N'Djamena, Chad",
+      "group": "Immunisation",
+      "usedIn": "N'Djamena, Chad",
+      "disease": "Polio",
       "modules": ["Enumeration", "Immunisation", "Team Level Vaccine Data"],
       "duration": {
         "endDate": 1741132200000,
@@ -867,7 +4462,8 @@
                 ],
                 "deliveryStrategy": "DIRECT"
               }
-            ]
+            ],
+            "durationInDays": 2
           }
         ],
         "resources": [
@@ -905,9 +4501,9 @@
     "isActive": true,
     "auditDetails": {
       "createdBy": "db842ca9-25c5-4419-a72f-459443d38feb",
-      "lastModifiedBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "lastModifiedBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
       "createdTime": 1795684332615,
-      "lastModifiedTime": 1795684332615
+      "lastModifiedTime": 1796363135318
     }
   },
   {
@@ -917,10 +4513,10 @@
     "uniqueIdentifier": "Immunisation2026",
     "data": {
       "id": "Immunisation2026",
-      "name": "Measles-Rubella and Vitamin A immunisation",
-      "group": "POLIO",
-      "usedIn": "Demo",
-      "disease": "Immunization",
+      "name": "Measles-Rubella + Vitamin A",
+      "group": "Immunisation",
+      "usedIn": "Starter template",
+      "disease": "Measles-Rubella",
       "modules": ["Enumeration", "Immunisation", "Team Level Vaccine Data"],
       "duration": {
         "endDate": 1741132200000,
@@ -976,7 +4572,8 @@
                 "deliveryMethod": "HOUSEHOLDSTRATEGY",
                 "deliveryStrategy": "DIRECT"
               }
-            ]
+            ],
+            "durationInDays": 4
           }
         ],
         "resources": [
@@ -1027,9 +4624,9 @@
     "isActive": true,
     "auditDetails": {
       "createdBy": "db842ca9-25c5-4419-a72f-459443d38feb",
-      "lastModifiedBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "lastModifiedBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
       "createdTime": 1795683920422,
-      "lastModifiedTime": 1795684281723
+      "lastModifiedTime": 1796363192483
     }
   },
   {
@@ -1039,9 +4636,9 @@
     "uniqueIdentifier": "MalariaSMC2024",
     "data": {
       "id": "MalariaSMC2024",
-      "name": "Malaria SMC 2024",
+      "name": "SMC – Kano, Nigeria",
       "group": "MALARIA",
-      "usedIn": "Kano - Nigeria",
+      "usedIn": "Kano, Nigeria",
       "disease": "MALARIA",
       "modules": ["Registration", "Delivery", "Inventory", "Attendance"],
       "duration": {
@@ -1401,9 +4998,9 @@
     "isActive": true,
     "auditDetails": {
       "createdBy": "db842ca9-25c5-4419-a72f-459443d38feb",
-      "lastModifiedBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "lastModifiedBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
       "createdTime": 1795671001241,
-      "lastModifiedTime": 1795686207605
+      "lastModifiedTime": 1796362230737
     }
   }
 ]

@@ -150,7 +150,8 @@
                   ]
                 }
               ],
-              "deliveryStrategy": "DIRECT"
+              "deliveryStrategy": "DIRECT",
+              "mandatoryWaitSinceLastDeliveryInDays": null
             }
           ]
         },
@@ -293,7 +294,8 @@
                   ]
                 }
               ],
-              "deliveryStrategy": "INDIRECT"
+              "deliveryStrategy": "DIRECT",
+              "mandatoryWaitSinceLastDeliveryInDays": null
             }
           ]
         }
@@ -319,7 +321,7 @@
       "createdBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
       "lastModifiedBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
       "createdTime": 1796018349849,
-      "lastModifiedTime": 1796021065337
+      "lastModifiedTime": 1796129098451
     }
   },
   {
