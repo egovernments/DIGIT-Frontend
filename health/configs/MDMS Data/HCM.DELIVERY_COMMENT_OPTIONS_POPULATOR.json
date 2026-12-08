@@ -1,0 +1,19 @@
+[
+  {
+    "id": "441a8a15-2be6-43b6-8d05-c9ec6cb13579",
+    "tenantId": "qa",
+    "schemaCode": "HCM.DELIVERY_COMMENT_OPTIONS_POPULATOR",
+    "uniqueIdentifier": "SUCCESSFUL_DELIVERY",
+    "data": {
+      "code": "SUCCESSFUL_DELIVERY",
+      "name": "Delivery Successful"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777539932583,
+      "lastModifiedTime": 1790055998867
+    }
+  }
+]

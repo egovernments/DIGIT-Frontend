@@ -1,0 +1,192 @@
+[
+  {
+    "id": "abd1fbb3-4af1-4e81-8e54-e57a8e050fd7",
+    "tenantId": "qa",
+    "schemaCode": "RAINMAKER-PGR.ServiceDefs",
+    "uniqueIdentifier": "SyncNotWorking",
+    "data": {
+      "code": "SyncNotWorking",
+      "name": "Sync Not Working",
+      "active": true,
+      "keywords": "sync, not, working",
+      "menuPath": "Sync",
+      "slaHours": 336,
+      "department": "eGov",
+      "serviceCode": "SyncNotWorking"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790056062535,
+      "lastModifiedTime": 1790056062535
+    }
+  },
+  {
+    "id": "c0f132d2-350e-4a84-8785-88cf89416bb2",
+    "tenantId": "qa",
+    "schemaCode": "RAINMAKER-PGR.ServiceDefs",
+    "uniqueIdentifier": "NotEnoughStock",
+    "data": {
+      "code": "NotEnoughStock",
+      "name": "Not Enough Stock",
+      "active": true,
+      "keywords": "not, enough, stock",
+      "menuPath": "Sync",
+      "slaHours": 336,
+      "department": "eGov",
+      "serviceCode": "NotEnoughStock"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790056062478,
+      "lastModifiedTime": 1790056062478
+    }
+  },
+  {
+    "id": "26f331ca-8e12-416b-a033-fd9b21a23c73",
+    "tenantId": "qa",
+    "schemaCode": "RAINMAKER-PGR.ServiceDefs",
+    "uniqueIdentifier": "TechnicalIssues",
+    "data": {
+      "code": "Technical Issues",
+      "name": "Technical Issues",
+      "order": 1,
+      "active": true,
+      "keywords": "technical, tech",
+      "menuPath": "Sync",
+      "slaHours": 336,
+      "department": "eGov",
+      "serviceCode": "TechnicalIssues"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777546963945,
+      "lastModifiedTime": 1790056063012
+    }
+  },
+  {
+    "id": "cd8e43a6-af6c-42ba-a80d-4904805a4e99",
+    "tenantId": "qa",
+    "schemaCode": "RAINMAKER-PGR.ServiceDefs",
+    "uniqueIdentifier": "UserAccountIssues",
+    "data": {
+      "code": "User Account Issues",
+      "name": "User Account Issues",
+      "order": 1,
+      "active": true,
+      "keywords": "user, account",
+      "menuPath": "Sync",
+      "slaHours": 336,
+      "department": "eGov",
+      "serviceCode": "UserAccountIssues"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777546963893,
+      "lastModifiedTime": 1790056062963
+    }
+  },
+  {
+    "id": "6681770f-9b78-4e71-8310-d922278057c1",
+    "tenantId": "qa",
+    "schemaCode": "RAINMAKER-PGR.ServiceDefs",
+    "uniqueIdentifier": "DataIssues",
+    "data": {
+      "code": "Data Issues",
+      "name": "Data Issues",
+      "order": 1,
+      "active": true,
+      "keywords": "data",
+      "menuPath": "Sync",
+      "slaHours": 336,
+      "department": "eGov",
+      "serviceCode": "DataIssues"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777546963841,
+      "lastModifiedTime": 1790056062914
+    }
+  },
+  {
+    "id": "6d67732f-0c54-40e6-8a83-ae547ae69543",
+    "tenantId": "qa",
+    "schemaCode": "RAINMAKER-PGR.ServiceDefs",
+    "uniqueIdentifier": "SecurityIssues",
+    "data": {
+      "code": "Security Issues",
+      "name": "Security Issues",
+      "order": 1,
+      "active": true,
+      "keywords": "security",
+      "menuPath": "Sync",
+      "slaHours": 336,
+      "department": "eGov",
+      "serviceCode": "SecurityIssues"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777546963782,
+      "lastModifiedTime": 1790056062859
+    }
+  },
+  {
+    "id": "fae5734c-2394-43c4-9cbe-c3c9c8b9618e",
+    "tenantId": "qa",
+    "schemaCode": "RAINMAKER-PGR.ServiceDefs",
+    "uniqueIdentifier": "PerformanceIssue",
+    "data": {
+      "code": "PerformanceIssue",
+      "name": "Performance Issue",
+      "order": 1,
+      "active": true,
+      "keywords": "performance",
+      "menuPath": "Sync",
+      "slaHours": 336,
+      "department": "eGov",
+      "serviceCode": "PerformanceIssue"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777546963731,
+      "lastModifiedTime": 1790056062800
+    }
+  },
+  {
+    "id": "3d43c1da-69a4-4afc-b182-0ee11069f6b4",
+    "tenantId": "qa",
+    "schemaCode": "RAINMAKER-PGR.ServiceDefs",
+    "uniqueIdentifier": "Other",
+    "data": {
+      "code": "Other",
+      "name": "Other",
+      "order": 1,
+      "active": true,
+      "keywords": "other",
+      "menuPath": "Sync",
+      "slaHours": 336,
+      "department": "OTHER",
+      "serviceCode": "Other"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777546963673,
+      "lastModifiedTime": 1790056062742
+    }
+  }
+]

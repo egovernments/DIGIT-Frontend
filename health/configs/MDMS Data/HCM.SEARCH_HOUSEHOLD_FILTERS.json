@@ -1,0 +1,128 @@
+[
+  {
+    "id": "b5bd2611-9377-429c-8ff0-952bea32ddce",
+    "tenantId": "qa",
+    "schemaCode": "HCM.SEARCH_HOUSEHOLD_FILTERS",
+    "uniqueIdentifier": "NOT_REGISTERED",
+    "data": {
+      "code": "NOT_REGISTERED",
+      "name": "Not Registered",
+      "active": true
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790056044182,
+      "lastModifiedTime": 1790056044182
+    }
+  },
+  {
+    "id": "6490f3e2-26d0-4127-a77b-28178fece7a2",
+    "tenantId": "qa",
+    "schemaCode": "HCM.SEARCH_HOUSEHOLD_FILTERS",
+    "uniqueIdentifier": "CLOSED_HOUSEHOLD",
+    "data": {
+      "code": "CLOSED_HOUSEHOLD",
+      "name": "Closed Household",
+      "active": true
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790056044134,
+      "lastModifiedTime": 1790056044134
+    }
+  },
+  {
+    "id": "64dd4c19-6497-4f6b-b1b8-a6a6a0b8615c",
+    "tenantId": "qa",
+    "schemaCode": "HCM.SEARCH_HOUSEHOLD_FILTERS",
+    "uniqueIdentifier": "ADMINISTRATION_FAILED",
+    "data": {
+      "code": "ADMINISTRATION_FAILED",
+      "name": "Administrtion Failed",
+      "active": true
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790056044082,
+      "lastModifiedTime": 1790056044082
+    }
+  },
+  {
+    "id": "0c3373e0-1df8-4487-a917-051588e17b25",
+    "tenantId": "qa",
+    "schemaCode": "HCM.SEARCH_HOUSEHOLD_FILTERS",
+    "uniqueIdentifier": "ADMINISTRATION_SUCCESS",
+    "data": {
+      "code": "ADMINISTRATION_SUCCESS",
+      "name": "Administration Success",
+      "active": true
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790056044032,
+      "lastModifiedTime": 1790056044032
+    }
+  },
+  {
+    "id": "c06726e5-b66f-42db-9652-cccbb1c4d9c6",
+    "tenantId": "qa",
+    "schemaCode": "HCM.SEARCH_HOUSEHOLD_FILTERS",
+    "uniqueIdentifier": "NOT_ADMINISTERED",
+    "data": {
+      "code": "NOT_ADMINISTERED",
+      "name": "Not Administered",
+      "active": true
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790056043932,
+      "lastModifiedTime": 1790056043932
+    }
+  },
+  {
+    "id": "500b777f-280c-48be-8ce9-c8ff81bcb46a",
+    "tenantId": "qa",
+    "schemaCode": "HCM.SEARCH_HOUSEHOLD_FILTERS",
+    "uniqueIdentifier": "BENEFICIARY_REFERRED",
+    "data": {
+      "code": "BENEFICIARY_REFERRED",
+      "name": "Beneficiary Referred",
+      "active": true
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790056043858,
+      "lastModifiedTime": 1790056043858
+    }
+  },
+  {
+    "id": "57c77605-2009-45da-875e-34679abc8fa6",
+    "tenantId": "qa",
+    "schemaCode": "HCM.SEARCH_HOUSEHOLD_FILTERS",
+    "uniqueIdentifier": "INELIGIBLE",
+    "data": {
+      "code": "INELIGIBLE",
+      "name": "Ineligible",
+      "active": true
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790056043807,
+      "lastModifiedTime": 1790056043807
+    }
+  }
+]

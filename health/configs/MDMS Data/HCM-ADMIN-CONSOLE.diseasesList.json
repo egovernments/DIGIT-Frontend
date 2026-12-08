@@ -1,0 +1,59 @@
+[
+  {
+    "id": "1de89910-30dd-4393-885a-c7a8a50d156c",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.diseasesList",
+    "uniqueIdentifier": "NTD",
+    "data": {
+      "code": "NTD",
+      "name": "NTD",
+      "active": true,
+      "description": "A group of preventable and treatable infectious conditions—caused by viruses, bacteria, parasites, fungi, or toxins—that mainly affect low-income communities in tropical regions. Examples include dengue fever, leprosy, rabies, lymphatic filariasis, and schistosomiasis."
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "lastModifiedBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "createdTime": 1796201252581,
+      "lastModifiedTime": 1796201291509
+    }
+  },
+  {
+    "id": "77b8fc8a-b557-4318-a0b5-c0bf214527e3",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.diseasesList",
+    "uniqueIdentifier": "POLIO",
+    "data": {
+      "code": "POLIO",
+      "name": "Immunization",
+      "active": true,
+      "description": "A viral disease that can affect nerves and lead to partial or full paralysis. Preventable by vaccination."
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
+      "createdTime": 1777538509628,
+      "lastModifiedTime": 1794289479725
+    }
+  },
+  {
+    "id": "fdf2ca21-1eb0-4d2d-92bf-eea2b797acab",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.diseasesList",
+    "uniqueIdentifier": "MALARIA",
+    "data": {
+      "code": "MALARIA",
+      "name": "Malaria",
+      "active": true,
+      "description": "A mosquito-borne infectious disease affecting humans and animals caused by parasitic protozoans of the genus Plasmodium."
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538509578,
+      "lastModifiedTime": 1790055948430
+    }
+  }
+]
