@@ -13,7 +13,7 @@
     "packages/modules/*"
   ],
   "dependencies": {
-    "@egovernments/digit-ui-components": "2.0.0-dev-80",
+    "@egovernments/digit-ui-components": "2.0.0-dev-85",
     "@egovernments/digit-ui-libraries": "2.0.0-dev-17",
     "@egovernments/digit-ui-module-core": "2.0.0-dev-46",
     "@egovernments/digit-ui-react-components": "2.0.0-dev-22",

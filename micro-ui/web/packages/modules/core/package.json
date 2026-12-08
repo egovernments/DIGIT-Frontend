@@ -21,7 +21,7 @@
     "react-router-dom": "6.25.1"
   },
   "dependencies": {
-    "@egovernments/digit-ui-components": "2.0.0-dev-80",
+    "@egovernments/digit-ui-components": "2.0.0-dev-85",
     "@egovernments/digit-ui-react-components": "2.0.0-dev-22",
     "@egovernments/digit-ui-libraries": "2.0.0-dev-17",
     "react-i18next": "15.0.0",
