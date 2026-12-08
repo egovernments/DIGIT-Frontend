@@ -197,6 +197,14 @@ const generateConfig = (data) => {
         cycle: data?.cycles?.length || 1,
         deliveries: data?.cycles?.[0]?.deliveries?.length || 1,
         IsDisable: data?.IsCycleDisable || false,
+        // How many doses are observed: DOT1 observes only the first, DOTN observes every one.
+        // MDMS states it on the campaign type (or on the template, which overrides it), and the
+        // screens read it from here. Everything downstream falls back to DOT1 when it is absent,
+        // so a campaign type that declares nothing behaves exactly as before.
+        //
+        // Left off the object entirely rather than set to undefined, for the same reason as
+        // cycleDeliveryConfig below.
+        ...(data?.observationStrategy ? { observationStrategy: data.observationStrategy } : {}),
       },
       deliveryConfig: deliveryConfig({ data, projectType: data?.code }),
       // Left off the object entirely rather than set to undefined. This config is saved onto the
