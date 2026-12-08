@@ -7,7 +7,7 @@ import GenericChart from "./GenericChart";
 import UserDetails from "./UserDetails";
 import { useCommodityProject } from "./CommodityProjectContext";
 import getProjectServiceUrl from "../../utils/getProjectServiceUrl";
-import { isPartialFlow } from "./partialFlowUtils";
+import { getStockField, isPartialFlow } from "./partialFlowUtils";
 import { getQuantityInBalesColumn, formatBales, QUANTITY_IN_BALES_KEY, toBales } from "./stockUnits";
 
 // Default record filter: returns still in transit, excluding partial-flow returns (shown in the Partially Accepted tab)
@@ -257,6 +257,13 @@ const PendingTransactionsTab = ({
           return;
         }
 
+        // Act only on records that are still in transit; the table row may be stale (already accepted/rejected elsewhere)
+        if (getStockField(stockObject, "status") !== "IN_TRANSIT") {
+          setShowToast({ key: "error", label: t("HCM_STOCK_ALREADY_PROCESSED") });
+          refetchStockData?.();
+          return;
+        }
+
         // Remaining quantity is computed from the record itself, not the possibly stale table row
         const originalQuantity = Number(stockObject.quantity) || 0;
         const remainingQuantity =
@@ -266,64 +273,84 @@ const PendingTransactionsTab = ({
           return;
         }
 
-        // Step 1b: For a partial accept, issue the remaining quantity back from the receiver to the returner.
+        // Step 1b: For a partial accept, create DISPATCHED records from the receiver back to the returner.
+        // The remaining quantity is always recorded; the accepted quantity gets its own record only when the
+        // discrepancy reason is IN_TRANSIT. Every record is tagged with the partial-flow fields and points at
+        // the main record via originalIssueClientReferenceId.
         // referenceId must be a project the new sender (the receiver here) is mapped to, or the stock service rejects the DISPATCHED record.
-        if (remainingQuantity > 0) {
-          failedStep = "create";
+        if (action === "partialAccept") {
           const userInfo = Digit.UserService.getUser()?.info;
-          const timestamp = Date.now();
           const sku = stockObject.additionalFields?.fields?.find((f) => f.key === "sku")?.value;
-          const createResponse = await Digit.CustomService.getResponse({
-            url: `/stock/v1/_create`,
-            useCache: false,
-            params: {},
-            body: {
-              Stock: {
-                tenantId,
-                clientReferenceId: crypto.randomUUID(),
-                productVariantId: stockObject.productVariantId,
-                quantity: remainingQuantity,
-                referenceId: userStaffProjectId || projectId,
-                referenceIdType: "PROJECT",
-                campaignNumber: campaignNumber || "",
-                transactionType: "DISPATCHED",
-                senderType: stockObject.receiverType || "WAREHOUSE",
-                senderId: stockObject.receiverId,
-                receiverType: stockObject.senderType || "WAREHOUSE",
-                receiverId: stockObject.senderId,
-                dateOfEntry: timestamp,
-                isDeleted: false,
-                rowVersion: 1,
-                additionalFields: {
-                  schema: "Stock",
-                  version: 1,
-                  fields: [
-                    ...(sku ? [{ key: "sku", value: sku }] : []),
-                    { key: "stockEntryType", value: "ISSUED" },
-                    { key: "primaryRole", value: "SENDER" },
-                    { key: "secondaryRole", value: "RECEIVER" },
-                    { key: "status", value: "IN_TRANSIT" },
-                    { key: "administrativeArea", value: userStaffProject?.address?.boundary || "" },
-                    { key: "campaignNumber", value: campaignNumber || "" },
-                    { key: "balesQuantity", value: String(toBales(remainingQuantity)) },
-                  ],
-                },
-                auditDetails: {
-                  createdBy: userInfo?.uuid,
-                  lastModifiedBy: userInfo?.uuid,
-                  createdTime: timestamp,
-                  lastModifiedTime: timestamp,
-                },
-                clientAuditDetails: {
-                  createdBy: userInfo?.uuid,
-                  lastModifiedBy: userInfo?.uuid,
-                  createdTime: timestamp,
-                  lastModifiedTime: timestamp,
+          const discrepancyReason = getStockField(stockObject, "discrepancyReason");
+
+          const createPartialFlowRecord = async (quantity) => {
+            const timestamp = Date.now();
+            const createResponse = await Digit.CustomService.getResponse({
+              url: `/stock/v1/_create`,
+              useCache: false,
+              params: {},
+              body: {
+                Stock: {
+                  tenantId,
+                  clientReferenceId: crypto.randomUUID(),
+                  productVariantId: stockObject.productVariantId,
+                  quantity,
+                  referenceId: userStaffProjectId || projectId,
+                  referenceIdType: "PROJECT",
+                  campaignNumber: campaignNumber || "",
+                  transactionType: "DISPATCHED",
+                  senderType: stockObject.receiverType || "WAREHOUSE",
+                  senderId: stockObject.receiverId,
+                  receiverType: stockObject.senderType || "WAREHOUSE",
+                  receiverId: stockObject.senderId,
+                  dateOfEntry: timestamp,
+                  isDeleted: false,
+                  rowVersion: 1,
+                  additionalFields: {
+                    schema: "Stock",
+                    version: 1,
+                    fields: [
+                      ...(sku ? [{ key: "sku", value: sku }] : []),
+                      { key: "stockEntryType", value: "ISSUED" },
+                      { key: "primaryRole", value: "SENDER" },
+                      { key: "secondaryRole", value: "RECEIVER" },
+                      { key: "status", value: "IN_TRANSIT" },
+                      { key: "administrativeArea", value: userStaffProject?.address?.boundary || "" },
+                      { key: "campaignNumber", value: campaignNumber || "" },
+                      { key: "balesQuantity", value: String(toBales(quantity)) },
+                      { key: "partial_flow", value: "true" },
+                      ...(discrepancyReason ? [{ key: "discrepancyReason", value: String(discrepancyReason) }] : []),
+                      { key: "originalIssueClientReferenceId", value: stockObject.clientReferenceId },
+                    ],
+                  },
+                  auditDetails: {
+                    createdBy: userInfo?.uuid,
+                    lastModifiedBy: userInfo?.uuid,
+                    createdTime: timestamp,
+                    lastModifiedTime: timestamp,
+                  },
+                  clientAuditDetails: {
+                    createdBy: userInfo?.uuid,
+                    lastModifiedBy: userInfo?.uuid,
+                    createdTime: timestamp,
+                    lastModifiedTime: timestamp,
+                  },
                 },
               },
-            },
-          });
-          if (!createResponse?.Stock) throw new Error("Stock create returned no record");
+            });
+            if (!createResponse?.Stock) throw new Error("Stock create returned no record");
+          };
+
+          failedStep = "create";
+          await createPartialFlowRecord(remainingQuantity);
+
+          // Second record only for IN_TRANSIT discrepancies; a zero accepted quantity has nothing to record
+          const acceptedQuantity = Number(actualQuantityReceived);
+          const isInTransitDiscrepancy = String(discrepancyReason ?? "").trim().toUpperCase() === "IN_TRANSIT";
+          if (isInTransitDiscrepancy && acceptedQuantity > 0) {
+            failedStep = "createAccepted";
+            await createPartialFlowRecord(acceptedQuantity);
+          }
           failedStep = "updateAfterCreate";
         }
 
@@ -392,6 +419,8 @@ const PendingTransactionsTab = ({
           label:
             failedStep === "create"
               ? t("HCM_REMAINING_STOCK_CREATE_FAILED")
+              : failedStep === "createAccepted"
+              ? t("HCM_ACCEPTED_STOCK_CREATE_FAILED")
               : failedStep === "updateAfterCreate"
               ? t("HCM_PARTIAL_ACCEPT_UPDATE_FAILED")
               : t("HCM_STOCK_UPDATE_FAILED"),
