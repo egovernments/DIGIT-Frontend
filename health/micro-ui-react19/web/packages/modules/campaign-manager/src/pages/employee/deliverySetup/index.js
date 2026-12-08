@@ -226,7 +226,7 @@ const DeliveryStrategySetup = ({ onSelect, formData, control, ...props }) => {
           />
         )}
         {selectedProjectType && (
-          <HeaderComponent styles={{ marginTop: "1.5rem", marginBottom: "1.5rem" }} className="select-boundary-screen-heading">
+          <HeaderComponent headingLevel={2} styles={{ marginTop: "1.5rem", marginBottom: "1.5rem" }} className="select-boundary-screen-heading">
             {t(`CAMPAIGN_PROJECT_${selectedProjectType.toUpperCase()}`)}
           </HeaderComponent>
         )}

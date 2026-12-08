@@ -115,7 +115,7 @@ const NewLayoutRenderer = ({ data = {}, selectedField, t, onFieldClick }) => {
         >
             {/* HEADER */}
             {data?.heading && (
-              <CardHeader className="app-preview-card-header" styles={{fontSize: "2rem", fontWeight: 700 }}>
+              <CardHeader className="app-preview-card-header" styles={{fontSize: "2rem", fontWeight: 700 }} role="heading" aria-level={2}>
                 {t(data.heading)}
               </CardHeader>
             )}
