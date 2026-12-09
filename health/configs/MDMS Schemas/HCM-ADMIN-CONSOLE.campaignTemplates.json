@@ -1,0 +1,214 @@
+{
+  "id": "5f72882e-080f-48aa-a5f7-56cc63a168ca",
+  "tenantId": "qa",
+  "code": "HCM-ADMIN-CONSOLE.campaignTemplates",
+  "description": "How a missed place is reached",
+  "definition": {
+    "type": "object",
+    "title": "Generated schema for Root",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "required": [
+      "id",
+      "name",
+      "description",
+      "usedIn",
+      "partnerName",
+      "disease",
+      "diseaseCode",
+      "group",
+      "modules",
+      "imageDetails",
+      "duration",
+      "projectType"
+    ],
+    "x-unique": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      },
+      "group": {
+        "type": "string"
+      },
+      "usedIn": {
+        "type": "string"
+      },
+      "disease": {
+        "type": "string"
+      },
+      "modules": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "duration": {
+        "type": "object",
+        "required": [
+          "startDate",
+          "endDate"
+        ],
+        "properties": {
+          "endDate": {
+            "type": "number"
+          },
+          "startDate": {
+            "type": "number"
+          }
+        }
+      },
+      "description": {
+        "type": "string"
+      },
+      "diseaseCode": {
+        "type": "string"
+      },
+      "partnerName": {
+        "type": "string"
+      },
+      "projectType": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "cycles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "number"
+                },
+                "endDate": {
+                  "type": "number"
+                },
+                "startDate": {
+                  "type": "number"
+                },
+                "deliveries": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "number"
+                      },
+                      "doseCriteria": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "condition": {
+                              "type": "string"
+                            },
+                            "ProductVariants": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "quantity": {
+                                    "type": "number"
+                                  },
+                                  "productVariantId": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "deliveryStrategy": {
+                        "type": "string"
+                      },
+                      "mandatoryWaitSinceLastDeliveryInDays": {}
+                    }
+                  }
+                },
+                "description": {
+                  "type": "string"
+                },
+                "roundNumber": {
+                  "type": "number"
+                },
+                "durationInDays": {
+                  "type": "number"
+                },
+                "mandatoryWaitSinceLastCycleInDays": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "resources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "number"
+                },
+                "productVariantId": {
+                  "type": "string"
+                },
+                "isBaseUnitVariant": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "roundTypes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "beneficiaryType": {
+            "type": "string"
+          },
+          "observationStrategy": {
+            "type": "string"
+          }
+        }
+      },
+      "imageDetails": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "altText": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "isActive": true,
+  "auditDetails": {
+    "createdBy": "2f5ff063-7d48-419d-9d9d-2c30ef66d199",
+    "lastModifiedBy": "2f5ff063-7d48-419d-9d9d-2c30ef66d199",
+    "createdTime": 1795670917103,
+    "lastModifiedTime": 1795670917103
+  }
+}

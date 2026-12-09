@@ -1,0 +1,62 @@
+{
+  "id": "4de39ebc-f816-4a30-9b72-4a761a31a762",
+  "tenantId": "qa",
+  "code": "HCM-ADMIN-CONSOLE.FieldTypeMappingConfig",
+  "description": null,
+  "definition": {
+    "type": "object",
+    "title": "HCM-ADMIN-CONSOLE.FieldTypeMappingConfig",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "required": [
+      "type",
+      "order",
+      "metadata",
+      "fieldType"
+    ],
+    "x-unique": [
+      "type"
+    ],
+    "properties": {
+      "type": {
+        "type": "string",
+        "description": "Unique identifier for the field type configuration"
+      },
+      "order": {
+        "type": "integer",
+        "description": "Display order for the field type"
+      },
+      "metadata": {
+        "type": "object",
+        "required": [
+          "type",
+          "format"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Metadata type (e.g., template)"
+          },
+          "format": {
+            "type": "string",
+            "description": "Metadata format identifier"
+          }
+        }
+      },
+      "component": {
+        "type": "string",
+        "description": "UI component to render (e.g., Toggle, TextInput)"
+      },
+      "fieldType": {
+        "type": "string",
+        "description": "Field type identifier"
+      }
+    }
+  },
+  "isActive": true,
+  "auditDetails": {
+    "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "lastModifiedBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "createdTime": 1777538599015,
+    "lastModifiedTime": 1777538599015
+  }
+}

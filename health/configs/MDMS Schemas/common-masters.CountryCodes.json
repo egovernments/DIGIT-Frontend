@@ -1,0 +1,44 @@
+{
+  "id": "be64d191-c743-4923-867f-783f23ba0247",
+  "tenantId": "qa",
+  "code": "common-masters.CountryCodes",
+  "description": "Country codes with dial codes for mobile number dropdown",
+  "definition": {
+    "type": "object",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "required": [
+      "code",
+      "name",
+      "dialCode"
+    ],
+    "x-unique": [
+      "code"
+    ],
+    "properties": {
+      "code": {
+        "type": "string",
+        "description": "ISO 3166-1 alpha-2 country code"
+      },
+      "name": {
+        "type": "string",
+        "description": "Country name"
+      },
+      "active": {
+        "type": "boolean",
+        "default": true
+      },
+      "dialCode": {
+        "type": "string",
+        "description": "International dial code with + prefix"
+      }
+    },
+    "additionalProperties": false
+  },
+  "isActive": true,
+  "auditDetails": {
+    "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "createdTime": 1794375604132,
+    "lastModifiedTime": 1794375604132
+  }
+}

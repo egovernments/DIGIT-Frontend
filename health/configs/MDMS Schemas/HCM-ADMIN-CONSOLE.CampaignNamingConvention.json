@@ -1,0 +1,38 @@
+{
+  "id": "44f8bc53-2b61-4ff9-bd02-25acbe1a3ec9",
+  "tenantId": "qa",
+  "code": "HCM-ADMIN-CONSOLE.CampaignNamingConvention",
+  "description": null,
+  "definition": {
+    "type": "object",
+    "title": "Generated schema for Root",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "required": [
+      "id"
+    ],
+    "x-unique": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "number"
+      },
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "isActive": {
+        "type": "boolean"
+      }
+    }
+  },
+  "isActive": true,
+  "auditDetails": {
+    "createdBy": "2f5ff063-7d48-419d-9d9d-2c30ef66d199",
+    "lastModifiedBy": "2f5ff063-7d48-419d-9d9d-2c30ef66d199",
+    "createdTime": 1777532288313,
+    "lastModifiedTime": 1777532288313
+  }
+}
