@@ -112,7 +112,12 @@ is needed.
 1. **Default project → Project settings**: copy the **Project API key**.
 2. Turn on **Autocapture**.
 3. Add the UI domains under **Authorized URLs** (needed for the toolbar and heatmaps).
-4. Optional: turn on **Session replay** and set a sampling rate.
+4. Optional: turn on **Session replay** and set a sampling rate. The loader masks only typed
+   input values (`maskAllInputs`); other text on the page is recorded as shown. Some screens
+   show personal data as plain text (for example the user tooltip in commodity management shows
+   name, mobile number and email). Before turning replay on, mask that text (PostHog
+   `maskTextSelector`, the `ph-mask` class, or a project privacy rule) and agree on it with the
+   data owner.
 5. Optional, for country reports: **Data pipelines → Transformations → GeoIP** must be active,
    and **Discard client IP data** must be off. This stores each visitor's country and city, so
    agree on it with the data owner first. See section 6 for a known issue.
@@ -225,9 +230,12 @@ Each tile has a description.
 
 ## 6. Limits of this setup (possible later steps)
 
-- Events are **anonymous**: you see browsers and devices, not which user or tenant. "Users"
-  means browsers, so one person on two devices counts twice. Linking events to users needs a
+- Events are **anonymous**: you see browsers and devices, not which user. "Users" means
+  browsers, so one person on two devices counts twice. Linking events to users needs a
   `posthog.identify(uuid)` call after login.
+- Page views record the full page URL, and many console URLs carry query parameters such as
+  `tenantId`, `campaignNumber` and `campaignName`. So the tenant and campaign **are** visible
+  in page-view events.
 - **Countries show as None** although the GeoIP transformation is active. The likely cause is
   that the ingress in front of PostHog passes its own internal IP instead of the visitor's
   (`X-Forwarded-For`). Check `$ip` on a recent event; the PostHog server admin has to fix this.

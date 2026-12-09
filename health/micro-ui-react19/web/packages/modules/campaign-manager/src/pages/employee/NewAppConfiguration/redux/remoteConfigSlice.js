@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 import dummyConfig from "../configs/dummyConfig.json";
 import { withFooterButtonTypes } from "../helpers";
-import { getDefaultSelectedStates } from "../helpers/previewStateHelpers";
+import { getDefaultSelectedStates, buildFieldStateIndex } from "../helpers/previewStateHelpers";
 
 // Helper function to check if all children of a node are hidden
 const areAllChildrenHidden = (node) => {
@@ -330,8 +330,16 @@ const remoteConfigSlice = createSlice({
       // Only one thing is selected at a time: picking a field drops the group the
       // placeholder had marked. A field belonging to a state group is the exception - the
       // panel lists it inside that group's card, so the card is what gets marked instead.
+      // A field can also belong to a state through the container it sits in (a table inside a
+      // state-tagged card), so its states are read from the config tree, as the panel does.
       const groups = Array.isArray(state.currentData?.stateGroups) ? state.currentData.stateGroups : [];
-      const fieldStates = Array.isArray(actualField?.previewStates) ? actualField.previewStates : [];
+      let fieldStates = [];
+      if (groups.length > 0) {
+        const fieldStateIndex = new Map();
+        (state.currentData?.body || []).forEach((section) => buildFieldStateIndex(section?.fields, fieldStateIndex));
+        buildFieldStateIndex(state.currentData?.footer, fieldStateIndex);
+        fieldStates = fieldStateIndex.get(actualField?.fieldName) || [];
+      }
       state.selectedStateGroup = groups.find((g) => (g?.states || []).some((s) => fieldStates.includes(s?.name)))?.name || null;
     },
     deselectField(state) {

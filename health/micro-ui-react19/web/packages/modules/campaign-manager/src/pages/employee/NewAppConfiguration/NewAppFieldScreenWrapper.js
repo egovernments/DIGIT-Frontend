@@ -608,6 +608,9 @@ function NewAppFieldScreenWrapper({viewMode}) {
                         tabIndex={0}
                         onClick={openState}
                         onKeyDown={(e) => {
+                          // Keys pressed on the eye button bubble up here; leave those to the
+                          // button, or Enter/Space would open the state instead of toggling the eye
+                          if (e.target !== e.currentTarget) return;
                           if (e.key === "Enter" || e.key === " ") {
                             e.preventDefault();
                             openState();
