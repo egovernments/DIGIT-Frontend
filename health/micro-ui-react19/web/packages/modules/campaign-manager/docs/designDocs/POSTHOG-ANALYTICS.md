@@ -230,12 +230,14 @@ Each tile has a description.
 
 ## 6. Limits of this setup (possible later steps)
 
-- Events are **anonymous**: you see browsers and devices, not which user. "Users" means
-  browsers, so one person on two devices counts twice. Linking events to users needs a
-  `posthog.identify(uuid)` call after login.
-- Page views record the full page URL, and many console URLs carry query parameters such as
-  `tenantId`, `campaignNumber` and `campaignName`. So the tenant and campaign **are** visible
-  in page-view events.
+- Events use **anonymous browser IDs**: you see browsers and devices, not which user is
+  browsing. "Users" means browsers, so one person on two devices counts twice. Linking events
+  to users needs a `posthog.identify(uuid)` call after login.
+- The event data itself is **not** anonymous. Page views record the full page URL, and many
+  URLs carry identifiers: console URLs carry `tenantId`, `campaignNumber` and `campaignName`,
+  and the HRMS details page (`/employee/hrms/details/<code>`) carries the viewed employee's
+  code. So the tenant, the campaign and the employee being viewed can be visible in
+  page-view events.
 - **Countries show as None** although the GeoIP transformation is active. The likely cause is
   that the ingress in front of PostHog passes its own internal IP instead of the visitor's
   (`X-Forwarded-For`). Check `$ip` on a recent event; the PostHog server admin has to fix this.
