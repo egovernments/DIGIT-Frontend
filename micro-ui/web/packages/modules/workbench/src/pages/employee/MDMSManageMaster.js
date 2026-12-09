@@ -1,3 +1,4 @@
+import { schemaSearchRequest, usePlatformQuery } from "../../utils/platformRequests";
 import { Header, Card, CardHeader, CardText, CardSubHeader, TextInput } from "@egovernments/digit-ui-react-components";
 import React, { useState, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
@@ -27,12 +28,8 @@ const MDMSManageMaster = () => {
     schemaSearchCriteria.codes = [`${master}.${modulee}`];
   }
 
-  const { isLoading, data: schemaResponse, error } = Digit.Hooks.useCustomAPIHook({
-    url: `/${Digit.Hooks.workbench.getMDMSContextPath()}/schema/v1/_search`,
-    params: {},
-    body: {
-      SchemaDefCriteria: schemaSearchCriteria
-    },
+  const { isLoading, data: schemaResponse, error } = usePlatformQuery({
+    ...schemaSearchRequest(schemaSearchCriteria),
     config: {
       select: (data) => data?.SchemaDefinitions || []
     }

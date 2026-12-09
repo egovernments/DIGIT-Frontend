@@ -6,6 +6,7 @@ import {
     TextBlock,
   } from "@egovernments/digit-ui-components";
   import React, { useState, useEffect, useMemo } from "react";
+  import { schemaCreateRequest, schemaSearchRequest, sendPlatformRequest, usePlatformQuery } from "../utils/platformRequests";
   
   // Get MDMS context path from global config or use default fallback
   const mdms_context_path =
@@ -25,14 +26,7 @@ import {
     // Memoized request config for schema download
     const criteriaToDownload = useMemo(() => {
       return {
-        url: `/${mdms_context_path}/schema/v1/_search`,
-        body: {
-          SchemaDefCriteria: {
-            tenantId: Digit.ULBService.getStateId(),
-            limit: limit,
-            ...(key ? { codes: [key] } : {}),
-          },
-        },
+        ...schemaSearchRequest({ tenantId: Digit.ULBService.getStateId(), limit: limit, ...(key ? { codes: [key] } : {}) }),
         changeQueryName: `MDMSSCHEMA_${limit},${offset},${key}`,
         config: {
           enabled: true,
@@ -48,7 +42,7 @@ import {
       isLoading,
       data: schema,
       error,
-    } = Digit.Hooks.useCustomAPIHook(criteriaToDownload);
+    } = usePlatformQuery(criteriaToDownload);
   
     // Set raw data on successful fetch
     useEffect(() => {
@@ -111,11 +105,7 @@ import {
   
       try {
         const responses = await Promise.all(
-          uploadData.map((schema, index) =>Digit.CustomService.getResponse({
-                url: "/egov-mdms-service/schema/v1/_create",
-                body: JSON.stringify({ SchemaDefinition: schema }),
-                params:{},
-              }).then((data) => ({ success: true, data, index }))
+          uploadData.map((schema, index) => sendPlatformRequest(schemaCreateRequest(schema)).then((data) => ({ success: true, data, index }))
               .catch((error) => ({ success: false, error, index }))
           )
         )

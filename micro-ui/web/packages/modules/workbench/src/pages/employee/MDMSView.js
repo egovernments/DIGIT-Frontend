@@ -1,3 +1,4 @@
+import { localizationSearchRequest, mdmsSearchRequest, mdmsWriteBody, mdmsWriteRoute, usePlatformMutation, usePlatformQuery } from "../../utils/platformRequests";
 import React, { useState } from 'react'
 import MDMSAdd from './MDMSAddV2'
 import { Toast } from "@egovernments/digit-ui-components";
@@ -41,15 +42,7 @@ const MDMSView = ({ ...props }) => {
 
 
   const reqCriteria = {
-    url: `/${Digit.Hooks.workbench.getMDMSContextPath()}/v2/_search`,
-    params: {},
-    body: {
-      MdmsCriteria: {
-        tenantId: tenantId,
-        uniqueIdentifiers: [uniqueIdentifier],
-        schemaCode: `${moduleName}.${masterName}`
-      },
-    },
+    ...mdmsSearchRequest({ tenantId, uniqueIdentifiers: [uniqueIdentifier], schemaCode: `${moduleName}.${masterName}` }),
     config: {
       enabled: moduleName && masterName && true,
       select: (data) => data?.mdms?.[0]
@@ -62,17 +55,17 @@ const MDMSView = ({ ...props }) => {
     }, 5000);
   }
 
-  const { isLoading, data, isFetching, refetch } = Digit.Hooks.useCustomAPIHook(reqCriteria);
+  const { isLoading, data, isFetching, refetch } = usePlatformQuery(reqCriteria);
 
   const reqCriteriaUpdate = {
-    url: Digit.Utils.workbench.getMDMSActionURL(moduleName, masterName, "update"),
+    ...mdmsWriteRoute("update", `${moduleName}.${masterName}`),
     params: {},
     body: {},
     config: {
       enabled: true,
     },
   };
-  const mutation = Digit.Hooks.useCustomAPIMutationHook(reqCriteriaUpdate);
+  const mutation = usePlatformMutation(reqCriteriaUpdate);
 
   const handleEnableDisable = async (action) => {
     const onSuccess = (resp) => {
@@ -95,12 +88,7 @@ const MDMSView = ({ ...props }) => {
       {
         url: reqCriteriaUpdate?.url,
         params: {},
-        body: {
-          Mdms: {
-            ...data,
-            isActive: action === "ENABLE"
-          },
-        },
+        body: mdmsWriteBody({ ...data, isActive: action === "ENABLE" }, `${moduleName}.${masterName}`),
       },
       {
         onError,
@@ -148,10 +136,7 @@ const MDMSView = ({ ...props }) => {
   }
   const locale=Digit.StoreData.getCurrentLanguage();
   const localizationReqCriteria = {
-    url: `/localization/messages/v1/_search?locale=${locale}&tenantId=${tenantId}&module=${localizationModule}`,
-    params: {},
-    body: {
-    },
+    ...localizationSearchRequest({ locale, tenantId, module: localizationModule }),
     config: {
       enabled: !!data && !!MdmsRes && !!data?.schemaCode && !!tenantId && localizationCodes.length > 0,
       select: (respData) => {
@@ -166,7 +151,7 @@ const MDMSView = ({ ...props }) => {
     },
   };
 
-  const { data: localizationMap, isLoading: isLocalizationLoading } = Digit.Hooks.useCustomAPIHook(localizationReqCriteria);
+  const { data: localizationMap, isLoading: isLocalizationLoading } = usePlatformQuery(localizationReqCriteria);
 
   // Transform data if localizationMap is available
   let finalData = data;

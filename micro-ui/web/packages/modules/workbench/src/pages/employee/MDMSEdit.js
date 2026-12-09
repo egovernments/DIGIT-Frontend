@@ -1,3 +1,4 @@
+import { localizationSearchRequest, localizationUpsertBody, localizationUpsertRoute, mdmsSearchRequest, mdmsWriteBody, mdmsWriteRoute, schemaSearchRequest, usePlatformMutation, usePlatformQuery } from "../../utils/platformRequests";
 import React, { useState } from "react";
 import MDMSAdd from "./MDMSAddV2";
 import { Toast } from "@egovernments/digit-ui-components";
@@ -32,33 +33,18 @@ const MDMSEdit = ({ ...props }) => {
 
   // Fetch MDMS Data
   const reqCriteria = {
-    url: `/${Digit.Hooks.workbench.getMDMSContextPath()}/v2/_search`,
-    params: {},
-    body: {
-      MdmsCriteria: {
-        tenantId: stateId,
-        uniqueIdentifiers: [uniqueIdentifier],
-        schemaCode: `${moduleName}.${masterName}`,
-      },
-    },
+    ...mdmsSearchRequest({ tenantId: stateId, uniqueIdentifiers: [uniqueIdentifier], schemaCode: `${moduleName}.${masterName}` }),
     config: {
       enabled: !!moduleName && !!masterName,
       select: (data) => data?.mdms?.[0],
     },
   };
 
-  const { isLoading, data, isFetching } = Digit.Hooks.useCustomAPIHook(reqCriteria);
+  const { isLoading, data, isFetching } = usePlatformQuery(reqCriteria);
 
   // Fetch Schema Definitions
   const reqCriteriaSchema = {
-    url: `/${Digit.Hooks.workbench.getMDMSContextPath()}/schema/v1/_search`,
-    params: {},
-    body: {
-      SchemaDefCriteria: {
-        tenantId: stateId,
-        codes: [`${moduleName}.${masterName}`],
-      },
-    },
+    ...schemaSearchRequest({ tenantId: stateId, codes: [`${moduleName}.${masterName}`] }),
     config: {
       enabled: !!moduleName && !!masterName,
       select: (data) => {
@@ -72,7 +58,7 @@ const MDMSEdit = ({ ...props }) => {
     },
   };
 
-  const { isLoading: isSchemaLoading, data: schemaData } = Digit.Hooks.useCustomAPIHook(reqCriteriaSchema);
+  const { isLoading: isSchemaLoading, data: schemaData } = usePlatformQuery(reqCriteriaSchema);
 
   const tranformLocModuleName = (localModuleName) => {
     if (!localModuleName) return null;
@@ -84,9 +70,7 @@ const MDMSEdit = ({ ...props }) => {
   let locale=Digit.StoreData.getCurrentLanguage();
 
   const localizationReqCriteria = {
-    url: `/localization/messages/v1/_search?locale=${locale}&tenantId=${stateId}&module=${localizationModule}`,
-    params: {},
-    body: {},
+    ...localizationSearchRequest({ locale, tenantId: stateId, module: localizationModule }),
     config: {
       enabled: !!data,
       select: (respData) => {
@@ -101,7 +85,7 @@ const MDMSEdit = ({ ...props }) => {
     },
   };
 
-  const { data: localizationMap, isLoading: isLocalizationLoading } = Digit.Hooks.useCustomAPIHook(localizationReqCriteria);
+  const { data: localizationMap, isLoading: isLocalizationLoading } = usePlatformQuery(localizationReqCriteria);
 
   // Replace values with localized messages
   let finalData = data;
@@ -116,21 +100,21 @@ const MDMSEdit = ({ ...props }) => {
     finalData = updatedData;
   }
 
-  const localizationUpsertMutation = Digit.Hooks.useCustomAPIMutationHook({
-    url: `/localization/messages/v1/_upsert`,
+  const localizationUpsertMutation = usePlatformMutation({
+    ...localizationUpsertRoute(),
     params: {},
     body: {},
     config: { enabled: false },
   });
 
   const reqCriteriaUpdate = {
-    url: Digit.Utils.workbench.getMDMSActionURL(moduleName, masterName, "update"),
+    ...mdmsWriteRoute("update", `${moduleName}.${masterName}`),
     params: {},
     body: {},
     config: { enabled: true },
   };
 
-  const mutation = Digit.Hooks.useCustomAPIMutationHook(reqCriteriaUpdate);
+  const mutation = usePlatformMutation(reqCriteriaUpdate);
   const handleUpdate = async (formData, additionalProperties) => {
     const schemaCodeToValidate = `${moduleName}.${masterName}`;
     let transformedData = await Digit?.Customizations?.["commonUiConfig"]?.["AddMdmsConfig"]?.[schemaCodeToValidate]?.getTransformedData(formData, data) ;
@@ -154,7 +138,7 @@ const MDMSEdit = ({ ...props }) => {
     try {
       if (messages.length > 0) {
         await localizationUpsertMutation.mutateAsync({
-          body: { tenantId: stateId, messages },
+          body: localizationUpsertBody({ tenantId: stateId, messages }),
         });
       }
     } catch (err) {
@@ -169,7 +153,7 @@ const MDMSEdit = ({ ...props }) => {
       {
         url: reqCriteriaUpdate?.url,
         params: {},
-        body: { Mdms: { ...data, data: transformedFormData } },
+        body: mdmsWriteBody({ ...data, data: transformedFormData }, `${moduleName}.${masterName}`),
       },
       {
         onError: (resp) => {

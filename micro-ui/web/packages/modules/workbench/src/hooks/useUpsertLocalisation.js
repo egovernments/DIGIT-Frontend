@@ -1,16 +1,12 @@
+import { localizationUpsertBody, localizationUpsertRoute, sendPlatformRequest } from "../utils/platformRequests";
 import { useMutation } from "@tanstack/react-query";
 
 const useUpsertLocalisation = (tenantId, module, locale) => {
   const createLocalisationService = async (req) => {
     try {
-      const response = await Digit.CustomService.getResponse({
-        url: "/localization/messages/v1/_upsert",
-        body: {
-          tenantId: tenantId,
-          messages: req,
-          module: module,
-          // locale: locale // Uncomment if needed
-        },
+      const response = await sendPlatformRequest({
+        ...localizationUpsertRoute(),
+        body: localizationUpsertBody({ tenantId: tenantId, messages: req, module: module }),
       });
       return { success: true, data: response };
     } catch (error) {

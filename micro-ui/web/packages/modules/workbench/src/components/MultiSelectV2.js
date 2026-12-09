@@ -1,3 +1,4 @@
+import { usePlatformQuery } from "../utils/platformRequests";
 import React, { useEffect, useState } from "react";
 import Select from "react-select";
 import { useTranslation } from "react-i18next";
@@ -46,7 +47,7 @@ useEffect(()=>{
   /*
   logic added to fetch data of schemas in each component itself
   */
-  const { isLoading, data } = Digit.Hooks.useCustomAPIHook(Digit.Utils.workbench.getCriteriaForSelectData(props) );
+  const { isLoading, data } = usePlatformQuery(Digit.Utils.workbench.getCriteriaForSelectData(props));
   const optionsList = data || options?.enumOptions || options || [];
   const formattedOptions = React.useMemo(
     () => optionsList.map((e) => ({ label: t(Digit.Utils.locale.getTransformedLocale(prefix?.trim?.()!=""?`${prefix}_${e?.label}`:e?.label)), value: e?.value })),

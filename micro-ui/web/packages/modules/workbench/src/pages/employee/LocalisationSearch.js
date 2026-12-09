@@ -1,3 +1,4 @@
+import { localizationUpsertBody, localizationUpsertRoute, usePlatformMutation } from "../../utils/platformRequests";
 import { AddFilled, Button, Header, InboxSearchComposer, WorkflowModal,ActionBar,SubmitBar, InfoBanner } from "@egovernments/digit-ui-react-components";
 import { Toast } from "@egovernments/digit-ui-components";
 import React, { useState, useEffect, useMemo } from "react";
@@ -21,17 +22,15 @@ const LocalisationSearch = () => {
   const [formData,setFormData] = useState(null)
   const [callRefetch,setCallRefetch] = useState(false)
   const reqCriteriaAdd = {
-    url: `/localization/messages/v1/_upsert`,
+    ...localizationUpsertRoute(),
     params: {},
-    body: {
-      tenantId,
-    },
+    body: localizationUpsertBody({ tenantId }),
     config: {
       enabled: true,
     },
   };
 
-  const mutation = Digit.Hooks.useCustomAPIMutationHook(reqCriteriaAdd);
+  const mutation = usePlatformMutation(reqCriteriaAdd);
 
   const closeToast = () => {
     setTimeout(() => {
@@ -103,10 +102,7 @@ const LocalisationSearch = () => {
     mutation.mutate(
       {
         params: {},
-        body: {
-          tenantId,
-          messages: [payload],
-        },
+        body: localizationUpsertBody({ tenantId, messages: [payload] }),
       },
       {
         onError,

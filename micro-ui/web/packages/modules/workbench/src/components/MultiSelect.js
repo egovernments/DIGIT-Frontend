@@ -1,3 +1,4 @@
+import { mdmsSearchRequest, sendPlatformRequest, usePlatformQuery } from "../utils/platformRequests";
 import React, { useState, useEffect } from "react";
 import Select, { components } from "react-select";
 import { useTranslation } from "react-i18next";
@@ -51,16 +52,7 @@ const CustomSelectWidget = (props) => {
   logic added to fetch data of schemas in each component itself
   */
   const reqCriteriaForData = {
-    url: `/${Digit.Hooks.workbench.getMDMSContextPath()}/v2/_search`,
-    params: {},
-    body: {
-      MdmsCriteria: {
-        tenantId: tenantId || Digit.ULBService.getCurrentTenantId(),
-        schemaCode: schemaCode,
-        limit: 1000,
-        offset: 0,
-      },
-    },
+    ...mdmsSearchRequest({ tenantId: tenantId || Digit.ULBService.getCurrentTenantId(), schemaCode, limit: 1000, offset: 0 }),
     config: {
       enabled: schemaCode && schemaCode?.length > 0,
       select: (rawData) => {
@@ -74,7 +66,7 @@ const CustomSelectWidget = (props) => {
     },
     changeQueryName: `data-${schemaCode}`,
   };
-  const { isLoading, data: queryResult } = Digit.Hooks.useCustomAPIHook(reqCriteriaForData);
+  const { isLoading, data: queryResult } = usePlatformQuery(reqCriteriaForData);
   const data = queryResult?.display;
   const mainData = queryResult?.raw || [];
   const optionsList = data || options?.enumOptions || options || [];
@@ -92,17 +84,7 @@ const CustomSelectWidget = (props) => {
   const [isSeeAll, setIsSeeAll] = useState(false);
 
   const fetchDetailsForSelectedOption = async (value) => {
-    const response = await Digit.CustomService.getResponse({
-      url: `/${Digit.Hooks.workbench.getMDMSContextPath()}/v2/_search`,
-      body: {
-        MdmsCriteria: {
-          tenantId,
-          schemaCode,
-          filters: { "id": value },
-        },
-      },
-      params: {},
-    });
+    const response = await sendPlatformRequest(mdmsSearchRequest({ tenantId, schemaCode, filters: { id: value } }));
     const result = await response;
     setSelectedDetails([result?.mdms?.[0]]);
     setShowDetails([result?.mdms?.[0]]);

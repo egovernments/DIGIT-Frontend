@@ -1,3 +1,4 @@
+import { localizationUpsertBody, localizationUpsertRoute, mdmsWriteBody, mdmsWriteRoute, schemaSearchRequest, usePlatformMutation, usePlatformQuery } from "../../utils/platformRequests";
 import { Card,  SVG } from "@egovernments/digit-ui-react-components";
 import React, { useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
@@ -39,14 +40,7 @@ const MDMSAdd = ({ defaultFormData, updatesToUISchema, screenType = "add", onVie
   const { t } = useTranslation();
   const navigate = useNavigate();
   const reqCriteria = {
-    url: `/${Digit.Hooks.workbench.getMDMSContextPath()}/schema/v1/_search`,
-    params: {},
-    body: {
-      SchemaDefCriteria: {
-        tenantId: tenantId,
-        codes: [`${moduleName}.${masterName}`],
-      },
-    },
+    ...schemaSearchRequest({ tenantId, codes: [`${moduleName}.${masterName}`] }),
     config: {
       enabled: moduleName && masterName && true,
       select: (data) => {
@@ -62,20 +56,19 @@ const MDMSAdd = ({ defaultFormData, updatesToUISchema, screenType = "add", onVie
     changeQueryName: "schema",
   };
 
-  const { isLoading, data: schema, isFetching } = Digit.Hooks.useCustomAPIHook(reqCriteria);
+  const { isLoading, data: schema, isFetching } = usePlatformQuery(reqCriteria);
+  // A master can name its own create API in its schema ("ui-apidetails"); that API is called as configured, the 2.9 way.
+  const createRoute = api ? { digit3: false, url: api?.url, method: "POST" } : mdmsWriteRoute("create", `${moduleName}.${masterName}`);
   const body = api?.requestBody
     ? { ...api?.requestBody }
-    : {
-        Mdms: {
-          tenantId: tenantId,
-          schemaCode: `${moduleName}.${masterName}`,
-          uniqueIdentifier: null,
-          data: {},
-          isActive: true,
-        },
-      };
+    : mdmsWriteBody(
+        { tenantId: tenantId, schemaCode: `${moduleName}.${masterName}`, uniqueIdentifier: null, data: {}, isActive: true },
+        `${moduleName}.${masterName}`
+      );
+  // Where the form's data goes in the body: DIGIT 3.0 takes the record in a list.
+  const dataPath = api?.requestJson ? api?.requestJson : createRoute.digit3 ? "Mdms[0].data" : "Mdms.data";
   const reqCriteriaAdd = {
-    url: api ? api?.url : Digit.Utils.workbench.getMDMSActionURL(moduleName, masterName, "create"),
+    ...createRoute,
     params: {},
     body: { ...body },
     config: {
@@ -96,18 +89,18 @@ const MDMSAdd = ({ defaultFormData, updatesToUISchema, screenType = "add", onVie
     }, 2000);
   };
 
-  const mutation = Digit.Hooks.useCustomAPIMutationHook(reqCriteriaAdd);
+  const mutation = usePlatformMutation(reqCriteriaAdd);
 
   // Define a localization upsert mutation similar to how the main mutation is defined
   const localizationReqCriteria = {
-    url: `/localization/messages/v1/_upsert`,
+    ...localizationUpsertRoute(),
     params: {},
     body: {},
     config: {
       enabled: false,
     },
   };
-  const localizationMutation = Digit.Hooks.useCustomAPIMutationHook(localizationReqCriteria);
+  const localizationMutation = usePlatformMutation(localizationReqCriteria);
 
   const closeToast = () => {
     setTimeout(() => {
@@ -148,10 +141,7 @@ const MDMSAdd = ({ defaultFormData, updatesToUISchema, screenType = "add", onVie
       const messages = buildLocalizationMessages(additionalProperties, locModuleName, locale);
   
       if (messages.length > 0) {
-        const localizationBody = {
-          tenantId: tenantId,
-          messages: messages,
-        };
+        const localizationBody = localizationUpsertBody({ tenantId: tenantId, messages: messages });
   
         // Perform localization upsert
         localizationMutation.mutate(
@@ -192,7 +182,7 @@ const MDMSAdd = ({ defaultFormData, updatesToUISchema, screenType = "add", onVie
       closeToast();
     };
   
-    _.set(body, api?.requestJson ? api?.requestJson : "Mdms.data", { ...data });
+    _.set(body, dataPath, { ...data });
     mutation.mutate(
       {
         params: {},

@@ -7,6 +7,7 @@ import usePureSchemaDefinition from "./fetchPureSchemaDefinition";
 import useMDMSPopupSearch from "./inbox";
 import useUpsertLocalisation from "./useUpsertLocalisation";
 import useBoundaryHome from "./useBoundaryHome";
+import useMdmsSearch from "./useMdmsSearch";
 const UserService = {
   logoutV1,
 };
@@ -20,7 +21,8 @@ const workbench = {
   usePureSchemaDefinition,
   isSchemaCodeInMDMSAction,
   useUpsertLocalisation,
-  useBoundaryHome
+  useBoundaryHome,
+  useMdmsSearch
 };
 
 const contracts = {};

@@ -1,3 +1,4 @@
+import { isDigit3, mdmsSearchRequest, schemaSearchRequest, sendPlatformRequest, usePlatformQuery } from "../utils/platformRequests";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
 
@@ -5,14 +6,7 @@ const useMDMSPopupSearch = (criteria) => {
   const [moduleName, masterName] = criteria?.body?.MdmsCriteria?.schemaCode?.split(".");
 
   const reqCriteriaForSchema = {
-    url: `/${Digit.Hooks.workbench.getMDMSContextPath()}/schema/v1/_search`,
-    params: {},
-    body: {
-      SchemaDefCriteria: {
-        tenantId: criteria?.body?.MdmsCriteria?.tenantId,
-        codes: [criteria?.body?.MdmsCriteria?.schemaCode],
-      },
-    },
+    ...schemaSearchRequest({ tenantId: criteria?.body?.MdmsCriteria?.tenantId, codes: [criteria?.body?.MdmsCriteria?.schemaCode] }),
     config: {
       enabled: moduleName && masterName && true,
       select: (data) => {
@@ -28,7 +22,7 @@ const useMDMSPopupSearch = (criteria) => {
     changeQueryName: "schema",
   };
 
-  const { isSchemaLoading, data: schema } = Digit.Hooks.useCustomAPIHook(reqCriteriaForSchema);
+  const { isSchemaLoading, data: schema } = usePlatformQuery(reqCriteriaForSchema);
 
   const updatedCriteria = { ...criteria };
 
@@ -62,6 +56,10 @@ const useMDMSPopupSearch = (criteria) => {
 
   const fetchData = async () => {
     try {
+      if (isDigit3()) {
+        // DIGIT 3.0: the same search as a GET by schema code
+        return await sendPlatformRequest(mdmsSearchRequest(body?.MdmsCriteria));
+      }
       const response = await axios.post(url, body, { params }, config);
       return response.data;
     } catch (error) {

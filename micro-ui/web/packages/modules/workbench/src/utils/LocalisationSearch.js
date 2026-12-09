@@ -1,3 +1,4 @@
+import { isDigit3, localizationSearchRequest, sendPlatformRequest } from "./platformRequests";
 const manageLocParams = ({searchForm,params}) => {
   
   const updatedParams = {
@@ -19,9 +20,15 @@ const LocalisationSearchUtil = async ({ url, params, body, plainAccessRequest,st
   
   const CustomService = Digit.CustomService
   const updatedParams = manageLocParams({...state,params})
-  const data = await CustomService.getResponse({ url, params:updatedParams, body, plainAccessRequest })
+  // The messages in the chosen locale and in the "default" locale: two reads of the same search.
+  // DIGIT 3.0: GET /localization/v3/messages. 2.9: the route the screen's config names.
+  const search = (searchParams) =>
+    isDigit3()
+      ? sendPlatformRequest(localizationSearchRequest(searchParams))
+      : CustomService.getResponse({ url, params: searchParams, body, plainAccessRequest })
+  const data = await search(updatedParams)
 
-  const defaultData = await CustomService.getResponse({ url, params:{...updatedParams,locale:"default"}, body, plainAccessRequest })
+  const defaultData = await search({...updatedParams,locale:"default"})
 
   const updatedData = Digit?.Customizations?.['commonUiConfig']?.['SearchLocalisationConfig']?.combineData({
     data,

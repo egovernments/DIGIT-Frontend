@@ -1,3 +1,4 @@
+import { mdmsWriteBody, mdmsWriteRoute, usePlatformMutation } from "../../utils/platformRequests";
 import { Card, Loader, SVG } from "@egovernments/digit-ui-react-components";
 import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
@@ -68,18 +69,17 @@ const MDMSAdd = ({ defaultFormData, updatesToUISchema, screenType = "add", onVie
     ? {
       ...(JSON.parse(addAPI?.requestBody) || {}),
     }
-    : {
-      Mdms: {
-        tenantId: tenantId,
-        schemaCode: `${moduleName}.${masterName}`,
-        uniqueIdentifier: null,
-        data: {},
-        isActive: true,
-      },
-    };
+    : mdmsWriteBody(
+        { tenantId: tenantId, schemaCode: `${moduleName}.${masterName}`, uniqueIdentifier: null, data: {}, isActive: true },
+        `${moduleName}.${masterName}`
+      );
 
+  // A master can name its own create API in its UI schema (addAPI); that API is called as configured, the 2.9 way.
+  const createRoute = addAPI ? { digit3: false, url: addAPI?.url, method: "POST" } : mdmsWriteRoute("create", `${moduleName}.${masterName}`);
+  // Where the form's data goes in the body: DIGIT 3.0 takes the record in a list.
+  const dataPath = addAPI?.requestJson ? addAPI?.requestJson : createRoute.digit3 ? "Mdms[0].data" : "Mdms.data";
   const reqCriteriaAdd = {
-    url: addAPI ? addAPI?.url : `/${Digit.Hooks.workbench.getMDMSContextPath()}/v2/_create/${moduleName}.${masterName}`,
+    ...createRoute,
     params: {},
     body: { ...body },
     config: {
@@ -90,7 +90,7 @@ const MDMSAdd = ({ defaultFormData, updatesToUISchema, screenType = "add", onVie
     },
   };
 
-  const mutation = Digit.Hooks.useCustomAPIMutationHook(reqCriteriaAdd);
+  const mutation = usePlatformMutation(reqCriteriaAdd);
   const onSubmit = (data) => {
     toggleSpinner(true);
     const onSuccess = (resp) => {
@@ -111,7 +111,7 @@ const MDMSAdd = ({ defaultFormData, updatesToUISchema, screenType = "add", onVie
       closeToast();
     };
 
-    _.set(body, addAPI?.requestJson ? addAPI?.requestJson : "Mdms.data", { ...data });
+    _.set(body, dataPath, { ...data });
     mutation.mutate(
       {
         params: {},

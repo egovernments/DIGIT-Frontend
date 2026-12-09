@@ -1,3 +1,4 @@
+import { localizationUpsertBody, localizationUpsertRoute, usePlatformMutation } from "../utils/platformRequests";
 import {
   Header,
   Card,
@@ -323,14 +324,14 @@ const DigitJSONForm = ({
   }, [formData, MdmsRes, schema]);
 
   const reqCriteriaSecondUpsert = {
-    url: `/localization/messages/v1/_upsert`,
+    ...localizationUpsertRoute(),
     params: {},
     body: {},
     config: {
       enabled: false,
     },
   };
-  const secondFormatLocalizationMutation = Digit.Hooks.useCustomAPIMutationHook(reqCriteriaSecondUpsert);
+  const secondFormatLocalizationMutation = usePlatformMutation(reqCriteriaSecondUpsert);
 
   const transformFormDataWithProperties = (formData, additionalProperties) => {
     const transformedFormData = { ...formData };
@@ -377,10 +378,7 @@ const DigitJSONForm = ({
       try {
         await secondFormatLocalizationMutation.mutateAsync({
           params: {},
-          body: {
-            tenantId: tenantId,
-            messages: secondFormatMessages,
-          },
+          body: localizationUpsertBody({ tenantId: tenantId, messages: secondFormatMessages }),
         });
       } catch (err) {
         console.error("Second format localization upsert failed:", err);

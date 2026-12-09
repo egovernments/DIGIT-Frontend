@@ -1,3 +1,4 @@
+import { schemaSearchRequest, usePlatformQuery } from "../../utils/platformRequests";
 import { AddFilled, Button, Header, InboxSearchComposer, Loader, Dropdown, SubmitBar, ActionBar, Close } from "@egovernments/digit-ui-react-components";
 import React, { useState, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
@@ -58,14 +59,8 @@ const MDMSSearchv2Popup = ({ masterNameInherited, moduleNameInherited, onClickSe
     if (master && modulee) {
         SchemaDefCriteria.codes = [`${modulee}.${master}`]
     }
-    const { isLoading, data: dropdownData } = Digit.Hooks.useCustomAPIHook({
-        url: `/${Digit.Hooks.workbench.getMDMSContextPath()}/schema/v1/_search`,
-        params: {
-
-        },
-        body: {
-            SchemaDefCriteria
-        },
+    const { isLoading, data: dropdownData } = usePlatformQuery({
+        ...schemaSearchRequest(SchemaDefCriteria),
         config: {
             select: (data) => {
 

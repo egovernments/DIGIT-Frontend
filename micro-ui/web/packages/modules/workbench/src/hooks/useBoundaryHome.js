@@ -1,3 +1,4 @@
+import { mdmsSearchRequest, sendPlatformRequest } from "../utils/platformRequests";
 import { useQuery } from "@tanstack/react-query";
 
 const DEFAULT_MDMS_MODULENAME = "HCM-ADMIN-CONSOLE";
@@ -84,16 +85,9 @@ const useBoundaryHome = ({
   const fetchConsolidatedData = async () => {
     try {
       // First API Call: Fetch MDMS Data
-      const mdmsResponse = await Digit.CustomService.getResponse({
-        url: `/${MDMS_V2_CONTEXT_PATH}/v2/_search`,
-        body: {
-          MdmsCriteria: {
-            tenantId: tenantId,
-            schemaCode: `${moduleName}.HierarchySchema`,
-            isActive: true,
-          },
-        },
-      });
+      const mdmsResponse = await sendPlatformRequest(
+        mdmsSearchRequest({ tenantId: tenantId, schemaCode: `${moduleName}.HierarchySchema`, isActive: true })
+      );
       // Second API Call: Merge MDMS Data with Service Definition
       const final = selectData(mdmsResponse);
       // let final = selectData(mdmsResponse);

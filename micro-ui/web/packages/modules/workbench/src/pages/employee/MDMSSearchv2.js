@@ -1,3 +1,4 @@
+import { isDigit3, schemaSearchRequest, usePlatformQuery } from "../../utils/platformRequests";
 import { AddFilled, Button, Header, InboxSearchComposer, Dropdown, SubmitBar, ActionBar } from "@egovernments/digit-ui-react-components";
 import React, { useState, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
@@ -57,12 +58,8 @@ const MDMSSearchv2 = () => {
     return criteria;
   }, [tenantId, master, modulee]);
 
-  const { isLoading, data: apiData } = Digit.Hooks.useCustomAPIHook({
-    url: `/${Digit.Hooks.workbench.getMDMSContextPath()}/schema/v1/_search`,
-    params: {},
-    body: {
-      SchemaDefCriteria
-    },
+  const { isLoading, data: apiData } = usePlatformQuery({
+    ...schemaSearchRequest(SchemaDefCriteria),
     config: {
       select: (data) => {
         function onlyUnique(value, index, array) {
@@ -178,6 +175,8 @@ const MDMSSearchv2 = () => {
       }]
       
       newConfig.apiDetails.serviceName = `/${Digit.Hooks.workbench.getMDMSContextPath()}/v2/_search`;
+      // On DIGIT 3.0 the search is sent by the workbench's own hook, as a GET by schema code (hooks/useMdmsSearch.js)
+      if (isDigit3()) newConfig.customHookName = "workbench.useMdmsSearch";
       
       setUpdatedConfig(newConfig);
     }

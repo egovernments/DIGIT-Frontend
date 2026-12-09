@@ -1,3 +1,4 @@
+import { mdmsSearchRequest } from "./platformRequests";
 import _ from "lodash";
 import { downloadExcelWithCustomName } from "./downloadExcel";
 
@@ -359,16 +360,7 @@ const getCriteriaForSelectData = (allProps) => {
   const { schema } = allProps;
   const { schemaCode = `${moduleName}.${masterName}`, tenantId, fieldPath } = schema;
   const reqCriteriaForData = {
-    url: `/${Digit.Hooks.workbench.getMDMSContextPath()}/v2/_search`,
-    params: {},
-    body: {
-      MdmsCriteria: {
-        tenantId: tenantId,
-        schemaCode: schemaCode,
-        limit: 100,
-        offset: 0,
-      },
-    },
+    ...mdmsSearchRequest({ tenantId, schemaCode, limit: 100, offset: 0 }),
     config: {
       enabled: schemaCode && schemaCode?.length > 0,
       select: (data) => {
@@ -396,6 +388,9 @@ const getCriteriaForSelectData = (allProps) => {
   };
   if (schemaCode === "CUSTOM" && configs?.customUiConfigs?.custom?.length > 0) {
     const customConfig = configs?.customUiConfigs?.custom?.filter((data) => data?.fieldPath == fieldPath)?.[0] || {};
+    // A data source set in the UI schema: its own API, called as it is configured (the 2.9 way)
+    reqCriteriaForData.digit3 = false;
+    reqCriteriaForData.method = "POST";
     reqCriteriaForData.url = customConfig?.dataSource?.API;
     reqCriteriaForData.body = JSON.parse(customConfig?.dataSource?.requestBody);
     reqCriteriaForData.params = JSON.parse(customConfig?.dataSource?.requestParams);

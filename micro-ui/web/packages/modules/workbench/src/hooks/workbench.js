@@ -1,3 +1,4 @@
+import { isDigit3, mdmsSearchRequest, schemaSearchRequest, sendPlatformRequest } from "../utils/platformRequests";
 import { useQuery } from "@tanstack/react-query";
 import _ from "lodash";
 
@@ -94,19 +95,10 @@ const isSchemaCodeInMDMSAction = () => {
  */
 
 const getMDMSSchema = (schemaCode, tenantId = Digit.ULBService.getCurrentTenantId()) => {
-  const reqCriteria = {
-    url: `/${Digit.Hooks.workbench.getMDMSContextPath()}/schema/v1/_search`,
-    params: {},
-    body: {
-      SchemaDefCriteria: {
-        tenantId: tenantId,
-        codes: [schemaCode],
-      },
-    },
-  };
+  const reqCriteria = schemaSearchRequest({ tenantId, codes: [schemaCode] });
   const { isLoading: schemaLoading, data: schemaData, error: schemaError } = useQuery({
     queryKey: ["API_SCHEMA", schemaCode, tenantId].filter(Boolean),
-    queryFn: () => Digit.CustomService.getResponse({ ...reqCriteria }),
+    queryFn: () => sendPlatformRequest(reqCriteria),
     cacheTime: 0,
     enabled: !!schemaCode,
     select: (data) => {
@@ -114,26 +106,19 @@ const getMDMSSchema = (schemaCode, tenantId = Digit.ULBService.getCurrentTenantI
     },
   })
 
-  const reqCriteriaData = {
-    url: `/${Digit.Hooks.workbench.getMDMSContextPath()}/v2/_search`,
-    params: {},
-    body: {
-      MdmsCriteria: {
-        tenantId: tenantId,
-        filters: {
-          schemaCode: schemaCode,
-        },
-        schemaCode: "Workbench.UISchema",
-      },
-    },
-  };
+  // The UI schema record of this master: Workbench.UISchema, where the record's own schemaCode field is this master.
+  // On DIGIT 3.0 "schemaCode" as a query parameter names the master to read, so that filter cannot be sent; the
+  // records are read and the one for this master is picked in select below.
+  const reqCriteriaData = isDigit3()
+    ? mdmsSearchRequest({ schemaCode: "Workbench.UISchema", limit: 1000 })
+    : mdmsSearchRequest({ tenantId, schemaCode: "Workbench.UISchema", filters: { schemaCode } });
   const { isLoading: uiSchemaLoading, error, data } = useQuery({
     queryKey: ["UI_SCHEMA", schemaCode, tenantId],
-    queryFn: () => Digit.CustomService.getResponse({ ...reqCriteriaData }),
+    queryFn: () => sendPlatformRequest(reqCriteriaData),
     cacheTime: 0,
     enabled: schemaCode && true,
     select: (data) => {
-      const customUiConfigs = data?.mdms?.[0]?.data;
+      const customUiConfigs = (isDigit3() ? data?.mdms?.find((record) => record?.data?.schemaCode === schemaCode) : data?.mdms?.[0])?.data;
       const responseData = {};
       if (customUiConfigs) {
         responseData["customUiConfigs"] = customUiConfigs;

@@ -1,3 +1,4 @@
+import { localizationSearchRequest, localizationUpsertBody, localizationUpsertRoute, sendPlatformRequest, usePlatformMutation } from "../../utils/platformRequests";
 import React, { useState, useEffect, useReducer, useMemo, useRef, useCallback } from "react";
 import {
   Card,
@@ -350,17 +351,15 @@ const LocalisationAdd = () => {
   );
 
   const reqCriteriaAdd = {
-    url: `/localization/messages/v1/_upsert`,
+    ...localizationUpsertRoute(),
     params: {},
-    body: {
-      tenantId: stateId,
-    },
+    body: localizationUpsertBody({ tenantId: stateId }),
     config: {
       enabled: true,
     },
   };
 
-  const mutation = Digit.Hooks.useCustomAPIMutationHook(reqCriteriaAdd);
+  const mutation = usePlatformMutation(reqCriteriaAdd);
 
   const closeToast = () => {
     setTimeout(() => {
@@ -448,10 +447,7 @@ const LocalisationAdd = () => {
     mutation.mutate(
       {
         params: {},
-        body: {
-          tenantId: stateId,
-          messages: payloadForDefault,
-        },
+        body: localizationUpsertBody({ tenantId: stateId, messages: payloadForDefault }),
       },
       {
         onError: () => { },
@@ -462,10 +458,7 @@ const LocalisationAdd = () => {
     mutation.mutate(
       {
         params: {},
-        body: {
-          tenantId: stateId,
-          messages: tableState,
-        },
+        body: localizationUpsertBody({ tenantId: stateId, messages: tableState }),
       },
       {
         onError,
@@ -538,10 +531,7 @@ const LocalisationAdd = () => {
     promises.push(
       mutation.mutateAsync({
         params: {},
-        body: {
-          tenantId: stateId,
-          messages: messages,
-        },
+        body: localizationUpsertBody({ tenantId: stateId, messages: messages }),
       })
     );
   });
@@ -550,10 +540,7 @@ const LocalisationAdd = () => {
     promises.push(
       mutation.mutateAsync({
         params: {},
-        body: {
-          tenantId: stateId,
-          messages: messages,
-        },
+        body: localizationUpsertBody({ tenantId: stateId, messages: messages }),
       })
     );
   });
@@ -706,14 +693,9 @@ const LocalisationAdd = () => {
       setIsDownloadLoading(true);
       const fetchPromises = localeData.map(async (localeItem) => {
         try {
-          const response = await Digit.CustomService.getResponse({
-            url: `/localization/messages/v1/_search`,
-            params: {
-              tenantId: stateId,
-              locale: localeItem?.value,
-              module: choosenModule?.value,
-            },
-          });
+          const response = await sendPlatformRequest(
+            localizationSearchRequest({ tenantId: stateId, locale: localeItem?.value, module: choosenModule?.value })
+          );
 
           return response?.messages || [];
         } catch (error) {
