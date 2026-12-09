@@ -2,10 +2,19 @@ import React, { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { I18N_KEYS } from "../../../utils/i18nKeyConstants";
 import { useNavigate } from "react-router-dom";
-import { Tag, Button, CardText, Card, Toast } from "@egovernments/digit-ui-components";
+import {
+  Tag,
+  Button,
+  CardText,
+  Card,
+  Toast,
+} from "@egovernments/digit-ui-components";
 import getMDMSUrl from "../../../utils/getMDMSUrl";
 import useCampaignStore from "../../../hooks/useCampaignStore";
-import { getTemplateCycles, getTemplateDurationInDays } from "../../../utils/campaignTemplate";
+import {
+  getTemplateCycles,
+  getTemplateDurationInDays,
+} from "../../../utils/campaignTemplate";
 
 /**
  * The round type a template sets up, in the form the round-type step would have recorded.
@@ -18,8 +27,10 @@ import { getTemplateCycles, getTemplateDurationInDays } from "../../../utils/cam
 const resolveRoundType = (templateCycles, projectTypeRecord) => {
   if (!Array.isArray(templateCycles) || templateCycles.length === 0) return "";
   const allowed = projectTypeRecord?.roundTypes;
-  const offers = (code) => !Array.isArray(allowed) || allowed.length === 0 || allowed.includes(code);
-  if (templateCycles.length > 1) return offers("MULTI_ROUND") ? "HCM_MULTI_ROUND" : "HCM_SINGLE_ROUND";
+  const offers = (code) =>
+    !Array.isArray(allowed) || allowed.length === 0 || allowed.includes(code);
+  if (templateCycles.length > 1)
+    return offers("MULTI_ROUND") ? "HCM_MULTI_ROUND" : "HCM_SINGLE_ROUND";
   return offers("SINGLE_ROUND") ? "HCM_SINGLE_ROUND" : "HCM_MULTI_ROUND";
 };
 
@@ -27,7 +38,10 @@ const CampaignTemplateRowCard = ({ key, rowData, tabData }) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const tenantId = Digit.ULBService.getCurrentTenantId();
-  const [params, setParams, clearParams] = useCampaignStore("HCM_ADMIN_CONSOLE_DATA", {});
+  const [params, setParams, clearParams] = useCampaignStore(
+    "HCM_ADMIN_CONSOLE_DATA",
+    {},
+  );
   const [showToast, setShowToast] = useState(null);
 
   const templateName = rowData?.data?.name || "NA";
@@ -37,22 +51,25 @@ const CampaignTemplateRowCard = ({ key, rowData, tabData }) => {
   const disease = rowData?.data?.disease || "";
 
   // Fetch project types from MDMS to get full project type data
-  const reqCriteria = useMemo(() => ({
-    url: `${getMDMSUrl(true)}/v1/_search`,
-    params: { tenantId },
-    body: {
-      MdmsCriteria: {
-        tenantId: tenantId,
-        moduleDetails: [
-          {
-            moduleName: "HCM-PROJECT-TYPES",
-            masterDetails: [{ name: "projectTypes" }],
-          },
-        ],
+  const reqCriteria = useMemo(
+    () => ({
+      url: `${getMDMSUrl(true)}/v1/_search`,
+      params: { tenantId },
+      body: {
+        MdmsCriteria: {
+          tenantId: tenantId,
+          moduleDetails: [
+            {
+              moduleName: "HCM-PROJECT-TYPES",
+              masterDetails: [{ name: "projectTypes" }],
+            },
+          ],
+        },
       },
-    },
-    changeQueryName: `projectTypes_${projectTypeCode}`,
-  }), [tenantId, projectTypeCode]);
+      changeQueryName: `projectTypes_${projectTypeCode}`,
+    }),
+    [tenantId, projectTypeCode],
+  );
 
   const { data: projectTypesData } = Digit.Hooks.useCustomAPIHook({
     ...reqCriteria,
@@ -63,7 +80,8 @@ const CampaignTemplateRowCard = ({ key, rowData, tabData }) => {
 
   // Find the matching project type from MDMS data
   const projectTypeData = useMemo(() => {
-    const projectTypes = projectTypesData?.MdmsRes?.["HCM-PROJECT-TYPES"]?.projectTypes || [];
+    const projectTypes =
+      projectTypesData?.MdmsRes?.["HCM-PROJECT-TYPES"]?.projectTypes || [];
     return projectTypes.find((pt) => pt.code === projectTypeCode);
   }, [projectTypesData, projectTypeCode]);
 
@@ -74,23 +92,36 @@ const CampaignTemplateRowCard = ({ key, rowData, tabData }) => {
   // length, so the first one's does not speak for the rest.
   const deliveryCycles = getTemplateCycles(rowData?.data);
   const durationInDays = getTemplateDurationInDays(deliveryCycles);
-  const duration = deliveryCycles.length > 0
-    ? `${deliveryCycles.length} ${deliveryCycles.length > 1 ? t(I18N_KEYS.COMPONENTS.ROUND_PLURAL) : t(I18N_KEYS.COMPONENTS.ROUND_SINGLE)} | ${durationInDays} ${t(I18N_KEYS.COMPONENTS.DAYS)}`
-    : "NA";
+  const duration =
+    deliveryCycles.length > 0
+      ? `${deliveryCycles.length} ${
+          deliveryCycles.length > 1
+            ? t(I18N_KEYS.COMPONENTS.ROUND_PLURAL)
+            : t(I18N_KEYS.COMPONENTS.ROUND_SINGLE)
+        } | ${durationInDays} ${t(I18N_KEYS.COMPONENTS.DAYS)}`
+      : "NA";
 
   const createdBy = rowData?.data?.partnerName || "NA";
   const usedIn = rowData?.data?.usedIn || "NA";
   const imageUrl = rowData?.data?.imageDetails?.url || "";
   const imageAlt = rowData?.data?.imageDetails?.altText || templateName;
+  const reaches = rowData?.data?.reaches || "NA";
+  const provenIn = rowData?.data?.provenIn || "NA";
 
   return (
     <Card className="campaign-template-row-card">
       {/* Left side - Image */}
       <div className="campaign-template-image-container">
         {imageUrl ? (
-          <img src={imageUrl} alt={imageAlt} className="campaign-template-image" />
+          <img
+            src={imageUrl}
+            alt={imageAlt}
+            className="campaign-template-image"
+          />
         ) : (
-          <div className="campaign-template-no-image">{t(I18N_KEYS.COMPONENTS.NO_IMAGE)}</div>
+          <div className="campaign-template-no-image">
+            {t(I18N_KEYS.COMPONENTS.NO_IMAGE)}
+          </div>
         )}
       </div>
 
@@ -128,19 +159,28 @@ const CampaignTemplateRowCard = ({ key, rowData, tabData }) => {
               onClick={() => {
                 // Check if project type data is loaded
                 if (!projectTypesData) {
-                  setShowToast({ key: "warning", label: t(I18N_KEYS.COMPONENTS.HCM_PROJECT_TYPE_LOADING) });
+                  setShowToast({
+                    key: "warning",
+                    label: t(I18N_KEYS.COMPONENTS.HCM_PROJECT_TYPE_LOADING),
+                  });
                   return;
                 }
 
                 // Get project types from the API response
-                const projectTypes = projectTypesData?.MdmsRes?.["HCM-PROJECT-TYPES"]?.projectTypes || [];
-                const matchedProjectType = projectTypes.find((pt) => pt.code === projectTypeCode);
+                const projectTypes =
+                  projectTypesData?.MdmsRes?.["HCM-PROJECT-TYPES"]
+                    ?.projectTypes || [];
+                const matchedProjectType = projectTypes.find(
+                  (pt) => pt.code === projectTypeCode,
+                );
 
                 // Check if the project type from template exists in available options
                 if (!matchedProjectType) {
                   setShowToast({
                     key: "error",
-                    label: t("HCM_PROJECT_TYPE_NOT_FOUND", { projectType: projectTypeCode })
+                    label: t("HCM_PROJECT_TYPE_NOT_FOUND", {
+                      projectType: projectTypeCode,
+                    }),
                   });
                   return;
                 }
@@ -173,7 +213,10 @@ const CampaignTemplateRowCard = ({ key, rowData, tabData }) => {
                   // Step 1 is skipped here, so the round type comes from the cycles the template
                   // sets up - see resolveRoundType above. Left empty, the campaign would say
                   // nothing about its rounds while the template gave it several cycles.
-                  CycleSelection: resolveRoundType(deliveryCycles, matchedProjectType),
+                  CycleSelection: resolveRoundType(
+                    deliveryCycles,
+                    matchedProjectType,
+                  ),
                   templateId: rowData?.data?.id || rowData?.uniqueIdentifier,
                 };
 
@@ -182,60 +225,90 @@ const CampaignTemplateRowCard = ({ key, rowData, tabData }) => {
 
                 // Navigate to campaign create flow - step 2 (campaign name), skipping step 1 (type selection)
                 // fromTemplate=true ensures the campaign type is disabled when going back to step 1
-                navigate(`/${window.contextPath}/employee/campaign/create-campaign?key=2&fromTemplate=true`);
+                navigate(
+                  `/${window.contextPath}/employee/campaign/create-campaign?key=2&fromTemplate=true`,
+                );
               }}
             />
           </div>
-
         </div>
 
-<div className="campaign-template-tit-des-wrap">
-        {/* Title. role="heading" lets screen-reader users jump between templates by heading; it is
+        <div className="campaign-template-tit-des-wrap">
+          {/* Title. role="heading" lets screen-reader users jump between templates by heading; it is
             kept a <div> because the health CSS restyles real <h2> elements. Level 2: the page's h1
             is "Campaign templates". */}
-        <div className="typography heading-m campaign-template-title" role="heading" aria-level={2}>
-          {t(templateName)}
-        </div>
-
-        {/* Description */}
-        <CardText className="typography body-xs campaign-template-description">
-          {t(description) || t(I18N_KEYS.COMPONENTS.DEFAULT_DESCRIPTION)}
-        </CardText>
-
-        {/* Modules */}
-        {modules.length > 0 && (
-          <div className="campaign-template-modules">
-            <span className="typography heading-xs campaign-template-modules-label">
-              {t(I18N_KEYS.COMPONENTS.MODULES)}:
-            </span>
-            <span className="typography heading-xs campaign-template-modules-text">
-              {modules.map((module) => t(module)).join(" | ")}
-            </span>
+          <div
+            className="typography heading-m campaign-template-title"
+            role="heading"
+            aria-level={2}
+          >
+            {t(templateName)}
           </div>
-        )}
-</div>
 
+          {/* Description */}
+          <CardText className="typography body-xs campaign-template-description">
+            {t(description) || t(I18N_KEYS.COMPONENTS.DEFAULT_DESCRIPTION)}
+          </CardText>
+
+          {/* Modules */}
+          {modules.length > 0 && (
+            <div className="campaign-template-modules">
+              <span className="typography heading-xs campaign-template-modules-label">
+                {t(I18N_KEYS.COMPONENTS.MODULES)}:
+              </span>
+              <span className="typography heading-xs campaign-template-modules-text">
+                {modules.map((module) => t(module)).join(" | ")}
+              </span>
+            </div>
+          )}
+        </div>
 
         {/* Details Row */}
         <div className="campaign-template-details">
           <div className="campaign-template-detail-item">
-            <span className="campaign-template-detail-label">{t(I18N_KEYS.COMPONENTS.DURATION)}</span>
-            <CardText className="campaign-template-detail-value">{duration}</CardText>
+            <span className="campaign-template-detail-label">
+              {t(I18N_KEYS.COMPONENTS.DURATION)}
+            </span>
+            <CardText className="campaign-template-detail-value">
+              {duration}
+            </CardText>
           </div>
-          <div className="campaign-template-detail-item">
+          {/* <div className="campaign-template-detail-item">
             <span className="campaign-template-detail-label">{t(I18N_KEYS.COMPONENTS.CREATED_BY)}</span>
             <CardText className="campaign-template-detail-value">{t(createdBy)}</CardText>
           </div>
           <div className="campaign-template-detail-item">
             <span className="campaign-template-detail-label">{t(I18N_KEYS.COMPONENTS.USED_IN)}</span>
             <CardText className="campaign-template-detail-value">{usedIn}</CardText>
+          </div> */}
+          <div className="campaign-template-detail-item">
+            <span className="campaign-template-detail-label">
+              {t(I18N_KEYS.COMPONENTS.REACHES)}
+            </span>
+            <CardText className="campaign-template-detail-value">
+              {t(reaches)}
+            </CardText>
+          </div>
+          <div className="campaign-template-detail-item">
+            <span className="campaign-template-detail-label">
+              {t(I18N_KEYS.COMPONENTS.PROVEN_IN)}
+            </span>
+            <CardText className="campaign-template-detail-value">
+              {t(provenIn)}
+            </CardText>
           </div>
         </div>
       </div>
       {showToast && (
         <Toast
           style={{ zIndex: 10001 }}
-          type={showToast?.key === "error" ? "error" : showToast?.key === "warning" ? "warning" : "success"}
+          type={
+            showToast?.key === "error"
+              ? "error"
+              : showToast?.key === "warning"
+              ? "warning"
+              : "success"
+          }
           label={showToast?.label}
           onClose={() => setShowToast(null)}
         />

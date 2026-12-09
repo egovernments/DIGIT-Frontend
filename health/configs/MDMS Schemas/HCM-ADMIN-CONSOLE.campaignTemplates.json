@@ -19,11 +19,11 @@
       "modules",
       "imageDetails",
       "duration",
-      "projectType"
+      "projectType",
+      "reaches",
+      "provenIn"
     ],
-    "x-unique": [
-      "id"
-    ],
+    "x-unique": ["id"],
     "properties": {
       "id": {
         "type": "string"
@@ -46,12 +46,12 @@
           "type": "string"
         }
       },
+      "reaches": {
+        "type": "string"
+      },
       "duration": {
         "type": "object",
-        "required": [
-          "startDate",
-          "endDate"
-        ],
+        "required": ["startDate", "endDate"],
         "properties": {
           "endDate": {
             "type": "number"
@@ -60,6 +60,9 @@
             "type": "number"
           }
         }
+      },
+      "provenIn": {
+        "type": "string"
       },
       "description": {
         "type": "string"
@@ -149,10 +152,7 @@
                   "type": "number"
                 },
                 "mandatoryWaitSinceLastCycleInDays": {
-                  "type": [
-                    "string",
-                    "null"
-                  ]
+                  "type": ["string", "null"]
                 }
               }
             }
