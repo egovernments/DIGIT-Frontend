@@ -283,18 +283,18 @@ const CampaignTemplateRowCard = ({ key, rowData, tabData }) => {
           </div> */}
           <div className="campaign-template-detail-item">
             <span className="campaign-template-detail-label">
-              {t(I18N_KEYS.COMPONENTS.REACHES)}
-            </span>
-            <CardText className="campaign-template-detail-value">
-              {t(reaches)}
-            </CardText>
-          </div>
-          <div className="campaign-template-detail-item">
-            <span className="campaign-template-detail-label">
               {t(I18N_KEYS.COMPONENTS.PROVEN_IN)}
             </span>
             <CardText className="campaign-template-detail-value">
               {t(provenIn)}
+            </CardText>
+          </div>
+          <div className="campaign-template-detail-item width-auto">
+            <span className="campaign-template-detail-label">
+              {t(I18N_KEYS.COMPONENTS.REACHES)}
+            </span>
+            <CardText className="campaign-template-detail-value">
+              {t(reaches)}
             </CardText>
           </div>
         </div>
