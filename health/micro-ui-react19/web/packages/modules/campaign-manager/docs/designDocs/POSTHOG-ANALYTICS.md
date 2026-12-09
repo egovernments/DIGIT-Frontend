@@ -115,8 +115,8 @@ is needed.
 4. Optional: turn on **Session replay** and set a sampling rate. The loader masks only typed
    input values (`maskAllInputs`); other text on the page is recorded as shown. Some screens
    show personal data as plain text (for example the user tooltip in commodity management shows
-   name, mobile number and email). Before turning replay on, mask that text (PostHog
-   `maskTextSelector`, the `ph-mask` class, or a project privacy rule) and agree on it with the
+   name, mobile number and email). Before turning replay on, mask that text (for example with
+   `maskTextSelector` in the loader's `session_recording` settings) and agree on it with the
    data owner.
 5. Optional, for country reports: **Data pipelines → Transformations → GeoIP** must be active,
    and **Discard client IP data** must be off. This stores each visitor's country and city, so
