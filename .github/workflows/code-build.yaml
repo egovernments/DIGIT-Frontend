@@ -1,0 +1,415 @@
+# Code Build — provisioned by DIGIT-DevOps reusable-setup; do not edit the
+# branch / service option lists by hand — "Build — Setup" (sync mode) keeps them
+# current (service list from build-config.yml, branch list from live branches).
+# This workflow lives only on the default branch; pick the branch to build with
+# "Build from Branch" (leave GitHub's "Use workflow from" on the default branch).
+# Delegates the build (+ Trivy) to the central engine in DIGIT-DevOps.
+name: Build — Code
+run-name: Build — Code · ${{ (inputs.all_services && 'all services') || inputs.service }} (${{ inputs.build_branch }})
+on:
+  workflow_dispatch:
+    inputs:
+      build_branch:
+        description: "Build from Branch — pick the branch whose code is built"
+        required: true
+        type: choice
+        default: master
+        options:
+          - master
+          - develop
+          - "0.2"
+          - "0.4"
+          - 1646_Health_payment
+          - 1646_console_feature
+          - 2330-creation-of-create-campaign-home-page-along-with-the-campaign-typename-and-dates-and-integration-with-new-form-composerv2
+          - "2472"
+          - "3381"
+          - 3381-new
+          - 4931_stock_filter_changes
+          - 576-check
+          - Abi-29-10
+          - Abi1-29-10
+          - Audit-Fix-Loader
+          - Autologin
+          - BACKUP-CONSOLE-DEVELOP-v0.1
+          - BACKUP-CONSOLE-DEVELOP-v0.3
+          - BACKUP-CONSOLE-DEVELOP-v0.3.1
+          - BACKUP-CONSOLE-DEVELOP-v0.4
+          - BACKUP-CONSOLE-DEVELOP-v1.0
+          - BACKUP-CORE-DEVELOP-v1.9.0
+          - BACKUP-CORE-DEVELOP-v1.9.1
+          - BUG/SN-375
+          - BUGFIX-3069
+          - BUGFIX-3229-1
+          - BUGFIX-HCMPRE-0002
+          - BUGFIX-HCMPRE-0003
+          - BUGFIX/DUCE-3425
+          - BUGFIX/HCMPRE-0000-a11y-pages-round2
+          - BUGFIX/HCMPRE-0000-a11y-role-home
+          - BUGFIX/HCMPRE-0000-appconfig-button-card-checklist-errors
+          - BUGFIX/HCMPRE-0000-pin-react-datepicker
+          - BUGFIX/HCMPRE-0001
+          - BUGFIX/HCMPRE-0005
+          - BUGFIX/HCMPRE-0006
+          - BUGFIX/HCMPRE-0007
+          - BUGFIX/HCMPRE-0008
+          - BUGFIX/HCMPRE-0009
+          - BUGFIX/HCMPRE-0010
+          - BUGFIX/HCMPRE-0099
+          - BUGFIX/HCMPRE-0112
+          - BUGFIX/HCMPRE-1017
+          - BUGFIX/HCMPRE-1111
+          - BUGFIX/HCMPRE-11112
+          - BUGFIX/HCMPRE-11115
+          - BUGFIX/HCMPRE-11116
+          - BUGFIX/HCMPRE-1125
+          - BUGFIX/HCMPRE-1150
+          - BUGFIX/HCMPRE-1722
+          - BUGFIX/HCMPRE-1814
+          - BUGFIX/HCMPRE-1815
+          - BUGFIX/HCMPRE-1819
+          - BUGFIX/HCMPRE-2113
+          - BUGFIX/HCMPRE-2344
+          - BUGFIX/HCMPRE-2348
+          - BUGFIX/HCMPRE-2371
+          - BUGFIX/HCMPRE-2556
+          - BUGFIX/HCMPRE-3555
+          - BUGFIX/HCMPRE-4059
+          - BUGFIX/HCMPRE-4074
+          - BUGFIX/HCMPRE-4400
+          - BUGFIX/HCMPRE-4455
+          - BUGFIX/HCMPRE-5000
+          - BUGFIX/HCMPRE-TabChangeFix
+          - BUGFIX/HCMPRE-Translator-missiing
+          - BUGFIX/SN-400
+          - BUGFIX/VAPT-pdfjs-fix-86a9e07
+          - BUGFIX/VAPT-pdfjs-fix-9fcd8db
+          - BUGFIX/VAPT-pdfjs-fix-payments
+          - BUILD-IISUE-CHECK
+          - Build-Console-Check
+          - Build-mseva
+          - CCSD-1220
+          - CCSD-1245
+          - CCSD-1246
+          - CCSD-1253
+          - CCSD-1269-22
+          - CCSD-1280
+          - CCSD-1281
+          - CCSD-1353
+          - CCSD-1510
+          - CCSD-1535
+          - CCSD-1536
+          - CCSD-1538-3
+          - CCSD-1538-Build
+          - CCSD-1538-Fix
+          - CCSD-1616
+          - CCSD-1651
+          - CCSD-185
+          - CCSD-474
+          - CCSD-530
+          - CMS-Upgrade
+          - CODE-FIX
+          - CONSOLE-AI-COPILOT
+          - CONSOLE-MAIN
+          - CONSOLE-UPDATED
+          - Core-Changes-Dynamic-Configs
+          - Core-HRMS-Configs-Update
+          - DEMO-FIXES-2
+          - DEVELOP
+          - DEVELOP-FIXES
+          - DIGIT-CERTIFICATION
+          - DIGIT-MFE
+          - DPG-1872
+          - DPG-1962-ui-core-enhancement
+          - DPG-1974-search-results-enhancement
+          - DPG-1994-search-enhancement
+          - Dynamic_FIELD
+          - ETHOPIA
+          - FEATURE-1632
+          - FEATURE-2881
+          - FEATURE-2881-dependentField
+          - FEATURE-ATTENDENCE
+          - FEATURE/CCPS-1616
+          - FEATURE/CCSD-1646
+          - FEATURE/DUCE-00246
+          - FEATURE/DUCE-0473
+          - FEATURE/DUCE-1000
+          - FEATURE/DUCE-3333
+          - FEATURE/HCMCONSOLE-99999
+          - FEATURE/HCMPRE-0000
+          - FEATURE/HCMPRE-001
+          - FEATURE/HCMPRE-001-1
+          - FEATURE/HCMPRE-0019
+          - FEATURE/HCMPRE-0022
+          - FEATURE/HCMPRE-002417
+          - FEATURE/HCMPRE-003
+          - FEATURE/HCMPRE-007
+          - FEATURE/HCMPRE-1011
+          - FEATURE/HCMPRE-1012
+          - FEATURE/HCMPRE-1024
+          - FEATURE/HCMPRE-1111
+          - FEATURE/HCMPRE-11111
+          - FEATURE/HCMPRE-1212
+          - FEATURE/HCMPRE-1234
+          - FEATURE/HCMPRE-1583
+          - FEATURE/HCMPRE-1597
+          - FEATURE/HCMPRE-1632
+          - FEATURE/HCMPRE-1634
+          - FEATURE/HCMPRE-1651
+          - FEATURE/HCMPRE-1662
+          - FEATURE/HCMPRE-1709
+          - FEATURE/HCMPRE-1788
+          - FEATURE/HCMPRE-1806
+          - FEATURE/HCMPRE-2229
+          - FEATURE/HCMPRE-2289
+          - FEATURE/HCMPRE-2333
+          - FEATURE/HCMPRE-2335
+          - FEATURE/HCMPRE-2550
+          - FEATURE/HCMPRE-2588
+          - FEATURE/HCMPRE-2871
+          - FEATURE/HCMPRE-3387
+          - FEATURE/HCMPRE-3560
+          - FEATURE/HCMPRE-3872
+          - FEATURE/HCMPRE-3928
+          - FEATURE/HCMPRE-3966
+          - FEATURE/HCMPRE-4064
+          - FEATURE/HCMPRE-4321
+          - FEATURE/HCMPRE-4746
+          - FEATURE/HCMPRE-6666
+          - FEATURE/HCMPRE-8282
+          - FEATURE/HCMPRE-965
+          - FEATURE/HCMPRE-999
+          - FEATURE/HCMPRE-ICCD
+          - FEATURE/HCMPRE-fix
+          - FEATURE/HDDF-4931
+          - FEATURE/HDDF-4931-8July-CR
+          - FEATURE/HDDF-4931-ekfrazo
+          - FEATURE/HDDF-5032
+          - FEATURE/HDDF-5032-1
+          - FEATURE/HDDF-5041
+          - FEATURE/HDDF-5555
+          - FEATURE/appconfig-preview-state-switcher
+          - FEATURE/digit-3.0-platform-routes
+          - FEATURE/form-config-corrector
+          - FEATURE/form-config-corrector-ci
+          - FEATURE/hcm-digit-ui-single-build
+          - FEATURE/hcmpre-1010
+          - FEATURE/loc-toolchain
+          - FEATURE/status-hierarchy
+          - FIX/HCMPRE-0000-ds-audit-followup
+          - Feature/HCMPRE-1642
+          - FilterRemoveNew
+          - FilterRemoving
+          - Fix
+          - GIT-3399-internal-demo-fix
+          - HCM
+          - HCMPRE-1425
+          - HCMPRE-1438-payments-css
+          - HCMPRE-1547
+          - HCMPRE-2256
+          - HCMPRE-2271
+          - HCMPRE-2275
+          - HCMPRE-2288
+          - HCMPRE-2289-dss-module
+          - HCMPRE-246
+          - HCMPRE-2960-3004
+          - HCMPRE-BreadCrumbUpdate
+          - HCMPRE-ProgressBar
+      all_services:
+        description: "Build ALL services from build-config.yml (ignores the Service pick)"
+        required: false
+        type: boolean
+        default: false
+      service:
+        description: "Service image to build (from build-config.yml) — ignored when All services is on"
+        required: false
+        type: choice
+        options:
+          - console
+          - core-digit-ui
+          - core-ui
+          - dashboard-ui
+          - digit-ui
+          - dss-ui
+          - egov-bff
+          - hrms-ui
+          - karnataka-ui
+          - mSeva-ui
+          - meghalaya-ui
+          - microplan-ui
+          - payments-ui
+          - sandbox-ui
+          - storybook
+          - storybook-svg
+          - workbench-ui
+  # Auto-build on merge: only the services whose paths changed (see the resolve job).
+  push:
+    branches: [develop, master]
+jobs:
+  # Resolve the build matrix: every service when all_services is on, else the one
+  # picked. Read from the branch being built so new services need no re-sync.
+  resolve:
+    # Repo switch DELIVERY_MODE=automatic enables auto build+deliver on a push; manual (default)
+    # means a merge does nothing (you still dispatch builds by hand). Dispatch always runs.
+    if: ${{ github.event_name == 'workflow_dispatch' || vars.DELIVERY_MODE == 'automatic' }}
+    runs-on: ${{ vars.BUILD_RUNNER || 'ubuntu-latest' }}
+    outputs:
+      services: ${{ steps.list.outputs.services }}
+      image_tag: ${{ steps.list.outputs.image_tag }}
+    steps:
+      - name: Checkout build branch
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ inputs.build_branch || github.ref_name }}
+      - name: Install yq
+        run: |
+          VERSION="v4.54.1"
+          sudo curl -fsSL "https://github.com/mikefarah/yq/releases/download/${VERSION}/yq_linux_amd64" -o /usr/local/bin/yq
+          sudo chmod +x /usr/local/bin/yq
+      - name: Build the service matrix
+        id: list
+        env:
+          ALL: ${{ inputs.all_services }}
+          SERVICE: ${{ inputs.service }}
+          CONFIG: build/build-config.yml
+          BRANCH: ${{ inputs.build_branch || github.ref_name }}
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "push" ]; then
+            test -f "$CONFIG" || { echo "::error::$CONFIG not found on $BRANCH"; exit 1; }
+            # Changed files in this push; on a first push (no before) fall back to HEAD~1.
+            if printf '%s' "$BEFORE" | grep -qE '^0+$' || [ -z "$BEFORE" ]; then
+              CHANGED=$(git diff --name-only HEAD~1 HEAD 2>/dev/null || true)
+            else
+              CHANGED=$(gh api "repos/$REPO/compare/$BEFORE...$SHA" --jq '.files[].filename' 2>/dev/null || true)
+            fi
+            SVC=""
+            while read -r IMG WD; do
+              { [ -n "$IMG" ] && [ -n "$WD" ]; } || continue
+              case "$IMG" in *-db) continue;; esac
+              if printf '%s\n' "$CHANGED" | grep -q "^$WD/"; then SVC="$SVC$IMG"$'\n'; fi
+            done < <(yq eval '.config[].build[] | .["image-name"] + " " + .["work-dir"]' "$CONFIG" 2>/dev/null)
+            SVC=$(printf '%s' "$SVC" | grep -v '^$' | grep -vxF placeholder | sort -u)
+            if [ -z "$SVC" ]; then
+              echo "No service paths changed on $BRANCH; nothing to build or deliver."
+              echo "services=[]" >> "$GITHUB_OUTPUT"
+              echo "image_tag=" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          elif [ "$ALL" = "true" ]; then
+            test -f "$CONFIG" || { echo "::error::$CONFIG not found on $BRANCH"; exit 1; }
+            SVC=$(yq eval '.config[].build[]."image-name"' "$CONFIG" | grep -vE -- '-db$' | grep -vxF placeholder | sort -u)
+            [ -n "$SVC" ] || { echo "::error::no services found in $CONFIG"; exit 1; }
+          else
+            SVC="$SERVICE"
+            { [ -n "$SVC" ] && [ "$SVC" != "placeholder" ]; } || { echo "::error::pick a service, or turn on All services"; exit 1; }
+          fi
+          JSON=$(printf '%s\n' "$SVC" | grep -v '^$' | jq -R . | jq -cs .)
+          echo "services=$JSON" >> "$GITHUB_OUTPUT"
+          # The tag the build uses: <branch>-<short-sha> (same for every service this commit).
+          echo "image_tag=${BRANCH##*/}-$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+          echo "Will build: $JSON"
+  # One engine call per service, run in parallel (fail-fast:false so a blocked or
+  # failed service doesn't cancel the rest). For all-services each leg publishes
+  # only its own dashboard subtree (publish_home:false) — the shared landing index
+  # is rebuilt once by the `publish` job below, so parallel legs never race on it.
+  # A single-service build keeps publish_home:true (it owns the index itself).
+  build:
+    needs: resolve
+    permissions:
+      contents: write
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        service: ${{ fromJSON(needs.resolve.outputs.services) }}
+    uses: egovernments/DIGIT-DevOps/.github/workflows/reusable-build.yaml@reusable-build-v1
+    with:
+      service: ${{ matrix.service }}
+      build_branch: ${{ inputs.build_branch }}
+      # Repo var BUILD_RUNNER overrides the runner (e.g. a self-hosted label); default GitHub-hosted.
+      runs_on: ${{ vars.BUILD_RUNNER || 'ubuntu-latest' }}
+      enable_trivy: true
+      scan_branches: ${{ vars.TRIVY_SCAN_BRANCHES }}
+      publish_home: ${{ !inputs.all_services }}
+      # Setup sets this to false for build-only repos without a dashboard (Pages).
+      # The Trivy gate still runs; findings go to the job summary. Default: dashboard on.
+      publish_dashboard: true
+    secrets:
+      DOCKER_USERNAME: ${{ vars.DOCKER_USERNAME }}
+      DOCKER_ACCESS_TOKEN: ${{ secrets.DOCKER_ACCESS_TOKEN }}
+      # Optional: lets the build push the gh-pages dashboard as the GitHub App
+      # (on its ruleset bypass) where github-actions[bot] is blocked. Unset → GITHUB_TOKEN.
+      build_app_client_id: ${{ secrets.BUILD_APP_CLIENT_ID }}
+      build_app_private_key: ${{ secrets.BUILD_APP_PRIVATE_KEY }}
+  # Deliver: on a develop/master build, promote each built service to its env's Kargo
+  # stage. No-op unless KARGO_STAGES is set. Auto-promotes to DEV (unified-dev).
+  deliver:
+    needs: [resolve, build]
+    if: ${{ needs.build.result == 'success' && vars.DELIVERY_MODE == 'automatic' && vars.KARGO_STAGES != '' && contains(fromJSON('["develop","master"]'), inputs.build_branch || github.ref_name) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        service: ${{ fromJSON(needs.resolve.outputs.services) }}
+    uses: egovernments/DIGIT-DevOps/.github/workflows/reusable-deliver.yaml@reusable-build-v1
+    with:
+      service: ${{ matrix.service }}
+      image_tag: ${{ needs.resolve.outputs.image_tag }}
+      environment: DEV
+      runs_on: ${{ vars.BUILD_RUNNER || 'ubuntu-latest' }}
+      kargo_url: ${{ vars.KARGO_URL }}
+      kargo_stages: ${{ vars.KARGO_STAGES }}
+    secrets: inherit
+  # All-services: rebuild the dashboard landing index once (from every service's
+  # summary the parallel legs published) and roll up the overall outcome.
+  publish:
+    needs: [resolve, build]
+    if: ${{ always() && inputs.all_services }}
+    runs-on: ${{ vars.BUILD_RUNNER || 'ubuntu-latest' }}
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout build branch
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ inputs.build_branch }}
+      # Push the dashboard home as the GitHub App when creds are set (ruleset
+      # bypass); no creds → steps skip and GITHUB_TOKEN is used. ${PK:+yes} never
+      # echoes the key.
+      - name: Detect Pages app creds
+        id: pages_creds
+        env:
+          PK: ${{ secrets.BUILD_APP_PRIVATE_KEY }}
+        run: echo "have=${PK:+yes}" >> "$GITHUB_OUTPUT"
+      - name: Mint Pages push token
+        id: pages_token
+        if: steps.pages_creds.outputs.have == 'yes'
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          client-id: ${{ secrets.BUILD_APP_CLIENT_ID }}
+          private-key: ${{ secrets.BUILD_APP_PRIVATE_KEY }}
+      - name: Refresh dashboard home + roll-up
+        env:
+          GH_TOKEN: ${{ steps.pages_token.outputs.token || github.token }}
+          RESULT: ${{ needs.build.result }}
+          SERVICES: ${{ needs.resolve.outputs.services }}
+          BRANCH: ${{ inputs.build_branch }}
+        run: |
+          set -euo pipefail
+          if [ -f .trivy/dashboard/publish.sh ]; then
+            bash .trivy/dashboard/publish.sh home || echo "::warning::dashboard home refresh failed"
+          fi
+          COUNT=$(printf '%s' "$SERVICES" | jq 'length' 2>/dev/null || echo "?")
+          {
+            echo "### Build — Code · all services"
+            echo ""
+            echo "- Branch: \`$BRANCH\`"
+            echo "- Services dispatched: **$COUNT** (built in parallel)"
+            echo "- Matrix result: **$RESULT** — each service is a separate job above; a red leg means that service's build or Trivy gate failed, the others still ran."
+            echo "- Per-service scan reports: the Trivy dashboard under \`/security/trivy\`."
+          } >> "$GITHUB_STEP_SUMMARY"

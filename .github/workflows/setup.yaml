@@ -1,0 +1,257 @@
+# Provision / maintain Code Build from DIGIT-DevOps (caller, Trivy, UI, gh-pages).
+#   mode: full  — scaffold everything + publish the landing page + /actions UI.
+#   mode: sync  — ONLY refresh the Code Build dropdowns (service + branch lists).
+# Committed straight to the default branch via a GitHub App token. Needs repo
+# secrets BUILD_APP_CLIENT_ID + BUILD_APP_PRIVATE_KEY (GitHub App with
+# Contents:write + Workflows:write + Pages:write, installed on this repo, and on
+# the default-branch ruleset bypass list so it can push directly).
+# Docs: https://github.com/egovernments/DIGIT-DevOps/blob/master/docs/workflows/setup.md
+name: Build — Setup
+run-name: Build — Setup · ${{ inputs.mode }}
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "full = provision/upgrade everything; sync = only refresh the dropdowns"
+        type: choice
+        options:
+          - full
+          - sync
+        default: full
+      profile:
+        description: "Which layers to scaffold (full mode). build-only = just the build CI; delivery = build + Helm/Kargo/Argo (added incrementally)"
+        type: choice
+        options:
+          - build-only
+          - delivery
+        default: build-only
+      dashboard:
+        description: "Publish the Trivy dashboard to GitHub Pages (full mode). Turn OFF for a private repo without Pages — the gate still runs, findings go to the job summary"
+        type: boolean
+        default: true
+      sync_branch:
+        description: "Sync from Branch — pull a branch's new services into the dropdown (sync mode); leave on default for a normal refresh"
+        type: choice
+        default: master
+        options:
+          - master
+          - develop
+          - "0.2"
+          - "0.4"
+          - 1646_Health_payment
+          - 1646_console_feature
+          - 2330-creation-of-create-campaign-home-page-along-with-the-campaign-typename-and-dates-and-integration-with-new-form-composerv2
+          - "2472"
+          - "3381"
+          - 3381-new
+          - 4931_stock_filter_changes
+          - 576-check
+          - Abi-29-10
+          - Abi1-29-10
+          - Audit-Fix-Loader
+          - Autologin
+          - BACKUP-CONSOLE-DEVELOP-v0.1
+          - BACKUP-CONSOLE-DEVELOP-v0.3
+          - BACKUP-CONSOLE-DEVELOP-v0.3.1
+          - BACKUP-CONSOLE-DEVELOP-v0.4
+          - BACKUP-CONSOLE-DEVELOP-v1.0
+          - BACKUP-CORE-DEVELOP-v1.9.0
+          - BACKUP-CORE-DEVELOP-v1.9.1
+          - BUG/SN-375
+          - BUGFIX-3069
+          - BUGFIX-3229-1
+          - BUGFIX-HCMPRE-0002
+          - BUGFIX-HCMPRE-0003
+          - BUGFIX/DUCE-3425
+          - BUGFIX/HCMPRE-0000-a11y-pages-round2
+          - BUGFIX/HCMPRE-0000-a11y-role-home
+          - BUGFIX/HCMPRE-0000-appconfig-button-card-checklist-errors
+          - BUGFIX/HCMPRE-0000-pin-react-datepicker
+          - BUGFIX/HCMPRE-0001
+          - BUGFIX/HCMPRE-0005
+          - BUGFIX/HCMPRE-0006
+          - BUGFIX/HCMPRE-0007
+          - BUGFIX/HCMPRE-0008
+          - BUGFIX/HCMPRE-0009
+          - BUGFIX/HCMPRE-0010
+          - BUGFIX/HCMPRE-0099
+          - BUGFIX/HCMPRE-0112
+          - BUGFIX/HCMPRE-1017
+          - BUGFIX/HCMPRE-1111
+          - BUGFIX/HCMPRE-11112
+          - BUGFIX/HCMPRE-11115
+          - BUGFIX/HCMPRE-11116
+          - BUGFIX/HCMPRE-1125
+          - BUGFIX/HCMPRE-1150
+          - BUGFIX/HCMPRE-1722
+          - BUGFIX/HCMPRE-1814
+          - BUGFIX/HCMPRE-1815
+          - BUGFIX/HCMPRE-1819
+          - BUGFIX/HCMPRE-2113
+          - BUGFIX/HCMPRE-2344
+          - BUGFIX/HCMPRE-2348
+          - BUGFIX/HCMPRE-2371
+          - BUGFIX/HCMPRE-2556
+          - BUGFIX/HCMPRE-3555
+          - BUGFIX/HCMPRE-4059
+          - BUGFIX/HCMPRE-4074
+          - BUGFIX/HCMPRE-4400
+          - BUGFIX/HCMPRE-4455
+          - BUGFIX/HCMPRE-5000
+          - BUGFIX/HCMPRE-TabChangeFix
+          - BUGFIX/HCMPRE-Translator-missiing
+          - BUGFIX/SN-400
+          - BUGFIX/VAPT-pdfjs-fix-86a9e07
+          - BUGFIX/VAPT-pdfjs-fix-9fcd8db
+          - BUGFIX/VAPT-pdfjs-fix-payments
+          - BUILD-IISUE-CHECK
+          - Build-Console-Check
+          - Build-mseva
+          - CCSD-1220
+          - CCSD-1245
+          - CCSD-1246
+          - CCSD-1253
+          - CCSD-1269-22
+          - CCSD-1280
+          - CCSD-1281
+          - CCSD-1353
+          - CCSD-1510
+          - CCSD-1535
+          - CCSD-1536
+          - CCSD-1538-3
+          - CCSD-1538-Build
+          - CCSD-1538-Fix
+          - CCSD-1616
+          - CCSD-1651
+          - CCSD-185
+          - CCSD-474
+          - CCSD-530
+          - CMS-Upgrade
+          - CODE-FIX
+          - CONSOLE-AI-COPILOT
+          - CONSOLE-MAIN
+          - CONSOLE-UPDATED
+          - Core-Changes-Dynamic-Configs
+          - Core-HRMS-Configs-Update
+          - DEMO-FIXES-2
+          - DEVELOP
+          - DEVELOP-FIXES
+          - DIGIT-CERTIFICATION
+          - DIGIT-MFE
+          - DPG-1872
+          - DPG-1962-ui-core-enhancement
+          - DPG-1974-search-results-enhancement
+          - DPG-1994-search-enhancement
+          - Dynamic_FIELD
+          - ETHOPIA
+          - FEATURE-1632
+          - FEATURE-2881
+          - FEATURE-2881-dependentField
+          - FEATURE-ATTENDENCE
+          - FEATURE/CCPS-1616
+          - FEATURE/CCSD-1646
+          - FEATURE/DUCE-00246
+          - FEATURE/DUCE-0473
+          - FEATURE/DUCE-1000
+          - FEATURE/DUCE-3333
+          - FEATURE/HCMCONSOLE-99999
+          - FEATURE/HCMPRE-0000
+          - FEATURE/HCMPRE-001
+          - FEATURE/HCMPRE-001-1
+          - FEATURE/HCMPRE-0019
+          - FEATURE/HCMPRE-0022
+          - FEATURE/HCMPRE-002417
+          - FEATURE/HCMPRE-003
+          - FEATURE/HCMPRE-007
+          - FEATURE/HCMPRE-1011
+          - FEATURE/HCMPRE-1012
+          - FEATURE/HCMPRE-1024
+          - FEATURE/HCMPRE-1111
+          - FEATURE/HCMPRE-11111
+          - FEATURE/HCMPRE-1212
+          - FEATURE/HCMPRE-1234
+          - FEATURE/HCMPRE-1583
+          - FEATURE/HCMPRE-1597
+          - FEATURE/HCMPRE-1632
+          - FEATURE/HCMPRE-1634
+          - FEATURE/HCMPRE-1651
+          - FEATURE/HCMPRE-1662
+          - FEATURE/HCMPRE-1709
+          - FEATURE/HCMPRE-1788
+          - FEATURE/HCMPRE-1806
+          - FEATURE/HCMPRE-2229
+          - FEATURE/HCMPRE-2289
+          - FEATURE/HCMPRE-2333
+          - FEATURE/HCMPRE-2335
+          - FEATURE/HCMPRE-2550
+          - FEATURE/HCMPRE-2588
+          - FEATURE/HCMPRE-2871
+          - FEATURE/HCMPRE-3387
+          - FEATURE/HCMPRE-3560
+          - FEATURE/HCMPRE-3872
+          - FEATURE/HCMPRE-3928
+          - FEATURE/HCMPRE-3966
+          - FEATURE/HCMPRE-4064
+          - FEATURE/HCMPRE-4321
+          - FEATURE/HCMPRE-4746
+          - FEATURE/HCMPRE-6666
+          - FEATURE/HCMPRE-8282
+          - FEATURE/HCMPRE-965
+          - FEATURE/HCMPRE-999
+          - FEATURE/HCMPRE-ICCD
+          - FEATURE/HCMPRE-fix
+          - FEATURE/HDDF-4931
+          - FEATURE/HDDF-4931-8July-CR
+          - FEATURE/HDDF-4931-ekfrazo
+          - FEATURE/HDDF-5032
+          - FEATURE/HDDF-5032-1
+          - FEATURE/HDDF-5041
+          - FEATURE/HDDF-5555
+          - FEATURE/appconfig-preview-state-switcher
+          - FEATURE/digit-3.0-platform-routes
+          - FEATURE/form-config-corrector
+          - FEATURE/form-config-corrector-ci
+          - FEATURE/hcm-digit-ui-single-build
+          - FEATURE/hcmpre-1010
+          - FEATURE/loc-toolchain
+          - FEATURE/status-hierarchy
+          - FIX/HCMPRE-0000-ds-audit-followup
+          - Feature/HCMPRE-1642
+          - FilterRemoveNew
+          - FilterRemoving
+          - Fix
+          - GIT-3399-internal-demo-fix
+          - HCM
+          - HCMPRE-1425
+          - HCMPRE-1438-payments-css
+          - HCMPRE-1547
+          - HCMPRE-2256
+          - HCMPRE-2271
+          - HCMPRE-2275
+          - HCMPRE-2288
+          - HCMPRE-2289-dss-module
+          - HCMPRE-246
+          - HCMPRE-2960-3004
+          - HCMPRE-BreadCrumbUpdate
+          - HCMPRE-ProgressBar
+      auth_mode:
+        description: "Code Build /actions sign-in method (full mode; defaults to your last pick)"
+        type: choice
+        options:
+          - PAT # paste a fine-grained token (default)
+          - OAuth # Sign in with GitHub (via the shared broker Worker)
+        default: PAT
+jobs:
+  setup:
+    uses: egovernments/DIGIT-DevOps/.github/workflows/reusable-setup.yaml@reusable-build-v1
+    with:
+      mode: ${{ inputs.mode }}
+      profile: ${{ inputs.profile }}
+      dashboard: ${{ inputs.dashboard }}
+      sync_branch: ${{ inputs.sync_branch }}
+      auth_mode: ${{ inputs.auth_mode }}
+      # Repo var BUILD_RUNNER runs Setup on a self-hosted runner too; default GitHub-hosted.
+      runs_on: ${{ vars.BUILD_RUNNER || 'ubuntu-latest' }}
+    secrets:
+      APP_CLIENT_ID: ${{ secrets.BUILD_APP_CLIENT_ID }}
+      APP_PRIVATE_KEY: ${{ secrets.BUILD_APP_PRIVATE_KEY }}
