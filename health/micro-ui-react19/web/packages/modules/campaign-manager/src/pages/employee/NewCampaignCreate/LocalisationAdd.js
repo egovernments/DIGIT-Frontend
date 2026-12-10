@@ -106,6 +106,15 @@ const LocalisationBulkUpload = () => {
               ? `hcm-base-outsidehousehold-${projectTypeSuffix}`
               : null,
           },
+          {
+            name: t(
+              I18N_KEYS.CAMPAIGN_CREATE.DIGIT_HCM_AEFI_POLIO_MODULE,
+            ),
+            value: `hcm-aefi-${campaignNumber}`,
+            baseModule: projectTypeSuffix
+              ? `hcm-base-aefi-${projectTypeSuffix}`
+              : null,
+          },
         ]
       : campaignData?.projectType === "Immunisation"
       ? [
@@ -145,6 +154,15 @@ const LocalisationBulkUpload = () => {
             value: `hcm-outsidehousehold-${campaignNumber}`,
             baseModule: projectTypeSuffix
               ? `hcm-base-outsidehousehold-${projectTypeSuffix}`
+              : null,
+          },
+          {
+            name: t(
+              I18N_KEYS.CAMPAIGN_CREATE.DIGIT_HCM_AEFI_IMMUNISATION_MODULE,
+            ),
+            value: `hcm-aefi-${campaignNumber}`,
+            baseModule: projectTypeSuffix
+              ? `hcm-base-aefi-${projectTypeSuffix}`
               : null,
           },
         ]

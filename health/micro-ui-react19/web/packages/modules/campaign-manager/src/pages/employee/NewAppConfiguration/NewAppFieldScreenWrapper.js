@@ -297,7 +297,7 @@ function NewAppFieldScreenWrapper({viewMode}) {
             cardIndex={0}
             fieldKey="description"
             viewMode={viewMode}
-            maxLength={64}
+            maxLength={256}
           />
          <Divider />
         </>

@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { CAMPAIGN_TEMPLATE_SCHEMA_CODE } from "../utils/campaignTemplate";
 
 const useCampaignTemplateSearch = ({ state }) => {
   const tenantId = Digit?.ULBService?.getCurrentTenantId();
@@ -30,7 +31,7 @@ const useCampaignTemplateSearch = ({ state }) => {
         body: {
           MdmsCriteria: {
             tenantId,
-            schemaCode: "HCM-ADMIN-CONSOLE.campaignTypeTemplates",
+            schemaCode: CAMPAIGN_TEMPLATE_SCHEMA_CODE,
             limit: 10000,
             isActive: true,
             ...(Object.keys(filters).length > 0 && { filters }),
@@ -49,8 +50,16 @@ const useCampaignTemplateSearch = ({ state }) => {
     ? allTemplates.filter((item) => (item?.data?.name || "").toLowerCase().includes(templateName))
     : allTemplates;
 
+  // The results table pages through the API: it sends limit/offset in state.tableForm and renders
+  // every row it is given. All templates are fetched above so the name search can run here, so
+  // the requested page has to be cut out here too, after the name filter. totalCount stays the
+  // full filtered count, which the footer uses for "1-5 of 13" and the next-page button.
+  const pageLimit = Number(state?.tableForm?.limit) || 10;
+  const pageOffset = Number(state?.tableForm?.offset) || 0;
+  const pageTemplates = filteredTemplates.slice(pageOffset, pageOffset + pageLimit);
+
   return {
-    data: { mdms: filteredTemplates, totalCount: filteredTemplates.length },
+    data: { mdms: pageTemplates, totalCount: filteredTemplates.length },
     isLoading,
     isFetching,
     refetch,

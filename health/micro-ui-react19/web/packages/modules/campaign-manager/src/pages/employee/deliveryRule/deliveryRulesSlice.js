@@ -268,7 +268,7 @@ const deliveryRulesSlice = createSlice({
                 deliveryIndex: (deliveryIndex + 1).toString(),
                 active: deliveryIndex === 0,
                 deliveryType: deliveryStrategy,
-                deliveryRules: generateInitialDeliveryRules(effectiveDeliveryConfig, deliveryIndex, attributeConfig, operatorConfig),
+                deliveryRules: generateInitialDeliveryRules(effectiveDeliveryConfig, deliveryIndex, attributeConfig, operatorConfig, null, i),
               };
             }),
           });
@@ -316,7 +316,7 @@ const deliveryRulesSlice = createSlice({
               deliveryIndex: (i + 1).toString(),
               active: false,
               deliveryType: deliveryStrategy,
-              deliveryRules: generateInitialDeliveryRules(effectiveDeliveryConfig, i, attributeConfig, operatorConfig),
+              deliveryRules: generateInitialDeliveryRules(effectiveDeliveryConfig, i, attributeConfig, operatorConfig, null, cycleIndex),
             });
           }
         } else if (newDeliveryCount < currentDeliveryCount) {
@@ -343,7 +343,7 @@ const deliveryRulesSlice = createSlice({
       const { deliveryMethods, effectiveDeliveryConfig, attributeConfig, operatorConfig } = action.payload;
       if (!Array.isArray(deliveryMethods)) return;
 
-      state.campaignData.forEach((cycle) => {
+      state.campaignData.forEach((cycle, cycleIndex) => {
         const existing = cycle.deliveries || [];
         cycle.deliveries = deliveryMethods.map((code, index) => {
           const kept = existing.find((d) => d?.deliveryMethod === code);
@@ -359,7 +359,7 @@ const deliveryRulesSlice = createSlice({
             // a delivery strategy instead, so that sequence does not exist and DIRECT applies to
             // every one of them.
             deliveryType: "DIRECT",
-            deliveryRules: generateInitialDeliveryRules(effectiveDeliveryConfig, index, attributeConfig, operatorConfig, code),
+            deliveryRules: generateInitialDeliveryRules(effectiveDeliveryConfig, index, attributeConfig, operatorConfig, code, cycleIndex),
           };
         });
       });
@@ -449,7 +449,7 @@ function generateInitialCampaignData(cycles, deliveries, effectiveDeliveryConfig
         active: deliveryIndex === 0,
         ...(methodCode ? { deliveryMethod: methodCode } : {}),
         deliveryType: methodCode ? "DIRECT" : deliveryStrategy,
-        deliveryRules: generateInitialDeliveryRules(effectiveDeliveryConfig, deliveryIndex, attributeConfig, operatorConfig, methodCode),
+        deliveryRules: generateInitialDeliveryRules(effectiveDeliveryConfig, deliveryIndex, attributeConfig, operatorConfig, methodCode, cycleIndex),
       };
     }),
   }));
@@ -559,11 +559,20 @@ function parseConditionString(conditionString) {
   return parsedAttributes;
 }
 
-function generateInitialDeliveryRules(effectiveDeliveryConfig, deliveryIndex, attributeConfig = [], operatorConfig = [], methodCode = null) {
-  
-  // Priority 1: Check for deliveryConfig (from cycle configuration)
-  if (effectiveDeliveryConfig?.deliveryConfig && Array.isArray(effectiveDeliveryConfig.deliveryConfig)) {
-    const deliveryConfigArray = effectiveDeliveryConfig.deliveryConfig;
+function generateInitialDeliveryRules(effectiveDeliveryConfig, deliveryIndex, attributeConfig = [], operatorConfig = [], methodCode = null, cycleIndex = 0) {
+
+  // Priority 1: the deliveries from cycle configuration.
+  //
+  // `cycleDeliveryConfig` describes each round separately and is only present when the rounds
+  // actually differ - a template can give round 2 a wider age range than round 1. Without it, or
+  // for a round it does not reach, `deliveryConfig` applies, which describes the first round and
+  // is what every campaign type whose rounds are alike uses.
+  const perCycle = effectiveDeliveryConfig?.cycleDeliveryConfig;
+  const deliveryConfigArray = Array.isArray(perCycle) && Array.isArray(perCycle[cycleIndex])
+    ? perCycle[cycleIndex]
+    : (Array.isArray(effectiveDeliveryConfig?.deliveryConfig) ? effectiveDeliveryConfig.deliveryConfig : null);
+
+  if (deliveryConfigArray) {
 
     // Every strategy starts from the same default conditions and resources, because a strategy
     // changes where delivery happens rather than what is delivered. A campaign type that needs
@@ -596,8 +605,9 @@ function generateInitialDeliveryRules(effectiveDeliveryConfig, deliveryIndex, at
   // Priority 2: Check for cycles structure (from project configuration)
   if (effectiveDeliveryConfig?.cycles && Array.isArray(effectiveDeliveryConfig.cycles)) {
     
-    // For now, use the first cycle (we can make this dynamic later)
-    const cycle = effectiveDeliveryConfig.cycles[0];
+    // This round's own cycle, falling back to the first for a campaign type that describes
+    // fewer cycles than the campaign runs rounds.
+    const cycle = effectiveDeliveryConfig.cycles[cycleIndex] || effectiveDeliveryConfig.cycles[0];
     if (cycle?.deliveries && Array.isArray(cycle.deliveries)) {
       if (cycle.deliveries.length > deliveryIndex) {
         const delivery = cycle.deliveries[deliveryIndex];

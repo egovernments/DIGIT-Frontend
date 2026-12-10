@@ -1,4 +1,11 @@
-const getDeliveryConfig = ({ data, projectType }) => {
+/**
+ * The cycle and delivery defaults a screen starts from, built from a single campaign type record.
+ *
+ * `record` lets a caller pass that record in directly instead of having it looked up by code. It
+ * is how a campaign created from a template is configured from the campaign type the template
+ * carries rather than the one MDMS holds. Callers that leave it out get the lookup, as before.
+ */
+const getDeliveryConfig = ({ data, projectType, record }) => {
   function parseCondition(condition) {
     let operatorValue = "";
     let value = "";
@@ -149,7 +156,27 @@ const generateConfig = (data) => {
     return generateConfig(data?.cycles?.[0], projectType);
   };
 
+  /**
+   * The delivery defaults of every round, in cycle order - but only when the rounds disagree.
+   *
+   * Rounds are allowed to differ: a template can give round 2 a wider age range than round 1.
+   * `deliveryConfig` above has no room to say so, being a flat list of one cycle's deliveries,
+   * so the delivery rules screen reads this when it is here and falls back to `deliveryConfig`
+   * when it is not.
+   *
+   * Rounds that all say the same thing produce nothing. This config is saved onto the campaign,
+   * and every campaign type today repeats itself across its cycles - handing them an identical
+   * copy per round would add kilobytes to the stored campaign and change nothing at all.
+   */
+  const cycleDeliveryConfig = ({ data, projectType }) => {
+    if (!Array.isArray(data?.cycles) || data.cycles.length < 2) return undefined;
+    const perCycle = data.cycles.map((cycle) => generateConfig(cycle, projectType));
+    const first = JSON.stringify(perCycle[0]);
+    return perCycle.some((entry) => JSON.stringify(entry) !== first) ? perCycle : undefined;
+  };
+
   function convertToConfig(data) {
+    const perCycle = cycleDeliveryConfig({ data, projectType: data?.code });
     return {
       beneficiaryType: data?.beneficiaryType,
       code: data?.code,
@@ -170,10 +197,22 @@ const generateConfig = (data) => {
         cycle: data?.cycles?.length || 1,
         deliveries: data?.cycles?.[0]?.deliveries?.length || 1,
         IsDisable: data?.IsCycleDisable || false,
+        // How many doses are observed: DOT1 observes only the first, DOTN observes every one.
+        // MDMS states it on the campaign type (or on the template, which overrides it), and the
+        // screens read it from here. Everything downstream falls back to DOT1 when it is absent,
+        // so a campaign type that declares nothing behaves exactly as before.
+        //
+        // Left off the object entirely rather than set to undefined, for the same reason as
+        // cycleDeliveryConfig below.
+        ...(data?.observationStrategy ? { observationStrategy: data.observationStrategy } : {}),
       },
       deliveryConfig: deliveryConfig({ data, projectType: data?.code }),
+      // Left off the object entirely rather than set to undefined. This config is saved onto the
+      // campaign and compared against the stored draft to decide whether a save is needed, and
+      // that comparison counts a key holding undefined as a difference from no key at all.
+      ...(perCycle ? { cycleDeliveryConfig: perCycle } : {}),
     };
   }
-  return convertToConfig(data?.projectTypes?.filter((e) => e.code == projectType)?.[0]);
+  return convertToConfig(record || data?.projectTypes?.filter((e) => e.code == projectType)?.[0]);
 };
 export default getDeliveryConfig;
