@@ -90,15 +90,34 @@ const CampaignTemplateRowCard = ({ key, rowData, tabData }) => {
   //
   // The days shown are the whole campaign, every round added together - rounds can differ in
   // length, so the first one's does not speak for the rest.
+  //
+  // With a single round there is nothing to add up, so the days read plainly ("1 Round | 8 days").
+  // With several, "in total" says the number covers all the rounds together rather than each one
+  // ("5 Rounds | 26 days in total") - without it the figure is easy to read as per round.
   const deliveryCycles = getTemplateCycles(rowData?.data);
   const durationInDays = getTemplateDurationInDays(deliveryCycles);
+  const isMultiRound = deliveryCycles.length > 1;
+
+  // The word after each number agrees with that number on its own: the rounds word with the round
+  // count, the days word with the day count. A one-day round is "1 day", never "1 days".
+  //
+  // Each of the four day phrases is a key of its own rather than "day"/"days" glued to an "in
+  // total" suffix - word order and agreement differ by language, so only whole phrases translate.
+  const isSingleDay = durationInDays === 1;
+  const roundLabelKey = isMultiRound
+    ? I18N_KEYS.COMPONENTS.ROUND_PLURAL
+    : I18N_KEYS.COMPONENTS.ROUND_SINGLE;
+  const dayLabelKey = isMultiRound
+    ? isSingleDay
+      ? I18N_KEYS.COMPONENTS.DAY_IN_TOTAL
+      : I18N_KEYS.COMPONENTS.DAYS_IN_TOTAL
+    : isSingleDay
+    ? I18N_KEYS.COMPONENTS.DAY
+    : I18N_KEYS.COMPONENTS.DAYS;
+
   const duration =
     deliveryCycles.length > 0
-      ? `${deliveryCycles.length} ${
-          deliveryCycles.length > 1
-            ? t(I18N_KEYS.COMPONENTS.ROUND_PLURAL)
-            : t(I18N_KEYS.COMPONENTS.ROUND_SINGLE)
-        } | ${durationInDays} ${t(I18N_KEYS.COMPONENTS.DAYS)}`
+      ? `${deliveryCycles.length} ${t(roundLabelKey)} | ${durationInDays} ${t(dayLabelKey)}`
       : "NA";
 
   const createdBy = rowData?.data?.partnerName || "NA";
