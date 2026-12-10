@@ -390,9 +390,7 @@ const FullConfigWrapper = ({ path, location: propsLocation }) => {
               size="large"
               onClick={() =>
                 navigate(
-                  `/${window?.contextPath}/employee/campaign/new-app-modules?campaignNumber=${campaignNumber}&tenantId=${tenantId}${
-                    viewMode ? "&viewMode=true" : ""
-                  }`
+                  `/${window?.contextPath}/employee/campaign/app-config-init?campaignNumber=${campaignNumber}&flow=${flowModule}&version=${version}&tenantId=${tenantId}${viewMode ? "&viewMode=true" : ""}`
                 )
               }
               textStyles={{color:"#FFFFFF"}}
