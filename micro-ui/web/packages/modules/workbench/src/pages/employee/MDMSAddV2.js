@@ -63,7 +63,8 @@ const MDMSAdd = ({ defaultFormData, updatesToUISchema, screenType = "add", onVie
     ? { ...api?.requestBody }
     : mdmsWriteBody(
         { tenantId: tenantId, schemaCode: `${moduleName}.${masterName}`, uniqueIdentifier: null, data: {}, isActive: true },
-        `${moduleName}.${masterName}`
+        `${moduleName}.${masterName}`,
+        createRoute.digit3
       );
   // Where the form's data goes in the body: DIGIT 3.0 takes the record in a list.
   const dataPath = api?.requestJson ? api?.requestJson : createRoute.digit3 ? "Mdms[0].data" : "Mdms.data";

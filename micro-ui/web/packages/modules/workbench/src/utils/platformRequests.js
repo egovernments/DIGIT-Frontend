@@ -41,13 +41,26 @@ export const schemaCreateRequest = (SchemaDefinition) =>
  * Records of one master. filters are equalities on fields of the record's data.
  * DIGIT 3.0 gives 100 records unless a limit is given, and 1000 at most.
  */
+/** Query parameters the DIGIT 3.0 search reads itself. A data field with one of these names cannot be filtered on. */
+const MDMS_SEARCH_PARAMS = ["schemaCode", "uniqueIdentifiers", "ids", "isActive", "limit", "offset"];
+
+/** The filters on data fields, as DIGIT 3.0 query parameters. One named like a search parameter is left out, with a warning. */
+const dataFilters = (filters = {}) =>
+  Object.fromEntries(
+    Object.entries(withValues(filters)).filter(([name]) => {
+      if (!MDMS_SEARCH_PARAMS.includes(name)) return true;
+      console.warn(`MDMS search on DIGIT 3.0: the data field "${name}" has the name of a search parameter and cannot be filtered on`);
+      return false;
+    })
+  );
+
 export const mdmsSearchRequest = ({ tenantId, schemaCode, filters, uniqueIdentifiers, ids, isActive, limit, offset } = {}) =>
   isDigit3()
     ? {
         digit3: true,
         url: `/${mdmsPath()}/v2`,
         method: "GET",
-        params: withValues({ ...withValues(filters), schemaCode, uniqueIdentifiers, ids, isActive, limit, offset }),
+        params: withValues({ ...dataFilters(filters), schemaCode, uniqueIdentifiers, ids, isActive, limit, offset }),
       }
     : {
         digit3: false,
@@ -57,15 +70,22 @@ export const mdmsSearchRequest = ({ tenantId, schemaCode, filters, uniqueIdentif
         body: { MdmsCriteria: withValues({ tenantId, schemaCode, filters, uniqueIdentifiers, ids, isActive, limit, offset }) },
       };
 
-/** Where a record of the master is created or updated: the url and method, without a body. */
-export const mdmsWriteRoute = (action, schemaCode) =>
+/**
+ * Where a record of the master is created or updated: the url and method, without a body.
+ * On 2.9 the schema code is added to the url as the screen always did: by default when MDMS_SCHEMACODE_INACTION is
+ * not false (getMDMSActionURL); a screen that always added it passes schemaCodeInUrl: true.
+ */
+export const mdmsWriteRoute = (action, schemaCode, { schemaCodeInUrl = Digit.Hooks.workbench.isSchemaCodeInMDMSAction() } = {}) =>
   isDigit3()
     ? { digit3: true, url: `/${mdmsPath()}/v2`, method: action === "create" ? "POST" : "PUT" }
-    : { digit3: false, url: `/${mdmsPath()}/v2/_${action}/${schemaCode}`, method: "POST" };
+    : { digit3: false, url: `/${mdmsPath()}/v2/_${action}${schemaCodeInUrl ? `/${schemaCode}` : ""}`, method: "POST" };
 
-/** The body that creates or updates one record. DIGIT 3.0 takes a list, and the schema code in the record. */
-export const mdmsWriteBody = (record, schemaCode) =>
-  isDigit3() ? { Mdms: [{ ...record, schemaCode: record?.schemaCode || schemaCode, tenantId: undefined }] } : { Mdms: record };
+/**
+ * The body that creates or updates one record. DIGIT 3.0 takes a list, and the schema code in the record.
+ * digit3 is the route's: a master's own create API is called the 2.9 way, so it gets the 2.9 body.
+ */
+export const mdmsWriteBody = (record, schemaCode, digit3 = isDigit3()) =>
+  digit3 ? { Mdms: [{ ...record, schemaCode: record?.schemaCode || schemaCode, tenantId: undefined }] } : { Mdms: record };
 
 /** Create or update of one record: route and body together. */
 export const mdmsWriteRequest = (action, schemaCode, record) => ({ ...mdmsWriteRoute(action, schemaCode), params: {}, body: mdmsWriteBody(record, schemaCode) });
@@ -74,7 +94,29 @@ export const mdmsWriteRequest = (action, schemaCode, record) => ({ ...mdmsWriteR
 export const localizationSearchRequest = ({ tenantId, locale, module, codes } = {}) =>
   isDigit3()
     ? { digit3: true, url: `/localization/v3/messages`, method: "GET", params: withValues({ module, locale, codes }) }
-    : { digit3: false, url: `/localization/messages/v1/_search`, method: "POST", params: withValues({ tenantId, locale, module, codes }), body: {} };
+    : {
+        // As before: the values in the url itself. useCustomAPIHook keys its cache on the url, not on params.
+        digit3: false,
+        url: `/localization/messages/v1/_search?${new URLSearchParams(withValues({ locale, tenantId, module, codes })).toString()}`,
+        method: "POST",
+        params: {},
+        body: {},
+      };
+
+/**
+ * Every record of a DIGIT 3.0 MDMS search, page after page (1000 at a time, the most the service gives).
+ * Answers { mdms: [...] } like one search.
+ */
+export const readAllMdmsPages = async (request, pageSize = 1000) => {
+  const mdms = [];
+  for (let offset = 0; ; offset += pageSize) {
+    const answer = await sendPlatformRequest({ ...request, params: { ...request.params, limit: pageSize, offset } });
+    const page = answer?.mdms || [];
+    mdms.push(...page);
+    if (page.length < pageSize) break;
+  }
+  return { mdms };
+};
 
 /** Where messages are created or updated: the url and method, without a body. */
 export const localizationUpsertRoute = () =>

@@ -1,4 +1,4 @@
-import { mdmsSearchRequest } from "./platformRequests";
+import { isDigit3, mdmsSearchRequest } from "./platformRequests";
 import _ from "lodash";
 import { downloadExcelWithCustomName } from "./downloadExcel";
 
@@ -386,9 +386,15 @@ const getCriteriaForSelectData = (allProps) => {
     },
     changeQueryName: `data-${schemaCode}`,
   };
+  // A CUSTOM field reads from the data source set in its UI schema, which is called the 2.9 way. It is sent with the
+  // 2.9 hook from the first render, also before the UI schema has loaded, because a component must call the same
+  // hooks on every render. On DIGIT 3.0 it waits for the UI schema instead of searching MDMS for "CUSTOM".
+  if (schemaCode === "CUSTOM" && !(configs?.customUiConfigs?.custom?.length > 0)) {
+    reqCriteriaForData.digit3 = false;
+    if (isDigit3()) reqCriteriaForData.config.enabled = false;
+  }
   if (schemaCode === "CUSTOM" && configs?.customUiConfigs?.custom?.length > 0) {
     const customConfig = configs?.customUiConfigs?.custom?.filter((data) => data?.fieldPath == fieldPath)?.[0] || {};
-    // A data source set in the UI schema: its own API, called as it is configured (the 2.9 way)
     reqCriteriaForData.digit3 = false;
     reqCriteriaForData.method = "POST";
     reqCriteriaForData.url = customConfig?.dataSource?.API;

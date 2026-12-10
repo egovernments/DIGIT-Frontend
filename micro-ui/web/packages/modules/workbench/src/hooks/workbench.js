@@ -1,4 +1,4 @@
-import { isDigit3, mdmsSearchRequest, schemaSearchRequest, sendPlatformRequest } from "../utils/platformRequests";
+import { isDigit3, mdmsSearchRequest, readAllMdmsPages, schemaSearchRequest, sendPlatformRequest } from "../utils/platformRequests";
 import { useQuery } from "@tanstack/react-query";
 import _ from "lodash";
 
@@ -108,13 +108,13 @@ const getMDMSSchema = (schemaCode, tenantId = Digit.ULBService.getCurrentTenantI
 
   // The UI schema record of this master: Workbench.UISchema, where the record's own schemaCode field is this master.
   // On DIGIT 3.0 "schemaCode" as a query parameter names the master to read, so that filter cannot be sent; the
-  // records are read and the one for this master is picked in select below.
+  // records are read, all pages of them, and the one for this master is picked in select below.
   const reqCriteriaData = isDigit3()
-    ? mdmsSearchRequest({ schemaCode: "Workbench.UISchema", limit: 1000 })
+    ? mdmsSearchRequest({ schemaCode: "Workbench.UISchema" })
     : mdmsSearchRequest({ tenantId, schemaCode: "Workbench.UISchema", filters: { schemaCode } });
   const { isLoading: uiSchemaLoading, error, data } = useQuery({
     queryKey: ["UI_SCHEMA", schemaCode, tenantId],
-    queryFn: () => sendPlatformRequest(reqCriteriaData),
+    queryFn: () => (isDigit3() ? readAllMdmsPages(reqCriteriaData) : sendPlatformRequest(reqCriteriaData)),
     cacheTime: 0,
     enabled: schemaCode && true,
     select: (data) => {

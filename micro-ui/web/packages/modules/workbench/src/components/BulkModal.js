@@ -121,14 +121,15 @@ export const BulkModal = ({ showBulkUploadModal, setShowBulkUploadModal, moduleN
     }, [pureSchemaDefinition, template]);
 
     const addAPI = uiConfigs?.customUiConfigs?.addAPI;
+    // A master can name its own create API in its UI schema (addAPI); that API is called as configured, the 2.9 way.
+    const createRoute = addAPI ? { digit3: false, url: addAPI?.url, method: "POST" } : mdmsWriteRoute("create", `${moduleName}.${masterName}`, { schemaCodeInUrl: true });
     const body = addAPI?.requestBody
         ? { ...addAPI?.requestBody }
         : mdmsWriteBody(
             { tenantId: tenantId, schemaCode: `${moduleName}.${masterName}`, uniqueIdentifier: null, data: {}, isActive: true },
-            `${moduleName}.${masterName}`
+            `${moduleName}.${masterName}`,
+            createRoute.digit3
         );
-    // A master can name its own create API in its UI schema (addAPI); that API is called as configured, the 2.9 way.
-    const createRoute = addAPI ? { digit3: false, url: addAPI?.url, method: "POST" } : mdmsWriteRoute("create", `${moduleName}.${masterName}`);
     // Where a row's data goes in the body: DIGIT 3.0 takes the record in a list.
     const dataPath = addAPI?.requestJson ? addAPI?.requestJson : createRoute.digit3 ? "Mdms[0].data" : "Mdms.data";
     const reqCriteriaAdd = {
