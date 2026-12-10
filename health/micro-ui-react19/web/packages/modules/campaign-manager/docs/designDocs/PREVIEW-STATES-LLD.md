@@ -98,7 +98,7 @@ selectedStateGroup: null,
 | `selectField(...)` | selects a field **and** resolves the group it belongs to (see §6) |
 
 A screen opens with `{}` — every group neutral. Picking a state for the author would invent a
-screen he never asked for.
+screen the author never asked for.
 
 ---
 
@@ -207,12 +207,22 @@ Clicking anything in the preview selects it, through one path — `handleFieldCl
 
 ```js
 const groups = Array.isArray(state.currentData?.stateGroups) ? state.currentData.stateGroups : [];
-const fieldStates = Array.isArray(actualField?.previewStates) ? actualField.previewStates : [];
+let fieldStates = [];
+if (groups.length > 0) {
+  const fieldStateIndex = new Map();
+  (state.currentData?.body || []).forEach((section) => buildFieldStateIndex(section?.fields, fieldStateIndex));
+  buildFieldStateIndex(state.currentData?.footer, fieldStateIndex);
+  fieldStates = fieldStateIndex.get(actualField?.fieldName) || [];
+}
 state.selectedStateGroup = groups.find((g) => (g?.states || []).some((s) => fieldStates.includes(s?.name)))?.name || null;
 ```
 
 So clicking a status tag in the preview lights up its "Types of …" card, which previously only a
 placeholder click could do.
+
+The states come from `buildFieldStateIndex`, not from the field's own `previewStates`, so a field
+that only **inherits** a state (a table inside a state-tagged card) still resolves to its group —
+the same answer the panel gives.
 
 The panel then scrolls to whatever was selected (`NewAppFieldScreenWrapper.js:151`):
 

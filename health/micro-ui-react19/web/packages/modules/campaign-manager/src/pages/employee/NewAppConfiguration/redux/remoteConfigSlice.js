@@ -148,8 +148,8 @@ const remoteConfigSlice = createSlice({
       state.currentScreen = null;
       state.currentCard = null;
       state.isFieldSelected = false;
-      // Each page opens on its own default state, and a page that declares none gets {},
-      // which every preview check reads as "show everything" - the behaviour before this existed.
+      // Every page opens with no state chosen ({}): each state group shows its placeholder,
+      // and a page that declares no groups shows everything - the behaviour before this existed.
       state.selectedPreviewStates = getDefaultSelectedStates();
       state.selectedStateGroup = null;
     },
