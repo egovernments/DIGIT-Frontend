@@ -117,6 +117,11 @@
   padding-bottom: 4px;
   padding-left: 12px;
   background: #FFF9F0;
+
+  &.width-auto{
+    min-width: 200px;
+    width: auto;
+  }
 }
 
 .campaign-template-detail-label {

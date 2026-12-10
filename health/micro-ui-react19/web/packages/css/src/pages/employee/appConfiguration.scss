@@ -22,11 +22,57 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
     flex-direction: column;
+    height: 100%;
+    text-align: center;
+    width: 100%;
+    gap: 0rem;
+    padding-top: 74px;
+    padding-bottom: 74px;
+  }
 
-    h2 {
-      color: #B91900;
+  &__error-illustration {
+    margin-bottom: 1.5rem;
+  }
+
+  &__error-heading {
+    color: #0B4B66 !important;
+    font-size: 1.5rem;
+    font-family: Roboto;
+    font-weight: 700;
+    font-style: Bold;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  &__error-description {
+    color: #787878;
+    font-size: 1rem;
+    max-width: 27.5rem;
+    font-family: Roboto;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 16px;
+    line-height: 24px;
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+
+  &__error-actions {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 0.75rem;
+    justify-content: center;
+    > button {
+      width: 100%;
+    }
+
+    .digit-button-primary{
+      h2{
+        line-height: normal !important;
+        height: auto !important;
+      }
     }
   }
 
