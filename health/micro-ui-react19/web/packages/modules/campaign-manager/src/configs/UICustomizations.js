@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { I18N_KEYS } from "../utils/i18nKeyConstants";
-import _ from "lodash";
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Fragment } from "react";

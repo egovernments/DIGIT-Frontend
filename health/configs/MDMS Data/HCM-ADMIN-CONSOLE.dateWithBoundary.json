@@ -1,0 +1,18 @@
+[
+  {
+    "id": "fcb2f061-1351-4b3f-8da3-1307a69eca27",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.dateWithBoundary",
+    "uniqueIdentifier": "true",
+    "data": {
+      "dateWithBoundary": true
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1793771885683,
+      "lastModifiedTime": 1793771885683
+    }
+  }
+]

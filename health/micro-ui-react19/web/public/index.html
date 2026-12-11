@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="https://unpkg.com/@egovernments/digit-ui-css@2.0.0-dev-08/dist/index.css" />
   <link rel="stylesheet" href="https://unpkg.com/@egovernments/digit-ui-components-css@2.0.0-dev-16/dist/index.css" />
   <!-- added below css for hcm-workbench module inclusion-->
-  <link rel="stylesheet" href="https://unpkg.com/@egovernments/digit-ui-health-css@1.0.71/dist/index.css" />
+  <link rel="stylesheet" href="https://unpkg.com/@egovernments/digit-ui-health-css@1.0.70/dist/index.css" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#00bcd1" />
   <meta name="description"
@@ -25,9 +25,56 @@
   <!-- defer: only used inside upload/export handlers, never at module load time, so this
        is safe to load off the critical rendering path. html-webpack-plugin's own injected
        bundle script is also deferred and placed after this tag, so window.XLSX is still
-       guaranteed ready before the app mounts. -->
-  <script defer src="https://unpkg.com/xlsx/dist/xlsx.full.min.js"></script>
+       guaranteed ready before the app mounts.
+       Pinned version: the unversioned URL answers with a 302 redirect to this exact file,
+       costing an extra round trip before the download can even start. -->
+  <script defer src="https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="<%= REACT_APP_GLOBAL %>"></script>
+  <!-- PostHog analytics (self-hosted), added the same way as the Matomo tag.
+       Settings come from the environment's global config loaded just above (POSTHOG_KEY,
+       POSTHOG_HOST), so each environment points at its own PostHog project and analytics
+       stays off wherever POSTHOG_KEY is not set. No application code is involved.
+       Captures a page view on every route change and clicks / form submits (autocapture). -->
+  <script>
+    (function () {
+      var config = window.globalConfigs;
+      if (!config || typeof config.getConfig !== "function") return;
+      var key = config.getConfig("POSTHOG_KEY");
+      var host = config.getConfig("POSTHOG_HOST");
+      if (!key || !host || window.posthog) return;
+
+      // Queue any calls made before the library loads; PostHog replays them once ready.
+      var posthog = [];
+      window.posthog = posthog;
+      posthog._i = [];
+      posthog.__SV = 1;
+      posthog.people = [];
+      var methods = ["capture", "identify", "register", "reset", "get_distinct_id", "isFeatureEnabled",
+        "captureException", "setPersonProperties", "opt_in_capturing", "opt_out_capturing", "debug"];
+      for (var i = 0; i < methods.length; i++) {
+        (function (method) {
+          posthog[method] = function () {
+            posthog.push([method].concat(Array.prototype.slice.call(arguments, 0)));
+          };
+        })(methods[i]);
+      }
+
+      posthog._i.push([key, {
+        api_host: host,
+        person_profiles: "identified_only",  // no person records for anonymous visitors
+        capture_pageview: "history_change",  // single-page app: page view on every route change
+        capture_pageleave: true,
+        autocapture: true,                   // clicks, form submits
+        session_recording: { maskAllInputs: true } // if replay is enabled, never record typed values
+      }]);
+
+      var script = document.createElement("script");
+      script.async = true;
+      script.crossOrigin = "anonymous";
+      script.src = host + "/static/array.js";
+      document.head.appendChild(script);
+    })();
+  </script>
   <script>
     if (navigator.platform.indexOf('Mac') !== -1) {
       document.documentElement.style.fontSize = '14.4px';

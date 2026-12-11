@@ -307,7 +307,7 @@ const DateWithBoundary = ({ onSelect, formData, ...props }) => {
   return (
     <>
       <Card className={"campaign-update-container"} style={{ marginTop: "1rem" }}>
-        <HeaderComponent className="select-boundary-screen-heading">{t(I18N_KEYS.COMPONENTS.HCM_CAMPAIGN_DATES_CHANGE_BOUNDARY_HEADER)}</HeaderComponent>
+        <HeaderComponent headingLevel={2} className="select-boundary-screen-heading">{t(I18N_KEYS.COMPONENTS.HCM_CAMPAIGN_DATES_CHANGE_BOUNDARY_HEADER)}</HeaderComponent>
         <div className={"search-field-container"}>
           <p className="field-description" style={{ marginTop: "0rem", marginBottom: "1rem" }}>
             {t(I18N_KEYS.COMPONENTS.HCM_CAMPAIGN_DATES_CHANGE_BOUNDARY_SUB_TEXT)}

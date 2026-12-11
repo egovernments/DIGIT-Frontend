@@ -3,6 +3,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { Card, CardHeader, CardText, Button, PopUp } from "@egovernments/digit-ui-components";
 import MobileBezelFrame from "../../../components/MobileBezelFrame";
 import { isFieldSelected, renderTemplateComponent } from "./helpers/templateRendererHelpers";
+import { getStateGroups, filterFieldsByState, withStatePlaceholders } from "./helpers/previewStateHelpers";
 import { setShowPopupPreview } from "./redux/remoteConfigSlice";
 import { I18N_KEYS } from "../../../utils/i18nKeyConstants";
 
@@ -61,8 +62,21 @@ const NewLayoutRenderer = ({ data = {}, selectedField, t, onFieldClick }) => {
   // Get field type master data from Redux
   const dispatch = useDispatch();
   const { byName } = useSelector((state) => state.fieldTypeMaster);
-  const { showPopupPreview } = useSelector((state) => state.remoteConfig);
+  const { showPopupPreview, selectedPreviewStates } = useSelector((state) => state.remoteConfig);
   const fieldTypeMasterData = byName?.fieldTypeMappingConfig || [];
+
+  // A screen that declares states shows one of them at a time, the way the app would. Until one
+  // is picked the group stands in as a placeholder, so the author is never shown a screen the
+  // app cannot produce. Pages that declare no states are handed back their own arrays untouched.
+  const stateGroups = getStateGroups(data);
+  // Placeholders go in first, while the neutral group's fields are still there to mark the spot;
+  // the filter then thins out the groups that do have a state picked.
+  const bodyFields = filterFieldsByState(
+    withStatePlaceholders(data?.body?.[0]?.fields, selectedPreviewStates, stateGroups),
+    selectedPreviewStates,
+    stateGroups
+  );
+  const footerFields = filterFieldsByState(data?.footer, selectedPreviewStates, stateGroups);
 
   // Get popup config from selected field if it's an actionPopup
   const popupConfig = selectedField?.properties?.popupConfig || {};
@@ -101,7 +115,7 @@ const NewLayoutRenderer = ({ data = {}, selectedField, t, onFieldClick }) => {
         >
             {/* HEADER */}
             {data?.heading && (
-              <CardHeader className="app-preview-card-header" styles={{fontSize: "2rem", fontWeight: 700 }}>
+              <CardHeader className="app-preview-card-header" styles={{fontSize: "2rem", fontWeight: 700 }} role="heading" aria-level={2}>
                 {t(data.heading)}
               </CardHeader>
             )}
@@ -113,12 +127,12 @@ const NewLayoutRenderer = ({ data = {}, selectedField, t, onFieldClick }) => {
 
             {/* BODY */}
             {data?.body &&
-              data?.body?.[0]?.fields &&
-              renderSection(data?.body?.[0]?.fields, "body", fieldTypeMasterData, selectedField, t, onFieldClick, data)}
+              bodyFields &&
+              renderSection(bodyFields, "body", fieldTypeMasterData, selectedField, t, onFieldClick, data)}
         </Card>
 
         {/* FOOTER - sticky at bottom */}
-        {data?.footer?.length > 0 && (
+        {footerFields?.length > 0 && (
           <div
             style={{
               position: "sticky",
@@ -133,7 +147,7 @@ const NewLayoutRenderer = ({ data = {}, selectedField, t, onFieldClick }) => {
               zIndex: 10,
             }}
           >
-            {data.footer.map((footerItem, index) => {
+            {footerFields.map((footerItem, index) => {
               return renderTemplateComponent(footerItem, fieldTypeMasterData, selectedField, t, onFieldClick, data, "footer", index);
             })}
           </div>

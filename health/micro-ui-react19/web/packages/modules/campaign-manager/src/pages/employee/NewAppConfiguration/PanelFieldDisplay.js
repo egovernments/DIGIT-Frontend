@@ -8,8 +8,13 @@ import { getFieldTypeFromMasterData } from "./helpers";
 import { getFieldTypeFromMasterData2 } from "./helpers/getFieldTypeFromMasterData";
 import { I18N_KEYS } from "../../../utils/i18nKeyConstants";
 
+// Every field row has the same toggle and delete controls, so a screen reader heard the same name
+// on every row. Add the field's label to the name, e.g. "Toggle field visibility: Survey date".
+const withFieldLabel = (actionName, fieldLabel) =>
+  typeof fieldLabel === "string" && fieldLabel.trim() ? `${actionName}: ${fieldLabel}` : actionName;
+
 // Component to toggle visibility of a field if it is not mandatory and not marked for deletion
-const ToggleVisibilityControl = ({ config, onToggle, resetKey }) => {
+const ToggleVisibilityControl = ({ config, onToggle, resetKey, fieldLabel }) => {
   const { t } = useTranslation();
   if (config?.deleteFlag || config?.mandatory) return null;
 
@@ -30,7 +35,7 @@ const ToggleVisibilityControl = ({ config, onToggle, resetKey }) => {
       <Switch
         key={`${config?.hidden === true ? "off" : "on"}-${resetKey || 0}`}
         label=""
-        ariaLabel={t(I18N_KEYS.APP_CONFIGURATION.APP_CONFIG_TOGGLE_FIELD_VISIBILITY)}
+        ariaLabel={withFieldLabel(t(I18N_KEYS.APP_CONFIGURATION.APP_CONFIG_TOGGLE_FIELD_VISIBILITY), fieldLabel)}
         isCheckedInitially={config?.hidden !== true}
         disable={onToggle == null}
       />
@@ -39,7 +44,7 @@ const ToggleVisibilityControl = ({ config, onToggle, resetKey }) => {
 };
 
 // Component to render a delete button (dustbin icon) if deletion is allowed
-const DeleteFieldControl = ({ isDelete, onDelete }) => {
+const DeleteFieldControl = ({ isDelete, onDelete, fieldLabel }) => {
   const { t } = useTranslation();
   if (!isDelete) return null;
 
@@ -47,7 +52,7 @@ const DeleteFieldControl = ({ isDelete, onDelete }) => {
     <div
       role="button"
       tabIndex={0}
-      aria-label={t(I18N_KEYS.APP_CONFIGURATION.APP_CONFIG_DELETE_FIELD)}
+      aria-label={withFieldLabel(t(I18N_KEYS.APP_CONFIGURATION.APP_CONFIG_DELETE_FIELD), fieldLabel)}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
@@ -96,6 +101,8 @@ const PanelFieldDisplay = ({ type, label, config, onHide: onToggle, isDelete, on
   return (
     <div
       ref={componentRef}
+      // Lets a click in the preview find this row and bring it into view
+      data-field-name={rest?.fieldName || config?.fieldName}
       onClick={(e) => {
         e.stopPropagation();
         if(onSelectField != null)
@@ -132,10 +139,10 @@ const PanelFieldDisplay = ({ type, label, config, onHide: onToggle, isDelete, on
         </div>
 
         {/* Control to show/hide the field */}
-        {!hideToggle && <ToggleVisibilityControl config={config} onToggle={onToggle != null ? onToggle : null} resetKey={toggleResetKey} />}
+        {!hideToggle && <ToggleVisibilityControl config={config} onToggle={onToggle != null ? onToggle : null} resetKey={toggleResetKey} fieldLabel={label} />}
 
         {/* Control to delete the field */}
-        <DeleteFieldControl isDelete={isDelete} onDelete={onDelete != null ? onDelete : null} config={config} />
+        <DeleteFieldControl isDelete={isDelete} onDelete={onDelete != null ? onDelete : null} config={config} fieldLabel={label} />
       </LabelFieldPair>
     </div>
   );

@@ -139,6 +139,9 @@ function initPopupZIndexFix() {
 
   // initial run
   forcePopupOnTop();
+
+  // Returned so the caller can stop watching when the module unmounts.
+  return () => observer.disconnect();
 }
 
 /**
@@ -166,7 +169,9 @@ const CampaignModule = React.memo(({ stateCode, userType, tenants }) => {
   const modulePrefix = "hcm";
 
   useEffect(() => {
-    initPopupZIndexFix();
+    // Disconnect on unmount, so the observer stops once the campaign module is left and a
+    // remount does not add a second one.
+    return initPopupZIndexFix();
   }, []);
   // Boundary localizations (boundary-${hierarchyType}) are loaded in the boundary selection screens
   // (SelectingBoundariesDuplicate / UpdateBoundaryWrapper) where the hierarchy type is already known.

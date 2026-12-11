@@ -138,10 +138,12 @@ const CampaignDates = ({ onSelect, formData, ...props }) => {
             <p className="dates-description">{t(I18N_KEYS.CAMPAIGN_CREATE.HCM_CAMPAIGN_DATES_DESCRIPTION)}</p>
             <LabelFieldPair style={{ display: "grid", gridTemplateColumns: "13rem 2fr", alignItems: "start" }}>
               <div className="campaign-dates">
-                <p>{t(I18N_KEYS.CAMPAIGN_CREATE.HCM_CAMPAIGN_DATES)}</p>
+                <p id="campaign-dates-label">{t(I18N_KEYS.CAMPAIGN_CREATE.HCM_CAMPAIGN_DATES)}</p>
                 <span className="mandatory-date">*</span>
               </div>
-              <div className="date-field-container">
+              {/* Groups the two date fields under the visible "Campaign dates" text, so screen
+                  readers announce that label with each field. No visual change. */}
+              <div className="date-field-container" role="group" aria-labelledby="campaign-dates-label">
                 <FieldV1
                   error={error?.startDate ? t(error?.startDate) : ""}
                   withoutLabel={true}

@@ -226,7 +226,7 @@ const DeliveryStrategySetup = ({ onSelect, formData, control, ...props }) => {
           />
         )}
         {selectedProjectType && (
-          <HeaderComponent styles={{ marginTop: "1.5rem", marginBottom: "1.5rem" }} className="select-boundary-screen-heading">
+          <HeaderComponent headingLevel={2} styles={{ marginTop: "1.5rem", marginBottom: "1.5rem" }} className="select-boundary-screen-heading">
             {t(`CAMPAIGN_PROJECT_${selectedProjectType.toUpperCase()}`)}
           </HeaderComponent>
         )}
@@ -240,7 +240,14 @@ const DeliveryStrategySetup = ({ onSelect, formData, control, ...props }) => {
                 {t("HCM_DELIVERY_DATES_LABEL")}
                 <span className="mandatory-span">*</span>
               </CardLabel>
-              <div className="date-field-container" style={{padding:"0rem"}}>
+              {/* Groups the two date fields under the visible label above, so screen readers announce
+                  it with each field. CardLabel can't take an id, so the same text is repeated here. */}
+              <div
+                className="date-field-container"
+                style={{padding:"0rem"}}
+                role="group"
+                aria-label={t("HCM_DELIVERY_DATES_LABEL")}
+              >
                 <FieldV1
                   type="date"
                   placeholder={t(I18N_KEYS.PAGES.FROM_DATE)}

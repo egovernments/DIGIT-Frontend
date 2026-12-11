@@ -47,7 +47,7 @@ const DateSelection = ({ onSelect, formData, ...props }) => {
 
   return (
     <Card>
-      <HeaderComponent styles={{}} className="digit-header-content digit-card-section-header titleStyle date-selection ">
+      <HeaderComponent headingLevel={2} styles={{}} className="digit-header-content digit-card-section-header titleStyle date-selection ">
         {t(I18N_KEYS.CAMPAIGN_CREATE.HCM_CAMPAIGN_DATES_HEADER)}
       </HeaderComponent>
       <p className="dates-description digit-header-content SubHeadingClass">{t(I18N_KEYS.CAMPAIGN_CREATE.HCM_CAMPAIGN_DATES_DESC)}</p>

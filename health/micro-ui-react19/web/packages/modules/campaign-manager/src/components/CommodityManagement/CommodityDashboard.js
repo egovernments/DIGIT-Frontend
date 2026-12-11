@@ -9,6 +9,7 @@ import { useLocation } from "react-router-dom";
 import useStockData from "../../hooks/useStockData";
 import { computeStockSummary } from "../../utils/stockDataProcessor";
 import { I18N_KEYS } from "../../utils/i18nKeyConstants";
+import { activateOnKey } from "../../utils";
 import useWarehouseManagerSync from "../../hooks/useWarehouseManagerSync";
 import { useCommodityProject } from "./CommodityProjectContext";
 import NewShipmentPopup from "./NewShipmentPopup";
@@ -666,6 +667,11 @@ const CommodityDashboard = () => {
                 setActiveTab(tab.key);
                 if (refetchStockData) refetchStockData();
               }}
+              // Keyboard access: Tab reaches the switch, Enter/Space select it; aria-pressed says which is on.
+              role="button"
+              tabIndex={0}
+              aria-pressed={activeTab === tab.key}
+              onKeyDown={activateOnKey}
             >
               {tab.label}
             </div>

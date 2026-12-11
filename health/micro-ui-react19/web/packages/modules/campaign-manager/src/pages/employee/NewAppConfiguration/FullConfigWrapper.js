@@ -11,6 +11,10 @@ import { SVG ,CustomSVG,Card} from "@egovernments/digit-ui-components";
 import { FormErrorIllustration } from "@egovernments/digit-ui-svg-components";
 import { ConversionPath, Earbuds } from "./svg/Flows";
 import { deselectField } from "./redux/remoteConfigSlice";
+// Parked: the "Default preview" tag is not wanted for now. Uncomment this and the three
+// blocks marked "Default preview tag" below to bring it back.
+// import { getStateGroups, isGroupNeutral } from "./helpers/previewStateHelpers";
+// import ConsoleTooltip from "../../../components/ConsoleToolTip";
 import { FlowFilled } from "../../../components/icons/FlowFilled";
 import { FlowUnfilled } from "../../../components/icons/FlowUnfilled";
 import AppHelpTutorial from "../../../components/AppHelpTutorial";
@@ -30,6 +34,14 @@ const FullConfigWrapper = ({ path, location: propsLocation }) => {
   const campaignNumber = searchParams.get("campaignNumber");
   const version = searchParams.get("version");
   const flowModule = searchParams.get("flow");
+  // Names the page tabs below. Page ids are shared by every campaign type - `beneficiaryLocation`
+  // belongs to six of them - so without the type in the code, renaming one type's tab renames it
+  // for all of them.
+  //
+  // Carried on the link rather than read from the campaign, because the modules screen looked it
+  // up already. The flow configuration cannot supply it: a base record holds the type in
+  // `project`, but the copy taken for a campaign overwrites that field with the campaign number.
+  const campaignProjectType = searchParams.get("projectType");
   const tenantId = searchParams.get("tenantId") || Digit?.ULBService?.getCurrentTenantId();
   const viewMode = searchParams.get("viewMode") === "true";
 
@@ -59,6 +71,8 @@ const FullConfigWrapper = ({ path, location: propsLocation }) => {
   const [formElementSearch, setFormElementSearch] = useState("");
   const [fieldTypeMaster, setFieldTypeMaster] = useState(appConfigStore.getState().fieldTypeMaster?.byName);
   const [campaignLocalization, setCampaignLocalization] = useState(appConfigStore.getState().localization);
+  // Default preview tag (parked)
+  // const [remoteConfig, setRemoteConfig] = useState(appConfigStore.getState().remoteConfig);
 
   useEffect(() => {
     const mdmsCtx = window?.globalConfigs?.getConfig("MDMS_V1_CONTEXT_PATH") || "egov-mdms-service";
@@ -68,6 +82,7 @@ const FullConfigWrapper = ({ path, location: propsLocation }) => {
     const unsubscribe = appConfigStore.subscribe(() => {
       setFieldTypeMaster(appConfigStore.getState().fieldTypeMaster?.byName);
       setCampaignLocalization(appConfigStore.getState().localization);
+      // setRemoteConfig(appConfigStore.getState().remoteConfig);   // Default preview tag (parked)
     });
     return unsubscribe;
   }, [tenantId]);
@@ -390,7 +405,9 @@ const FullConfigWrapper = ({ path, location: propsLocation }) => {
               size="large"
               onClick={() =>
                 navigate(
-                  `/${window?.contextPath}/employee/campaign/app-config-init?campaignNumber=${campaignNumber}&flow=${flowModule}&version=${version}&tenantId=${tenantId}${viewMode ? "&viewMode=true" : ""}`
+                  `/${window?.contextPath}/employee/campaign/app-config-init?campaignNumber=${campaignNumber}&flow=${flowModule}&version=${version}&tenantId=${tenantId}${
+                    campaignProjectType ? `&projectType=${encodeURIComponent(campaignProjectType)}` : ""
+                  }${viewMode ? "&viewMode=true" : ""}`
                 )
               }
               textStyles={{color:"#FFFFFF"}}
@@ -402,6 +419,11 @@ const FullConfigWrapper = ({ path, location: propsLocation }) => {
   }
 
   const activeFlow = flowConfig.flows?.find((flow) => flow.id === selectedFlow);
+
+  // Default preview tag (parked): true while any group is still showing its stand-in
+  // const showsDefaultPreview = getStateGroups(remoteConfig?.currentData).some((group) =>
+  //   isGroupNeutral(group, remoteConfig?.selectedPreviewStates)
+  // );
 
   // Get current page's route information
   const currentPage = activeFlow?.pages?.find((p) => p.name === selectedPageName);
@@ -799,7 +821,7 @@ const FullConfigWrapper = ({ path, location: propsLocation }) => {
                 onClick={() => handlePageClick(page)}
                 onKeyDown={activateOnKey}
               >
-                {campaignT(Digit.Utils.locale.getTransformedLocale(`APP_CONFIG_PAGE_${page.name}`))}
+                {campaignT(Digit.Utils.locale.getTransformedLocale(`APP_CONFIG_PAGE_${campaignProjectType}_${page.name}`))}
               </div>
             ))}
           </div>
@@ -812,6 +834,25 @@ const FullConfigWrapper = ({ path, location: propsLocation }) => {
               <FlowUnfilled fill="#0057BD" />
               <span>{campaignT(Digit.Utils.locale.getTransformedLocale(`APP_CONFIG_FLOW_${activeFlow?.name}`))}</span>
             </div>
+
+            {/* Default preview tag (parked - not wanted for now).
+                A small chip under the flow tag, shown while a group is still standing in,
+                with the explanation on its tooltip. To bring it back, restore this markup
+                and the three blocks marked "Default preview tag" above.
+
+                {showsDefaultPreview && (
+                  <div className="full-config-wrapper__default-preview-tag">
+                    <span>{t(I18N_KEYS.APP_CONFIGURATION.APP_CONFIG_DEFAULT_PREVIEW)}</span>
+                    <ConsoleTooltip
+                      iconFill={"#505A5F"}
+                      style={{ marginLeft: "0rem", top: "0rem" }}
+                      className="app-config-tooltip"
+                      toolTipContent={t(I18N_KEYS.APP_CONFIGURATION.APP_CONFIG_DEFAULT_PREVIEW_NOTE)}
+                      align="left"
+                    />
+                  </div>
+                )}
+            */}
 
             {/* Left Arrow */}
             <div

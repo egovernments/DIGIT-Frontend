@@ -1,0 +1,32 @@
+{
+  "id": "0c6e95eb-97e4-40bf-ab4c-1f879877d525",
+  "tenantId": "qa",
+  "code": "HCM.ID_TYPE_OPTIONS_POPULATOR",
+  "description": null,
+  "definition": {
+    "type": "object",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "required": [
+      "code",
+      "name"
+    ],
+    "x-unique": [
+      "code"
+    ],
+    "properties": {
+      "code": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      }
+    }
+  },
+  "isActive": true,
+  "auditDetails": {
+    "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "lastModifiedBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "createdTime": 1777539999149,
+    "lastModifiedTime": 1777539999149
+  }
+}
