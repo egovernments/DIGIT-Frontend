@@ -13,9 +13,9 @@ The Campaign Manager module handles the complete campaign lifecycle — creating
 
 In HCM v2.2 the headline change is **Group Vaccination**: a single campaign round can be delivered through more than one **delivery strategy** — `HOUSEHOLDSTRATEGY` (the door-to-door round) and `OUTSIDEHOUSEHOLD` (which covers the Transit Post and Communal Living Facility session flows) — each with its own app configuration, delivery rules and resources.
 
-Alongside it, App Configuration gains new field types, panel controls and preview behaviour; POLIO campaign cloning carries delivery rules forward; and an accessibility pass covers the campaign and App Configuration screens.
+Alongside it, App Configuration gains new field types, panel controls and preview behaviour; POLIO campaign cloning carries delivery rules forward; a campaign started from a **campaign template** is configured from that template; and an accessibility pass covers the campaign and App Configuration screens.
 
-**This release adds no new API endpoints and no new deployable variant.** Group Vaccination is carried entirely on the existing campaign payload.
+**This release adds no new API endpoints and no new deployable variant.** Group Vaccination and campaign templates are carried entirely on the existing campaign payload.
 
 ---
 
@@ -218,6 +218,93 @@ The previous behaviour confirmed the copy with a toast on the listing the user l
 
 ---
 
+### 7. Campaign Templates
+
+**Ticket:** HCMPRE-4760
+**PRs:** [#4788](https://github.com/egovernments/DIGIT-Frontend/pull/4788), [#4791](https://github.com/egovernments/DIGIT-Frontend/pull/4791)
+
+A template is a ready-made campaign setup. It carries a whole campaign type under `data.projectType`, in the same shape as an `HCM-PROJECT-TYPES.projectTypes` entry. The delivery screens already know how to read a campaign type, so a template simply hands them a different one and needs no new parsing.
+
+#### Where the template is recorded
+
+The wizard's session is cleared on the way to the campaign details screen, and the delivery steps are opened from there later. The campaign is therefore the only place that still knows which template was used:
+
+| Location | Written by | Notes |
+|---|---|---|
+| Session `templateId` | `CampaignTemplateRowCard` ("Use template") | `rowData.data.id`, falling back to `uniqueIdentifier` |
+| `additionalDetails.templateId` | `transformCreateData` | Read from the session on create and from the campaign on every later save, so an edit cannot drop it — `additionalDetails` is built fresh, not spread |
+
+The campaign type itself is taken from MDMS, not from the template's copy: that is what the type dropdown and the create payload read, and it keeps the template's cycles out of session state, which is persisted.
+
+#### Round type
+
+The round-type step is skipped when a template is used, so `resolveRoundType` in `CampaignTemplateRowCard.js` derives it from the template's cycles:
+
+| Template cycles | Round type |
+|---|---|
+| none | `""` — saved with no round type, as before |
+| 1 | `HCM_SINGLE_ROUND`, or `HCM_MULTI_ROUND` if the type does not offer single round |
+| 2 or more | `HCM_MULTI_ROUND`, or `HCM_SINGLE_ROUND` if the type does not offer multi round |
+
+An absent or empty `roundTypes` on the campaign type allows both.
+
+#### `utils/campaignTemplate.js`
+
+| Export | Purpose |
+|---|---|
+| `CAMPAIGN_TEMPLATE_SCHEMA_CODE` | `"HCM-ADMIN-CONSOLE.campaignTemplates"` — the one place the schema code is held |
+| `getTemplateId(campaign)` | `additionalDetails.templateId`, or `undefined` |
+| `mergeTemplateProjectType(record, templateProjectType)` | The campaign type the delivery screens configure from (below) |
+| `getTemplateCycles(templateData)` | `data.projectType.cycles`, or `[]`. One cycle is one round |
+| `getTemplateDurationInDays(cycles)` | Every cycle's `durationInDays` added together. A cycle without one adds nothing |
+
+**Merge rules** — field by field, not whole-object, so a template that declares only its cycles still gets the type's `attrAddDisable`, `deliveryMethods` and the rest:
+
+- A field the template declares (not `undefined`, `null` or an empty array) replaces the type's.
+- Anything it leaves out falls through to the type.
+- **`code` is always the campaign type's.** It decides which attributes, operators and app modules apply.
+- No template, or a template id that no longer resolves, returns the type's record untouched.
+
+#### `hooks/useCampaignTemplate.js`
+
+Shared by the three screens that configure delivery, so all of them resolve a template the same way. Queries `/mdms-v2/v2/_search` on `CAMPAIGN_TEMPLATE_SCHEMA_CODE` with `filters: { id: templateId }`, and returns `{ templateProjectType, isTemplateLoading }`.
+
+> Given no template id it sends nothing and reports `isTemplateLoading: false`. A disabled query still reports itself as loading, so without the id check every screen waiting on it would wait forever.
+
+#### The three consumers
+
+| Screen | Reads the campaign | Then |
+|---|---|---|
+| `CycleConfiguration.js` | `campaignData` (already fetched) | `getDeliveryConfig({ …, record: mergeTemplateProjectType(…) })` |
+| `deliverySetup/index.js` | `campaignData` | The merged record decides strategies and the delivery config |
+| `useDeliveryRules.js` | its own `project-type/search` | Hands the merged record over as `projectConfig` |
+
+All three **wait for the campaign and the template before building**. Building from the campaign type first and from the template afterwards would show one set of cycle and delivery counts and then replace them; Delivery Rules additionally guards against building twice, so early defaults would stick for good.
+
+> **Cycle Configuration must take part.** Delivery Rules uses the cycle step's saved `cycleConfigure.deliveryConfig` before its own `projectConfig` (`deliveryRule/index.js`, `effectiveDeliveryConfig`). If the cycle step builds from the campaign type alone, the template is overridden even though `useDeliveryRules` merged it.
+
+#### `getDeliveryConfig` — `record`, per-round deliveries and observation strategy
+
+| Change | Detail |
+|---|---|
+| `record` parameter | Lets a caller pass the record in instead of having it looked up by `projectType`. Callers that leave it out get the lookup, as before |
+| `cycleDeliveryConfig` | One delivery config per cycle — **only when the rounds differ**. Every campaign type today repeats itself across cycles, and an identical copy per round would add kilobytes to the saved campaign and change nothing |
+| `cycleConfig.observationStrategy` | Taken from the record when declared. Becomes the cycle screen's default; `DOT1` when absent |
+
+Both optional keys are left **off** the object rather than set to `undefined`. The config is compared with the saved draft to decide whether a save is needed, and that comparison counts a key holding `undefined` as a difference.
+
+#### Per-round delivery rules
+
+`generateInitialDeliveryRules` in `deliveryRulesSlice.js` takes a `cycleIndex`. It reads `cycleDeliveryConfig[cycleIndex]` when present, otherwise the flat `deliveryConfig` (the first round, which is all a type with identical rounds needs). The cycles fallback likewise reads `cycles[cycleIndex]`, then `cycles[0]` for a type that describes fewer cycles than the campaign runs.
+
+#### Template list and card
+
+- `useCampaignTemplateSearch` fetches every template so the name search can run client-side, then cuts out the requested page (`tableForm.limit` / `offset`) **after** filtering. `totalCount` stays the full filtered count for the footer.
+- The card reads rounds from `data.projectType.cycles` rather than a separate list that could disagree with what the template sets up. Duration is the total across rounds; each of `DAY`, `DAYS`, `DAY_IN_TOTAL`, `DAYS_IN_TOTAL` is a whole phrase, since word order and agreement differ by language.
+- The title carries `role="heading"` `aria-level={2}` — kept a `<div>` because the health CSS restyles real `<h2>` elements.
+
+---
+
 ## Changes to Existing Features
 
 ### Delivery strategies written on every save
@@ -240,6 +327,18 @@ The comparison is now by code (`isSameSelection`), and it guards **both** the le
 
 ---
 
+### App Configuration — module load error screen
+
+`FullConfigWrapper.js` shows `FormErrorIllustration` in a `Card`, with `APP_CONFIG_MODULE_LOAD_FAILED_HEADING` / `_DESCRIPTION`, a secondary **Back to modules** and a primary **Try again**. Try again goes to `app-config-init` rather than refetching, because this screen usually means the `AppFlowConfig` record is missing and the initializer is what creates it.
+
+---
+
+### Options from an MDMS master
+
+`SelectionCard.js` translates options that come from an MDMS master through i18next (the console's own modules), and enum or author-written options through the campaign's translator as before. A master's codes are the same for every campaign, so switching a field's data source needs no new messages per campaign. A code with no message shows as itself.
+
+---
+
 ## Bug Fixes
 
 | Ticket / PR | Fix |
@@ -259,6 +358,8 @@ The comparison is now by code (`isSameSelection`), and it guards **both** the le
 | — | Emoji stripping no longer removes the zero-width joiner used by Indic scripts |
 | — | Option delete icon made keyboard operable, with a screen-reader label naming the option it removes |
 | [#4685](https://github.com/egovernments/DIGIT-Frontend/pull/4685) | POLIO download template |
+| HCMPRE-4760 ([#4791](https://github.com/egovernments/DIGIT-Frontend/pull/4791)) | Template card duration is the total of every round's `durationInDays`, worded for single and multi-round — it previously showed the first round's length |
+| HCMPRE-4760 | `CycleConfiguration` builds from the template merged over the campaign type, so Delivery Rules (which reads the cycle step's saved config first) no longer falls back to the type's defaults |
 | — | Payments boundary selection written to session storage during render — moved into `useEffect`, and the `children` array stripped before storing |
 | — | HRMS deactivate popup passed `alignFieldPairVerically` (misspelled), so vertical alignment never applied |
 | — | `rainmaker-hcm-dss` removed from the localisation call |
@@ -275,6 +376,11 @@ The comparison is now by code (`isSameSelection`), and it guards **both** the le
 | `HCM-ADMIN-CONSOLE.FormConfigTemplate` → `OUTSIDEHOUSEHOLD.POLIO` | Transit Post and CLF flows |
 | `HCM-ADMIN-CONSOLE.FieldPropertiesPanelConfig` | Panel properties, number limits, GPS timer bounds and messages |
 | `HCM-ADMIN-CONSOLE.FieldTypeMappingConfig` | Field types, including the new multi-select dropdown |
+| `HCM-ADMIN-CONSOLE.campaignTemplates` | Campaign templates. **Replaces `HCM-ADMIN-CONSOLE.campaignTypeTemplates`**, which is no longer read |
+
+**`campaignTemplates` record** (`x-unique: id`). Required: `id`, `name`, `description`, `usedIn`, `partnerName`, `disease`, `diseaseCode`, `group`, `modules`, `imageDetails`, `duration`, `projectType`, `reaches`, `provenIn`. The card and the "Use template" action also read `projectTypeCode`, which must match an `HCM-PROJECT-TYPES.projectTypes` code — otherwise the user gets `HCM_PROJECT_TYPE_NOT_FOUND`.
+
+`projectType` follows the `projectTypes` shape. Its `cycles` (each with `durationInDays` and deliveries) drive the round count, round type, card duration and delivery defaults; every other field overrides the campaign type's only when declared.
 
 ### 2. `deliveryMethods` on the POLIO project type
 
@@ -346,6 +452,10 @@ The radios are disabled whenever fewer than two options are allowed (`roundTypes
 | `HCM_DELIVERY_DATES_HEADING`, `HCM_DELIVERY_DATES_DESC`, `HCM_DELIVERY_DATES_LABEL` | Delivery date range card |
 | `HCM_CLONE_*` | POLIO clone popup and remaining-steps info card |
 | `APP_CONFIG_DELETE_OPTION` | Screen-reader label on the option delete icon |
+| `PROVEN_IN`, `REACHES` | Campaign template card labels |
+| `DAY`, `DAYS`, `DAY_IN_TOTAL`, `DAYS_IN_TOTAL` | Template card duration phrases |
+| `APP_CONFIG_MODULE_LOAD_FAILED_HEADING`, `APP_CONFIG_MODULE_LOAD_FAILED_DESCRIPTION` | Module load error screen |
+| `DIGIT_HCM_AEFI_POLIO_MODULE`, `DIGIT_HCM_AEFI_IMMUNISATION_MODULE` | AEFI modules on the localisation screen |
 
 > A missing `i18nKey` message is not a hard failure — `DeliveryMethodSelection` falls back to the raw strategy code. A missing `descriptionI18nKey` message renders the key itself, so either supply it or omit the field from MDMS.
 
@@ -369,12 +479,13 @@ Role-based access for campaign actions is configured via MDMS — not hardcoded.
 
 ## New API Endpoints (v2.2)
 
-**None.** Group Vaccination rides entirely on the existing campaign payload.
+**None.** Group Vaccination and campaign templates ride entirely on the existing campaign payload and the existing MDMS search.
 
 | Endpoint | Method | Purpose |
 |---|---|---|
-| `/project-factory/v1/project-type/search` | POST | Search campaigns; read saved delivery strategies |
-| `/project-factory/v1/project-type/create` | POST | Create campaign |
+| `/project-factory/v1/project-type/search` | POST | Search campaigns; read saved delivery strategies and `additionalDetails.templateId` |
+| `/project-factory/v1/project-type/create` | POST | Create campaign; write `additionalDetails.templateId` |
+| `/mdms-v2/v2/_search` | POST | Read campaign templates — the list (`useCampaignTemplateSearch`) and one by id (`useCampaignTemplate`) |
 | `/project-factory/v1/project-type/update` | POST | Update campaign; write delivery strategies |
 | `/boundary-service/boundary-relationships/_search` | GET | Fetch boundary relationships |
 
@@ -391,7 +502,7 @@ All translation keys are centralised in `src/utils/i18nKeyConstants.js` under th
 | `I18N_KEYS.APP_CONFIGURATION` | App Configuration screen labels |
 | `I18N_KEYS.COMMODITY_MANAGEMENT` | Commodity Management screen labels |
 
-New keys in v2.2 cover Group Vaccination (`GV_*`), POLIO cloning (`HCM_CLONE_*`), and App Configuration accessibility labels.
+New keys in v2.2 cover Group Vaccination (`GV_*`), POLIO cloning (`HCM_CLONE_*`), campaign templates (`PROVEN_IN`, `REACHES`, the duration phrases), and App Configuration accessibility labels.
 
 ---
 
@@ -409,5 +520,7 @@ New keys in v2.2 cover Group Vaccination (`GV_*`), POLIO cloning (`HCM_CLONE_*`)
 | `labelText.js` | `src/pages/employee/NewAppConfiguration/helpers/` | `withoutEmojis`, `toSentenceCase` — label text sanitising |
 | `footerButtonType.js` | `src/pages/employee/NewAppConfiguration/helpers/` | `withFooterButtonTypes`, `withoutFooterButtonTypes` |
 | `activateOnKey`, `srOnlyStyle` | `src/utils/index.js` | Keyboard activation for `role="button"` divs; visually hidden accessible text |
+| `campaignTemplate.js` | `src/utils/` | Template schema code, template id, merge over the campaign type, cycles and total duration |
+| `useCampaignTemplate.js` | `src/hooks/` | The campaign type held by the template a campaign was created from |
 
 ---
