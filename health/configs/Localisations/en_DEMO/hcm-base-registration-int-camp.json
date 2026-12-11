@@ -1,0 +1,20 @@
+[
+  {
+    "code": "APP_CONFIG_DELIVERY_CHECKLIST_ACTION1_REQUIRED_MESSAGE",
+    "message": "This field is required.",
+    "module": "hcm-base-registration-int-camp",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "APP_CONFIG_DELIVERY_CHECKLIST_ACTION2_REQUIRED_MESSAGE",
+    "message": "This field is required.",
+    "module": "hcm-base-registration-int-camp",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "APP_CONFIG_DELIVERY_CHECKLIST_ACTION3_REQUIRED_MESSAGE",
+    "message": "This field is required.",
+    "module": "hcm-base-registration-int-camp",
+    "locale": "en_DEMO"
+  }
+]

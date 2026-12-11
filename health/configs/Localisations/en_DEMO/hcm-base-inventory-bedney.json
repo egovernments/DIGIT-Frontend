@@ -1,0 +1,14 @@
+[
+  {
+    "code": "primaryWarehouse",
+    "message": "Primary warehouse",
+    "module": "hcm-base-inventory-bedney",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "secondaryWarehouse",
+    "message": "Secondary warehouse",
+    "module": "hcm-base-inventory-bedney",
+    "locale": "en_DEMO"
+  }
+]

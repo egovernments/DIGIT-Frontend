@@ -1,0 +1,8 @@
+[
+  {
+    "code": "PERMISSION_HANDLER_ALLOW_BACKGROUND_ACTIVITY",
+    "message": "Run the app in the background",
+    "module": "hcm-permissionhandler",
+    "locale": "en_DEMO"
+  }
+]

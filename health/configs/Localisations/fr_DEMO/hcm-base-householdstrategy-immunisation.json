@@ -1,0 +1,152 @@
+[
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYLOCATION_label_latlong",
+    "message": "Précision GPS",
+    "module": "hcm-base-householdstrategy-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_UNABLETODELIVER_LATLNG_LABEL",
+    "message": "Précision GPS",
+    "module": "hcm-base-householdstrategy-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_latLng_LABEL",
+    "message": "Précision GPS",
+    "module": "hcm-base-householdstrategy-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_latLng_REQUIRED_ERROR",
+    "message": "La précision du GPS est requise",
+    "module": "hcm-base-householdstrategy-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDREGISTRATION_latLng_ERROR",
+    "message": "La précision du GPS est requise",
+    "module": "hcm-base-householdstrategy-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HCM_BENEFICIARY_REGISTRATION_DATE_LABEL",
+    "message": "Date du dénombrement",
+    "module": "hcm-base-householdstrategy-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HCM_CLOSE_HOUSEHOLD_GPS_LABEL",
+    "message": "Précision GPS",
+    "module": "hcm-base-householdstrategy-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HCM_DELIVERY_DATE_LABEL",
+    "message": "Date du dénombrement",
+    "module": "hcm-base-householdstrategy-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HCM_DELIVERY_LAT_LONG_LABEL",
+    "message": "Précision GPS",
+    "module": "hcm-base-householdstrategy-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HCM_REDOSE_DATE_LABEL",
+    "message": "Date du dénombrement",
+    "module": "hcm-base-householdstrategy-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HCM_REDOSE_LAT_LONG_LABEL",
+    "message": "Précision GPS",
+    "module": "hcm-base-householdstrategy-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HCM_REGISTRATION_BENEFICIARY_LOCATION_HEADING",
+    "message": "Site de vaccination",
+    "module": "hcm-base-householdstrategy-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HCM_REGISTRATION_DATE_LABEL",
+    "message": "Date du dénombrement",
+    "module": "hcm-base-householdstrategy-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HCM_REGISTRATION_HOUSEHOLD_DETAILS_DESCRIPTION",
+    "message": "Entrez les détails du ménage pour le dénombrement.",
+    "module": "hcm-base-householdstrategy-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HCM_REGISTRATION_LAT_LONG_LABEL",
+    "message": "Précision GPS",
+    "module": "hcm-base-householdstrategy-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HCM_REGISTRATION_LOCATION_DESCRIPTION",
+    "message": "Saisissez les détails de l'emplacement du site de vaccination.",
+    "module": "hcm-base-householdstrategy-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HCM_REGISTRATION_SCHOOL_LABEL",
+    "message": "École",
+    "module": "hcm-base-householdstrategy-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HCM_SEARCH_REGISTER_BENEFICIARY_BUTTON",
+    "message": "Recenser le bénéficiaire",
+    "module": "hcm-base-householdstrategy-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_DELIVERY_latLng_ERROR",
+    "message": "Précision GPS",
+    "module": "hcm-base-householdstrategy-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_HOUSEHOLD_dateOfRegistration_ERROR",
+    "message": "La date du dénombrement est obligatoire",
+    "module": "hcm-base-householdstrategy-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_HOUSEHOLD_latLng_ERROR",
+    "message": "La précision du GPS est requise",
+    "module": "hcm-base-householdstrategy-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_REDOSE_latLng_ERROR",
+    "message": "La précision du GPS est requise",
+    "module": "hcm-base-householdstrategy-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_SEARCH_BENEFICIARY_MIN_BENEFICIARY_ID_LEFT_DESCRIPTION",
+    "message": "Vous manquez d’identifiants de bénéficiaire. Veuillez en télécharger davantage pour continuer le dénombrement.",
+    "module": "hcm-base-householdstrategy-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "VACCINATED_ELSEWHERE_LATLNG_LABEL",
+    "message": "Précision GPS",
+    "module": "hcm-base-householdstrategy-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "latLng",
+    "message": "Précision GPS",
+    "module": "hcm-base-householdstrategy-immunisation",
+    "locale": "fr_DEMO"
+  }
+]

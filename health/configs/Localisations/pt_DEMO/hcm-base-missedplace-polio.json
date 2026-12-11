@@ -1,0 +1,188 @@
+[
+  {
+    "code": "CAUTION",
+    "message": "Visitar com precaução",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "MISSEDPLACES_ERROR",
+    "message": "Falha ao baixar os locais em falta. Tente novamente.",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_ADD_ACTION",
+    "message": "Adicionar {LEVEL} em falta",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_CREATE_ANYWAY",
+    "message": "Criar novo mesmo assim",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_DESCRIPTION",
+    "message": "Adicione um(a) {LEVEL} que não está na lista. Será associado(a) ao limite selecionado acima.",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_DUPLICATE_DESCRIPTION",
+    "message": "Já existe um(a) {LEVEL} chamado(a) {NAME} aqui. Deseja usar o existente?",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_DUPLICATE_TITLE",
+    "message": "{LEVEL} já existe",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_GPS_ACCURACY_LABEL",
+    "message": "Precisão do GPS",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_NAME_EXISTS",
+    "message": "Este nome já existe aqui. Selecione-o na lista.",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_NAME_LABEL",
+    "message": "Nome do(a) {LEVEL}",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_NAME_REQUIRED",
+    "message": "Introduza o nome",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_NOT_FOUND_LABEL",
+    "message": "Não encontrou o(a) seu/sua {LEVEL}?",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_REACHABILITY_LABEL",
+    "message": "Como chega a este povoado?",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_REACHABILITY_REQUIRED",
+    "message": "Selecione como se chega ao local",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_SAFETY_LABEL",
+    "message": "Quão seguro é visitar este povoado?",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_SAFETY_REQUIRED",
+    "message": "Selecione o nível de segurança",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_SAVED_TOAST",
+    "message": "{LEVEL} em falta adicionado(a) com sucesso.",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_SAVE_ACTION",
+    "message": "Guardar",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_SAVE_FAILED",
+    "message": "Não foi possível guardar. Tente novamente.",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_TITLE",
+    "message": "Adicionar {LEVEL} em falta",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_TYPE_LABEL",
+    "message": "Tipo de {LEVEL}",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_TYPE_REQUIRED",
+    "message": "Selecione o tipo",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_USE_EXISTING",
+    "message": "Usar existente",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_WAITING_FOR_GPS",
+    "message": "A aguardar a localização GPS. Tente novamente dentro de instantes.",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "NOT_SAFE",
+    "message": "Não é seguro visitar",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "ROAD",
+    "message": "Por estrada (acessível por veículo)",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "RURAL",
+    "message": "Rural",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "SAFE",
+    "message": "Seguro para visitar",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "SLUM",
+    "message": "Bairro informal",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "URBAN",
+    "message": "Urbano",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "WATER",
+    "message": "Por água (acessível por barco ou canoa)",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "pt_DEMO"
+  }
+]

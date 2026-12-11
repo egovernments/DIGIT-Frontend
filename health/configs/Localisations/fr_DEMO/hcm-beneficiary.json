@@ -1,0 +1,2942 @@
+[
+  {
+    "code": "12<=ageandage<59",
+    "message": "12 - 59 mois",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "12<=ageandage<=59",
+    "message": "12 - 59 mois",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "12<=ageandage<=60",
+    "message": "12 à 60 mois",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "12<=ageandage<=64",
+    "message": "12 - 64 mois",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "3<=ageandage<=11",
+    "message": "3 - 11 mois",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "AADHAAR",
+    "message": "Aadhaar",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ADMINISTERED_SUCCESS",
+    "message": "Succès administré",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ADMINISTRATION_FAILED",
+    "message": "Échec de l'administration",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ADMINISTRATION_SUCCESS",
+    "message": "Administration réussie",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ADMINISTRATION_UNIT_FORM_LABEL",
+    "message": "Unité administrative",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPLY_FILTER",
+    "message": "Appliquer",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "AVAILABLE_BENEFICIARY_IDS_TEXT",
+    "message": "Nombre d'identifiants disponibles",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_ABSENT",
+    "message": "Bénéficiaire absent",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_ADD_ACTION_LABEL",
+    "message": "Enregistrer un nouveau ménage",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_ADD_CLF_ACTION_LABEL",
+    "message": "Enregistrer une nouvelle institution",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_AGE",
+    "message": "Âge du bénéficiaire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_CLF_INFO_TITLE",
+    "message": "Cliquez sur le bouton Enregistrer un nouveau clf pour ajouter des détails",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_CLF_SEARCH_HINT_TEXT",
+    "message": "Entrez le nom de l'établissement",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_DETAILS_COMPLETED_ON",
+    "message": "Terminé le",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_DETAILS_CYCLE",
+    "message": "Faire du vélo",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_DETAILS_DELETE_ICON_LABEL",
+    "message": "Supprimer les détails du bénéficiaire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_DETAILS_DELIVERY_STRATEGY",
+    "message": "Stratégie de livraison",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_DETAILS_DOSE",
+    "message": "Dose",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_DETAILS_DOSE_COMPLETED_ON",
+    "message": "Terminé le",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_DETAILS_DOSE_NO",
+    "message": "Dose n°",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_DETAILS_DOSE_RESOURCES",
+    "message": "Ressources",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_DETAILS_DOSE_STATUS",
+    "message": "Statut",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_DETAILS_EDIT_ICON_LABEL",
+    "message": "Modifier les détails du bénéficiaire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_DETAILS_EDIT_ICON_LABEL_TEXT",
+    "message": "Modifier",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_DETAILS_LABEL_TEXT",
+    "message": "Détails du bénéficiaire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_DETAILS_QUANTITY",
+    "message": "Quantité",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_DETAILS_RECORD_CYCLE",
+    "message": "Cycle d'enregistrement",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_DETAILS_RESOURCES",
+    "message": "Ressources",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_DETAILS_STATUS",
+    "message": "Statut",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_HEADER",
+    "message": "Bénéficiaire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_HOUSEHOLD_MEMBER",
+    "message": "Membre du ménage",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_HOUSEHOLD_MEMBERS",
+    "message": "Membres du foyer",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_ID",
+    "message": "ID du bénéficiaire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_IDS_LABEL",
+    "message": "identifiants des bénéficiaires",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_IDS_LIMIT_ERROR",
+    "message": "Limite dépassée pour récupérer les identifiants des bénéficiaires",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_IDS_RE_FETCH",
+    "message": "Récupérer les identifiants",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_ID_SEARCH_HINT_TEXT",
+    "message": "Entrez l'identifiant pour rechercher",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_ID_SEARCH_LABEL_TEXT",
+    "message": "Recherche par identifiant",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_ID_TABLE_HEADER",
+    "message": "Numéro d'identification",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_INDIVIDUAL_SEARCH_HINT_TEXT",
+    "message": "Rechercher par le nom de la personne",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_INFO_DESCRIPTION",
+    "message": "Cliquez sur le bouton Enregistrer un nouveau foyer pour enregistrer un nouveau bénéficiaire.",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_INFO_TITLE",
+    "message": "Correspondance non trouvée !",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_REFERRAL_DETAILS_LABEL",
+    "message": "Détails de référence",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_REFERRAL_DETAILS_SUBMIT_LABEL",
+    "message": "Soumettre",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_REFERRAL_DETAILS_administrativeUnit_LABEL",
+    "message": "Unité administrative",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_REFERRAL_DETAILS_comments_LABEL",
+    "message": "Commentaire de référence",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_REFERRAL_DETAILS_dateOfReferral_LABEL",
+    "message": "Date de référence",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_REFERRAL_DETAILS_evaluationFacilityKey_LABEL",
+    "message": "Référé à",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_REFERRAL_DETAILS_reasonForReferral_LABEL",
+    "message": "Motif de la saisine",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_REFERRAL_DETAILS_referredBy_LABEL",
+    "message": "Référencé par",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_REFERRED",
+    "message": "Bénéficiaire référé",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_REFUSED",
+    "message": "Bénéficiaire refusé",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_SEARCH_CLF_LABEL_TEXT",
+    "message": "Rechercher un établissement",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_SEARCH_COMMUNITY_PROXIMITY_LABEL_TEXT",
+    "message": "Établissement à proximité",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_SEARCH_HINT_TEXT",
+    "message": "Entrez le nom du bénéficiaire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_STATISTICS_LABEL_TEXT",
+    "message": "Rechercher des ménages",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_STATISTICS_SEARCH_INDIVIDUAL_LABEL",
+    "message": "Rechercher des individus",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BOUNDARY",
+    "message": "Frontière",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "CLEAR_FILTER",
+    "message": "Effacer le filtre",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "CLF_BUILDING_NAME_LABEL_TEXT",
+    "message": "Nom de l'établissement",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "CLF_DETAILS_LABEL",
+    "message": "Détails de l'établissement",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "CLF_LOCATION_LABEL_TEXT",
+    "message": "Emplacement de l'établissement",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "CLF_OVER_VIEW_EDIT_ICON_LABEL",
+    "message": "Modifier les détails de l'établissement",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "CLF_OVER_VIEW_EDIT_ICON_LABEL_TEXT",
+    "message": "Modifier l'établissement",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "CLF_STRUCTURE_DETAILS_LABEL",
+    "message": "Détails de la structure de l'établissement",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "CLOSED_HOUSEHOLD",
+    "message": "Ménage fermé",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "COMMUNAL_LIVING_FACILITY_SHOWCASE",
+    "message": "Institution",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "CONDITION_FAILED",
+    "message": "Échec de la validation des conditions",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "CORE_COMMON_DOWNLOAD",
+    "message": "Télécharger",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "CORE_COMMON_DOWNLOAD_FAILED",
+    "message": "Échec du téléchargement!",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "CREATE_REFERRAL_LABEL",
+    "message": "Créer une nouvelle référence",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DATA_DOWNLOADED_SUCCESS_LABEL",
+    "message": "Données téléchargées avec succès",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DATA_DOWNLOAD_IN_PROGRESS",
+    "message": "Les données sont en cours de téléchargement",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DATA_DOWNLOAD_REPORT",
+    "message": "Rapport de téléchargement de données",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DATA_FOUND",
+    "message": "Données trouvées !",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DATA_FOUND_CONTENT",
+    "message": "Des enregistrements ont été trouvés pour la zone sélectionnée. Si vous souhaitez télécharger, veuillez vous assurer que vous disposez d'une connexion Internet stable et pendant que le téléchargement est en cours, veuillez ne pas minimiser ou fermer l'application.",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DEATH",
+    "message": "La mort",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DEFAULT",
+    "message": "Défaut",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DELIVERY_TABLE_HEADER",
+    "message": "Livraison",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DELIVER_INTERVENTION_DOSE",
+    "message": "Dose",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DOB_ERROR_MESSAGE",
+    "message": "L'âge doit être inférieur à 150 ans",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DOB_LABEL_TEXT",
+    "message": "Date de naissance",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DOWNLOAD",
+    "message": "Télécharger",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DOWNLOADED_ON",
+    "message": "Téléchargé sur",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DOWNLOAD_BENEFICIARY_IDS",
+    "message": "Télécharger les identifiants des bénéficiaires",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DOWNLOAD_COMPLETED",
+    "message": "Téléchargement terminé",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DOWNLOAD_MORE_DATA",
+    "message": "Télécharger plus de données",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DOWNLOAD_REPORT",
+    "message": "Télécharger le rapport",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DOWNLOAD_TIME",
+    "message": "Téléchargé sur",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DRUG_SE_CC",
+    "message": "Effet secondaire du médicament du cycle actuel",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DRUG_SE_PC",
+    "message": "Effet secondaire du médicament du cycle précédent",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DRUG_SIDE_EFFECT_FRM_CC",
+    "message": "Effet secondaire du médicament du cycle actuel",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DRUG_SIDE_EFFECT_FRM_PC",
+    "message": "Effet secondaire du médicament du cycle précédent",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DRUG_SIDE_EFFECT_FROM_CURRENT_CYCLE",
+    "message": "Effet secondaire du médicament du cycle en cours",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DRUG_SIDE_EFFECT_FROM_NEXT_CYCLE",
+    "message": "Effet secondaire du médicament lors du prochain cycle",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DRUG_SIDE_EFFECT_FROM_PREV_CYCLE",
+    "message": "Effet secondaire du médicament du cycle précédent",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ENTER_MANUAL_CODE",
+    "message": "Entrez le code du bénéficiaire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ERR_MONTHS",
+    "message": "Mois invalides",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ERR_YEARS",
+    "message": "Années invalides",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ERR_YEARS_AND_MONTHS",
+    "message": "Années ou mois invalides",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "EVALUATION_FACILITY_LABEL",
+    "message": "Établissement de santé pour évaluation",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "FACILITY_DETAILS_HEADER",
+    "message": "Détails de l'établissement de santé",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "FAILED_BENEFICIARY_IDS",
+    "message": "Échec de la récupération des identifiants des bénéficiaires",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "FAILED_TO_CHECK_DATA_IN_SERVER",
+    "message": "Échec de la vérification des données sur le serveur",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "FEMALE",
+    "message": "Femelle",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "FEVER",
+    "message": "Fièvre",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "FILTER_LABEL",
+    "message": "Filtrer",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "FLASH_OFF",
+    "message": "Flash désactivé",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "FLASH_ON",
+    "message": "Flash activé",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "FROM_CURRENT_LOCATION",
+    "message": "de l'emplacement actuel",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HEAD_OF_HOUSEHOLD_LABEL_TEXT",
+    "message": "Chef de ménage",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ2.YES.Q1_REQU...",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ2.YES.Q1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HF_REASON_SICK_Q1.YES.COM1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HF_REASON_SICK_Q2.YES.COM2_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HOME_COMMUNAL_LIVING_FACILITIES_LABEL",
+    "message": "Institution",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HOUSEHOLD_DETAILS_DESCRIPTION",
+    "message": "Assurez-vous que le nombre total de membres inclut les femmes enceintes et les enfants.",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HOUSEHOLD_DOES_NOT_EXIST",
+    "message": "Le ménage n'existe pas",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HOUSEHOLD_LOCATION_DESCRIPTION_TEXT",
+    "message": "Assurez-vous que le nom du village correspond à celui dans lequel vous vous trouvez actuellement. Si ce n'est pas le cas, cliquez sur le menu déroulant du village dans le coin supérieur droit pour le modifier.",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HOUSEHOLD_NO_OF_HOUSEHOLDS_REGISTERED",
+    "message": "Nombre de ménages enregistrés",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HOUSEHOLD_NO_OF_RESOURCES_DELIVERED",
+    "message": "Nombre de moustiquaires livrées",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HOUSEHOLD_OVER_VIEW_BENEFICIARY_REFERRED_LABEL",
+    "message": "Bénéficiaire référé",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HOUSEHOLD_OVER_VIEW_CLF_LABEL",
+    "message": "Détails de l'établissement",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HOUSEHOLD_OVER_VIEW_INSTITUTE_NAME_LABEL",
+    "message": "Nom de l'établissement",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HOUSEHOLD_OVER_VIEW_INSTITUTE_TYPE_LABEL",
+    "message": "Type d'établissement",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HOUSEHOLD_RELOCATED",
+    "message": "Ménage relocalisé",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ICON_LABEL",
+    "message": "Ouvrir",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ID_NUMBER_LABEL_TEXT",
+    "message": "Numéro d'identification",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ID_NUMBER_LABEL_TEXT_IS_REQUIRED",
+    "message": "Le numéro d'identification est requis",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ID_NUMBER_SUGGESTION_TEXT",
+    "message": "Entrez le numéro d'identification à 10 chiffres",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ID_TYPE_LABEL_TEXT",
+    "message": "Type d'identification",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ID_TYPE_LABEL_TEXT_IS_REQUIRED",
+    "message": "Le type d'identification est requis",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "INDIVIDUAL_CLF_CHECKBOX_LABEL_TEXT",
+    "message": "Chef d'établissement",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "INDIVIDUAL_DETAILS_INVALID_MOBILE_NUMBER",
+    "message": "Entrez uniquement des chiffres",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "INDIVIDUAL_DETAILS_SHOWCASE_HEIGHT",
+    "message": "hauteur",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "INDIVIDUAL_DETAILS_SHOWCASE_WEIGHT",
+    "message": "poids",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "INDIVIDUAL_LABEL_TEXT",
+    "message": "Détails individuels",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "INDIVIDUAL_NAME_LABEL_TEXT",
+    "message": "Nom de la personne ",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "INDIVIDUAL_NAME_LABEL_TEXT_IS_REQUIRED",
+    "message": "Le nom de la personne est requis",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "INDIVIDUAL_NO_OF_HOUSEHOLDS_REGISTERED",
+    "message": "Nombre de personnes inscrites",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "INDIVIDUAL_NO_OF_RESOURCES_DELIVERED",
+    "message": "Nombre d'ivermectine délivrée",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "INDIVIDUAL_OVER_VIEW_DELIVERED_ICON_LABEL",
+    "message": "A visité",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "INSUFFICIENT_RESOURCES",
+    "message": "Ressources insuffisantes",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "INSUFFICIENT_STORAGE_WARNING",
+    "message": "Espace insuffisant",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "INSUFFICIENT_STORAGE_WARNING_CONTENT",
+    "message": "Votre appareil ne dispose pas de suffisamment de stockage pour télécharger les données. Veuillez libérer de l'espace et réessayer.",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "IRS_ADMINISTERED_SUCCESS",
+    "message": "Pulvérisé",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "IRS_ADMINISTRATION_SUCCESS",
+    "message": "Pulvérisé",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "IRS_DELIVER_INTERVENTION_DELIVERY_DETAILS_LABEL_ADMINISTERED_FAILED",
+    "message": "Vous n'avez pas pulvérisé ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "IRS_DELIVER_INTERVENTION_DELIVERY_DETAILS_LABEL_ADMINISTERED_SUCCESS",
+    "message": "Détails du spray",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "IRS_DELIVER_INTERVENTION_DELIVERY_DETAILS_LABEL_DELIVERED",
+    "message": "Détails du spray",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LINK_VOUCHER_TO_INDIVIDUAL",
+    "message": "Lier le bon à un particulier",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_DRUG_SE_CC.HEALTH_FACILITY_WORKER",
+    "message": "Référence en raison d'un effet indésirable d'un médicament",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_DRUG_SE_CC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_CC_Q1",
+    "message": "Enfant évalué pour un effet indésirable pour SP et AQ ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_DRUG_SE_CC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_CC_Q1_REQUIRED",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_DRUG_SE_CC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_CC_Q2",
+    "message": "Le formulaire national de pharmacovigilance a-t-il été rempli ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_DRUG_SE_CC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_CC_Q3",
+    "message": "L'enfant a-t-il été admis / transféré à l'hôpital en raison d'une maladie grave ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_DRUG_SE_CC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_CC_Q3_REQUIRED",
+    "message": "Ce champ est obligatoire.",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_DRUG_SE_PC.HEALTH_FACILITY_WORKER",
+    "message": "Référence en raison d'une réaction indésirable à un médicament",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_DRUG_SE_PC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_PC_Q1",
+    "message": "L'enfant a été évalué pour une réaction indésirable à la SP et à l'AQ ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_DRUG_SE_PC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_PC_Q1_REQUIRED",
+    "message": "Ce champ est obligatoire.",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_DRUG_SE_PC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_PC_Q2",
+    "message": "Le formulaire national de pharmacovigilance a-t-il été rempli ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_DRUG_SE_PC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_PC_Q3",
+    "message": "L'enfant a-t-il été admis / transféré à l'hôpital en raison d'une maladie grave ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_DRUG_SE_PC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_PC_Q3_REQUIRED",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_FEVER.HEALTH_FACILITY_WORKER",
+    "message": "Référé pour cause de fièvre",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SEPC_Q2_REQUIRED",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_PC_Q1",
+    "message": "L'enfant a fait l'objet d'une évaluation des effets indésirables de la SP et de l'AQ ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_PC_Q1_REQUIRED",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_PC_Q2",
+    "message": "Le formulaire national de pharmacovigilance a-t-il été rempli ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_PC_Q3",
+    "message": "L'enfant a-t-il été admis / transféré à l'hôpital en raison d'une maladie grave ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_PC_Q3_REQUIRED",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1",
+    "message": "L'enfant a-t-il subi un test de dépistage du paludisme ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1",
+    "message": "Résultat du test de diagnostic du paludisme ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ1",
+    "message": "L'enfant a-t-il été admis / transféré à l'hôpital en raison d'une maladie grave ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ1_REQUIRED",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ2",
+    "message": "L'enfant dont le test de dépistage du paludisme s'est révélé positif a-t-il été traité avec un antipaludéen ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ2.YES.Q1",
+    "message": "Nom et dose de l'antipaludéen",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ2.YES.Q1_REQUIRED",
+    "message": "Le nom et la dose de l'antipaludéen sont requis.",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ2_REQUIRED",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1_REQUIRED",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1_REQUIRED",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_SICK.HEALTH_FACILITY_WORKER",
+    "message": "Renvoi pour cause de maladie",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q1",
+    "message": "L'enfant est évalué pour déterminer la cause de la maladie",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q1.YES.COM1",
+    "message": "Entrer des commentaires pour le diagnostic",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q1.YES.COM1_REQUIRED",
+    "message": "Commentaires est obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q1_REQUIRED",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q2",
+    "message": "L'enfant a-t-il été traité ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q2.YES.COM2",
+    "message": "Nom et dose du médicament",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q2.YES.COM2_REQUIRED",
+    "message": "Le nom et la dose du médicament sont obligatoires",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q2_REQUIRED",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q3",
+    "message": "L'enfant a-t-il été admis / transféré à l'hôpital en raison d'une maladie grave ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Bednet.HF_RF_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q3_REQUIRED",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_DRUG_SE_CC.HEALTH_FACILITY_WORKER",
+    "message": "Référence en raison d’une réaction indésirable à un médicament",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_DRUG_SE_CC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_CC_Q1",
+    "message": "Enfant évalué pour effet indésirable pour SP et AQ ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_DRUG_SE_CC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_CC_Q1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_DRUG_SE_CC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_CC_Q2",
+    "message": "La Pharmacovigilance nationale a-t-elle été remplie ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_DRUG_SE_CC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_CC_Q3",
+    "message": "L'enfant a-t-il été admis/transféré à l'hôpital en raison d'une maladie grave ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_DRUG_SE_CC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_CC_Q3_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_DRUG_SE_PC.HEALTH_FACILITY_WORKER",
+    "message": "Référence en raison d’une réaction indésirable à un médicament",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_DRUG_SE_PC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_PC_Q1",
+    "message": "Enfant évalué pour effet indésirable pour SP et AQ ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_DRUG_SE_PC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_PC_Q1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_DRUG_SE_PC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_PC_Q2",
+    "message": "La Pharmacovigilance nationale a-t-elle été remplie ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_DRUG_SE_PC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_PC_Q3",
+    "message": "L'enfant a-t-il été admis/transféré à l'hôpital en raison d'une maladie grave ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_DRUG_SE_PC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_PC_Q3_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_FEVER.HEALTH_FACILITY_WORKER",
+    "message": "Orientation pour cause de fièvre",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SEPC_Q2_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_PC_Q1",
+    "message": "Enfant évalué pour effet indésirable pour SP et AQ ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_PC_Q1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_PC_Q2",
+    "message": "La Pharmacovigilance nationale a-t-elle été remplie ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_PC_Q3",
+    "message": "L'enfant a-t-il été admis/transféré à l'hôpital en raison d'une maladie grave ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_PC_Q3_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1",
+    "message": "L'enfant a-t-il été testé pour le paludisme ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1",
+    "message": "Résultat du test de diagnostic du paludisme ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ1",
+    "message": "L'enfant a-t-il été admis/transféré à l'hôpital en raison d'une maladie grave ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ2",
+    "message": "Enfant avec un test de paludisme positif traité avec un antipaludique",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ2.YES.Q1",
+    "message": "Nom et dose de l'antipaludéen",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ2.YES.Q1_REQUIRED",
+    "message": "Le nom et la dose de l’antipaludéen sont requis",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ2_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_SICK.HEALTH_FACILITY_WORKER",
+    "message": "Orientation pour cause de maladie",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q1",
+    "message": "Enfant évalué pour déterminer la cause de la maladie",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q1.YES.COM1",
+    "message": "Entrez des commentaires pour le diagnostic",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q1.YES.COM1_REQUIRED",
+    "message": "Les commentaires sont obligatoires",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q2",
+    "message": "L'enfant a-t-il été soigné ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q2.YES.COM2",
+    "message": "Nom et dose du médicament",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q2.YES.COM2_REQUIRED",
+    "message": "Le nom et la dose du médicament sont requis",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q2_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q3",
+    "message": "L'enfant a-t-il été admis/transféré à l'hôpital en raison d'une maladie grave ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN Massamba.HF_RF_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q3_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN-Massamba.HF_REFERRAL_DRUG_SIDE_EFFECT_FRM_PC.HEALTH_FACILITY_WORKER",
+    "message": "Référence en raison d’une réaction indésirable à un médicament",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN-Massamba.HF_REFERRAL_FEVER.HEALTH_FACILITY_WORKER",
+    "message": "Orientation pour cause de fièvre",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN-Massamba.HF_REFERRAL_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SIDE_EFFECT_FRM_PC_Q1",
+    "message": "Enfant évalué pour effet indésirable pour SP et AQ ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN-Massamba.HF_REFERRAL_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SIDE_EFFECT_FRM_PC_Q1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN-Massamba.HF_REFERRAL_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SIDE_EFFECT_FRM_PC_Q2",
+    "message": "La Pharmacovigilance nationale a-t-elle été remplie ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN-Massamba.HF_REFERRAL_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SIDE_EFFECT_FRM_PC_Q2_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN-Massamba.HF_REFERRAL_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SIDE_EFFECT_FRM_PC_Q3",
+    "message": "L'enfant a-t-il été admis/transféré à l'hôpital en raison d'une maladie grave ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN-Massamba.HF_REFERRAL_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SIDE_EFFECT_FRM_PC_Q3_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN-Massamba.HF_REFERRAL_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1",
+    "message": "L'enfant a-t-il été testé pour le paludisme ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN-Massamba.HF_REFERRAL_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1",
+    "message": "Résultat du test de diagnostic du paludisme ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN-Massamba.HF_REFERRAL_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ1",
+    "message": "L'enfant a-t-il été admis/transféré à l'hôpital en raison d'une maladie grave ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN-Massamba.HF_REFERRAL_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN-Massamba.HF_REFERRAL_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ2",
+    "message": "Enfant avec un test de paludisme positif traité avec un antipaludique",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN-Massamba.HF_REFERRAL_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ2.YES.Q1",
+    "message": "Nom et dose de l'antipaludéen",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN-Massamba.HF_REFERRAL_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ2.YES.Q1_REQUIRED",
+    "message": "Le nom et la dose de l’antipaludéen sont requis",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN-Massamba.HF_REFERRAL_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ2_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN-Massamba.HF_REFERRAL_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN-Massamba.HF_REFERRAL_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN-Massamba.HF_REFERRAL_SICK.HEALTH_FACILITY_WORKER",
+    "message": "Orientation pour cause de maladie",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN-Massamba.HF_REFERRAL_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q1",
+    "message": "Enfant évalué pour déterminer la cause de la maladie",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN-Massamba.HF_REFERRAL_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q1.YES.COM1",
+    "message": "Entrez des commentaires pour le diagnostic",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN-Massamba.HF_REFERRAL_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q1.YES.COM1_REQUIRED",
+    "message": "Les commentaires sont obligatoires",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN-Massamba.HF_REFERRAL_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN-Massamba.HF_REFERRAL_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q2",
+    "message": "L'enfant a-t-il été soigné ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN-Massamba.HF_REFERRAL_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q2.YES.COM2",
+    "message": "Nom et dose du médicament",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN-Massamba.HF_REFERRAL_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q2.YES.COM2_REQUIRED",
+    "message": "Le nom et la dose du médicament sont requis",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN-Massamba.HF_REFERRAL_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q2_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN-Massamba.HF_REFERRAL_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q3",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN_ADMINISTERED_SUCCESS",
+    "message": "Succès administré",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LLIN_ADMINISTRATION_SUCCESS",
+    "message": "Succès administratif",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LOW_BENEFICIARY_IDS_ALERT_TEXT",
+    "message": "Il ne vous reste que {} identifiants de bénéficiaires. Veuillez télécharger les identifiants de bénéficiaires pour continuer sans interruption.",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LOW_BENEFICIARY_IDS_LABEL",
+    "message": "Manque d'identifiants de bénéficiaires",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "LOW_BENEFICIARY_IDS_TEXT",
+    "message": "Téléchargez les identifiants des bénéficiaires pour recharger la limite",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MALE",
+    "message": "Mâle",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MANUAL_CODE_DESCRIPTION",
+    "message": "Veuillez saisir le code bénéficiaire présent sur le bon pour effectuer la recherche.",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MANUAL_SCAN",
+    "message": "Vous n'avez pas pu scanner le code QR ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MEMBER_CARD_ASSIGN_AS_CLF",
+    "message": "Désigner en tant que chef d'établissement",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MEMBER_CARD_DELIVER_DETAILS_VIEW_LABEL",
+    "message": "Voir livraison",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MEMBER_CARD_REFER_BENEFICIARY_LABEL",
+    "message": "Référer le bénéficiaire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "METERS_NEAR",
+    "message": "mètres",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MIN_3_CHARS_REQUIRED",
+    "message": "Minimum 3 caractères requis",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MONTHS_ABBR",
+    "message": "m",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MONTHS_HINT_TEXT",
+    "message": "Mois)",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MONTH_ABBR",
+    "message": "m",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NAME_OF_HF_COORDINATOR_LABEL",
+    "message": "Nom du coordonnateur de l’établissement de santé",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NOT_ADMINISTERED",
+    "message": "Non Administré",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NOT_DELIVERED",
+    "message": "Non livré",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NOT_REGISTERED",
+    "message": "Non enregistré",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NOT_VISITED",
+    "message": "Non visité",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NO_BENEFICIARY_IDS_LABEL",
+    "message": "Il ne reste plus d'identifiants de bénéficiaires !",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NO_BENEFICIARY_IDS_TEXT",
+    "message": "Veuillez télécharger les identifiants des bénéficiaires pour enregistrer un nouveau foyer.",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NO_CHECKLISTS_FOUND",
+    "message": "Aucune liste de contrôle trouvée",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NO_DATA_FOUND",
+    "message": "Aucune donnée disponible!",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NO_DATA_FOUND_CONTENT",
+    "message": "Il n'y a aucun nouvel enregistrement trouvé pour la limite sélectionnée",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NO_FORM_FOUND_FOR_DELIVERY",
+    "message": "Aucun formulaire trouvé",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NO_FORM_FOUND_FOR_REGISTRATION",
+    "message": "Aucun formulaire trouvé pour",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NO_INTERNET_BENEFICIARY_IDS_TEXT",
+    "message": "Veuillez vous rendre à l'emplacement le plus proche avec accès Internet pour télécharger les identifiants des bénéficiaires.",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NO_OF_BENEFICIARY_IDS_LEFT",
+    "message": "Identifiants des bénéficiaires restants",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NO_OF_CHILDREN_BELOW_5_YR_CLF_LABEL",
+    "message": "Nombre d'enfants de moins de 5 ans dans l'institut",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NO_OF_HOUSEHOLDS_REGISTERED",
+    "message": "Nombre de ménages enregistrés",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NO_OF_MEMBERS_COUNT_CLF_LABEL",
+    "message": "Nombre de membres résidant dans l'institut",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NO_OF_PREGNANT_WOMEN_CLF_LABEL",
+    "message": "Nombre de femmes enceintes dans l'institut",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NO_OF_RESOURCES_DELIVERED",
+    "message": "Nombre de moustiquaires livrées",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NO_OF_RESOURCE_SCANNED",
+    "message": "Nombre de ressources analysées",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NO_OF_ROOMS_CLF_LABEL",
+    "message": "Nombre de chambres dans l'établissement",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "OTHER",
+    "message": "Autre",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "OTHERS",
+    "message": "Autre",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "PAN",
+    "message": "Poêle",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "PARTIAL_DOWNLOAD",
+    "message": "Partiellement téléchargé",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "PENDING_SYNC_CONTENT",
+    "message": "Il y a des enregistrements en attente de synchronisation sur votre appareil. Veuillez synchroniser votre appareil, puis procéder au téléchargement des données.",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "PENDING_SYNC_LABEL",
+    "message": "Enregistrements en attente",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "PERSON_RELOCATED",
+    "message": "Personne déplacée",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "PERSON_UNKNOWN_TO_THE_HOUSEHOLD",
+    "message": "Personne inconnue du ménage",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "PLEASE_ENTER_VALID_FACILITY",
+    "message": "Veuillez saisir une pièce d'identité valide",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "PROCEED",
+    "message": "Procéder",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "PROCEED_WITHOUT_DOWNLOADING",
+    "message": "Continuer sans télécharger",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "PROXIMITY_LABEL",
+    "message": "Rechercher par proximité",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REASON_FOR_DELETION_LABEL",
+    "message": "Raison de la suppression",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REASON_FOR_REFERRAL",
+    "message": "Motif du renvoi",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REASON_FOR_REFERRAL_HEADER",
+    "message": "Quelle est la raison de la référence ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "RECORDS_DOWNLOAD",
+    "message": "Enregistrements téléchargés",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REFERRAL_BENEFICIARY_ID_LABEL",
+    "message": "Identifiant du bénéficiaire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REFERRAL_CODE_LABEL",
+    "message": "Code de Parrainage",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REFERRAL_COMMENTS",
+    "message": "Commentaires de référence",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REFERRAL_DETAILS_HEADER",
+    "message": "Détails de référence",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REFERRAL_INFO_DESCRIPTION",
+    "message": "Cliquez sur le bouton Créer une nouvelle référence pour créer une référence",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REFERRAL_NAME_OF_CHILD_LABEL",
+    "message": "Nom de l'enfant",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REFERRAL_SEARCH_HINT_TEXT",
+    "message": "Entrez le nom de la référence",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REFERRAL_SELECT_CYCLE",
+    "message": "Sélectionner un cycle",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REFERRED_BY_FORM_LABEL",
+    "message": "Référé par",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REFERRED_BY_TEAM_CODE_LABEL",
+    "message": "Référé par (code d'équipe CDD)",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REFERRED_TO_FORM_LABEL",
+    "message": "Mentionné à",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REFER_BENEFICIARY_DATE_OF_EVALUATION_LABEL",
+    "message": "Date d'évaluation",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REFER_BENEFICIARY_DATE_OF_REFERRAL_LABEL",
+    "message": "Date de référence",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTERED",
+    "message": "Enregistré",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_INDIVIDUAL_LABEL",
+    "message": "Inscription individuelle",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_INDIVIDUAL_SUBMIT_LABEL",
+    "message": "Soumettre",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_INDIVIDUAL_dobPicker_LABEL",
+    "message": "Date de naissance",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_INDIVIDUAL_familyNameOfIndividual_LABEL",
+    "message": "Nom de famille de l'individu",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_INDIVIDUAL_gender_LABEL",
+    "message": "Genre",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_INDIVIDUAL_nameOfIndividual_LABEL",
+    "message": "Nom de la personne",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_INDIVIDUAL_phone_LABEL",
+    "message": "Numéro de portable",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "RESOURCES_SCANNED",
+    "message": "Ressources analysées",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "RESOURCES_TO_BE_DELIVERED",
+    "message": "Ressources à livrer",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "RESOURCES_TO_BE_PROVIDED",
+    "message": "Ressources à fournir",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "RESOURCE_ALREADY_SCANNED",
+    "message": "Ressource déjà analysée",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "RESOURCE_CODE",
+    "message": "Code ressource",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SCANNED_RESOURCE_COUNT_MISMATCH",
+    "message": "Mauvaise correspondance du nombre de ressources analysées",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SCANNER_DIALOG_CONTENT",
+    "message": "Le nombre de ressources analysées est inférieur à la quantité saisie de {quantité}.",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SCANNER_DIALOG_PRIMARY_ACTION",
+    "message": "Continuez à numériser",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SCANNER_DIALOG_SECONDARY_ACTION",
+    "message": "Sauver et fermer",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SCANNER_DIALOG_TITLE",
+    "message": "Êtes-vous sûr de vouloir revenir en arrière ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SCANNER_LABEL",
+    "message": "Scanner le code QR",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SCAN_VALID_RESOURCE",
+    "message": "Analyser une ressource valide",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SEARCH_REFERRALS_HEADER",
+    "message": "Rechercher des références",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SICK",
+    "message": "Malade",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_CC.DISTRIBUTOR",
+    "message": "Référence en raison d’une réaction indésirable à un médicament",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_CC.DISTRIBUTOR.HF_REASON_DRUG_SE_CC_Q1",
+    "message": "Enfant évalué pour effet indésirable pour SP et AQ ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_CC.DISTRIBUTOR.HF_REASON_DRUG_SE_CC_Q1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_CC.DISTRIBUTOR.HF_REASON_DRUG_SE_CC_Q2",
+    "message": "La Pharmacovigilance nationale a-t-elle été remplie ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_CC.DISTRIBUTOR.HF_REASON_DRUG_SE_CC_Q3",
+    "message": "L'enfant a-t-il été admis/transféré à l'hôpital en raison d'une maladie grave ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_CC.DISTRIBUTOR.HF_REASON_DRUG_SE_CC_Q3_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_CC.HEALTH_FACILITY_WORKER",
+    "message": "Référence en raison d’une réaction indésirable à un médicament",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_CC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_CC_Q1",
+    "message": "Enfant évalué pour effet indésirable pour SP et AQ ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_CC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_CC_Q1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_CC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_CC_Q2",
+    "message": "La Pharmacovigilance nationale a-t-elle été remplie ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_CC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_CC_Q3",
+    "message": "L'enfant a-t-il été admis/transféré à l'hôpital en raison d'une maladie grave ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_CC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_CC_Q3_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_CC.WAREHOUSE_MANAGER",
+    "message": "Référence en raison d’une réaction indésirable à un médicament",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_CC.WAREHOUSE_MANAGER.HF_REASON_DRUG_SE_CC_Q1",
+    "message": "Enfant évalué pour effet indésirable pour SP et AQ ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_CC.WAREHOUSE_MANAGER.HF_REASON_DRUG_SE_CC_Q1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_CC.WAREHOUSE_MANAGER.HF_REASON_DRUG_SE_CC_Q2",
+    "message": "La Pharmacovigilance nationale a-t-elle été remplie ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_CC.WAREHOUSE_MANAGER.HF_REASON_DRUG_SE_CC_Q3",
+    "message": "L'enfant a-t-il été admis/transféré à l'hôpital en raison d'une maladie grave ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_CC.WAREHOUSE_MANAGER.HF_REASON_DRUG_SE_CC_Q3_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_PC.DISTRIBUTOR",
+    "message": "Référence en raison d’une réaction indésirable à un médicament",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_PC.DISTRIBUTOR.HF_REASON_DRUG_SE_PC_Q1",
+    "message": "Enfant évalué pour effet indésirable pour SP et AQ ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_PC.DISTRIBUTOR.HF_REASON_DRUG_SE_PC_Q1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_PC.DISTRIBUTOR.HF_REASON_DRUG_SE_PC_Q2",
+    "message": "La Pharmacovigilance nationale a-t-elle été remplie ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_PC.DISTRIBUTOR.HF_REASON_DRUG_SE_PC_Q3",
+    "message": "L'enfant a-t-il été admis/transféré à l'hôpital en raison d'une maladie grave ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_PC.DISTRIBUTOR.HF_REASON_DRUG_SE_PC_Q3_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_PC.HEALTH_FACILITY_WORKER",
+    "message": "Référence en raison d’une réaction indésirable à un médicament",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_PC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_FRM_PC_Q1",
+    "message": "Enfant évalué pour effet indésirable pour SP et AQ ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_PC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_FRM_PC_Q2",
+    "message": "La Pharmacovigilance nationale a-t-elle été remplie ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_PC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_FRM_PC_Q3",
+    "message": "L'enfant a-t-il été admis/transféré à l'hôpital en raison d'une maladie grave ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_PC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_PC_Q1",
+    "message": "Enfant évalué pour effet indésirable pour SP et AQ ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_PC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_PC_Q1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_PC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_PC_Q2",
+    "message": "La Pharmacovigilance nationale a-t-elle été remplie ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_PC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_PC_Q3",
+    "message": "L'enfant a-t-il été admis/transféré à l'hôpital en raison d'une maladie grave ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_PC.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_PC_Q3_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_PC.WAREHOUSE_MANAGER",
+    "message": "Référence en raison d’une réaction indésirable à un médicament",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_PC.WAREHOUSE_MANAGER.HF_REASON_DRUG_SE_PC_Q1",
+    "message": "Enfant évalué pour effet indésirable pour SP et AQ ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_PC.WAREHOUSE_MANAGER.HF_REASON_DRUG_SE_PC_Q1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_PC.WAREHOUSE_MANAGER.HF_REASON_DRUG_SE_PC_Q2",
+    "message": "La Pharmacovigilance nationale a-t-elle été remplie ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_PC.WAREHOUSE_MANAGER.HF_REASON_DRUG_SE_PC_Q3",
+    "message": "L'enfant a-t-il été admis/transféré à l'hôpital en raison d'une maladie grave ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_DRUG_SE_PC.WAREHOUSE_MANAGER.HF_REASON_DRUG_SE_PC_Q3_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.DISTRIBUTOR",
+    "message": "Orientation pour cause de fièvre",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.DISTRIBUTOR.HF_REASON_DRUG_SEPC_Q2_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.DISTRIBUTOR.HF_REASON_DRUG_SE_PC_Q1",
+    "message": "Enfant évalué pour effet indésirable pour SP et AQ ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.DISTRIBUTOR.HF_REASON_DRUG_SE_PC_Q1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.DISTRIBUTOR.HF_REASON_DRUG_SE_PC_Q2",
+    "message": "La Pharmacovigilance nationale a-t-elle été remplie ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.DISTRIBUTOR.HF_REASON_DRUG_SE_PC_Q3",
+    "message": "L'enfant a-t-il été admis/transféré à l'hôpital en raison d'une maladie grave ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.DISTRIBUTOR.HF_REASON_DRUG_SE_PC_Q3_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.DISTRIBUTOR.HF_REASON_FEVER_Q1",
+    "message": "L'enfant a-t-il été testé pour le paludisme ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.DISTRIBUTOR.HF_REASON_FEVER_Q1.YES.F1",
+    "message": "Résultat du test de diagnostic du paludisme ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.DISTRIBUTOR.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ1",
+    "message": "L'enfant a-t-il été admis/transféré à l'hôpital en raison d'une maladie grave ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.DISTRIBUTOR.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.DISTRIBUTOR.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ2",
+    "message": "Enfant avec un test de paludisme positif traité avec un antipaludique",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.DISTRIBUTOR.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ2.YES.Q1",
+    "message": "Nom et dose de l'antipaludéen",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.DISTRIBUTOR.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ2.YES.Q1_REQUIRED",
+    "message": "Le nom et la dose de l’antipaludéen sont requis",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.DISTRIBUTOR.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ2_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.DISTRIBUTOR.HF_REASON_FEVER_Q1.YES.F1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.DISTRIBUTOR.HF_REASON_FEVER_Q1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.HEALTH_FACILITY_WORKER",
+    "message": "Orientation pour cause de fièvre",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SEPC_Q2_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_PC_Q1",
+    "message": "Enfant évalué pour effet indésirable pour SP et AQ ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_PC_Q1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_PC_Q2",
+    "message": "La Pharmacovigilance nationale a-t-elle été remplie ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_PC_Q3",
+    "message": "L'enfant a-t-il été admis/transféré à l'hôpital en raison d'une maladie grave ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_DRUG_SE_PC_Q3_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1",
+    "message": "L'enfant a-t-il été testé pour le paludisme ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1",
+    "message": "Résultat du test de diagnostic du paludisme ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ1",
+    "message": "L'enfant a-t-il été admis/transféré à l'hôpital en raison d'une maladie grave ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ2",
+    "message": "Enfant avec un test de paludisme positif traité avec un antipaludique",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ2.YES.Q1",
+    "message": "Nom et dose de l'antipaludéen",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ2.YES.Q1_REQUIRED",
+    "message": "Le nom et la dose de l’antipaludéen sont requis",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ2_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1.YES.F1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.HEALTH_FACILITY_WORKER.HF_REASON_FEVER_Q1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.WAREHOUSE_MANAGER",
+    "message": "Orientation pour cause de fièvre",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.WAREHOUSE_MANAGER.HF_REASON_DRUG_SEPC_Q2_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.WAREHOUSE_MANAGER.HF_REASON_DRUG_SE_PC_Q1",
+    "message": "Enfant évalué pour effet indésirable pour SP et AQ ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.WAREHOUSE_MANAGER.HF_REASON_DRUG_SE_PC_Q1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.WAREHOUSE_MANAGER.HF_REASON_DRUG_SE_PC_Q2",
+    "message": "La Pharmacovigilance nationale a-t-elle été remplie ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.WAREHOUSE_MANAGER.HF_REASON_DRUG_SE_PC_Q3",
+    "message": "L'enfant a-t-il été admis/transféré à l'hôpital en raison d'une maladie grave ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.WAREHOUSE_MANAGER.HF_REASON_DRUG_SE_PC_Q3_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.WAREHOUSE_MANAGER.HF_REASON_FEVER_Q1",
+    "message": "L'enfant a-t-il été testé pour le paludisme ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.WAREHOUSE_MANAGER.HF_REASON_FEVER_Q1.YES.F1",
+    "message": "Résultat du test de diagnostic du paludisme ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.WAREHOUSE_MANAGER.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ1",
+    "message": "L'enfant a-t-il été admis/transféré à l'hôpital en raison d'une maladie grave ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.WAREHOUSE_MANAGER.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.WAREHOUSE_MANAGER.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ2",
+    "message": "Enfant avec un test de paludisme positif traité avec un antipaludique",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.WAREHOUSE_MANAGER.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ2.YES.Q1",
+    "message": "Nom et dose de l'antipaludéen",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.WAREHOUSE_MANAGER.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ2.YES.Q1_REQUIRED",
+    "message": "Le nom et la dose de l’antipaludéen sont requis",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.WAREHOUSE_MANAGER.HF_REASON_FEVER_Q1.YES.F1.POSITIVE.FQ2_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.WAREHOUSE_MANAGER.HF_REASON_FEVER_Q1.YES.F1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_FEVER.WAREHOUSE_MANAGER.HF_REASON_FEVER_Q1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.DISTRIBUTOR",
+    "message": "Orientation pour cause de maladie",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.DISTRIBUTOR.HF_REASON_SICK_Q1",
+    "message": "Enfant évalué pour déterminer la cause de la maladie",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.DISTRIBUTOR.HF_REASON_SICK_Q1.YES.COM1",
+    "message": "Entrez des commentaires pour le diagnostic",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.DISTRIBUTOR.HF_REASON_SICK_Q1.YES.COM1_REQUIRED",
+    "message": "Les commentaires sont obligatoires",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.DISTRIBUTOR.HF_REASON_SICK_Q1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.DISTRIBUTOR.HF_REASON_SICK_Q2",
+    "message": "L'enfant a-t-il été soigné ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.DISTRIBUTOR.HF_REASON_SICK_Q2.YES.COM2",
+    "message": "Nom et dose du médicament",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.DISTRIBUTOR.HF_REASON_SICK_Q2.YES.COM2_REQUIRED",
+    "message": "Le nom et la dose du médicament sont requis",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.DISTRIBUTOR.HF_REASON_SICK_Q2_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.DISTRIBUTOR.HF_REASON_SICK_Q3",
+    "message": "L'enfant a-t-il été admis/transféré à l'hôpital en raison d'une maladie grave ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.DISTRIBUTOR.HF_REASON_SICK_Q3_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.HEALTH_FACILITY_WORKER",
+    "message": "Orientation pour cause de maladie",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q1",
+    "message": "Enfant évalué pour déterminer la cause de la maladie",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q1.YES.COM1",
+    "message": "Entrez des commentaires pour le diagnostic",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q1.YES.COM1_REQUIRED",
+    "message": "Les commentaires sont obligatoires",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q2",
+    "message": "L'enfant a-t-il été soigné ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q2.YES.COM2",
+    "message": "Nom et dose du médicament",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q2.YES.COM2_REQUIRED",
+    "message": "Le nom et la dose du médicament sont requis",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q2_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q3",
+    "message": "L'enfant a-t-il été admis/transféré à l'hôpital en raison d'une maladie grave ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.HEALTH_FACILITY_WORKER.HF_REASON_SICK_Q3_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.WAREHOUSE_MANAGER",
+    "message": "Orientation pour cause de maladie",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.WAREHOUSE_MANAGER.HF_REASON_SICK_Q1",
+    "message": "Enfant évalué pour déterminer la cause de la maladie",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.WAREHOUSE_MANAGER.HF_REASON_SICK_Q1.YES.COM1",
+    "message": "Entrez des commentaires pour le diagnostic",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.WAREHOUSE_MANAGER.HF_REASON_SICK_Q1.YES.COM1_REQUIRED",
+    "message": "Les commentaires sont obligatoires",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.WAREHOUSE_MANAGER.HF_REASON_SICK_Q1_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.WAREHOUSE_MANAGER.HF_REASON_SICK_Q2",
+    "message": "L'enfant a-t-il été soigné ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.WAREHOUSE_MANAGER.HF_REASON_SICK_Q2.YES.COM2",
+    "message": "Nom et dose du médicament",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.WAREHOUSE_MANAGER.HF_REASON_SICK_Q2.YES.COM2_REQUIRED",
+    "message": "Le nom et la dose du médicament sont requis",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.WAREHOUSE_MANAGER.HF_REASON_SICK_Q2_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.WAREHOUSE_MANAGER.HF_REASON_SICK_Q3",
+    "message": "L'enfant a-t-il été admis/transféré à l'hôpital en raison d'une maladie grave ?",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SMC Campaign.HF_RF_SICK.WAREHOUSE_MANAGER.HF_REASON_SICK_Q3_REQUIRED",
+    "message": "Ceci est un champ obligatoire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "STATUS",
+    "message": "Statut",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SUCCESSFUL_DELIVERY",
+    "message": "Livraison réussie",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "TOTAL_BENEFICIARY_IDS",
+    "message": "Nombre total d'identifiants de bénéficiaires",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "TOTAL_CLF_MEMBERS",
+    "message": "Nombre total de membres du CLF",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "TOTAL_RECORD_DOWNLOAD",
+    "message": "Enregistrements téléchargés",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "TYPE_OF_STRUCTURE",
+    "message": "Type de structure",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "UNABLE_TO_SCAN",
+    "message": "Impossible de numériser",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "UNIQUE_BENEFICIARY_ID",
+    "message": "ID unique du bénéficiaire",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "VOUCHAR_CODE",
+    "message": "Code du bon d'achat",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "VOUCHER_CODE",
+    "message": "Code du bon d'achat",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "WEIGHT_LABEL_TEXT",
+    "message": "Poids",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "YEARS_ABBR",
+    "message": "oui",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "YEAR_ABBR",
+    "message": "oui",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "delivered",
+    "message": "A visité",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "visited",
+    "message": "A visité",
+    "module": "hcm-beneficiary",
+    "locale": "fr_DEMO"
+  }
+]

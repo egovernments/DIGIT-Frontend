@@ -1,0 +1,44 @@
+[
+  {
+    "code": "ES_COMMON_NA",
+    "message": "N/A",
+    "module": "workbench-ui",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "WBH_BULK_UPLOAD",
+    "message": "Carregar",
+    "module": "workbench-ui",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "WBH_LOC_EDIT_LOCALISATION",
+    "message": "Editar localização",
+    "module": "workbench-ui",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "WBH_LOC_EDIT_MODAL_CANCEL",
+    "message": "Cancelar",
+    "module": "workbench-ui",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "WBH_LOC_EDIT_MODAL_SUBMIT",
+    "message": "Enviar",
+    "module": "workbench-ui",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "WBH_LOC_LOCALE",
+    "message": "Idioma",
+    "module": "workbench-ui",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "WBH_LOC_MESSAGE_VALUE",
+    "message": "Mensagem",
+    "module": "workbench-ui",
+    "locale": "pt_DEMO"
+  }
+]

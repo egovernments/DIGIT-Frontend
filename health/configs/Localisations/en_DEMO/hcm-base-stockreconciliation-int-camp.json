@@ -1,0 +1,8 @@
+[
+  {
+    "code": "STOCK_IN_HAND",
+    "message": "Stock in hand",
+    "module": "hcm-base-stockreconciliation-int-camp",
+    "locale": "en_DEMO"
+  }
+]

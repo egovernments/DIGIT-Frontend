@@ -1,0 +1,28 @@
+{
+  "tenantId": "{{tenantId}}",
+  "code": "HCM.MISSED_PLACE_SAFETY",
+  "description": "Safety level of a missed place",
+  "definition": {
+    "type": "object",
+    "title": "MissedPlaceSafety",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "required": [
+      "code",
+      "active"
+    ],
+    "x-unique": [
+      "code"
+    ],
+    "properties": {
+      "code": {
+        "type": "string"
+      },
+      "active": {
+        "type": "boolean",
+        "default": true
+      }
+    },
+    "additionalProperties": false
+  },
+  "isActive": true
+}

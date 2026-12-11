@@ -1,0 +1,8 @@
+[
+  {
+    "code": "HCM_UPLOAD_UNIFIED_DATA_DESC",
+    "message": "Add target data, facility details, and map facilities to the right boundaries.",
+    "module": "hcm-appconfigurations",
+    "locale": "en_DEMO"
+  }
+]

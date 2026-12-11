@@ -1,0 +1,4964 @@
+[
+  {
+    "code": " DRUG_SE_CC",
+    "message": "Effet secondaire du médicament du cycle en cours",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": " DRUG_SE_PC",
+    "message": "Effet secondaire du médicament du cycle précédent",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": " FEVER",
+    "message": "Fièvre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": " SICK",
+    "message": "Malade",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "0",
+    "message": "0",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "1",
+    "message": "1",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "10",
+    "message": "10",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ACTION_CANCEL",
+    "message": "Annuler",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ACTION_SUBMIT",
+    "message": "Soumettre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ADD_MEMBER",
+    "message": "Ajouter des membres",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ADMINISTERED_SUCCESS",
+    "message": "Administré avec succès",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ADMINISTRATION_FAILED",
+    "message": "Échec de l'administration",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ADMINISTRATION_SUCCESS",
+    "message": "Succès administratif",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "AGE",
+    "message": "Âge",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "AGE_OF_BENEFICIARY",
+    "message": "Âge",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "AGE_VALIDATION",
+    "message": "L'âge doit être compris entre 18 et 150 ans.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "AGE_VALIDATION_ADDMEMBER",
+    "message": "L'âge devrait être compris entre 3 mois et 5 ans.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPCONFIG_FIELDTYPE_TEMPLATE_CARD",
+    "message": "Carte de modèle",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPCONFIG_FIELDTYPE_TEMPLATE_TAG",
+    "message": "Étiquette de modèle",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPCONFIG_STATEGROUP_DELIVERY_HISTORY",
+    "message": "Historique des livraisons",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPCONFIG_STATEGROUP_DELIVERY_HISTORY_DESC",
+    "message": "Liste des différentes vues de l'historique des livraisons affichées à l'écran, selon le nombre de cycles de livraison.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPCONFIG_STATEGROUP_DELIVERY_HISTORY_TITLE",
+    "message": "Types d'historique des livraisons",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPCONFIG_STATEGROUP_DELIVERY_STATUS",
+    "message": "Statut de livraison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPCONFIG_STATEGROUP_DELIVERY_STATUS_DESC",
+    "message": "Liste prédéfinie des résultats de livraison possibles pour un membre.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPCONFIG_STATEGROUP_DELIVERY_STATUS_TITLE",
+    "message": "Types de statut de livraison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPCONFIG_STATEGROUP_SEARCH_RESULTS",
+    "message": "Résultats de la recherche",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPCONFIG_STATEGROUP_SEARCH_RESULTS_DESC",
+    "message": "Liste des différents résultats de recherche affichés à l'écran lorsqu'un utilisateur effectue une recherche.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPCONFIG_STATEGROUP_SEARCH_RESULTS_TITLE",
+    "message": "Types de résultats de recherche",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPCONFIG_STATE_ADMINISTERED_SUCCESS",
+    "message": "Administré avec succès",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPCONFIG_STATE_BENEFICIARY_DETAILS",
+    "message": "Détails du bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPCONFIG_STATE_BENEFICIARY_NOT_FOUND",
+    "message": "Bénéficiaire introuvable",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPCONFIG_STATE_BENEFICIARY_REFERRED",
+    "message": "Bénéficiaire référé",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPCONFIG_STATE_MULTI_CYCLE",
+    "message": "Plusieurs cycles",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPCONFIG_STATE_NOT_ADMINISTERED",
+    "message": "Non administré",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPCONFIG_STATE_NOT_ELIGIBLE",
+    "message": "Non éligible",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPCONFIG_STATE_REDOSE_COMPLETED",
+    "message": "Redose terminée",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPCONFIG_STATE_SINGLE_CYCLE",
+    "message": "Cycle unique",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_CAREGIVER_CONSENT_NO",
+    "message": "Non",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_CAREGIVER_CONSENT_POPUP_DESCRIPTION",
+    "message": "Assurez-vous de lire tous les détails avant de cliquer sur le bouton Soumettre. Cliquez sur le bouton Annuler pour revenir à la page précédente.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_CAREGIVER_CONSENT_POPUP_TITLE",
+    "message": "Prêt à soumettre ?",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_CAREGIVER_CONSENT_YES",
+    "message": "Oui",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_DELIVERYDETAILS_LATLNG_LABEL",
+    "message": "Latitude/Longueur",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_DELIVERYDETAILS_label_latLng",
+    "message": "Latitude/Longueur",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_DELIVERYFLOW_DELIVERYDETAILS_ACTIONS_SCREEN_DESCRIPTION",
+    "message": " ",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_DELIVERYFLOW_DELIVERYDETAILS_ACTIONS_SCREEN_HEADING",
+    "message": "Veuillez vérifier que vous avez effectué les opérations suivantes",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_DELIVERYFLOW_DELIVERYDETAILS_ACTIONS_SUBMIT_LABEL",
+    "message": "Suivant",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_DELIVERYFLOW_DELIVERYDETAIL_ACTIONS_GIVE_TABLET",
+    "message": "Donner 2 comprimés AQ au soignant",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_DELIVERYFLOW_DELIVERYDETAIL_ACTIONS_REQUIRED_MESSAGE",
+    "message": "Ceci est nécessaire.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_DELIVERYFLOW_DELIVERYDETAIL_ACTIONS_SPAQ",
+    "message": "Causerie de santé faite sur l'utilisation de l'AZM au jour 2 et au jour 3",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_DELIVERYFLOW_DELIVERYDETAIL_ACTIONS_WRITE_CODE",
+    "message": "Avez-vous inscrit cet identifiant sur la carte de l'enfant ? (À utiliser au prochain cycle)",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_ELIGIBILITYCHECKLIST_ACTION_LABEL",
+    "message": "Soumettre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_ELIGIBILITYCHECKLIST_ALERT_DESCRIPTION",
+    "message": "En fonction des réponses, vous allez vers '{value}'. Êtes-vous sûr de vouloir continuer ?",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_ELIGIBILITYCHECKLIST_ALERT_PRIMARY_ACTION_LABEL",
+    "message": "Soumettre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_ELIGIBILITYCHECKLIST_ALERT_SECONDARY_ACTION_LABEL",
+    "message": "Annuler",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_ELIGIBILITYCHECKLIST_ALERT_TITLE",
+    "message": "Prêt à soumettre ?",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_ELIGIBILITYCHECKLIST_INELIGIBLE_ALERT_DESCRIPTION",
+    "message": "L'utilisateur accèdera au flux non éligible",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_ELIGIBILITYCHECKLIST_INELIGIBLE_ALERT_TITLE",
+    "message": "Prêt à soumettre ?",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_ELIGIBILITYCHECKLIST_QUESTION_1_DESCRIPTION",
+    "message": "Demandez à la personne qui s'occupe de vous si l'enfant souffre d'une maladie ou d'un inconfort général, comme une faiblesse, de la diarrhée, des vomissements, des difficultés respiratoires ou d'autres problèmes de santé.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_ELIGIBILITYCHECKLIST_QUESTION_1_LABEL",
+    "message": "L'enfant est-il allergique à l'azithromycine ou aux antibiotiques macrolides apparentés ?",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_ELIGIBILITYCHECKLIST_QUESTION_1_LABEL_REQUIRED_MESSAGE",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_ELIGIBILITYCHECKLIST_QUESTION_2_DESCRIPTION",
+    "message": "Vérifiez si l'enfant se sent actuellement inhabituellement chaud au toucher ou si la personne qui s'occupe de lui a mesuré une température élevée au cours des dernières 24 heures. Si possible, mesurez la température de l’enfant avec un thermomètre.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_ELIGIBILITYCHECKLIST_QUESTION_2_LABEL",
+    "message": "L'enfant a-t-il des antécédents de maladie du foie ou d'insuffisance rénale sévère ?",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_ELIGIBILITYCHECKLIST_QUESTION_2_LABEL_REQUIRED_MESSAGE",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_ELIGIBILITYCHECKLIST_QUESTION_3_DESCRIPTION",
+    "message": "Demandez à l'aidant si l'enfant a présenté des symptômes inhabituels après avoir pris l'AZM lors du cycle précédent, comme une éruption cutanée, des vomissements, une diarrhée ou des signes de réaction allergique.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_ELIGIBILITYCHECKLIST_QUESTION_3_LABEL",
+    "message": "L'enfant a-t-il pris récemment des antibiotiques ou présente-t-il une forte résistance à l'azithromycine ?",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_ELIGIBILITYCHECKLIST_QUESTION_3_LABEL_REQUIRED_MESSAGE",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_ELIGIBILITYCHECKLIST_QUESTION_4_DESCRIPTION",
+    "message": "Confirmez si l'enfant a reçu des médicaments contenant de la sulfadoxine-pyriméthamine (SP) ou du cotrimoxazole (CTX) au cours des 28 derniers jours, que ce soit pour la prévention ou le traitement de maladies.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_ELIGIBILITYCHECKLIST_QUESTION_4_LABEL",
+    "message": "L'enfant a-t-il des maladies ou affections chroniques ?",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_ELIGIBILITYCHECKLIST_QUESTION_4_LABEL_REQUIRED_MESSAGE",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_ELIGIBILITYCHECKLIST_QUESTION_5_LABEL",
+    "message": "L'enfant a pris des médicaments contenant du SP ou du CTX au cours des 28 derniers jours ?",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_ELIGIBILITYCHECKLIST_QUESTION_5_LABEL_REQUIRED_MESSAGE",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_ELIGIBILITYCHECKLIST_REFERRAL_ALERT_DESCRIPTION",
+    "message": "L'utilisateur accédera au flux de référence",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_ELIGIBILITYCHECKLIST_REFERRAL_ALERT_TITLE",
+    "message": "Prêt à soumettre ?",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_ELIGIBILITYCHECKLIST_TO_ADMINISTER_ALERT_DESCRIPTION",
+    "message": "L'utilisateur accédera au flux d'administration",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_ELIGIBILITYCHECKLIST_TO_ADMINISTER_ALERT_TITLE",
+    "message": "Prêt à soumettre ?",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_ELIGIBILITY_CHECKLIST_SCREEN_DESCRIPTION",
+    "message": " ",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_ELIGIBILITY_CHECKLIST_SCREEN_HEADING",
+    "message": "Évaluation de l'éligibilité",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_HOUSEDETAILS_SCREEN_HEADING",
+    "message": "Détails de la maison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYACKNOWLEDGEMENT_SCREEN_DESCRIPTION",
+    "message": " ",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYACKNOWLEDGEMENT_SCREEN_HEADING",
+    "message": " ",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_ACTION_BUTTON_LABEL_1",
+    "message": "Enregistrer le bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_ACTION_BUTTON_LABEL_addmember",
+    "message": "Enregistrer le bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_SCREEN_DESCRIPTION",
+    "message": "Saisissez les détails de chaque personne du ménage.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_SCREEN_DESCRIPTION_addmember",
+    "message": "Vérifiez tous les détails avant de cliquer sur le bouton Soumettre. Cliquez sur le bouton Annuler pour revenir à la page précédente.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_SCREEN_HEADING",
+    "message": "Résumé de la livraison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_SCREEN_HEADING_addmember",
+    "message": "Détails du membre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_deliveryComments",
+    "message": "Commentaires sur la distribution",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_dobPicker",
+    "message": "Date de naissance",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_dobPicker_addmember",
+    "message": "Date de naissance",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_dobPicker_helpText",
+    "message": "Sélectionnez la date de naissance dans le calendrier.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_dobPicker_helpText_addmember",
+    "message": "Sélectionnez la date de naissance dans le calendrier.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_dobPicker_mandatory",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_dobPicker_mandatory_message",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_dobPicker_mandatory_message_addmember",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_dobPicker_tooltip",
+    "message": "Utilisé pour l’éligibilité au programme en fonction de l’âge.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_dobPicker_tooltip_addmember",
+    "message": "Utilisé pour l’éligibilité au programme en fonction de l’âge.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_familyname",
+    "message": "Nom de famille",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_familyname_PATTERN_VALIDATION",
+    "message": "Saisissez des caractères valides",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_familyname_addmember",
+    "message": "Nom de famille",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_familyname_mandatory_message",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_familyname_mandatory_message_addmember",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_familyname_min_message",
+    "message": "La longueur doit être comprise entre 2 et 200 caractères",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_familyname_min_message_addmember",
+    "message": "La longueur doit être supérieure à 2 caractères.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_gender",
+    "message": "Genre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_gender_addmember",
+    "message": "Genre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_gender_mandatory",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_headname_length_error",
+    "message": "La longueur doit être comprise entre 2 et 200 caractères",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_height",
+    "message": "Hauteur",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_height_addmember",
+    "message": "Hauteur",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_height_helpText_addmember",
+    "message": "Saisissez la taille du bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_height_mandatory_message_addmember",
+    "message": "La taille est obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_identifiers",
+    "message": "Remplissage de l'identifiant",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_identifiers_addmember",
+    "message": "Remplissage de l'identifiant",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_idpopulator_mandatory_message",
+    "message": "Ce champ est obligatoire.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_idpopulator_mandatory_message_addmember",
+    "message": "Ce champ est obligatoire.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_isHeadOfFamily",
+    "message": "Est-ce chef de famille ?",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_isHeadOfFamily_mandatory_message",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_nameOfIndividual",
+    "message": "Prénom",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_nameOfIndividual_PATTERN_VALIDATION",
+    "message": "Saisissez des caractères valides",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_nameOfIndividual_addmember",
+    "message": "Prénom",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_nameOfIndividual_helpText",
+    "message": "Entrez le nom légal complet de la personne.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_nameOfIndividual_helpText_addmember",
+    "message": "Entrez le nom légal complet de la personne.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_nameOfIndividual_mandatory",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_nameOfIndividual_mandatory_message",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_nameOfIndividual_mandatory_message_addmember",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_nameOfIndividual_max_message",
+    "message": "La longueur doit être comprise entre 2 et 200 caractères",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_nameOfIndividual_max_message_addmember",
+    "message": "La longueur doit être comprise entre 2 et 200 caractères",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_nameOfIndividual_min_message",
+    "message": "La longueur doit être comprise entre 2 et 200 caractères",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_nameOfIndividual_min_message_addmember",
+    "message": "La longueur doit être comprise entre 2 et 200 caractères",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_nameOfIndividual_tooltip",
+    "message": "Le nom doit correspondre aux documents d’identité officiels.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_phone",
+    "message": "Numéro de portable",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_phone_addmember",
+    "message": "Numéro de portable",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_phone_helpText",
+    "message": "Entrez un numéro de mobile valide.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_phone_helpText_addmember",
+    "message": "Entrez un numéro de mobile valide.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_phone_regex",
+    "message": "Seuls les chiffres sont autorisés.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_phone_tooltip",
+    "message": "Sera utilisé pour la communication et la vérification basée sur OTP.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_phone_tooltip_addmember",
+    "message": "Sera utilisé pour la communication et la vérification basée sur OTP.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_scanner",
+    "message": "Scan QR",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_scanner_addmember",
+    "message": "Scan QR",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_surnameOfIndividual",
+    "message": "Nom de famille de la personne",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_surnameOfIndividual_helptext",
+    "message": " ",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_surnameOfIndividual_mandatory",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_surnameOfIndividual_tooltip",
+    "message": " ",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_weight",
+    "message": "Poids",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_weight_addmember",
+    "message": "Poids",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYLOCATION_ACTION_BUTTON_LABEL_1",
+    "message": "Soumettre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYLOCATION_SCREEN_DESCRIPTION",
+    "message": "Veuillez fournir l'adresse actuelle et les détails de localisation du bénéficiaire.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYLOCATION_SCREEN_HEADING",
+    "message": "Localisation du bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYLOCATION_label_addressLine1",
+    "message": "Adresse Ligne 1",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYLOCATION_label_addressLine1_helpText",
+    "message": "Indiquez l'adresse postale principale ou le numéro de la maison.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYLOCATION_label_addressLine1_min_message",
+    "message": "La longueur ne doit pas être inférieure à 2 caractères.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYLOCATION_label_addressLine2",
+    "message": "Ligne d'adresse 2",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYLOCATION_label_addressLine2_helpText",
+    "message": "Informations d'adresse supplémentaires, comme le nom du bloc ou de l'appartement.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYLOCATION_label_addressLine2_min_message",
+    "message": "La longueur ne doit pas être inférieure à 2 caractères.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYLOCATION_label_administrativeArea",
+    "message": "Zone administrative",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYLOCATION_label_administrativeArea_helpText",
+    "message": "Entrez la région ou le nom du quartier où réside le bénéficiaire.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYLOCATION_label_administrativeArea_mandatory_message",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYLOCATION_label_landmark",
+    "message": "Point de repère",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYLOCATION_label_landmark_helpText",
+    "message": "Mentionnez un point de repère à proximité pour vous aider à localiser l'adresse.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYLOCATION_label_landmark_min_message",
+    "message": "La longueur ne doit pas être inférieure à 2 caractères.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYLOCATION_label_latlong",
+    "message": "Lat/Long",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYLOCATION_label_latlong_helpText",
+    "message": "Indiquez la latitude et la longitude de l'adresse, si disponibles.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYLOCATION_label_latlong_mandatory_message",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYLOCATION_label_pincode",
+    "message": "Code PIN",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYLOCATION_label_pincode_helpText",
+    "message": "Saisissez le code postal de la zone (code PIN)",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARYLOCATION_label_typeOfAddress",
+    "message": "Type d'adresse",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARY_BENEFICIARYACKNOWLEDGEMENT_DESCRIPTION",
+    "message": "Les données ont été enregistrées avec succès. La synchronisation en arrière-plan va bientôt commencer",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARY_BENEFICIARYACKNOWLEDGEMENT_PRIMARY_LABEL",
+    "message": "Afficher les détails du bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARY_BENEFICIARYACKNOWLEDGEMENT_SECONDARY_LABEL",
+    "message": "Retourner",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARY_BENEFICIARYACKNOWLEDGEMENT_TITLE",
+    "message": "Données enregistrées avec succès !",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_ACTION_BUTTON_LABEL_1",
+    "message": "Enregistrer l'emplacement",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_SCREEN_DESCRIPTION",
+    "message": "Capturez les détails de l'emplacement de la maison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_SCREEN_HEADING",
+    "message": "Localisation du bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_label_addressLine1",
+    "message": "Adresse ligne 1",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_label_addressLine1_helpText",
+    "message": "Adresse ligne 1",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_label_addressLine2",
+    "message": "Adresse ligne 2",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_label_addressLine2_helpText",
+    "message": "Adresse ligne 2",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_label_administrativeArea",
+    "message": "Zone d'habitation où se situe la maison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_label_administrativeArea_helpText",
+    "message": "Question 2",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_label_landmark",
+    "message": "Point de repère",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_label_landmark_helpText",
+    "message": "A proximité du point de repère de la maison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_label_latlong",
+    "message": "Coordonnées géographiques",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_label_latlong_helpText",
+    "message": "Capture la latitude et la longitude de la maison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_label_pincode",
+    "message": "Code PIN",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_label_pincode_helpText",
+    "message": "Pincode de la zone",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_label_pincode_onlynumber",
+    "message": "Seuls les chiffres sont autorisés",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_label_typeOfAddress",
+    "message": "Type d'adresse",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_CAREGIVER_CONSENT_ACTION_BUTTON_LABEL_1",
+    "message": "Soumettre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_CAREGIVER_CONSENT_SCREEN_HEADING",
+    "message": "Consentement du soignant",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_CAREGIVER_CONSENT_label_consentToParticipate",
+    "message": "Le prestataire de soins a-t-il autorisé l’enregistrement et la distribution des médicaments SMC ?",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_CAREGIVER_CONSENT_label_consentToParticipate_helpText",
+    "message": "Demandez le consentement de l'aidant avant d'enregistrer le ménage",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_CAREGIVER_CONSENT_label_consentToParticipate_mandatory_message",
+    "message": "Le consentement du soignant est obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_CAREGIVER_CONSENT_label_negativeConsentReason",
+    "message": "Saisissez le motif",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_CAREGIVER_CONSENT_label_negativeConsentReason_PATTERN_VALIDATION",
+    "message": "Saisissez des caractères valides",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_CAREGIVER_CONSENT_label_negativeConsentReason_mandatory_message",
+    "message": "Ce champ est obligatoire.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_CAREGIVER_CONSENT_label_negativeConsentReason_min_message",
+    "message": "La longueur doit être supérieure à 2 caractères.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_DELIVERYDETAILS_ACTION_BUTTON_LABEL_1",
+    "message": "Enregistrer la distribution",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_DELIVERYDETAILS_SCREEN_DESCRIPTION",
+    "message": "Capturez les détails des ressources à livrer",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_DELIVERYDETAILS_SCREEN_HEADING",
+    "message": "Détails de livraison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_DELIVERYDETAILS_label_dateOfDelivery",
+    "message": "Date de livraison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_DELIVERYDETAILS_label_latLng",
+    "message": "Latitude/Longueur",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_DELIVERYDETAILS_label_resource",
+    "message": "Ressource",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_DELIVERYDETAILS_label_scanner",
+    "message": "Livraison de numérisation",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_HOUSEDETAILS_label_ISPREGNANT_IS_MANDATORY",
+    "message": "Ce champ est obligatoire.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_HOUSEDETAILS_label_dobpicker_IS_MANDATORY",
+    "message": "Ce champ est obligatoire.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_HOUSEDETAILS_label_gender_IS_MANDATORY",
+    "message": "Ce champ est obligatoire.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_HOUSEDETAILS_label_height",
+    "message": "Hauteur (en cm)",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_HOUSEDETAILS_label_height_IS_MANDATORY",
+    "message": "Veuillez saisir le champ obligatoire.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_HOUSEDETAILS_label_height_Max_message",
+    "message": "La hauteur ne peut pas dépasser 999 cm.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_HOUSEDETAILS_label_height_Min_message",
+    "message": "La hauteur ne peut pas être inférieure ou égale à 0.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_HOUSEDETAILS_label_weight",
+    "message": "Poids (en kg)",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_HOUSEDETAILS_label_weight_IS_MANDATORY",
+    "message": "Veuillez saisir le champ obligatoire.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_HOUSEHOLDDETAILS_ACTION_BUTTON_LABEL_1",
+    "message": "Enregistrer les détails du ménage",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_HOUSEHOLDDETAILS_SCREEN_DESCRIPTION",
+    "message": "Saisissez la taille du ménage, la date d'enregistrement et les données démographiques.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_HOUSEHOLDDETAILS_SCREEN_HEADING",
+    "message": "Détails du ménage",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_HOUSEHOLDDETAILS_label_childrenCount",
+    "message": "Nombre d'enfants",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_HOUSEHOLDDETAILS_label_childrenCount_mandatory_message",
+    "message": "Le nombre d'enfants est obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_HOUSEHOLDDETAILS_label_childrenCount_max_message",
+    "message": "Le nombre d'enfants ne peut pas dépasser 100",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_HOUSEHOLDDETAILS_label_childrenCount_min_message",
+    "message": "Le nombre d'enfants ne peut pas être inférieur à 0",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_HOUSEHOLDDETAILS_label_dateOfRegistration",
+    "message": "Date d'inscription",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_HOUSEHOLDDETAILS_label_dateOfRegistration_mandatory_message",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_HOUSEHOLDDETAILS_label_memberCount",
+    "message": "Nombre total de membres du ménage",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_HOUSEHOLDDETAILS_label_memberCount_mandatory_message",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_HOUSEHOLDDETAILS_label_memberCount_max_message",
+    "message": "Le nombre total de membres du ménage ne peut pas dépasser 10",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_HOUSEHOLDDETAILS_label_memberCount_min_message",
+    "message": "Le nombre total de membres du ménage ne peut pas être inférieur à 1",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_HOUSEHOLDDETAILS_label_pregnantWomenCount",
+    "message": "Nombre de femmes enceintes",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_HOUSEHOLDOVERVIEW_ADD_MEMBER",
+    "message": "Ajouter un membre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_HOUSEHOLDOVERVIEW_DELIVERY_DETAILS_LABEL",
+    "message": "Enregistrer les données",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_HOUSEHOLDOVERVIEW_DELIVERY_DETAILS_LABEL_mandatory_message",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_HOUSEHOLDOVERVIEW_EDIT_HOUSEHOLD",
+    "message": "Modifier le foyer",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_HOUSEHOLDOVERVIEW_EDIT_INDIVIDUAL",
+    "message": "Modifier une personne",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_HOUSEHOLDOVERVIEW_SCREEN_DESCRIPTION",
+    "message": "Aperçu du bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_HOUSEHOLDOVERVIEW_SCREEN_HEADING",
+    "message": "Aperçu du ménage",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_NO_OF_ROOMS",
+    "message": "Nombre de pièces dans la maison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_SEARCHBENEFICIARY_BAR",
+    "message": "Recherche par chef de ménage",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_SEARCHBENEFICIARY_BAR_mandatory_message",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_SEARCHBENEFICIARY_BY_ID_SEARCH",
+    "message": "Rechercher par identifiant",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_SEARCHBENEFICIARY_BY_PROXIMITY",
+    "message": "Rechercher des ménages à proximité",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_SEARCHBENEFICIARY_FILTER_LABEL",
+    "message": "Filtre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_SEARCHBENEFICIARY_QR_LABEL",
+    "message": "Scanner le code QR",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_SEARCHBENEFICIARY_REGISTRATION_LABEL",
+    "message": "Enregistrer un nouveau ménage",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_SEARCHBENEFICIARY_REGISTRATION_LABEL_mandatory_message",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_SEARCHBENEFICIARY_SCREEN_DESCRIPTION",
+    "message": " ",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_SEARCHBENEFICIARY_SCREEN_HEADING",
+    "message": "Rechercher un bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_STRUCTURETYPE",
+    "message": "Type de structure",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_REGISTRATION_onlynumber_validation",
+    "message": "Veuillez entrer un numéro de mobile valide",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_STRUCTURETYPE_SCREEN_HEADING_ACTION_BUTTON_LABEL_1",
+    "message": "Suivant",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_STRUCTURETYPE_SCREEN_HEADING_SCREEN_DESCRIPTION",
+    "message": " ",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_UNABLETODELIVER_LATLNG_LABEL",
+    "message": "Latitude/Longueur",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_UNABLETODELIVER_label_latLng",
+    "message": "Latitude/Longueur",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPONE_rEGISTRATION_minAge_message_dobPicker",
+    "message": "L'âge minimum du chef de famille doit être de 18 ans.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APP_CONFIG_DELIVERY_CHECKLIST_ACTION1_REQUIRED_MESSAGE",
+    "message": "Ce champ est obligatoire.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APP_CONFIG_DELIVERY_CHECKLIST_ACTION2_REQUIRED_MESSAGE",
+    "message": "Ce champ est obligatoire.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APP_CONFIG_DELIVERY_CHECKLIST_ACTION3_REQUIRED_MESSAGE",
+    "message": "Ce champ est obligatoire.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APP_CONFIG_FLOW_REGISTRATION",
+    "message": "Module d'inscription",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APP_CONFIG_FLOW_SEARCHBENEFICIARY",
+    "message": "Rechercher un bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APP_CONFIG_PAGE_HOUSEHOLD_CAREGIVERCONSENT",
+    "message": "Consentement de l'aidant",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APP_CONFIG_PAGE_SEARCHBENEFICIARY",
+    "message": "Rechercher un bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "AVAILABLE",
+    "message": "Disponible",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "Add Member",
+    "message": "Ajouter des membres",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BACK",
+    "message": "Dos",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BACK_TO_SEARCH",
+    "message": "Retour à la recherche",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BACK_TO_SEARCH_BUTTON_LABEL",
+    "message": "Retour à la recherche",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY",
+    "message": "Bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARYLOCATION_CORRESPONDENCE",
+    "message": "Correspondance",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARYLOCATION_OTHER",
+    "message": "Autre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARYLOCATION_PERMANENT",
+    "message": "Permanent",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_ABSENT",
+    "message": "Bénéficiaire absent",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_ABSENT_STATUS",
+    "message": "**Absent**",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_BACK",
+    "message": "Dos",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_DETAILS_DESC",
+    "message": "Aperçu de la distribution du bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_DETAILS_HEADING",
+    "message": "Détails du bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_DIED",
+    "message": "Bénéficiaire décédé",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_DIED_STATUS",
+    "message": "**Décédé**",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_MIGRATED",
+    "message": "Bénéficiaire ayant déménagé",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_MIGRATED_STATUS",
+    "message": "**Migré**",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_NOT_ELIGIBLE",
+    "message": "Le bénéficiaire ne répond pas aux critères d'éligibilité",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_REFERRED",
+    "message": "Bénéficiaire référé",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_REFUSED",
+    "message": "Bénéficiaire a refusé",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_REFUSED_STATUS",
+    "message": "**Refusé**",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BENEFICIARY_TAG_ALREADY_ASSIGNED",
+    "message": "Ce tag bénéficiaire est déjà attribué",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "Beneficiary Referred",
+    "message": "Bénéficiaire référé",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "Beneficiary details",
+    "message": "Détails du bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "CAREGIVER_ACKNOWLEDGEMENT_SUCCESS_PANEL_CARD_DESCRIPTION",
+    "message": "Les données ont été enregistrées avec succès",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "CAREGIVER_ACKNOWLEDGEMENT_SUCCESS_PANEL_CARD_LABEL",
+    "message": "Données enregistrées avec succès",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "CAREGIVER_CONSENT",
+    "message": "Consentement du soignant",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "CEMENT",
+    "message": "Ciment",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "CLAY",
+    "message": "Argile",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "CLOSED_HOUSEHOLD",
+    "message": "Ménage fermé",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "COMPLAINTS_RAISED_FOR_ANOTHER_USER",
+    "message": "Autre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "COMPLAINTS_RAISED_FOR_MYSELF",
+    "message": "Autre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "COMPLETED_ON",
+    "message": "Terminé le",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "CORRESPONDENCE",
+    "message": "Correspondance",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "Cycle",
+    "message": "Faire du vélo",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DATA_RECORDED_SUCCESSFULLY",
+    "message": "Données enregistrées avec succès",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DATA_RECORDED_SUCCESSFULLY_DESC",
+    "message": "Les données ont été enregistrées avec succès",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DATE_OF_REGISTRATION",
+    "message": "Date d'inscription",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DEFAULT",
+    "message": "Défaut",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DELIVERY",
+    "message": "Réaliser une intervention",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DELIVERY_BACK",
+    "message": "Dos",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DELIVERY_STATUS",
+    "message": "Statut",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DELIVERY_SUCCESSFUL_PANEL_CARD_DESC",
+    "message": "Les ressources ont été distribuées avec succès.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DELIVERY_SUCCESSFUL_PANEL_CARD_HEADING",
+    "message": "Livraison réussie",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DOSE",
+    "message": "N° de distribution",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DOWNLOAD_BENEFICIARY_IDS",
+    "message": "Télécharger les identifiants des bénéficiaires",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DRUG_SE_CC",
+    "message": "Effet secondaire du médicament du cycle en cours",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DRUG_SE_PC",
+    "message": "Effet secondaire du médicament du cycle précédent",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "DataIssues",
+    "message": "Problèmes de données",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "Deliver Intervention",
+    "message": "Livrer les détails",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ELIGIBILITY_CHECKLIST",
+    "message": "Liste de contrôle d'éligibilité",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "FEMALE",
+    "message": "Femelle",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "FEVER",
+    "message": "Fièvre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GENDER",
+    "message": "Genre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GENDER_MANDATORY_MESSAGE",
+    "message": "Ce champ est obligatoire.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GENDER_MANDATORY_MESSAGE_ADDMEMBER",
+    "message": "Ce champ est obligatoire.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GLASS",
+    "message": "Verre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GO_BACK",
+    "message": "Retourner",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GRANT_PERMISSION_BATTERY",
+    "message": "Accorder",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GRANT_PERMISSION_BATTERY ",
+    "message": "Accorder",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GRANT_PERMISSION_BLUETOOTH",
+    "message": "Accorder",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GRANT_PERMISSION_CAMERA",
+    "message": "Accorder",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GRANT_PERMISSION_LOCATION",
+    "message": "Accorder",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GRANT_PERMISSION_LOCATION ",
+    "message": "Accorder",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GRANT_PERMISSION_NEARBY",
+    "message": "Accorder",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GRANT_PERMISSION_NOTIFICATION",
+    "message": "Accorder",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GRANT_PERMISSION_NOTIFICATION ",
+    "message": "Accorder",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HCM_DELIVERY_SUCCESS_BACK_TO_SEARCH_BENEFICIARY",
+    "message": "Retourner",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HCM_REGISTRATION_DOB_LABEL_INNER",
+    "message": "Date de naissance",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HFREFERRAL_REFERRAL_DETAILS_referralReason_LABEL",
+    "message": "Quelle est la raison de la référence ?",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HFREFERRAL_REFERRAL_DETAILS_referralReason_REQUIRED_ERROR",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HOUSEHOLD",
+    "message": "Détails du ménage",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HOUSEHOLD_HEAD_NAME",
+    "message": "Chef de ménage",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HOUSEHOLD_LOCALITY",
+    "message": "Zone d'habitation",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HOUSEHOLD_OVERVIEW_UNABLE_TO_DELIVER_LABEL",
+    "message": "Impossible de livrer",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HOUSEHOLD_OVERVIEW_UNABLE_TO_DELIVER_POPUP_LABEL",
+    "message": "Raison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "Household",
+    "message": "Détails du ménage",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "Household.childrenCount",
+    "message": "Nombre d'enfants",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "Household.locality",
+    "message": "Localité",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "Household.memberCount",
+    "message": "Nombre de membres",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "Household.noOfMembers",
+    "message": "Nombre de membres",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "Household.pregnantWomenCount",
+    "message": "Nombre de femmes enceintes",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ID_NUMBER",
+    "message": "Numéro d'identifiant",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ID_OF_INDIVIDUAL",
+    "message": "Rechercher par ID",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ID_SEARCH_REGISTRATION",
+    "message": "Rechercher par identifiant",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ID_TYPE",
+    "message": "Type d'identifiant",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "INELIGIBLE",
+    "message": "Inéligible",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "INSUFFICIENT_RESOURCES",
+    "message": "Ressources insuffisantes",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "INSUFFICIENT_STOCK",
+    "message": "Stock insuffisant",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "INSUFFICIENT_STOCK_DESC",
+    "message": "La ressource **{RESOURCE}** que vous essayez de livrer n'est pas disponible en stock.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "INSUFFICIENT_STOCK_TITLE",
+    "message": "Stock insuffisant",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "IS_CHILD_SICK",
+    "message": "L'enfant est-il malade ?",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "IS_CHILD_WITH_FEVER",
+    "message": "L'enfant a-t-il de la fièvre ?",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "IS_HEAD",
+    "message": "Chef de famille",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "Individual",
+    "message": "Individuel",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "Individual.dateOfBirth",
+    "message": "Date de naissance",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "Individual.gender",
+    "message": "Genre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "Individual.identifierId",
+    "message": "Numéro d'identification",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "Individual.identifierType",
+    "message": "Type d'identification",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "Individual.locality",
+    "message": "Localité",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "Individual.mobileNumber",
+    "message": "Numéro de portable",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "Individual.name",
+    "message": "Nom",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "Ineligible",
+    "message": "Inéligible",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MALE",
+    "message": "Mâle",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MB_ONLY_NUMBER",
+    "message": "Seuls les chiffres sont autorisés",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MB_ONLY_NUMBERS",
+    "message": "Seuls les chiffres sont autorisés",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MEMBER_COUNT",
+    "message": "Nombre de membres",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "METAL",
+    "message": "Métal",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MOBILE_LENGTH_10_DIGIT_ERROR",
+    "message": "Le numéro de portable doit comporter 10 chiffres.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MOBILE_LENGTH_10_DIGIT_ERROR_ADDMEMBER",
+    "message": "Le numéro de portable doit comporter 10 chiffres.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MOBILE_NUMBER",
+    "message": "Numéro de téléphone portable",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NAME_OF_INDIVIDUAL",
+    "message": "Nom de la personne",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NEAR_BY_WIFI_DEVICES",
+    "message": "Statut d'autorisation de partage à proximité",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NO",
+    "message": "Non",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NOTENOUGHSTOCK",
+    "message": "Stock insuffisant",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NOTIFICATION_PERMISSION_TAG",
+    "message": "Statut d'autorisation des notifications",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NOT_ADMINISTERED",
+    "message": "Non administré",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NOT_ELIGIBLE",
+    "message": "Non éligible",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NOT_REGISTERED",
+    "message": "Non enregistré",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NOT_VISITED",
+    "message": "Non administré",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NO_BENEFICIARY_ID",
+    "message": "Pas d'identifiant de bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NotEnoughStock",
+    "message": "Stock insuffisant",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "OPEN",
+    "message": "Ouvrir",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "OTHER",
+    "message": "Autre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "OTHERS",
+    "message": "Autre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "Other",
+    "message": "Autre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "PERFORMANCEISSUE",
+    "message": "Problèmes de performances",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "PERMANENT",
+    "message": "Permanent",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "PINCODE_MAXLENGTH_VALIDATION",
+    "message": "Le code PIN doit comporter au moins 6 chiffres",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "PINCODE_MINLENGTH_VALIDATION",
+    "message": "Le code PIN doit comporter au moins 6 chiffres",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "PINCODE_ONLY_NUMBERS",
+    "message": "Seuls les chiffres sont autorisés",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "PREGNANT_NO",
+    "message": "Non",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "PREGNANT_YES",
+    "message": "Oui",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "PROXIMITY_RADIUS_ERROR_MESSAGE",
+    "message": "Entrez un rayon de proximité valide.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "PROXIMITY_SEARCH",
+    "message": "Ménages à proximité",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "PROXIMITY_SEARCH_REGISTRATION",
+    "message": "Ménages à proximité",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "PerformanceIssue",
+    "message": "PROBLEME DE PERFORMANCE",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "QUESTION1",
+    "message": "Question 1",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "QUESTION2",
+    "message": "Question 2",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "QUESTION_1_NO",
+    "message": "Non",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "QUESTION_1_YES",
+    "message": "Oui",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "QUESTION_2_NO",
+    "message": "NON",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "QUESTION_2_YES",
+    "message": "Oui",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "QUESTION_3_NO",
+    "message": "Non",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "QUESTION_3_YES",
+    "message": "Oui",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "QUESTION_4_NO",
+    "message": "Non",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "QUESTION_4_YES",
+    "message": "Oui",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "QUESTION_5_NO",
+    "message": "Non",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "QUESTION_5_YES",
+    "message": "Oui",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "RECORD_CYCLE_DOSE",
+    "message": "Enregistrer la dose du cycle",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "RECORD_DELIVERY_PRIMARY_LABEL",
+    "message": "Enregistrer les données",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REDOSE_ADMINISTRATION",
+    "message": "Redoser",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REDOSE_BACK",
+    "message": "Dos",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REDOSE_COMMENTS",
+    "message": "Commentaires",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REDOSE_COMPLETED",
+    "message": "Nouvelle dose terminée",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REDOSE_DATE_OF_ADMINISTRATION",
+    "message": "Date de la nouvelle dose",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REDOSE_DETAILS_SCREEN_DESCRIPTION",
+    "message": "Capturez les détails de la redose du bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REDOSE_DETAILS_SCREEN_HEADING",
+    "message": "Redose Détails",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REDOSE_REASON",
+    "message": "Raison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REDOSE_REASON_OTHERS",
+    "message": "Autres",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REDOSE_REASON_REQUIRED",
+    "message": "Le motif est un champ obligatoire.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REDOSE_REASON_VOMITTING",
+    "message": "Vomissements",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REDOSE_RESOURCE_DELIVERED",
+    "message": "Ressources à livrer",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REDOSE_SUBMIT_BUTTON_LABEL",
+    "message": "Soumettre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REDOSE_SUCCESSFUL_PANEL_CARD_DESC",
+    "message": "Les données ont été enregistrées avec succès. Les données seront synchronisées lorsque vous serez en ligne.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REDOSE_SUCCESSFUL_PANEL_CARD_HEADING",
+    "message": "Données enregistrées avec succès",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REEDS",
+    "message": "Roseaux",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REFERRAL_BACK",
+    "message": "Dos",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REFERRAL_SUCCESSFUL_PANEL_CARD_DESC",
+    "message": "Les données de référence ont été enregistrées avec succès.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REFERRAL_SUCCESSFUL_PANEL_CARD_HEADING",
+    "message": "Référence enregistrée avec succès",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REFERRAL_VIEW_HOUSEHOLD_DETAILS",
+    "message": "Afficher les détails du ménage",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REFER_BENEFICIARY_ADMINISTRATIVE_UNIT_REQUIRED",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REFER_BENEFICIARY_LABEL_ADMINISTRATIVE_UNIT",
+    "message": "Unité administrative",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REFER_BENEFICIARY_LABEL_DATE_OF_REFERRAL",
+    "message": "Date de référence",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REFER_BENEFICIARY_LABEL_REASON_FOR_REFERRAL",
+    "message": "Quelle est la raison de la référence ?",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REFER_BENEFICIARY_LABEL_REFERRED_BY",
+    "message": "Référé par",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REFER_BENEFICIARY_LABEL_REFERRED_TO",
+    "message": "Établissement de santé",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REFER_BENEFICIARY_REFERRED_BY_REQUIRED",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REFER_BENEFICIARY_SCREEN_DESCRIPTION",
+    "message": " ",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REFER_BENEFICIARY_SCREEN_HEADING",
+    "message": "Référer le bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REFER_BENEFICIARY_SUBMIT_BUTTON",
+    "message": "Soumettre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTER_BENEFICIARY",
+    "message": "Enregistrer un bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATIONFLOW_ISPREGNANT",
+    "message": "Êtes-vous enceinte?",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATIONFLOW_NO_OF_PREGNANTWOMEN",
+    "message": "Nombre de femmes enceintes",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATIONFLOW_beneficiaryDetail_lengthmessage_phone",
+    "message": "Veuillez saisir un numéro de téléphone à 9 chiffres",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATIONFLOW_beneficiaryLocation_71b53895",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_ADD_MEMBER_MESSAGE",
+    "message": "Ajouter un membre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_ADMINISTRATION_FAILED",
+    "message": "Échec de l'administration",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_ADMINISTRATION_SUCCESS",
+    "message": "Administration réussie",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_BENEFICIARYDETAILS_MESSAGE",
+    "message": "Résumé de la livraison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_BENEFICIARYLOCATION_MESSAGE",
+    "message": "Localisation du bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_BENEFICIARY_REFERRED",
+    "message": "Bénéficiaire référé",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_CHECKLIST_MESSAGE",
+    "message": "Liste de contrôle",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_CLOSED_HOUSEHOLD",
+    "message": "Ménage fermé",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_CURRENT_DOSE",
+    "message": "Dose actuelle",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_CURRENT_DOSE_STATUS_ADMINISTERED",
+    "message": "Administré",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_CURRENT_DOSE_STATUS_PENDING",
+    "message": "En attente",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_CURRENT_DOSE_STATUS_TOBE_ADMINISTERED",
+    "message": "À administrer",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_DELIVERYCHECKLIST_MESSAGE",
+    "message": "Liste de contrôle de livraison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_DELIVERYDETAILS_MESSAGE",
+    "message": "Détails de livraison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_DELIVERYSUCCESS_MESSAGE",
+    "message": "Livraison réussie",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_DELIVERY_MESSAGE",
+    "message": "Livraison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_EDIT_HOUSEHOLD_BUTTON_LABEL",
+    "message": "Modifier le foyer",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_EDIT_INDIVIDUAL_BUTTON_LABEL",
+    "message": "Modifier une personne",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_ELIGIBILITYCHECKLIST_MESSAGE",
+    "message": "Évaluation de l'éligibilité",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_HIDE_PAST_CYCLES",
+    "message": "Masquer les cycles précédents",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_HOUSEHOLDDETAILS_MESSAGE",
+    "message": "Détails du ménage",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_HOUSEHOLDOVERVIEW_MESSAGE",
+    "message": "Aperçu du ménage",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_HOUSEHOLD_MESSAGE",
+    "message": "Ménage",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_HOUSEHOLD_OVERVIEW_DESC",
+    "message": "Aperçu du ménage",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_HOUSEHOLD_OVERVIEW_HEADING",
+    "message": "Aperçu du ménage",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_ID_DESCRIPTION",
+    "message": "Le bénéficiaire avec l'ID- {ID} a été référé avec succès",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_INDIVIDUAL_SEARCH_BENEFICIARY_NAME_HINT",
+    "message": "Rechercher par nom",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_INELIGIBLE",
+    "message": "Inéligible",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_NOT_ADMINISTERED",
+    "message": "Non administré",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_NOT_REGISTERD",
+    "message": "Non enregistré",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_PAST_CYCLE",
+    "message": "Cycle passé",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_PAST_DOSE",
+    "message": "Dose passée",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_PAST_DOSE_STATUS_ADMINISTERED",
+    "message": "Administré",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_PAST_DOSE_STATUS_PENDING",
+    "message": "En attente",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_PAST_DOSE_STATUS_TOBE_ADMINISTERED",
+    "message": "À administrer",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_REDOSEDETAILS_MESSAGE",
+    "message": "Redose Détails",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_REDOSESUCCESS_MESSAGE",
+    "message": "Redose réussie",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_REDOSE_MESSAGE",
+    "message": "Redoser",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_REFERBENEFICIARY_MESSAGE",
+    "message": "Référer le bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_REFERRALSUCCESS_MESSAGE",
+    "message": "Référence réussie",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_REFER_BENEFICIARY_MESSAGE",
+    "message": "Référer le bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_RESOURCE_CARD_SELECTION_REQUIRED",
+    "message": "Veuillez sélectionner le produit",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_SEARCH_BENEFICIARY_CHILDREN",
+    "message": "Rechercher un bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_SEARCH_BENEFICIARY_CHILDREN_COUNT_EXCEEDED",
+    "message": "Le nombre d'enfants dépasse la limite autorisée",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_SEARCH_BENEFICIARY_DESC",
+    "message": "Rechercher des bénéficiaires inscrits à la campagne en cours",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_SEARCH_BENEFICIARY_DOWNLOAD_ID",
+    "message": "Télécharger",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_SEARCH_BENEFICIARY_FILTER_CLEAR_LABEL",
+    "message": "Clair",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_SEARCH_BENEFICIARY_FILTER_CLEAR_LABEL ",
+    "message": "Clair",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_SEARCH_BENEFICIARY_FILTER_FILTER_LABEL",
+    "message": "Appliquer",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_SEARCH_BENEFICIARY_FILTER_FILTER_LABEL ",
+    "message": "Appliquer",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_SEARCH_BENEFICIARY_FILTER_LABEL",
+    "message": "Filtre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_SEARCH_BENEFICIARY_FILTER_TITLE_LABEL",
+    "message": "Filtre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_SEARCH_BENEFICIARY_FILTER_TITLE_LABEL ",
+    "message": "Filtre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_SEARCH_BENEFICIARY_HEADING",
+    "message": "Rechercher un bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_SEARCH_BENEFICIARY_MIN_BENEFICIARY_ID_LEFT_DESCRIPTION",
+    "message": "Veuillez télécharger des identifiants de bénéficiaires pour enregistrer un nouveau ménage",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_SEARCH_BENEFICIARY_MIN_BENEFICIARY_ID_LEFT_TITLE",
+    "message": "Faibles identifiants de bénéficiaires",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_SEARCH_BENEFICIARY_SKIP_CONTINUE_LABEL",
+    "message": "Sauter",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_UNABLETODELIVER_MESSAGE",
+    "message": "Impossible de livrer",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_VIEW_DETAILS",
+    "message": "Afficher les détails",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REGISTRATION_VIEW_PAST_CYCLES",
+    "message": "Afficher les cycles précédents",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "REQUIRED",
+    "message": "Obligatoire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SCANLIMIT_ERROR_MESSAGE",
+    "message": "La limite d'analyse ne doit pas être supérieure à 1",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SCANLIMIT_VALIDATION_MESSAGE",
+    "message": "Une seule analyse est autorisée.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SCANNER_DIALOG_PRIMARY_ACTION",
+    "message": "Dos",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SCANNER_DIALOG_SECONDARY_ACTION",
+    "message": "Confirmer",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SCANNER_DIALOG_TITLE",
+    "message": "Scanner",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SCAN_BENEFICIARY",
+    "message": "Scanner le bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SECURITYISSUES",
+    "message": "Problèmes de sécurité",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SICK",
+    "message": "Malade",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SUCCESSFUL_DELIVERY",
+    "message": "Distribution réussie",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SYNCNOTWORKING",
+    "message": "La synchronisation ne fonctionne pas",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SecurityIssues",
+    "message": "QUESTIONS DE SÉCURITÉ",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SyncNotWorking",
+    "message": "La synchronisation ne fonctionne pas",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "TECHNICALISSUES",
+    "message": "Problèmes techniques",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "TO_ADMINISTRATION_FLOW",
+    "message": "**Administrer**",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "TO_INELIGIBLE_FLOW",
+    "message": "**Flux inéligible**",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "TO_REFERRAL_FLOW",
+    "message": "**Flux de référence**",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "TRUE",
+    "message": "Vrai",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "Task",
+    "message": "Tâche",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "Task.createdTime",
+    "message": "Terminé le",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "Task.cycleIndex",
+    "message": "Cycle de livraison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "Task.deliveryComment",
+    "message": "Commentaire de livraison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "Task.doseIndex",
+    "message": "Livraison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "Task.status",
+    "message": "Statut",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "TechnicalIssues",
+    "message": "QUESTIONS TECHNIQUES",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "UNABLETODELIVERY_FLOW_ACTION_LABEL",
+    "message": "Procéder",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "UNABLETODELIVERY_FLOW_DESCRIPTION",
+    "message": "Veuillez capturer les détails suivants pour enregistrer une livraison échouée.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "UNABLETODELIVERY_FLOW_HEADING",
+    "message": "Impossible de livrer",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "UNABLETODELIVERY_FLOW_LABEL",
+    "message": "Impossible de livrer",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "UNABLETODELIVERY_FLOW_SCREEN_HEADING",
+    "message": "Impossible de livrer",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "UNABLETODELIVERY_FLOW_comment_LABEL",
+    "message": "Commentaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "UNABLETODELIVERY_FLOW_reason_LABEL",
+    "message": "Sélectionnez une raison pour laquelle vous ne pouvez pas livrer.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "UNABLETODELIVERY_FLOW_reason_REQUIRED_ERROR_MESSAGE",
+    "message": "Veuillez sélectionner l'une des raisons ci-dessus.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "UNABLETODELIVER_FLOWT_ALERT_DESCRIPTION",
+    "message": "En fonction de votre réponse, le bénéficiaire sera signalé comme « {value} ». Cette action ne peut pas être modifiée ultérieurement. Voulez-vous continuer ?",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "UNABLETODELIVER_FLOW_ACTION_CANCEL",
+    "message": "Annuler",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "UNABLETODELIVER_FLOW_ACTION_SUBMIT",
+    "message": "Soumettre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "UNABLETODELIVER_FLOW_ALERT_TITLE",
+    "message": "Êtes-vous sûr de vouloir continuer ?",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "UNABLE_TO_DELIVER_BENEFICIARY_ABSENT",
+    "message": "Bénéficiaire absent",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "UNABLE_TO_DELIVER_BENEFICIARY_DIED",
+    "message": "Bénéficiaire décédé",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "UNABLE_TO_DELIVER_BENEFICIARY_MIGRATED",
+    "message": "Bénéficiaire ayant déménagé",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "UNABLE_TO_DELIVER_BENEFICIARY_REFUSED",
+    "message": "Bénéficiaire a refusé",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "UNIQUE_BENEFICIARY_ID",
+    "message": "Identifiant du bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "UNIQUE_BENEFICIARY_ID_",
+    "message": "Identifiant du bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "USERACCOUNTISSUES",
+    "message": "Problèmes de compte utilisateur",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "UserAccountIssues",
+    "message": "UTILISATEURCOMTEPROBLÈMES",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "VIEW_HOUSEHOLD_DETAILS",
+    "message": "Afficher les détails du ménage",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "YES",
+    "message": "Oui",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "actionPopup",
+    "message": "Fenêtre contextuelle d'action",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "addMember",
+    "message": "Ajouter un membre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "addMemberButton",
+    "message": "Ajouter un membre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "addressLine1",
+    "message": "Adresse Ligne 1",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "addressLine2",
+    "message": "Ligne d'adresse 2",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "administrationSuccess",
+    "message": "Administré avec succès",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "administrativeArea",
+    "message": "Zone administrative",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced",
+    "message": "Avancé",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.Column",
+    "message": "Colonne",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.Row",
+    "message": "Rangée",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.actionPopup",
+    "message": "Fenêtre contextuelle d'action",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.button",
+    "message": "Bouton",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.buttonTemplate",
+    "message": "Bouton",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.card",
+    "message": "Carte",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.column",
+    "message": "Colonne",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.dropdownTemplate",
+    "message": "Modèle de liste déroulante",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.evaluationFacility",
+    "message": "Installation d'évaluation",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.expandable",
+    "message": "Extensible",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.facilityFromWhich",
+    "message": "Installation à partir de",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.facilityToWhich",
+    "message": "Facilité de",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.icon",
+    "message": "Icône",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.idPopulator",
+    "message": "remplisseur d'identifiants",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.infoCard",
+    "message": "Carte d'information",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.labelPairList",
+    "message": "Liste des paires d'étiquettes",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.latLng",
+    "message": "Coordonnées",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.listView",
+    "message": "Liste",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.locality",
+    "message": "Localité",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.menu_card",
+    "message": "Carte de menu",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.panelCard",
+    "message": "Carte panneau",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.productdetail",
+    "message": "Détail du produit",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.proximitySearch",
+    "message": "Recherche de proximité",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.qrScanner",
+    "message": "Scanner QR",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.radioList",
+    "message": "Liste des radios",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.resourceCard",
+    "message": "Carte ressource",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.row",
+    "message": "Rangée",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.scanner",
+    "message": "Scanner QR",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.searchBar",
+    "message": "Barre de recherche",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.searchByID",
+    "message": "Rechercher par identifiant",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.searchByProximity",
+    "message": "Rechercher par proximité",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.select",
+    "message": "Champ de sélection",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.selectionCard",
+    "message": "Champ de sélection",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.switch",
+    "message": "Basculer",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.table",
+    "message": "Tableau",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.tag",
+    "message": "Étiqueter",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.textInput",
+    "message": "Saisie de texte",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "advanced.textTemplate",
+    "message": "Modèle de texte",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ageInMonths",
+    "message": "Âge en mois",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "basic",
+    "message": "Basique",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "basic.checkbox",
+    "message": "Case à cocher",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "basic.date",
+    "message": "Date",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "basic.dob",
+    "message": "Date de naissance",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "basic.dropdown",
+    "message": "Dérouler",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "basic.mobileNumber",
+    "message": "Numéro de portable",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "basic.number",
+    "message": "Nombre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "basic.numeric",
+    "message": "Compteur numérique",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "basic.radio",
+    "message": "Bouton radio",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "basic.text",
+    "message": "Texte",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "basic.textarea",
+    "message": "Zone de texte",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "batteryOptimizationTag",
+    "message": "État d'autorisation de la batterie",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "beneficiaryDetails",
+    "message": "Détails du bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "beneficiaryDetailsCard",
+    "message": "Détails du bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "beneficiaryIdMinCheck",
+    "message": "Télécharger les identifiants des bénéficiaires",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "beneficiaryLocation",
+    "message": "Localisation du bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "beneficiaryNotFound",
+    "message": "Bénéficiaire introuvable",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "beneficiaryReferred",
+    "message": "Bénéficiaire référé",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "beneficiaryTag",
+    "message": "Étiquette de bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "blueToothScan",
+    "message": "État d'autorisation de numérisation Bluetooth",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "boundary",
+    "message": "Zone administrative",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "button",
+    "message": "Bouton",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "cameraPermissionStatus",
+    "message": "État d'autorisation de la caméra",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "card",
+    "message": "Détails",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "card2",
+    "message": "Détails du cycle passé",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "checkbox",
+    "message": "Case à cocher",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "childName",
+    "message": "Nom de l'enfant",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "childrenCount",
+    "message": "Nombre d'enfants",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "clearFilter",
+    "message": "Clair",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "clearFilter2",
+    "message": "Sauter",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "clientReferenceId",
+    "message": "Identifiant de référence client",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "closeHouseholdRegistration",
+    "message": "Fermer les détails du ménage",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "closeHouseholdSuccess",
+    "message": "Succès du ménage proche",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "closePopUp",
+    "message": "Retourner",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "comment",
+    "message": "Commentaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "complaintAcknowledgement",
+    "message": "Succès de la plainte",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "complaintDetails",
+    "message": "Détails des plaintes",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "complaintInbox",
+    "message": "Boîte de réception des plaintes",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "complaintType",
+    "message": "Type de plainte",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "complaintView",
+    "message": "Résumé de la plainte",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "counter",
+    "message": "Comptoir",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "createdTime",
+    "message": "Terminé le",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "cycleIndex",
+    "message": "Cycle de livraison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "cycleNumber",
+    "message": "Numéro de cycle",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "dateOfBirth",
+    "message": "Date de naissance",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "dateOfRedose",
+    "message": "Date de redose",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "dateOfRegistration",
+    "message": "Date d'inscription",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "datePicker",
+    "message": "Sélecteur de dates",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "deliveryBack",
+    "message": "Dos",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "deliveryButton",
+    "message": "Réaliser une intervention",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "deliveryComment",
+    "message": "Commentaires de livraison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "deliveryConditionDialog",
+    "message": "Conditions de livraison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "deliveryConditiondialog",
+    "message": "Conditions de livraison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "deliveryDetails",
+    "message": "Détails du membre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "deliveryNo",
+    "message": "Numéro de livraison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "deliveryStrategy",
+    "message": "Stratégie de livraison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "deliverySuccess",
+    "message": "Réussissez",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "deliveryTable",
+    "message": "Détails de livraison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "description",
+    "message": "Description",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "detailsCard",
+    "message": "Détails",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "detailsRow",
+    "message": "Détails",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "dobPicker",
+    "message": "Date de naissance",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "doseIndex",
+    "message": "Livraison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "dropDown",
+    "message": "Dérouler",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "dropdown",
+    "message": "Dérouler",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "dropdownTemplate",
+    "message": "Modèle de liste déroulante",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ec1",
+    "message": "L'enfant est-il malade ?",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ec2",
+    "message": "L'enfant a-t-il de la fièvre ?",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ec3",
+    "message": "L'enfant reçoit-il du SPAQ pour la première fois ?",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ec4",
+    "message": "Y a-t-il des effets secondaires du SPAQ lors du dernier cycle ?",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "editHousehold",
+    "message": "Modifier le foyer",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "editIndividual",
+    "message": "Modifier une personne",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "editIndividualButton",
+    "message": "Modifier une personne",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "eligibilityChecklist",
+    "message": "Liste de contrôle d'éligibilité",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "entities",
+    "message": "Entités",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "evaluationFacility",
+    "message": "Installation d'évaluation",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "evaluationFacilityKey",
+    "message": "Clé de l'établissement",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "expandable",
+    "message": "Cycles passés",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "facilityDetails",
+    "message": "Détails de l'installation",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "facilityFromWhich",
+    "message": "Installation à partir de",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "facilityToWhich",
+    "message": "Facilité",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "familyname",
+    "message": "Nom de famille",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "filterPopUp",
+    "message": "Filtre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "futureDoses",
+    "message": "Doses futures",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "gender",
+    "message": "Genre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "genderAge",
+    "message": "Genre | Âge",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "getSecondPagePartyLabel(item.additionalFields.fields)",
+    "message": "Récepteur",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "getSecondPagePartyLabel(item.additionalFields.fields)}}",
+    "message": "Récepteur",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "getTransactingPartyLabelByEntryType(item.additionalFields.fields.stockEntryType)",
+    "message": "Expéditeur",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "getTransactingPartyLabelByEntryType(item.additionalFields.fields.stockEntryType)}}",
+    "message": "Expéditeur",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "givenName",
+    "message": "Prénom",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "goBack",
+    "message": "Retourner",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "headMobileNumber",
+    "message": "Numéro de portable du chef de ménage",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "headOfHousehold",
+    "message": "Chef de famille",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "heading",
+    "message": "Titre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "healthFacility",
+    "message": "Établissement de santé",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "height",
+    "message": "Hauteur",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "householdDetails",
+    "message": "Détails du ménage",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "householdEditButton",
+    "message": "Modifier le foyer",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "householdId",
+    "message": "ID du foyer",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "householdOverview",
+    "message": "Aperçu du ménage",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "householdOverviewCard",
+    "message": "Aperçu du ménage",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "idPopulator",
+    "message": "remplisseur d'identifiants",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "idSearch",
+    "message": "Rechercher par identifiant",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "idSearchBar",
+    "message": "Rechercher par identifiant",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "identifierId",
+    "message": "Numéro d'identification",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "identifierType",
+    "message": "Type d'identification",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "identifiers",
+    "message": "Identifiant du bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "individualClientReferenceId",
+    "message": "Identifiant de référence client individuel",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "individualName",
+    "message": "Nom",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "individualRow",
+    "message": "Détails du membre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "individuals",
+    "message": "Particuliers",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "infoCard",
+    "message": "Carte d'information",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "infocard",
+    "message": "Carte d'information",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "insufficientStockMessageText",
+    "message": "Il n'y a pas assez de stock disponible pour effectuer cette livraison.",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "insufficientStockPopUp",
+    "message": "Stock insuffisant",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "isClosedHousehold",
+    "message": "Ménage fermé",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "isEdit",
+    "message": "Mode édition",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "isHeadOfFamily",
+    "message": "Chef de famille",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "isPregnant",
+    "message": "Est enceinte",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "labelPairList",
+    "message": "Liste des paires d'étiquettes",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "landmark",
+    "message": "Point de repère",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "lastDeliveredTaskClientReferenceId",
+    "message": "ID de référence de la dernière livraison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "latLng",
+    "message": "Précision GPS",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "listView",
+    "message": "Résultats",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "listViewMembers",
+    "message": "Membres du ménage",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "locality",
+    "message": "Localité",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "localityBoundaryCode",
+    "message": "Code de localité",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "locationDetails",
+    "message": "Détails de l'emplacement",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "locationPermission",
+    "message": "Statut d'autorisation de localisation",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "manageStock",
+    "message": "Gérer les stocks",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "meberDetails",
+    "message": "Détails du membre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "memberCard",
+    "message": "Membre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "memberCount",
+    "message": "Nombre total de membres",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "memberTable",
+    "message": "Détails du membre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "menu_card",
+    "message": "Carte de menu",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "mobileNumber",
+    "message": "Numéro de portable",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "name",
+    "message": "Nom",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "nameOfIndividual",
+    "message": "Prénom",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "noOfMembers",
+    "message": "Nombre de membres",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "noResultCard",
+    "message": "Carte",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "notEligible",
+    "message": "Non éligible",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "notVisited",
+    "message": "Non administré",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "number",
+    "message": "Nombre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "openMemberCard",
+    "message": "Ouvrir",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "oroductdetail",
+    "message": "Détail du produit",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "overviewLabelPairCard",
+    "message": "Détails de l'aperçu",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "panelCard",
+    "message": "Carte panneau",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "pastCycleTable",
+    "message": "Détails du cycle passé",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "pastCyclesList",
+    "message": "Cycles passés",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "phone",
+    "message": "Numéro de portable",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "pincode",
+    "message": "Code PIN",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "pregnantWomenCount",
+    "message": "Femmes enceintes",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "productdetail",
+    "message": "Détail du produit",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "projectId",
+    "message": "ID du projet",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "proximityRadius",
+    "message": "Rayon de proximité",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "proximitySeach",
+    "message": "Rechercher par proximité",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "proximitySearch",
+    "message": "Recherche de proximité",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "proximitySearchRegistration",
+    "message": "Ménages à proximité",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "qrScanner",
+    "message": "Scanner QR",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "qrscanner",
+    "message": "Scanner QR",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "reason",
+    "message": "Raison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "reasonForRedose",
+    "message": "Raison de la redose",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "recordCycle",
+    "message": "Enregistrer la dose du cycle",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "redoseBack",
+    "message": "Dos",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "redoseButton",
+    "message": "Redoser",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "redoseComments",
+    "message": "Commentaires",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "redoseCompleted",
+    "message": "Redose terminée",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "referralBack",
+    "message": "Dos",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "referralCycle",
+    "message": "Cycle de référence",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "referralDetails",
+    "message": "Détails de référence",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "referralReason",
+    "message": "Motif de référence",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "referredBy",
+    "message": "Référé par",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "registerBeneficiary",
+    "message": "Inscrire le bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "resourceCard",
+    "message": "Ressource",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "row",
+    "message": " ",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "saveFilter",
+    "message": "Appliquer",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "saveFilter2",
+    "message": "Télécharger",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "scanBeneficiary",
+    "message": "Bénéficiaire du scan",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "scanner",
+    "message": "Scanner le code QR",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "searchBar",
+    "message": "Recherche",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "searchBeneficiary",
+    "message": "Rechercher un bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "searchByID",
+    "message": "Rechercher par identifiant",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "searchByName",
+    "message": "Rechercher par nom",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "searchByProximity",
+    "message": "Rechercher par proximité",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "searchComplaints",
+    "message": "Rechercher des plaintes",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "selectedIndividualAgeInMonths",
+    "message": "Âge (mois)",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "selectedIndividualClientReferenceId",
+    "message": "ID individuel sélectionné",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "selectedIndividualGender",
+    "message": "Sexe individuel",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "selectedIndividualHeight",
+    "message": "Hauteur individuelle",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "selectedIndividualIdentifierId",
+    "message": "Identifiant individuel ID",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "selectedIndividualName",
+    "message": "Nom individuel",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "selectedIndividualWeight",
+    "message": "Poids individuel",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "selectedStatus",
+    "message": "Statut",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "sideEffectFever",
+    "message": "Liste de contrôle de la fièvre",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "sideEffectFromCurrentCycle",
+    "message": "Effets secondaires de la liste de contrôle du cycle actuel",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "sideEffectFromPreviousCycle",
+    "message": "Liste de contrôle des effets secondaires de la liste de contrôle du cycle précédent",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "sideEffectSick",
+    "message": "Liste de contrôle pour les malades",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "sortComplaints",
+    "message": "Trier les plaintes",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "status",
+    "message": "Statut administratif",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "statusTag",
+    "message": "Statut de livraison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "stockFieldPair",
+    "message": "Détails des stocks",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "stockInHand",
+    "message": "Stock en main",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "stockSuccess",
+    "message": "Succès boursier",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "stockTable",
+    "message": "Tableau des stocks",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "successCard",
+    "message": "Succès",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "table",
+    "message": "Tableau",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "tag",
+    "message": "Étiqueter",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "taskCompletionDate",
+    "message": "La date de livraison",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "textArea",
+    "message": "Zone de texte",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "textInput",
+    "message": "Saisie de texte",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "textTemplate",
+    "message": "Modèle de texte",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "textarea",
+    "message": "Zone de texte",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "time",
+    "message": "Temps",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "totalDosesInCycle",
+    "message": "Doses totales dans le cycle",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "typeOfAddress",
+    "message": "Type d'adresse",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "unableToDeliverButton",
+    "message": "Impossible de livrer",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "uniqueBeneficiaryIdModel",
+    "message": "Identifiant unique du bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "uniqueBeneficiaryIdTag",
+    "message": "Identifiant du bénéficiaire",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "viewDetails",
+    "message": "Afficher les détails",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "viewHouseholdButton",
+    "message": "Afficher les détails du ménage",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "viewTransaction",
+    "message": "Afficher la transaction",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "viewTransactionDetails",
+    "message": "Détails de la transaction",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "weight",
+    "message": "Poids",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "{{fn:getFirstPagePartyLabel(item.items[0].additionalFields.fields)}}",
+    "message": "Expéditeur",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "{{fn:getInEligibleStatus(item.task)}}",
+    "message": " ",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "{{fn:getSecondPagePartyLabel(item.additionalFields.fields)}}",
+    "message": "Récepteur",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "{{fn:getTransactingPartyLabelByEntryType(item.additionalFields.fields.stockEntryType)}}",
+    "message": "Expéditeur",
+    "module": "hcm-base-registration-azt",
+    "locale": "fr_DEMO"
+  }
+]
