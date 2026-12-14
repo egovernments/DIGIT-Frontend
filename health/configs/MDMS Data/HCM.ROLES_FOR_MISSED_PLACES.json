@@ -1,0 +1,53 @@
+[
+  {
+    "id": "6dda7a22-665c-4fd5-8284-0101fe88e044",
+    "tenantId": "qa",
+    "schemaCode": "HCM.ROLES_FOR_MISSED_PLACES",
+    "uniqueIdentifier": "3",
+    "data": {
+      "id": 3,
+      "code": "COMMUNITY_CREATOR"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "lastModifiedBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "createdTime": 1793339449677,
+      "lastModifiedTime": 1793339449677
+    }
+  },
+  {
+    "id": "832e7083-04d7-46b9-beb5-09d0b9e21fb4",
+    "tenantId": "qa",
+    "schemaCode": "HCM.ROLES_FOR_MISSED_PLACES",
+    "uniqueIdentifier": "2",
+    "data": {
+      "id": 2,
+      "code": "TRANSIT_POST_VACCINATOR"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "lastModifiedBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "createdTime": 1793339434069,
+      "lastModifiedTime": 1793339434069
+    }
+  },
+  {
+    "id": "5f9cff5b-5110-4dd6-a8e0-464827517202",
+    "tenantId": "qa",
+    "schemaCode": "HCM.ROLES_FOR_MISSED_PLACES",
+    "uniqueIdentifier": "1",
+    "data": {
+      "id": 1,
+      "code": "DISTRIBUTOR"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "lastModifiedBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "createdTime": 1793339389573,
+      "lastModifiedTime": 1793339389573
+    }
+  }
+]

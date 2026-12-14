@@ -1,18 +1,14 @@
 {
-  "tenantId": "{{tenantId}}",
+  "id": "2a8ad848-0d6c-48f7-a7a4-be7a13e67cb2",
+  "tenantId": "qa",
   "code": "HCM.MISSED_PLACE_REACHABILITY",
   "description": "How a missed place is reached",
   "definition": {
     "type": "object",
     "title": "MissedPlaceReachability",
     "$schema": "http://json-schema.org/draft-07/schema#",
-    "required": [
-      "code",
-      "active"
-    ],
-    "x-unique": [
-      "code"
-    ],
+    "required": ["code", "active"],
+    "x-unique": ["code"],
     "properties": {
       "code": {
         "type": "string"
@@ -24,5 +20,11 @@
     },
     "additionalProperties": false
   },
-  "isActive": true
+  "isActive": true,
+  "auditDetails": {
+    "createdBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
+    "lastModifiedBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
+    "createdTime": 1793269850201,
+    "lastModifiedTime": 1793269850201
+  }
 }
