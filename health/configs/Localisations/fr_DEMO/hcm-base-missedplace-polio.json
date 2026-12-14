@@ -1,0 +1,188 @@
+[
+  {
+    "code": "CAUTION",
+    "message": "Visitez avec prudence",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MISSEDPLACES_ERROR",
+    "message": "Impossible de télécharger les lieux manqués. Veuillez réessayer.",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_ADD_ACTION",
+    "message": "Ajouter le {LEVEL} manqué",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_CREATE_ANYWAY",
+    "message": "Créer quand même",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_DESCRIPTION",
+    "message": "Ajoutez un niveau {LEVEL} manquant dans la liste. Il sera lié à la limite sélectionnée au-dessus.",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_DUPLICATE_DESCRIPTION",
+    "message": "Un niveau {LEVEL} nommé {NAME} existe déjà ici. Voulez-vous utiliser celui qui existe déjà ?",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_DUPLICATE_TITLE",
+    "message": "{LEVEL} existe déjà",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_GPS_ACCURACY_LABEL",
+    "message": "Précision GPS",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_NAME_EXISTS",
+    "message": "Ce nom existe déjà. Veuillez le sélectionner dans la liste.",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_NAME_LABEL",
+    "message": "Nom du {LEVEL}",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_NAME_REQUIRED",
+    "message": "Entrez le nom",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_NOT_FOUND_LABEL",
+    "message": "Vous n'avez pas trouvé votre {LEVEL} ?",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_REACHABILITY_LABEL",
+    "message": "Comment accéder à ce village ?",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_REACHABILITY_REQUIRED",
+    "message": "Sélectionnez le mode d'accès au lieu.",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_SAFETY_LABEL",
+    "message": "Ce village est-il sûr à visiter ?",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_SAFETY_REQUIRED",
+    "message": "Sélectionnez le niveau de sécurité",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_SAVED_TOAST",
+    "message": "{LEVEL} manquant ajouté avec succès.",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_SAVE_ACTION",
+    "message": "Sauvegarder",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_SAVE_FAILED",
+    "message": "Impossible d'enregistrer. Veuillez réessayer.",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_TITLE",
+    "message": "Ajouter le {LEVEL} manqué",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_TYPE_LABEL",
+    "message": "Type de {LEVEL}",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_TYPE_REQUIRED",
+    "message": "Sélectionnez le type",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_USE_EXISTING",
+    "message": "Utiliser les éléments existants",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_WAITING_FOR_GPS",
+    "message": "En attente de la géolocalisation. Veuillez réessayer dans un instant.",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NOT_SAFE",
+    "message": "Visite déconseillée",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ROAD",
+    "message": "Par la route (accessible en véhicule)",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "RURAL",
+    "message": "Rural",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SAFE",
+    "message": "Visite sans danger",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SLUM",
+    "message": "Taudis",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "URBAN",
+    "message": "Urbain",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "WATER",
+    "message": "Par voie d'eau (accessible en bateau ou en canoë)",
+    "module": "hcm-base-missedplace-polio",
+    "locale": "fr_DEMO"
+  }
+]

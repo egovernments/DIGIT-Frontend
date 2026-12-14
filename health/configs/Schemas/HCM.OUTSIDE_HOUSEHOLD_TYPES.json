@@ -1,0 +1,35 @@
+{
+  "tenantId": "{{tenantId}}",
+  "code": "HCM.OUTSIDE_HOUSEHOLD_TYPES",
+  "description": "Facility usages that are outside-household sites, their default permanence and allowed categories",
+  "definition": {
+    "type": "object",
+    "title": "OUTSIDE_HOUSEHOLD_TYPES",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "required": [
+      "code",
+      "active"
+    ],
+    "x-unique": [
+      "code"
+    ],
+    "properties": {
+      "code": {
+        "type": "string"
+      },
+      "active": {
+        "type": "boolean"
+      },
+      "categories": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "isPermanentByDefault": {
+        "type": "boolean"
+      }
+    }
+  },
+  "isActive": true
+}

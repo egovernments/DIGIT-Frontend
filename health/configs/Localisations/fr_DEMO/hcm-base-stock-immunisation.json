@@ -1,0 +1,152 @@
+[
+  {
+    "code": "POLIO_STOCK_NEXT_BUTTON",
+    "message": "Suivant",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_TOTAL_DILUENTVIALS_LABEL",
+    "message": "Flacons de diluant reçus",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_TOTAL_DILUENTVIAL_RETURNED_LABEL",
+    "message": "Flacons de diluant retournés",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_TOTAL_RECONSTITUTION_SYRINGES_LABEL",
+    "message": "Seringues de reconstitution reçues",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_TOTAL_RECONSTITUTION_SYRINGES_RETURNED_LABEL",
+    "message": "Seringues de reconstitution retournées",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_TOTAL_SAFETY_BOXES_LABEL",
+    "message": "Boîtes de sécurité reçues",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_TOTAL_SAFETY_BOXES_RETURNED_LABEL",
+    "message": "Boîtes de sécurité retournées",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_TOTAL_SYRINGES_LABEL",
+    "message": "Seringues autobloquantes reçues",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_TOTAL_SYRINGES_RETURNED_LABEL",
+    "message": "Seringues autobloquantes retournées",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_TYPES_HELPTEXT",
+    "message": "Sélectionnez les articles que vous enregistrez",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_TYPES_LABEL",
+    "message": "Articles de stock",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_TYPES_REQUIRED",
+    "message": "Sélectionnez au moins un article de stock",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_TYPE_OPV_VIALS",
+    "message": "Flacons de VPO",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_TYPE_VITAMIN_A_BLUE",
+    "message": "Vitamine A (bleue)",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_TYPE_VITAMIN_A_RED",
+    "message": "Vitamine A (rouge)",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_VITAMIN_A_BLUE_AVAILABLE_TO_RETURN_LABEL",
+    "message": "Vitamine A (bleue) disponible à retourner",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_VITAMIN_A_BLUE_ISSUED_LABEL",
+    "message": "Vitamine A (bleue) reçue",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_VITAMIN_A_BLUE_ISSUED_REQUIRED",
+    "message": "La vitamine A (bleue) reçue est obligatoire",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_VITAMIN_A_BLUE_RETURNED_EXCEEDS_ISSUED",
+    "message": "La vitamine A (bleue) retournée ne peut pas dépasser la quantité disponible",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_VITAMIN_A_BLUE_RETURNED_LABEL",
+    "message": "Vitamine A (bleue) retournée",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_VITAMIN_A_RED_AVAILABLE_TO_RETURN_LABEL",
+    "message": "Vitamine A (rouge) disponible à retourner",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_VITAMIN_A_RED_ISSUED_LABEL",
+    "message": "Vitamine A (rouge) reçue",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_VITAMIN_A_RED_ISSUED_REQUIRED",
+    "message": "La vitamine A (rouge) reçue est obligatoire",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_VITAMIN_A_RED_RETURNED_EXCEEDS_ISSUED",
+    "message": "La vitamine A (rouge) retournée ne peut pas dépasser la quantité disponible",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_VITAMIN_A_RED_RETURNED_LABEL",
+    "message": "Vitamine A (rouge) retournée",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "fr_DEMO"
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "tenantId": "{{tenantId}}",
+  "code": "HCM.ROLES_FOR_MISSED_PLACES",
+  "description": null,
+  "definition": {
+    "type": "object",
+    "title": "Generated schema for Root",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "required": [
+      "id",
+      "code"
+    ],
+    "x-unique": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "number"
+      },
+      "code": {
+        "type": "string"
+      }
+    }
+  },
+  "isActive": true
+}

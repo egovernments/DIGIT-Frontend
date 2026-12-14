@@ -1,0 +1,44 @@
+[
+  {
+    "code": "ES_COMMON_NA",
+    "message": "N/A",
+    "module": "workbench-ui",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "WBH_BULK_UPLOAD",
+    "message": "Télécharger",
+    "module": "workbench-ui",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "WBH_LOC_EDIT_LOCALISATION",
+    "message": "Modifier la localisation",
+    "module": "workbench-ui",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "WBH_LOC_EDIT_MODAL_CANCEL",
+    "message": "Annuler",
+    "module": "workbench-ui",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "WBH_LOC_EDIT_MODAL_SUBMIT",
+    "message": "Soumettre",
+    "module": "workbench-ui",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "WBH_LOC_LOCALE",
+    "message": "Langue",
+    "module": "workbench-ui",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "WBH_LOC_MESSAGE_VALUE",
+    "message": "Message",
+    "module": "workbench-ui",
+    "locale": "fr_DEMO"
+  }
+]
