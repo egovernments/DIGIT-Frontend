@@ -254,7 +254,7 @@ const AddAttributeField = React.memo(({
           <LabelFieldPair style={{ marginBottom: "0rem" }} className="add-attribute-field">
             <CardLabel className="card-label-smaller add-attribute-field-label">{t(I18N_KEYS.PAGES.CAMPAIGN_FROM_LABEL)}</CardLabel>
             <TextInput
-              label={t(I18N_KEYS.PAGES.CAMPAIGN_FROM_LABEL)}
+              ariaLabel={fieldName(t(I18N_KEYS.PAGES.CAMPAIGN_FROM_LABEL))}
               value={attribute?.fromValue || ""}
               onChange={(e) => handleRangeValueChange(e, "from")}
               disable={false}
@@ -263,7 +263,7 @@ const AddAttributeField = React.memo(({
           <LabelFieldPair style={{ marginBottom: "0rem" }} className="add-attribute-field">
             <CardLabel className="card-label-smaller add-attribute-field-label">{t(I18N_KEYS.PAGES.CAMPAIGN_TO_LABEL)}</CardLabel>
             <TextInput
-              label={t(I18N_KEYS.PAGES.CAMPAIGN_TO_LABEL)}
+              ariaLabel={fieldName(t(I18N_KEYS.PAGES.CAMPAIGN_TO_LABEL))}
               value={attribute?.toValue || ""}
               onChange={(e) => handleRangeValueChange(e, "to")}
               disable={false}
@@ -293,7 +293,7 @@ const AddAttributeField = React.memo(({
             ) : (
               <TextInput
                 textInputStyle={{ width: "100%" }}
-                label={t(I18N_KEYS.COMPONENTS.CAMPAIGN_VALUE_LABEL)}
+                ariaLabel={fieldName(t(I18N_KEYS.COMPONENTS.CAMPAIGN_VALUE_LABEL))}
                 value={attribute?.value || ""}
                 onChange={handleValueChange}
                 disable={false}

@@ -10,6 +10,9 @@ import { CustomSVG } from "@egovernments/digit-ui-components";
 import { Button as ButtonNew } from "@egovernments/digit-ui-components";
 import { I18N_KEYS } from "../utils/i18nKeyConstants";
 
+// Class added to the uploader's <label> so the effect below can find it (no styles use it).
+const UPLOADER_LABEL_CLASS = "cm-bulk-upload-label";
+
 
 /**
  * The BulkUpload component in JavaScript allows users to upload, validate, preview, download, and
@@ -46,6 +49,14 @@ const BulkUpload = ({ multiple = true, onSubmit, fileData, onFileDelete, onFileD
       }
     };
     fetch();
+  }, [fileData]);
+
+  // react-drag-drop-files 2.4.x puts role="button" on its <label>. The label can't take focus
+  // (keyboard users reach the file <input> inside it instead), so the role made it an unfocusable
+  // "button" wrapping another control. Dropping the role leaves a plain label for the input:
+  // clicks, drag and drop and keyboard access all work exactly as before.
+  useEffect(() => {
+    document.querySelectorAll(`label.${UPLOADER_LABEL_CLASS}[role="button"]`).forEach((label) => label.removeAttribute("role"));
   }, [fileData]);
 
   const closeToast = () => {
@@ -190,6 +201,7 @@ const BulkUpload = ({ multiple = true, onSubmit, fileData, onFileDelete, onFileD
           handleChange={handleChange}
           name="file"
           types={fileTypes}
+          classes={UPLOADER_LABEL_CLASS}
           children={dragDropJSX}
           onTypeError={fileTypeError}
         />
