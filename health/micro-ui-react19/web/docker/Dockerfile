@@ -1,5 +1,5 @@
 # Multi-variant Dockerfile for different builds
-FROM node:20-alpine AS build
+FROM --platform=$BUILDPLATFORM node:20-alpine AS build
 RUN apk update && apk upgrade
 RUN apk add --no-cache git>2.30.0
 
