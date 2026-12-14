@@ -25,21 +25,18 @@ config:
       - work-dir: micro-ui/
         dockerfile: micro-ui/web/docker/Dockerfile
         image-name: digit-ui
-        platforms: linux/amd64
 
   - name: builds/Digit-Frontend/core-ui
     build:
       - work-dir: micro-ui/
         dockerfile: micro-ui/web/core/Dockerfile
         image-name: core-ui
-        platforms: linux/amd64
 
   - name: builds/Digit-Frontend/sandbox-ui
     build:
       - work-dir: micro-ui/
         dockerfile: micro-ui/web/sandbox/Dockerfile
         image-name: sandbox-ui 
-        platforms: linux/amd64
 
 # Health Frontend Build pipelines
   - name: builds/Digit-Frontend/health/workbench-ui
@@ -47,7 +44,6 @@ config:
       - work-dir: health/micro-ui-react19/
         dockerfile: health/micro-ui-react19/web/docker/Dockerfile
         image-name: workbench-ui
-        platforms: linux/amd64
         build-args:
           BUILD_VARIANT: workbench-ui
 
@@ -56,14 +52,12 @@ config:
     - work-dir: health/micro-ui/
       dockerfile: health/micro-ui/web/microplan/Dockerfile
       image-name: microplan-ui      
-      platforms: linux/amd64
   
   - name: builds/Digit-Frontend/health/console
     build:
       - work-dir: health/micro-ui-react19/
         dockerfile: health/micro-ui-react19/web/docker/Dockerfile
         image-name: console
-        platforms: linux/amd64
         build-args:
           BUILD_VARIANT: console
       
@@ -72,7 +66,6 @@ config:
       - work-dir: health/micro-ui-react19/
         dockerfile: health/micro-ui-react19/web/docker/Dockerfile
         image-name: payments-ui
-        platforms: linux/amd64
         build-args:
           BUILD_VARIANT: payments-ui
 
@@ -81,14 +74,12 @@ config:
     - work-dir: health/micro-ui/
       dockerfile: health/micro-ui/web/core/Dockerfile
       image-name: core-ui
-      platforms: linux/amd64
     
   - name: builds/Digit-Frontend/health/dashboard-ui
     build:
       - work-dir: health/micro-ui-react19/
         dockerfile: health/micro-ui-react19/web/docker/Dockerfile
         image-name: dashboard-ui
-        platforms: linux/amd64
         build-args:
           BUILD_VARIANT: dashboard-ui
 
@@ -98,21 +89,18 @@ config:
     - work-dir: micro-ui/web/micro-ui-internals/packages/svg-components/
       dockerfile: micro-ui/web/micro-ui-internals/packages/svg-components/docker/Dockerfile
       image-name: storybook-svg
-      platforms: linux/amd64
       
   - name: builds/Digit-Frontend/storybook
     build:
     - work-dir: micro-ui/web/micro-ui-internals/packages/components-core/
       dockerfile: micro-ui/web/micro-ui-internals/packages/components-core/docker/Dockerfile
       image-name: storybook
-      platforms: linux/amd64
         
 
   - name: builds/Digit-Frontend/utilities/egov-bff
     build:
       - work-dir: utilities/egov-bff
         image-name: egov-bff
-        platforms: linux/amd64
 
 
   #micro frontends
@@ -121,21 +109,18 @@ config:
       - work-dir: micro-ui/
         dockerfile: micro-ui/web/docker/Dockerfile
         image-name: core-digit-ui
-        platforms: linux/amd64
   
   - name: builds/Digit-Frontend/modules/dss-ui
     build:
       - work-dir: micro-ui/
         dockerfile: micro-ui/web/docker/Dockerfile
         image-name: dss-ui
-        platforms: linux/amd64
   
   - name: builds/Digit-Frontend/modules/hrms-ui
     build:
       - work-dir: micro-ui/
         dockerfile: micro-ui/web/docker/Dockerfile
         image-name: hrms-ui
-        platforms: linux/amd64
 
 # Other Custom Builds for Impel
   - name: builds/Digit-Frontend/modules/karnataka-ui
@@ -143,18 +128,15 @@ config:
       - work-dir: micro-ui/
         dockerfile: micro-ui/web/docker/Dockerfile
         image-name: karnataka-ui
-        platforms: linux/amd64
         
   - name: builds/Digit-Frontend/modules/meghalaya-ui
     build:
       - work-dir: micro-ui/
         dockerfile: micro-ui/web/docker/Dockerfile
         image-name: meghalaya-ui
-        platforms: linux/amd64
 
   - name: builds/Digit-Frontend/mSeva-ui
     build:
       - work-dir: micro-ui/
         dockerfile: micro-ui/web/docker/Dockerfile
         image-name: mSeva-ui
-        platforms: linux/amd64
