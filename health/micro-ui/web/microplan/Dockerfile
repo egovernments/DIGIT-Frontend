@@ -1,4 +1,4 @@
-FROM node:14.21.3-alpine3.16 AS build
+FROM --platform=$BUILDPLATFORM node:14.21.3-alpine3.16 AS build
 RUN apk update
 RUN apk add --no-cache 'git>2.30.0'
 # Install dependencies required for node-gyp (Python 3, make, g++)
