@@ -1,5 +1,5 @@
 // import { FormComposer } from "@egovernments/digit-ui-react-components";
-import { BackLink, Dropdown, Loader, Toast, FormComposerV2 } from "@egovernments/digit-ui-components";
+import { BackLink, Button, Dropdown, Loader, Toast, FormComposerV2 } from "@egovernments/digit-ui-components";
 import PropTypes from "prop-types";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -14,6 +14,7 @@ const ForgotPassword = ({ config: propsConfig, t, stateCode }) => {
   const [user, setUser] = useState(null);
   const navigate = useNavigate();
   const [showToast, setShowToast] = useState(null);
+  const [disable, setDisable] = useState(true);
   const getUserType = () => Digit.UserService.getType();
   
   const { data : mdmsData } = useLoginConfig(stateCode);
@@ -91,6 +92,16 @@ const ForgotPassword = ({ config: propsConfig, t, stateCode }) => {
     },
   ];
 
+  // Keep Continue disabled until every mandatory field has a value
+  const onFormValueChange = (setValue, formData) => {
+    const mandatoryFields = config[0].body.filter((field) => field?.isMandatory).map((field) => field?.populators?.name);
+    const hasEmptyFields = mandatoryFields.some((name) => {
+      const value = formData?.[name];
+      return value == null || (typeof value === "string" && value.trim() === "");
+    });
+    if (hasEmptyFields !== disable) setDisable(hasEmptyFields);
+  };
+
   if (isLoading) {
     return  <Loader page={true} variant="PageLoader" />
   }
@@ -103,6 +114,8 @@ const ForgotPassword = ({ config: propsConfig, t, stateCode }) => {
           <div className="login-form-container">
             <FormComposerV2
               onSubmit={onForgotPassword}
+              isDisabled={disable}
+              onFormValueChange={onFormValueChange}
               noBoxShadow
               inline
               submitInForm
@@ -120,6 +133,17 @@ const ForgotPassword = ({ config: propsConfig, t, stateCode }) => {
             >
               <Header />
             </FormComposerV2>
+            {/* Pinned to the panel's top-left corner. Kept after the form in the DOM on purpose:
+                a `.login-form-container > :first-child` rule centres the form on short viewports. */}
+            <div className="employeeForgotPasswordBack" style={{ position: "absolute", top: "1.5rem", left: "1.5rem", zIndex: 3 }}>
+              <Button
+                variation="secondary"
+                icon="ArrowBack"
+                label={propsConfig.texts.backButtonLabel}
+                onClick={navigateToLogin}
+                type="button"
+              />
+            </div>
             {showToast && <Toast type={"error"} label={t(showToast)} onClose={closeToast} />}
             <div className="EmployeeLoginFooter">
               <ImageComponent
@@ -141,6 +165,8 @@ const ForgotPassword = ({ config: propsConfig, t, stateCode }) => {
         </div>
         <FormComposerV2
           onSubmit={onForgotPassword}
+          isDisabled={disable}
+          onFormValueChange={onFormValueChange}
           noBoxShadow
           inline
           submitInForm
