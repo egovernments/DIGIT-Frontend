@@ -113,7 +113,7 @@ const ForgotPassword = ({ config: propsConfig, t, stateCode }) => {
               heading={propsConfig.texts.header}
               description={propsConfig.texts.description}
               headingStyle={{ textAlign: "center", fontWeight: "bold", color: "var(--digitv2-lightTheme-primary, #363636)" }}
-              descriptionStyles={{ color: "#787878", textAlign: "center", fontWeight: "normal", fontSize: "18px" }}
+              descriptionStyles={{ color: "#6B6B6B", textAlign: "center", fontWeight: "normal", fontSize: "18px" }}
               cardStyle={{ maxWidth: "408px", margin: "auto" }}
               className="employeeForgotPassword"
               secondaryActionId={"employeeForgotPassword"}
@@ -151,7 +151,7 @@ const ForgotPassword = ({ config: propsConfig, t, stateCode }) => {
           heading={propsConfig.texts.header}
           description={propsConfig.texts.description}
           headingStyle={{ textAlign: "center", fontWeight: "bold", color: "var(--digitv2-lightTheme-primary, #363636)" }}
-          descriptionStyles={{ color: "#787878", textAlign: "center", fontWeight: "normal", fontSize: "18px" }}
+          descriptionStyles={{ color: "#6B6B6B", textAlign: "center", fontWeight: "normal", fontSize: "18px" }}
           cardStyle={{ maxWidth: "408px", margin: "auto" }}
           className="employeeForgotPassword"
           secondaryActionId={"employeeForgotPassword"}
