@@ -157,8 +157,9 @@ const TopBar = ({
       logoWidth={"64px"}
       logoHeight={"48px"}
       logo={(loggedin ? cityDetails?.logoId : stateInfo?.statelogo)||DEFAULT_EGOV_LOGO}
-      onImageClick={() => {}}
-      onLogoClick={() => {}}
+      // No onImageClick / onLogoClick: the logo and "Powered by DIGIT" image don't do anything
+      // when clicked. Passing empty handlers gave them a pointer cursor, so they looked clickable
+      // but keyboard users couldn't reach them (scanner: 2.1.1).
       props={{}}
       showDeafultImg
       style={{}}

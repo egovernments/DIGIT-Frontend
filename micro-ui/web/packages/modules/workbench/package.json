@@ -1,6 +1,6 @@
 {
   "name": "@egovernments/digit-ui-module-workbench",
-  "version": "2.0.0-dev-30",
+  "version": "2.0.0-dev-33",
   "license": "MIT",
   "main": "dist/main.js",
   "module": "dist/main.js",
@@ -24,7 +24,7 @@
   },
   "dependencies": {
     "@cyntler/react-doc-viewer": "1.17.1",
-    "@egovernments/digit-ui-components": "2.0.0-dev-85",
+    "@egovernments/digit-ui-components": "2.0.0-dev-86",
     "@egovernments/digit-ui-react-components": "2.0.0-dev-22",
     "@egovernments/digit-ui-libraries": "2.0.0-dev-17",
     "@rjsf/core": "5.10.0",
