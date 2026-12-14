@@ -1,5 +1,9 @@
 # Changelog 
 
+## ["2.0.0-dev-51"] [14-Dec-2026]
+- Employee forgot-password (banner layout): added a secondary "Back" button with a left-arrow icon, pinned to the top-left corner of the form panel, that returns to the login page. Label key: CORE_COMMON_BACK
+- Employee forgot-password: "Continue" button stays disabled until all mandatory fields (username and city) are filled
+
 ## ["2.0.0-dev-36"] [17-Sep-2026]
 - Fixed 400 error on forgot-password OTP resend: change-password screen now reads the USERNAME query param (with mobile_number fallback) and OTP requests send both userName and mobileNumber fields
 - Fixed broken change-password in citizen profile pages (UserProfile & IndividualUserProfile): current password was never stored in state, password eye-toggle cleared the typed value, and success response check used wrong key/status (ResponseInfo / "successful")
