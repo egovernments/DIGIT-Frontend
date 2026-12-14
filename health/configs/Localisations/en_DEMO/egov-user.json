@@ -1,0 +1,8 @@
+[
+  {
+    "code": "EMAIL_UPDATED",
+    "message": "Dear User, your e-mail has been updated from {oldEmail} to {newEmail}.\n\nEGOVS",
+    "module": "egov-user",
+    "locale": "en_DEMO"
+  }
+]

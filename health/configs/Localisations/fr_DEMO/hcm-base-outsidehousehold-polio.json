@@ -1,0 +1,1706 @@
+[
+  {
+    "code": "0_11_MONTHS",
+    "message": "0-11 mois",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "12_59_MONTHS",
+    "message": "12-59 mois",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPCONFIG_DOB_AGE",
+    "message": "Âge",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPCONFIG_DOB_DATE_OF_BIRTH",
+    "message": "Date de naissance",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPCONFIG_DOB_MONTHS",
+    "message": "Mois",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPCONFIG_DOB_OR",
+    "message": "(ou)",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APPCONFIG_DOB_YEARS",
+    "message": "Années",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "APP_CONFIG_FLOW_OUTSIDEHOUSEHOLD",
+    "message": "À l'extérieur du domicile",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BODY_ITEM_siteProximity_LABEL",
+    "message": "Recherche de proximité",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BORDER_CROSSING",
+    "message": "Passage frontalier",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "BUS_STATION",
+    "message": "Gare routière",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "CAMEROON",
+    "message": "Cameroun",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "CAR",
+    "message": "République centrafricaine",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "CHAD",
+    "message": "Tchad",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "CHECKPOINT",
+    "message": "Poste de contrôle",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "COMMUNITY_CENTRE",
+    "message": "Centre communautaire",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ENTERING",
+    "message": "Entrant",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "EXITING",
+    "message": "Sortant",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "FEMALE",
+    "message": "Femelle",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "FERRY_TERMINAL",
+    "message": "Terminal de ferry",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "FIELD_DRAWER_ERROR_POPUPTIMER_MINIMUM",
+    "message": "Le minuteur doit être d'au moins 30 secondes",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ACTION_CONFIRM_REFERRAL",
+    "message": "Soumettre une référence",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ACTION_CONFIRM_VACCINATION",
+    "message": "Soumettre",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ACTION_CONTINUE",
+    "message": "Continuer",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ACTION_START_SESSION",
+    "message": "Continuer",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ACTION_VACCINATE",
+    "message": "Vacciner",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ADD_REFERRAL_BUTTON",
+    "message": "Référer l'enfant",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ADD_VACCINATION_BUTTON",
+    "message": "Vacciner",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_AGE_BAND_LABEL",
+    "message": "Tranche d'âge (en mois)",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_AGE_BAND_LABEL_REQUIRED_ERROR",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_AGE_BAND_LABEL_VALIDATION_REQUIRED",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_BACK_LABEL",
+    "message": "Dos",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CHILD_DETAILS_LABEL",
+    "message": "Détails de l'enfant",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CHILD_DOB_LABEL",
+    "message": "Date de naissance",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CHILD_DOB_LABEL_REQUIRED_ERROR",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CHILD_DOB_LABEL_VALIDATION_REQUIRED",
+    "message": "La date de naissance est obligatoire",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CHILD_DOB_OR_AGE_LABEL",
+    "message": "Date de naissance ou âge",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CHILD_NAME_HELPTEXT",
+    "message": "Saisissez le nom de l'enfant.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CHILD_NAME_LABEL",
+    "message": "Nom",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CHILD_NAME_LABEL_REQUIRED_ERROR",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CHILD_SEX_LABEL",
+    "message": "Genre",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CHILD_SEX_LABEL_REQUIRED_ERROR",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CHILD_SEX_LABEL_VALIDATION_REQUIRED",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CHILD_STEP_1_OF_2",
+    "message": "Ajoutez les détails de l'enfant que vous vaccinez.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CLF_LOCATION_NAME_EXISTS_ERROR",
+    "message": "Un lieu portant ce nom existe déjà. Essayez-en un autre.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CLF_LOCATION_NAME_LABEL_REQUIRED_ERROR",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CLF_LOCATION_TYPE_LABEL",
+    "message": "Type de lieu hors ménage",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CLF_LOCATION_TYPE_LABEL_REQUIRED_ERROR",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CLF_LOCATION_TYPE_REQUIRED_ERROR",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CLF_NEARBY_COUNT",
+    "message": "{COUNT} lieux extérieurs à votre domicile près de chez vous",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CLF_SELECT_SESSION_BUTTON",
+    "message": "Sélectionner un lieu hors ménage",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CLF_SESSIONS_DESCRIPTION",
+    "message": "Recherchez le lieu hors ménage où vous vaccinez des enfants.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CLF_SESSIONS_EMPTY_DESCRIPTION",
+    "message": "Aucun lieu hors ménage ne correspond à votre recherche. Vérifiez l'orthographe ou créez un nouveau lieu hors ménage.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CLF_SESSIONS_EMPTY_MESSAGE",
+    "message": "Lieu hors ménage introuvable",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CLF_SESSIONS_HEADING",
+    "message": "Session CLF",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CLF_SESSIONS_NEARBY_COUNT",
+    "message": "Recherche de proximité",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CLF_SESSIONS_NEARBY_SEARCH",
+    "message": "Recherche de proximité",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CLF_SESSION_AREA_LABEL",
+    "message": "Zone du lieu hors ménage",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CLF_SESSION_OVERVIEW_DESCRIPTION",
+    "message": "Vaccinez des enfants au lieu hors ménage et suivez votre progression.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CLF_SESSION_OVERVIEW_HEADING",
+    "message": "Aperçu du CLF",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CLF_SESSION_SETUP_DESC",
+    "message": "Ajoutez les détails du lieu hors ménage où la vaccination aura lieu.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CLF_SESSION_SETUP_LABEL",
+    "message": "Configuration CLF",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CLF_SITE_LANDMARK_LABEL",
+    "message": "Nom du lieu hors ménage",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CLF_START_SESSION_BUTTON",
+    "message": "Créer un lieu hors ménage",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CLF_SUMMARY_LOCATION_AREA",
+    "message": "Zone du lieu hors ménage",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CLF_SUMMARY_LOCATION_NAME",
+    "message": "Nom du lieu hors ménage",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CLF_SUMMARY_LOCATION_TYPE",
+    "message": "Type de lieu hors ménage",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CONFIRM_VACCINATION_DESC",
+    "message": "Confirmez la vaccination en remplissant la liste de contrôle requise.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CONFIRM_VACCINATION_LABEL",
+    "message": "Liste de contrôle de vaccination",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_CONTACT_NUMBER_LABEL",
+    "message": "Numéro de contact",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_DIRECTION_OF_TRAVEL_LABEL",
+    "message": "Sens du déplacement",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ENUM_AGE_0_11_MONTHS",
+    "message": "0-11 mois",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ENUM_AGE_12_59_MONTHS",
+    "message": "12-59 mois",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ENUM_BORDER_CROSSING",
+    "message": "Passage frontalier",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ENUM_BUS_STATION",
+    "message": "Gare routière",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ENUM_CAMEROON",
+    "message": "Cameroun",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ENUM_CAR",
+    "message": "République centrafricaine",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ENUM_CHAD",
+    "message": "Tchad",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ENUM_CHECKPOINT",
+    "message": "Poste de contrôle",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ENUM_COMMUNITY_CENTRE",
+    "message": "Centre communautaire",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ENUM_ENTERING",
+    "message": "Entrant",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ENUM_EXITING",
+    "message": "Sortant",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ENUM_FEMALE",
+    "message": "Femelle",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ENUM_FERRY_TERMINAL",
+    "message": "Terminal de ferry",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ENUM_HEALTH_POST",
+    "message": "Poste de santé",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ENUM_MALE",
+    "message": "Mâle",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ENUM_MARKET",
+    "message": "Marché",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ENUM_NIGER",
+    "message": "Niger",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ENUM_NIGERIA",
+    "message": "Nigeria",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ENUM_NO",
+    "message": "Non",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ENUM_OTHER",
+    "message": "Autre",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ENUM_SCHOOL",
+    "message": "École",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ENUM_SUDAN",
+    "message": "Soudan",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ENUM_WATERING_POINT",
+    "message": "Point d'eau",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ENUM_YES",
+    "message": "Oui",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ERROR_FETCH_CONFIG",
+    "message": "Impossible de charger le formulaire. Veuillez réessayer.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ERROR_NAVIGATION",
+    "message": "La navigation a échoué. Veuillez réessayer.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_ERROR_RECORD_DATA",
+    "message": "Impossible d'enregistrer la fiche. Veuillez réessayer.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_FINGER_MARKED_LABEL",
+    "message": "Doigt marqué",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_FINGER_MARKED_LABEL_REQUIRED_ERROR",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_GPS_START_HELPTEXT",
+    "message": " ",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_IPV_PRIOR_LABEL",
+    "message": "VPI (vaccin injectable) reçu auparavant ?",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_LOCATION_CAPTURED_LABEL",
+    "message": "Emplacement détecté",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_LOCATION_CLF_DESCRIPTION",
+    "message": "Sites partagés tels que les écoles, les marchés et les centres de santé.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_LOCATION_CLF_HEADING",
+    "message": "Centre de vie communautaire (CLF)",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_LOCATION_NAME_HELPTEXT",
+    "message": "Saisissez le nom du lieu.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_LOCATION_NAME_LABEL",
+    "message": "Nom du lieu hors ménage",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_LOCATION_NAME_LABEL_REQUIRED_ERROR",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_LOCATION_NAME_SPECIAL_CHAR_ERROR",
+    "message": "Veuillez saisir un nom valide.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_LOCATION_TRANSIT_POST_DESCRIPTION",
+    "message": "Lieux de transit tels que les gares routières et les points de passage frontaliers.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_LOCATION_TRANSIT_POST_HEADING",
+    "message": "Poste de transit",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_METRIC_CHILDREN_REFERRED",
+    "message": "Enfants référés",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_METRIC_VACCINATED_BY_GENDER",
+    "message": "Enfants vaccinés par sexe",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_METRIC_VACCINATED_TODAY",
+    "message": "Enfants vaccinés",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_METRIC_VACCINATED_TODAY_PANEL",
+    "message": "Nombre d'enfants vaccinés",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_NATIONALITY_LABEL",
+    "message": "Nationalité",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_OPV_PRIOR_LABEL",
+    "message": "VPO (vaccin oral) reçu auparavant ?",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_REFERRAL_ADDRESS_LABEL",
+    "message": "Adresse ou emplacement",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_REFERRAL_CONTACT_NUMBER_LABEL",
+    "message": "Numéro de contact",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_REFERRAL_CONTACT_PERSON_LABEL",
+    "message": "Personne de contact",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_REFERRAL_CONTACT_PERSON_LABEL_REQUIRED_ERROR",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_REFERRAL_PAGE_DESCRIPTION",
+    "message": "Ajoutez les détails de l'enfant que vous référez.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_REFERRAL_PAGE_LABEL",
+    "message": "Détails de la recommandation",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_REFERRAL_REASON_LABEL",
+    "message": "Raison de la référence",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_REFERRAL_REASON_LABEL_REQUIRED_ERROR",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_REFERRAL_SUCCESS_HEADING",
+    "message": "Recommandation réussie",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_REFERRAL_SUCCESS_MESSAGE",
+    "message": "L'enfant a été référé avec succès.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_RESPONSIBLE_PERSON_LABEL",
+    "message": "Personne responsable",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_RESUME_SESSION_BUTTON",
+    "message": "Reprendre la session",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_SELECT_VACCINATION_LOCATION_DESCRIPTION",
+    "message": "Sélectionnez le lieu où vous prévoyez de vacciner les enfants en dehors de leur domicile.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_SELECT_VACCINATION_LOCATION_HEADING",
+    "message": "Sélectionnez le lieu de vaccination",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_SESSIONS_EMPTY_DESCRIPTION",
+    "message": "Aucun lieu hors ménage ne correspond à votre recherche. Vérifiez l'orthographe ou créez un nouveau poste de transit.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_SESSIONS_EMPTY_MESSAGE",
+    "message": "Aucun lieu hors ménage créé pour l'instant",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_SESSION_AREA_LABEL",
+    "message": "Zone",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_SESSION_DATE_LABEL",
+    "message": "Date de vaccination",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_SESSION_LAST_USED_ON",
+    "message": "Dernière utilisation le {1}",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_SESSION_OVERVIEW_HEADING",
+    "message": "Aperçu du poste de transit",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_SESSION_OVERVIEW_TODAY",
+    "message": "Progrès du jour",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_SESSION_SEARCH_PLACEHOLDER",
+    "message": "Recherche",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_SITE_FILTER_APPLY_LABEL",
+    "message": "Appliquer",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_SITE_FILTER_AREA_LABEL",
+    "message": "Zone",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_SITE_FILTER_CLEAR_LABEL",
+    "message": "Clair",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_SITE_FILTER_LABEL",
+    "message": "Filtre",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_SITE_FILTER_TYPE_LABEL",
+    "message": "Taper",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_START_SESSION_BUTTON",
+    "message": "Démarrer la session",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_SUCCESS_BACK_TO_DASHBOARD",
+    "message": "Retour à l'aperçu",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_SUCCESS_RECORD_ANOTHER",
+    "message": "Vacciner un autre enfant",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_SUCCESS_RECORD_ANOTHER_REFERRAL",
+    "message": "Référer un autre enfant",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_SUMMARY_LOCATION_AREA",
+    "message": "Zone",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_SUMMARY_LOCATION_NAME",
+    "message": "Nom",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_SUMMARY_LOCATION_TYPE",
+    "message": "Taper",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_SUMMARY_SESSION_DATE",
+    "message": "Créé le",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_TRANSIT_LOCATION_NAME_EXISTS_ERROR",
+    "message": "Un poste portant ce nom existe déjà. Essayez-en un autre.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_TRANSIT_LOCATION_TYPE_LABEL",
+    "message": "Type de poste de transit",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_TRANSIT_LOCATION_TYPE_LABEL_REQUIRED_ERROR",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_TRANSIT_NEARBY_COUNT",
+    "message": "{COUNT} postes de transit près de chez vous",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_TRANSIT_SELECT_SESSION_BUTTON",
+    "message": "Sélectionner un poste de transit",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_TRANSIT_SESSIONS_DESCRIPTION",
+    "message": "Recherchez le poste de transit où vous vaccinez des enfants.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_TRANSIT_SESSIONS_EMPTY_DESCRIPTION",
+    "message": "Aucun poste de transit ne correspond à votre recherche. Vérifiez l'orthographe ou créez un nouveau poste de transit.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_TRANSIT_SESSIONS_EMPTY_MESSAGE",
+    "message": "Poste de transit introuvable",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_TRANSIT_SESSIONS_HEADING",
+    "message": "Session post-transit",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_TRANSIT_SESSIONS_NEARBY_COUNT",
+    "message": "Recherche de proximité",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_TRANSIT_SESSIONS_NEARBY_SEARCH",
+    "message": "Recherche de proximité",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_TRANSIT_SESSION_AREA_LABEL",
+    "message": "Zone du poste de transit",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_TRANSIT_SESSION_OVERVIEW_DESCRIPTION",
+    "message": "Vaccinez des enfants au poste de transit et suivez votre progression.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_TRANSIT_SESSION_OVERVIEW_HEADING",
+    "message": "Aperçu du poste de transit",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_TRANSIT_SESSION_SETUP_DESC",
+    "message": "Ajoutez les détails du poste de transit où la vaccination aura lieu.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_TRANSIT_SESSION_SETUP_LABEL",
+    "message": "Installation du poste de transit",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_TRANSIT_SITE_LANDMARK_HELPTEXT",
+    "message": "Saisissez un nom de site ou un point de repère.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_TRANSIT_SITE_LANDMARK_LABEL",
+    "message": "Nom du poste de transit",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_TRANSIT_SITE_LANDMARK_LABEL_REQUIRED_ERROR",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_TRANSIT_START_SESSION_BUTTON",
+    "message": "Créer un poste de transit",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_TRANSIT_SUMMARY_LOCATION_AREA",
+    "message": "Zone du poste de transit",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_TRANSIT_SUMMARY_LOCATION_NAME",
+    "message": "Nom du poste de transit",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_TRANSIT_SUMMARY_LOCATION_TYPE",
+    "message": "Type de poste de transit",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_TWO_DROPS_LABEL",
+    "message": "Deux gouttes administrées",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_TWO_DROPS_LABEL_REQUIRED_ERROR",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_VACCINATION_SUCCESS_HEADING",
+    "message": "Vaccination réussie",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_VACCINATION_SUCCESS_MESSAGE",
+    "message": "La vaccination a été enregistrée avec succès.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_VACCINE_LABEL",
+    "message": "Vaccin",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_VALIDATION_GPS_REQUIRED",
+    "message": "La position GPS est obligatoire.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_VALIDATION_INVALID_AGE",
+    "message": "Saisissez une date de naissance comprise dans la tranche d'âge éligible pour cette campagne",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_VALIDATION_MAX_300",
+    "message": "300 caractères maximum.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_VALIDATION_MAX_500",
+    "message": "500 caractères maximum.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_VALIDATION_REQUIRED",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_VALIDATION_SIZE_2_TO_200",
+    "message": "Le nom doit comporter entre 2 et 200 caractères",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_WORKER_NAME_LABEL",
+    "message": "Nom de l'agent",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "GV_WORKER_PHONE_LABEL",
+    "message": "Numéro de téléphone de l'agent",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HCM_ADMIN_CONSOLE_OUTSIDE_HOUSEHOLD_CATEGORY_BORDER_CROSSING",
+    "message": "Passage frontalier",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HCM_ADMIN_CONSOLE_OUTSIDE_HOUSEHOLD_CATEGORY_BUS_STATION",
+    "message": "Gare routière",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HCM_ADMIN_CONSOLE_OUTSIDE_HOUSEHOLD_CATEGORY_CHECKPOINT",
+    "message": "Poste de contrôle",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HCM_ADMIN_CONSOLE_OUTSIDE_HOUSEHOLD_CATEGORY_COMMUNITY_CENTRE",
+    "message": "Centre communautaire",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HCM_ADMIN_CONSOLE_OUTSIDE_HOUSEHOLD_CATEGORY_FERRY_TERMINAL",
+    "message": "Terminal de ferry",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HCM_ADMIN_CONSOLE_OUTSIDE_HOUSEHOLD_CATEGORY_HEALTH_POST",
+    "message": "Poste de santé",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HCM_ADMIN_CONSOLE_OUTSIDE_HOUSEHOLD_CATEGORY_MARKET",
+    "message": "Marché",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HCM_ADMIN_CONSOLE_OUTSIDE_HOUSEHOLD_CATEGORY_OTHER",
+    "message": "Autre",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HCM_ADMIN_CONSOLE_OUTSIDE_HOUSEHOLD_CATEGORY_SCHOOL",
+    "message": "École",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HCM_ADMIN_CONSOLE_OUTSIDE_HOUSEHOLD_CATEGORY_WATERING_POINT",
+    "message": "Point d'eau",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HCM_GV_CHILD_NAME_LABEL_REQUIRED_MESSAGE",
+    "message": "Ce champ est obligatoire",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HCM_VALIDATION_MOBILE_NO_LEADING_ZERO",
+    "message": "Le numéro de téléphone mobile ne peut pas commencer par 0",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HEALTH_POST",
+    "message": "Poste de santé",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "HOME_OUTSIDE_HOUSEHOLD_VACCINATION_LABEL",
+    "message": "Vaccination hors ménage",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MALE",
+    "message": "Mâle",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MARKET",
+    "message": "Marché",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MOBILE_LENGTH_10_DIGIT",
+    "message": "Le numéro de portable doit comporter 10 chiffres",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "MOBILE_LENGTH_10_DIGIT_ERROR",
+    "message": "Le numéro de portable doit comporter 10 chiffres",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NIGER",
+    "message": "Niger",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NIGERIA",
+    "message": "Nigeria",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "NO",
+    "message": "Non",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "OTHER",
+    "message": "Autre",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ReferredCount",
+    "message": "Nombre d'enfants référés",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SCHOOL",
+    "message": "École",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "SUDAN",
+    "message": "Soudan",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "WATERING_POINT",
+    "message": "Point d'eau",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "YES",
+    "message": "Oui",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "addReferral",
+    "message": "Ajouter une référence",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "addVaccination",
+    "message": "Ajouter une vaccination",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "address",
+    "message": "Adresse",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ageBand",
+    "message": "Tranche d'âge",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "backLink",
+    "message": "Lien de retour",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "backToDashboard",
+    "message": "Retour au tableau de bord",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "childName",
+    "message": "Nom de l'enfant",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "childSex",
+    "message": "Sexe des enfants",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "clfDescription",
+    "message": "Sites partagés tels que les écoles, les marchés et les centres de santé.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "clfHeading",
+    "message": "Centre de vie communautaire (CLF)",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "clfLocationType",
+    "message": "Type de lieu hors ménage",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "clfOption",
+    "message": "Centre de vie communautaire (CLF)",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "clfSessionLocationName",
+    "message": "Nom du lieu hors ménage",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "clfSessionOverview_clfSessionOverview_PAGE_DESCRIPTION",
+    "message": " ",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "common-masters.GroupVaccinationLocations",
+    "message": "Type de poste de transit",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "common-masters.GroupVaccinationLocationsCLF",
+    "message": "Type de lieu hors ménage",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "contactNumber",
+    "message": "Numéro de contact",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "contactPerson",
+    "message": "Personne de contact",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "directionOfTravel",
+    "message": "Sens du déplacement",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "emptyState",
+    "message": "État vide",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "femaleCount",
+    "message": "Nombre de filles",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "femaleLabel",
+    "message": "Femelle",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "fingerMarked",
+    "message": "Doigt marqué",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "gpsChild",
+    "message": "GPS de l'enfant",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "gpsReferral",
+    "message": "GPS de la référence",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "gpsStart",
+    "message": "GPS de début",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "ipvPrior",
+    "message": "VPI antérieur",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "lastUsedChip",
+    "message": "Dernière utilisation le {1}",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "listViewSessions",
+    "message": "Sessions en vue liste",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "locationName",
+    "message": "Nom du lieu",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "maleCount",
+    "message": "Nombre de garçons",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "maleLabel",
+    "message": "Mâle",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "nationality",
+    "message": "Nationalité",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "nearbySiteCount",
+    "message": "Nombre de résultats trouvés",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "opvPrior",
+    "message": "VPO antérieur",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "recordAnother",
+    "message": "Enregistrer un autre",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "recordAnotherReferral",
+    "message": "Enregistrer une autre référence",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "referralReason",
+    "message": "Motif de référence",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "referredCount",
+    "message": "Nombre d'enfants référés",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "referredInline",
+    "message": "Référé",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "referredLabel",
+    "message": "Enfants référés",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "referredTile",
+    "message": "Tuile des référés",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "resumeSession",
+    "message": "Reprendre la session",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "sessionArea",
+    "message": "Zone de la session",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "sessionCard",
+    "message": "Carte de session",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "sessionDate",
+    "message": "Date de la session",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "sessionDateText",
+    "message": "Date",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "sessionDetails",
+    "message": "Détails de l'emplacement",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "sessionLocationName",
+    "message": "Nom",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "sessionSep",
+    "message": ".",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "sessionSubtitle",
+    "message": "Taper",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "sessionSummary",
+    "message": "Détails de l'emplacement",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "sessionTypeText",
+    "message": "Taper",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "startSession",
+    "message": "Démarrer la session",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "todaysProgressTitle",
+    "message": "Progrès du jour",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "transipostSessionLocationName",
+    "message": "Nom du poste de transit",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "transitLocationType",
+    "message": "Type de lieu de transit",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "transitPostDescription",
+    "message": "Lieux de transit tels que les gares routières et les points de passage frontaliers.",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "transitPostHeading",
+    "message": "Poste de transit",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "transitPostOption",
+    "message": "Poste de transit",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "transitSessionOverview_transitSessionOverview_PAGE_DESCRIPTION",
+    "message": " ",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "twoDropsAdministered",
+    "message": "Deux gouttes administrées",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "vaccinatedCount",
+    "message": "Compter",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "vaccinatedInline",
+    "message": "Vacciné",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "vaccinatedLabel",
+    "message": "Enfants vaccinés",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "vaccinatedSplit",
+    "message": "Nombre d'enfants vaccinés par sexe",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "vaccinatedTile",
+    "message": "Tuile des vaccinés",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "workerName",
+    "message": "Nom de l'agent",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  },
+  {
+    "code": "workerPhone",
+    "message": "Téléphone de l'agent",
+    "module": "hcm-base-outsidehousehold-polio",
+    "locale": "fr_DEMO"
+  }
+]

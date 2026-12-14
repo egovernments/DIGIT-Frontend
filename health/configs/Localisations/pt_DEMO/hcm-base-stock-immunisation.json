@@ -1,0 +1,188 @@
+[
+  {
+    "code": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_latLng_LABEL",
+    "message": "Precisão do GPS",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_latLng_REQUIRED_ERROR",
+    "message": "É necessária precisão do GPS.",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDREGISTRATION_latLng_ERROR",
+    "message": "É necessária precisão do GPS.",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "HCM_CLOSE_HOUSEHOLD_GPS_LABEL",
+    "message": "Precisão do GPS",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_DETECTED_LOCATION_LABEL",
+    "message": "Precisão do GPS",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_NEXT_BUTTON",
+    "message": "Seguinte",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_TOTAL_DILUENTVIALS_LABEL",
+    "message": "Frascos de diluente recebidos",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_TOTAL_DILUENTVIAL_RETURNED_LABEL",
+    "message": "Frascos de diluente devolvidos",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_TOTAL_RECONSTITUTION_SYRINGES_LABEL",
+    "message": "Seringas de reconstituição recebidas",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_TOTAL_RECONSTITUTION_SYRINGES_RETURNED_LABEL",
+    "message": "Seringas de reconstituição devolvidas",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_TOTAL_SAFETY_BOXES_LABEL",
+    "message": "Caixas de segurança recebidas",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_TOTAL_SAFETY_BOXES_RETURNED_LABEL",
+    "message": "Caixas de segurança devolvidas",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_TOTAL_SYRINGES_LABEL",
+    "message": "Seringas autodestrutíveis recebidas",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_TOTAL_SYRINGES_RETURNED_LABEL",
+    "message": "Seringas autodestrutíveis devolvidas",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_TYPES_HELPTEXT",
+    "message": "Selecione os itens que está a registar",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_TYPES_LABEL",
+    "message": "Itens de stock",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_TYPES_REQUIRED",
+    "message": "Selecione pelo menos um item de stock",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_TYPE_OPV_VIALS",
+    "message": "Frascos de VOP",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_TYPE_VITAMIN_A_BLUE",
+    "message": "Vitamina A (azul)",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_TYPE_VITAMIN_A_RED",
+    "message": "Vitamina A (vermelha)",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_VITAMIN_A_BLUE_AVAILABLE_TO_RETURN_LABEL",
+    "message": "Vitamina A (azul) disponível para devolver",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_VITAMIN_A_BLUE_ISSUED_LABEL",
+    "message": "Vitamina A (azul) recebida",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_VITAMIN_A_BLUE_ISSUED_REQUIRED",
+    "message": "A vitamina A (azul) recebida é obrigatória",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_VITAMIN_A_BLUE_RETURNED_EXCEEDS_ISSUED",
+    "message": "A vitamina A (azul) devolvida não pode exceder a quantidade disponível",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_VITAMIN_A_BLUE_RETURNED_LABEL",
+    "message": "Vitamina A (azul) devolvida",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_VITAMIN_A_RED_AVAILABLE_TO_RETURN_LABEL",
+    "message": "Vitamina A (vermelha) disponível para devolver",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_VITAMIN_A_RED_ISSUED_LABEL",
+    "message": "Vitamina A (vermelha) recebida",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_VITAMIN_A_RED_ISSUED_REQUIRED",
+    "message": "A vitamina A (vermelha) recebida é obrigatória",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_VITAMIN_A_RED_RETURNED_EXCEEDS_ISSUED",
+    "message": "A vitamina A (vermelha) devolvida não pode exceder a quantidade disponível",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "POLIO_STOCK_VITAMIN_A_RED_RETURNED_LABEL",
+    "message": "Vitamina A (vermelha) devolvida",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  },
+  {
+    "code": "latLng",
+    "message": "Precisão do GPS",
+    "module": "hcm-base-stock-immunisation",
+    "locale": "pt_DEMO"
+  }
+]

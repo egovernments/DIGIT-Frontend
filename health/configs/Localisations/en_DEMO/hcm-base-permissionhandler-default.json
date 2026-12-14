@@ -1,0 +1,422 @@
+[
+  {
+    "code": "APP_CONFIG_CATEGORY_PERMISSIONHANDLER",
+    "message": "App Permissions",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "APP_CONFIG_FLOW_PERMISSIONHANDLER",
+    "message": "App Permissions",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "CORE_COMMON_ACCESS_PERMISSION_DIALOG_DESC",
+    "message": "The HCM app requires access to some phone features to function properly. Please allow access to proceed.",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "CORE_COMMON_ALLOW_ACCESS",
+    "message": "Allow Access",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "CORE_COMMON_ALLOW_BACKGROUND_ACTIVITY",
+    "message": "Please check if background activity is enabled from settings.",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "CORE_COMMON_ALLOW_PERMISSIONS",
+    "message": "Allow Access",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "CORE_COMMON_ALLOW_PERMISSIONS_DESCRIPTION",
+    "message": "Allow Permissions",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "CORE_COMMON_PERMISSIONS_ALERT",
+    "message": "Allow required permissions",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "CORE_COMMON_PERMISSION_ACCESS_PAGE_DESC",
+    "message": "Allow access to required phone features to continue using the DIGIT HCM app.",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "CORE_COMMON_PERMISSION_BLUETOOTHSCAN",
+    "message": "Bluetooth",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "CORE_COMMON_PERMISSION_CAMERA",
+    "message": "Camera",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "CORE_COMMON_PERMISSION_CAMERA_DESC",
+    "message": "Use your device camera.",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "CORE_COMMON_PERMISSION_GRANTED",
+    "message": "Permission granted",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "CORE_COMMON_PERMISSION_IGNOREBATTERYOPTIMIZATIONS",
+    "message": "Ignore battery optimization",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "CORE_COMMON_PERMISSION_IGNOREBATTERYOPTIMIZATIONS_WARNING",
+    "message": "Allow background activity in Settings > Battery",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "CORE_COMMON_PERMISSION_LOCATION",
+    "message": "Location",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "CORE_COMMON_PERMISSION_LOCATION_DESC",
+    "message": "Access your device location.",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "CORE_COMMON_PERMISSION_NEARBYWIFIDEVICES",
+    "message": "Nearby share",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "CORE_COMMON_PERMISSION_NEARBYWIFIDEVICES_DESC",
+    "message": "Share data with nearby devices.",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "CORE_COMMON_PERMISSION_NOTIFICATION",
+    "message": "Notifications",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "CORE_COMMON_PERMISSION_NOTIFICATION_DESC",
+    "message": "Get alerts and updates from the app.",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "CORE_COMMON_PERMISSION_NOT_GRANTED",
+    "message": "Permission not granted",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "ENABLE_PERMISSION_CHECKBOX",
+    "message": "Please enable checkbox",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "FOOTER_ACTION_permissionHandlerButton2_LABEL",
+    "message": "Settings",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "FOOTER_ACTION_permissionHandlerButton_LABEL",
+    "message": "Allow Access",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "GRANT_PERMISSION",
+    "message": "Grant",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "GRANT_PERMISSION_BATTERY",
+    "message": "Grant",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "GRANT_PERMISSION_BLUETOOTH",
+    "message": "Grant",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "GRANT_PERMISSION_CAMERA",
+    "message": "Grant",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "GRANT_PERMISSION_LOCATION",
+    "message": "Grant",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "GRANT_PERMISSION_NEARBY",
+    "message": "Grant",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "GRANT_PERMISSION_NOTIFICATION",
+    "message": "Grant",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "NEAR_BY_WIFI_DEVICES",
+    "message": "Near by devices",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "NOTIFICATION_PERMISSION_TAG",
+    "message": "Notifications permission status",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "OPEN_SETTINGS",
+    "message": "Settings",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "PERMISSIONS_ALERT",
+    "message": "Allow required permissions",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "PERMISSION_CONTINUE",
+    "message": "Continue",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "PERMISSION_DENIED_OPEN_SETTINGS",
+    "message": "Permission is denied permantely. Please enable it from settings",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "PERMISSION_HANDLER_ALLOW_BACKGROUND_ACTIVITY",
+    "message": "Please check if background activity is enabled from settings.",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "batteryOptimizationTag",
+    "message": "Battery permission status",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "blueToothScan",
+    "message": "Bluetooth scan permission status",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "cameraPermissionStatus",
+    "message": "Camera permission status",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "coreCommonPermissionBluetoothscan",
+    "message": "Bluetooth",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "coreCommonPermissionBluetoothscanDesc",
+    "message": "Scan and connect to nearby devices.",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "coreCommonPermissionCamera",
+    "message": "Camera",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "coreCommonPermissionCameraDesc",
+    "message": "Use your device camera.",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "coreCommonPermissionIgnorebatteryoptimizations",
+    "message": "Ignore battery optimization",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "coreCommonPermissionLocation",
+    "message": "Location",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "coreCommonPermissionLocationDesc",
+    "message": "Access your device location.",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "coreCommonPermissionNearbywifidevices",
+    "message": "Nearby share",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "coreCommonPermissionNearbywifidevicesDesc",
+    "message": "Share data with nearby devices.",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "coreCommonPermissionNotification",
+    "message": "Notifications",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "coreCommonPermissionNotificationDesc",
+    "message": "Get alerts and updates from the app.",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "locationPermission",
+    "message": "Location permission status",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "locationPermissionStatus",
+    "message": "Location status",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "nearByDevicesStatus",
+    "message": "Nearby devices status",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "notificationPermissionStatus",
+    "message": "Notification permission",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "permissionHandlerButton",
+    "message": "Allow Access",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "textTemplate",
+    "message": "Notifications",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "textTemplate10",
+    "message": " ",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "textTemplate11",
+    "message": "Ignore battery optimization",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "textTemplate12",
+    "message": "Allow the app to run in the background for uninterrupted service.",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "textTemplate2",
+    "message": "Enable notifications to receive campaign alerts and updates.",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "textTemplate3",
+    "message": "Battery optimization",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "textTemplate4",
+    "message": "Run the app in the background.",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "textTemplate5",
+    "message": "App permissions",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "textTemplate6",
+    "message": " ",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "textTemplate7",
+    "message": " ",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "textTemplate8",
+    "message": " ",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "textTemplate9",
+    "message": " ",
+    "module": "hcm-base-permissionhandler-default",
+    "locale": "en_DEMO"
+  }
+]

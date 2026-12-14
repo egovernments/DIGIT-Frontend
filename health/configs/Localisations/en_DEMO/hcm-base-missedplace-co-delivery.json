@@ -1,0 +1,188 @@
+[
+  {
+    "code": "CAUTION",
+    "message": "Visit with caution",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "MISSEDPLACES_ERROR",
+    "message": "Failed to download missed places. Please retry.",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_ADD_ACTION",
+    "message": "Add Missed {LEVEL}",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_CREATE_ANYWAY",
+    "message": "Create New Anyway",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_DESCRIPTION",
+    "message": "Add a {LEVEL} that is missing from the list. It will be linked to the boundary selected above it.",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_DUPLICATE_DESCRIPTION",
+    "message": "A {LEVEL} named {NAME} already exists here. Do you want to use the existing one?",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_DUPLICATE_TITLE",
+    "message": "{LEVEL} already exists",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_GPS_ACCURACY_LABEL",
+    "message": "GPS accuracy",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_NAME_EXISTS",
+    "message": "This name already exists here. Select it from the list instead.",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_NAME_LABEL",
+    "message": "{LEVEL} name",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_NAME_REQUIRED",
+    "message": "Enter the name",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_NOT_FOUND_LABEL",
+    "message": "Didn't find your {LEVEL}?",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_REACHABILITY_LABEL",
+    "message": "How do you reach this settlement?",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_REACHABILITY_REQUIRED",
+    "message": "Select how the place is reached",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_SAFETY_LABEL",
+    "message": "How safe is it to visit this settlement?",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_SAFETY_REQUIRED",
+    "message": "Select the safety level",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_SAVED_TOAST",
+    "message": "Missed {LEVEL} added successfully.",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_SAVE_ACTION",
+    "message": "Save",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_SAVE_FAILED",
+    "message": "Could not save. Please try again.",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_TITLE",
+    "message": "Add Missed {LEVEL}",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_TYPE_LABEL",
+    "message": "{LEVEL} type",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_TYPE_REQUIRED",
+    "message": "Select the type",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_USE_EXISTING",
+    "message": "Use Existing",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "MISSED_PLACE_WAITING_FOR_GPS",
+    "message": "Waiting for GPS location. Please try again in a moment.",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "NOT_SAFE",
+    "message": "Not safe to visit",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "ROAD",
+    "message": "Via road (accessible by vehicle)",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "RURAL",
+    "message": "Rural",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "SAFE",
+    "message": "Safe to visit",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "SLUM",
+    "message": "Slum",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "URBAN",
+    "message": "Urban",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  },
+  {
+    "code": "WATER",
+    "message": "Via water (accessible by boat or canoe)",
+    "module": "hcm-base-missedplace-co-delivery",
+    "locale": "en_DEMO"
+  }
+]
