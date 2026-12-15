@@ -24,7 +24,7 @@ config:
     build:
       - work-dir: micro-ui/
         dockerfile: micro-ui/web/docker/Dockerfile
-        image-name: digit-studio
+        image-name: digit-ui
 
   - name: builds/Digit-Frontend/core-ui
     build:
