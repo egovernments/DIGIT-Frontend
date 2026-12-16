@@ -405,6 +405,16 @@ header {
   height: unset;
 }
 
+.digit-button-primary.large .icon-label-container h2.digit-button-label{
+  line-height: normal;
+  height: unset;
+}
+
+.digit-submit-bar .icon-label-container h2.digit-button-label{
+  height: auto;
+  min-height: 1.25rem;
+}
+
 .login-container {
   .login-form-container {
     .bannerHeader {

@@ -176,6 +176,10 @@ const NewAppModule = () => {
                 // nested-interactive). The handler was empty anyway - the card never did anything,
                 // so dropping it also removes a tab stop that announced as a button and did nothing.
                 id={`setup-mobile-app-card-${item?.data?.name}`}
+                // A module that can't be configured is shown greyed out on purpose. Marking the card
+                // disabled tells assistive tech (and contrast checkers) that the pale title belongs to
+                // an inactive control, which WCAG 1.4.3 exempts. No style targets this attribute.
+                aria-disabled={!isActive ? "true" : undefined}
                 style={{
                   cursor: "pointer",
                   position: "relative",

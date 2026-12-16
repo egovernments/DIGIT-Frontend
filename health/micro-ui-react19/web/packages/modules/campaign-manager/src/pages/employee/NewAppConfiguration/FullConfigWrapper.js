@@ -42,6 +42,10 @@ const FullConfigWrapper = ({ path, location: propsLocation }) => {
   // up already. The flow configuration cannot supply it: a base record holds the type in
   // `project`, but the copy taken for a campaign overwrites that field with the campaign number.
   const campaignProjectType = searchParams.get("projectType");
+  // The code that names a flow. Flow names are shared across campaign types the same way page ids
+  // are - householdOverview belongs to eleven of them - so the type is part of this code too.
+  const flowNameCode = (flowName) =>
+    Digit.Utils.locale.getTransformedLocale(`APP_CONFIG_FLOW_${campaignProjectType}_${flowName}`);
   const tenantId = searchParams.get("tenantId") || Digit?.ULBService?.getCurrentTenantId();
   const viewMode = searchParams.get("viewMode") === "true";
 
@@ -331,7 +335,7 @@ const FullConfigWrapper = ({ path, location: propsLocation }) => {
     const query = flowSearchQuery.trim().toLowerCase();
     const filtered = query
       ? sorted.filter((flow) => {
-          const flowLabel = campaignT(Digit.Utils.locale.getTransformedLocale(`APP_CONFIG_FLOW_${flow.name}`));
+          const flowLabel = campaignT(flowNameCode(flow.name));
           return flowLabel.toLowerCase().includes(query);
         })
       : sorted;
@@ -352,7 +356,7 @@ const FullConfigWrapper = ({ path, location: propsLocation }) => {
       category: cat,
       flows: categoryMap[cat],
     }));
-  }, [flowConfig, flowSearchQuery, campaignT]);
+  }, [flowConfig, flowSearchQuery, campaignT, campaignProjectType]);
 
   // Show loader while fetching data
   // The loading and error states carry the same landmark and heading as the loaded one. Without
@@ -601,7 +605,7 @@ const FullConfigWrapper = ({ path, location: propsLocation }) => {
                             onClick={() => handleFlowClick(flow)}
                             onKeyDown={activateOnKey}
                           >
-                            {campaignT(Digit.Utils.locale.getTransformedLocale(`APP_CONFIG_FLOW_${flow.name}`))}
+                            {campaignT(flowNameCode(flow.name))}
                           </div>
                         ))}
                       </div>
@@ -645,7 +649,7 @@ const FullConfigWrapper = ({ path, location: propsLocation }) => {
                               onClick={() => handleFlowClick(flow)}
                               onKeyDown={activateOnKey}
                             >
-                              {campaignT(Digit.Utils.locale.getTransformedLocale(`APP_CONFIG_FLOW_${flow.name}`))}
+                              {campaignT(flowNameCode(flow.name))}
                             </div>
                           ))}
                         </div>
@@ -832,7 +836,7 @@ const FullConfigWrapper = ({ path, location: propsLocation }) => {
             <div className="full-config-wrapper__flow-tag">
               {/* <ConversionPath fill="#0057BD" /> */}
               <FlowUnfilled fill="#0057BD" />
-              <span>{campaignT(Digit.Utils.locale.getTransformedLocale(`APP_CONFIG_FLOW_${activeFlow?.name}`))}</span>
+              <span>{campaignT(flowNameCode(activeFlow?.name))}</span>
             </div>
 
             {/* Default preview tag (parked - not wanted for now).
