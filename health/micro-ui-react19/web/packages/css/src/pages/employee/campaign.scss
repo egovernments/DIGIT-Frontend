@@ -779,7 +779,7 @@
   /* display: flex; */ /* Switched from flex to grid to eliminate right-side gap */
   /* flex-wrap: wrap; */
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(21rem, 100%), 1fr));
   gap: 1.5rem;
   align-items: stretch;
   padding-left: 0rem;
@@ -1416,7 +1416,7 @@
 }
 .select-hierarchy-campaign-selection-cards-wrap {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   gap: 1.5rem;
 
   .select-hierarchy-campaign-selection-card {
