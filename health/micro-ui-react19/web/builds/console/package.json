@@ -46,7 +46,7 @@
     "@egovernments/digit-ui-module-core": "2.0.0-dev-50",
     "@egovernments/digit-ui-react-components": "2.0.0-dev-23",
     "@egovernments/digit-ui-svg-components": "2.0.0-dev-14",
-    "@egovernments/digit-ui-components": "2.0.0-dev-86",
+    "@egovernments/digit-ui-components": "2.0.0-dev-87",
     "@egovernments/digit-ui-module-workbench": "2.0.0-dev-33",
     "@egovernments/digit-ui-module-campaign-manager": "1.0.0",
     "@egovernments/digit-ui-module-health-dss": "1.0.0",
