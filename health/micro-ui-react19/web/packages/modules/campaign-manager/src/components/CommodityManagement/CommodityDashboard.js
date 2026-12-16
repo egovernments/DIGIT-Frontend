@@ -403,6 +403,45 @@ const CommodityDashboard = () => {
     useKibana: useKibanaFlag,
   });
 
+  // Stock IDs the user has just accepted or rejected.
+  //
+  // The pending list reads from the search index, which catches up a few seconds
+  // after the write. Until then it still reports the record as pending, so the
+  // row stays on screen and can be actioned a second time — and that second write
+  // overwrites the first. Keeping the IDs here lets the tab hide those rows at once.
+  //
+  // This lives in the dashboard, not in the tab, because the tab unmounts on every
+  // tab switch and would forget them.
+  const [actionedStockIds, setActionedStockIds] = useState(() => new Set());
+
+  const markStockActioned = useCallback((stockId) => {
+    if (!stockId) return;
+    setActionedStockIds((prev) => {
+      if (prev.has(stockId)) return prev;
+      const next = new Set(prev);
+      next.add(stockId);
+      return next;
+    });
+  }, []);
+
+  // Forget an ID once the index confirms the record is settled, so the server is
+  // the source of truth again. Only a confirmed non-pending status clears it — a
+  // record briefly missing from a response stays hidden, so a row the user has
+  // already actioned never flashes back. Returning `prev` avoids a re-render.
+  useEffect(() => {
+    if (!rawStockData?.length) return;
+    setActionedStockIds((prev) => {
+      if (prev.size === 0) return prev;
+      const next = new Set(prev);
+      rawStockData.forEach((stock) => {
+        if (stock?.id && stock?.status && stock.status !== "IN_TRANSIT") {
+          next.delete(stock.id);
+        }
+      });
+      return next.size === prev.size ? prev : next;
+    });
+  }, [rawStockData]);
+
   const stockSummary = useMemo(
     () => computeStockSummary({ source, metadata, data: rawStockData }),
     [source, metadata, rawStockData]
@@ -719,6 +758,8 @@ const CommodityDashboard = () => {
           userBoundary={userBoundary}
           isTopLevel={isTopLevel}
           refetchStockData={refetchStockData}
+          actionedStockIds={actionedStockIds}
+          onStockActioned={markStockActioned}
         />
       )}
 
