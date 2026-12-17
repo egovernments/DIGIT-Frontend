@@ -51,7 +51,7 @@
                 "properties": {
                   "icon": "FilterAlt",
                   "size": "medium",
-                  "type": "tertiary",
+                  "type": "secondary",
                   "suffixIcon": "FilterAlt",
                   "popupConfig": {
                     "body": [
@@ -227,7 +227,7 @@
                 "properties": {
                   "icon": "SortSvg",
                   "size": "medium",
-                  "type": "tertiary",
+                  "type": "secondary",
                   "suffixIcon": "SortSvg",
                   "popupConfig": {
                     "body": [
@@ -1185,8 +1185,8 @@
   "isActive": true,
   "auditDetails": {
     "createdBy": "db842ca9-25c5-4419-a72f-459443d38feb",
-    "lastModifiedBy": "f4dd0b5d-5ed0-4633-80ec-d8c760cbc5f6",
+    "lastModifiedBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
     "createdTime": 1796191665484,
-    "lastModifiedTime": 1796213959985
+    "lastModifiedTime": 1797502168702
   }
 }

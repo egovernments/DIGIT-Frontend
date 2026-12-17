@@ -50,7 +50,7 @@
                 "properties": {
                   "icon": "FilterAlt",
                   "size": "medium",
-                  "type": "tertiary",
+                  "type": "secondary",
                   "suffixIcon": "FilterAlt",
                   "popupConfig": {
                     "body": [
@@ -225,7 +225,7 @@
                 "properties": {
                   "icon": "SortSvg",
                   "size": "medium",
-                  "type": "tertiary",
+                  "type": "secondary",
                   "suffixIcon": "SortSvg",
                   "popupConfig": {
                     "body": [
