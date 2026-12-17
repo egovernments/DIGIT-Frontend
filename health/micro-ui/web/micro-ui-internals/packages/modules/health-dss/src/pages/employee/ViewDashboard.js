@@ -4,18 +4,40 @@ import { useTranslation } from "react-i18next";
 import { useEffect, useState, Fragment } from "react";
 import { useLocation } from "react-router-dom";
 import { Loader } from "@egovernments/digit-ui-components";
+import NoData from "../../components/NoData";
 
 const ViewDashboard = ({ stateCode }) => {
   const { t } = useTranslation();
   const location = useLocation();
   const history = useHistory();
   const tenantId = Digit?.ULBService?.getCurrentTenantId();
-  const project = location?.state?.project;
-  const boundaryCodeResponse = location?.state?.boundaryCodeResponse;
-  const campaignNumber = project?.referenceID;
   const [redirected, setRedirected] = useState(false);
   const queryStrings = Digit.Hooks.useQueryParams();
   const [loaderText, setLoaderText] = useState(t("LOADING"));
+
+  // No router state (new tab): look the project up from the URL
+  const stateProject = location?.state?.project;
+  const { isLoading: projectSearchLoading, data: searchedProject } = Digit.Hooks.DSS.useProjectSearch({
+    data: {
+      Projects: [
+        {
+          tenantId,
+          referenceID: queryStrings?.campaignNumber,
+          address: { boundary: queryStrings?.boundaryCode },
+        },
+      ],
+    },
+    params: { tenantId, limit: 1, offset: 0 },
+    config: {
+      enabled: !stateProject && !!queryStrings?.campaignNumber && !!queryStrings?.boundaryCode,
+      select: (projects) => projects?.[0],
+    },
+  });
+  const project = stateProject || searchedProject;
+  const boundaryCodeResponse =
+    location?.state?.boundaryCodeResponse || (queryStrings?.boundaryValue ? { message: queryStrings.boundaryValue } : undefined);
+  const campaignNumber = project?.referenceID;
+  const projectNotFound = !stateProject && !projectSearchLoading && !searchedProject;
 
   // campaign search call
   const { isLoading: campaignSearchLoading, data: campaignData, error: campaignError, refetch: refetch } = Digit.Hooks.DSS.useSearchCampaign({
@@ -169,12 +191,13 @@ const ViewDashboard = ({ stateCode }) => {
 
   // Dynamic loader text based on current API
   useEffect(() => {
-    if (campaignSearchLoading) setLoaderText(t("FETCHING_CAMPAIGN_DETAILS"));
+    if (projectSearchLoading) setLoaderText(t("FETCHING_CAMPAIGN_DETAILS"));
+    else if (campaignSearchLoading) setLoaderText(t("FETCHING_CAMPAIGN_DETAILS"));
     else if (hierarchyLoading) setLoaderText(t("FETCHING_HIERARCHY"));
     else if (isMDMSLoading) setLoaderText(t("LOADING_DASHBOARD_CONFIGURATION"));
     else if (isDashboardLoading) setLoaderText(t("LOADING_DASHBOARD"));
     else if (boundaryDataLoading) setLoaderText(t("FETCHING_BOUNDARIES"));
-  }, [campaignSearchLoading, hierarchyLoading, isMDMSLoading, isDashboardLoading, boundaryDataLoading, t]);
+  }, [projectSearchLoading, campaignSearchLoading, hierarchyLoading, isMDMSLoading, isDashboardLoading, boundaryDataLoading, t]);
 
   
 
@@ -209,6 +232,10 @@ const ViewDashboard = ({ stateCode }) => {
       Digit.SessionStorage.set("selectedDashboard", selectedDashboard);
     }
   }, [dashboardDataResponse?.responseData, redirected, history, boundaryData]);
+
+  if (projectNotFound) {
+    return <NoData t={t} />;
+  }
 
   // Always show loader until redirect
   if (!redirected) {

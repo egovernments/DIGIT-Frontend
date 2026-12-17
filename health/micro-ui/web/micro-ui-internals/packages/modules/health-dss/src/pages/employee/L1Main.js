@@ -1,6 +1,6 @@
 import React, { useMemo, useRef, useState, useEffect, useContext } from "react";
 import { useTranslation } from "react-i18next";
-import { useLocation, useParams } from "react-router-dom";
+import { useLocation, useHistory } from "react-router-dom";
 import { Loader, Card, TooltipWrapper, Button } from "@egovernments/digit-ui-components";
 import { HeaderComponent } from "@egovernments/digit-ui-components";
 import Icon from "../../components/Icon";
@@ -258,8 +258,8 @@ const HorBarChart = ({ data, setselectState = "" }) => {
 const L1Main = () => {
   const { t } = useTranslation();
   const location = useLocation();
-  const { moduleCode } = useParams();
-  const storedDashboardData = location.state?.dashboardData || Digit.SessionStorage.get("dashboardData");
+  const history = useHistory();
+  const dashboardData = location.state?.dashboardData || Digit.SessionStorage.get("dashboardData");
   const tenantId = Digit?.ULBService?.getCurrentTenantId();
   const language = Digit.StoreData.getCurrentLanguage();
   // const projectTypeId = location.state?.projectTypeId;
@@ -278,19 +278,18 @@ const L1Main = () => {
   const [searchQuery, onSearch] = useState("");
   const [pageZoom, setPageZoom] = useState(false);
 
-  // Dashboard config normally arrives via router state / per-tab sessionStorage (set by
-  // ViewDashboard). A link opened in a new tab has neither, so fetch it by the dashboard id in
-  // the URL — the same way L2Main does.
-  const { data: fetchedDashboard, isLoading: isDashboardLoading } = Digit.Hooks.DSS.useAPIHook({
-    url: `/dashboard-analytics/dashboard/getDashboardConfig/${moduleCode}`,
-    changeQueryName: moduleCode,
-    body: {},
-    params: { tenantId },
-    headers: { "auth-token": Digit.UserService.getUser()?.access_token || null },
-    method: "GET",
-    config: { enabled: !storedDashboardData && !!moduleCode },
-  });
-  const dashboardData = storedDashboardData || fetchedDashboard?.responseData;
+  // New tab / other campaign: no session data, so rebuild it via ViewDashboard
+  const urlCampaignNumber = new URLSearchParams(location.search).get("campaignNumber");
+  const sessionMatchesUrl =
+    !!Digit.SessionStorage.get("dashboardData") &&
+    !!projectData &&
+    (!urlCampaignNumber || Digit.SessionStorage.get("campaignSelected")?.campaignNumber === urlCampaignNumber);
+  const needsHydration = !location.state?.dashboardData && !sessionMatchesUrl;
+  useEffect(() => {
+    if (needsHydration) {
+      history.replace(`/${window?.contextPath}/employee/dss/view-dashboard${location.search}`);
+    }
+  }, [needsHydration]);
 
   // function getProjectTypeIDFromURL() {
   //   const url = window.location.pathname;
@@ -441,7 +440,7 @@ const L1Main = () => {
     }
   };
 
-  if (isDashboardLoading) {
+  if (needsHydration) {
     return <Loader className={"digit-center-loader"} />;
   }
 
