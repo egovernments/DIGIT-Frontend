@@ -1,0 +1,393 @@
+# Code Build — provisioned by DIGIT-DevOps reusable-setup; do not edit the
+# branch / service option lists by hand — "Build — Setup" (sync mode) keeps them
+# current (service list from build-config.yml, branch list from live branches).
+# This workflow lives only on the default branch; pick the branch to build with
+# "Build from Branch" (leave GitHub's "Use workflow from" on the default branch).
+# Delegates the build (+ Trivy) to the central engine in DIGIT-DevOps.
+name: Build — Code
+run-name: Build — Code · ${{ (inputs.all_services && 'all services') || inputs.service }} (${{ inputs.build_branch }})
+on:
+  workflow_dispatch:
+    inputs:
+      build_branch:
+        description: "Build from Branch — pick the branch whose code is built"
+        required: true
+        type: choice
+        default: master
+        options:
+          - master
+          - develop
+          - feature/hcm-flow-preview-embed
+          - FEATURE/HCMPRE-4746
+          - studio-develop-dev
+          - studio-keycloak-ui
+          - gh-pages
+          - master-configs
+          - fix-4789-popup-filter-default-on
+          - FEATURE/digit-3.0-platform-routes
+          - HDDF-4931-maps
+          - sierra-regional-warehouse
+          - gabon_payments_currency
+          - gabon-hide-na-stock-rows
+          - nigeria_mc_gabon
+          - HDDF-5584-login
+          - gabon-UAT
+          - HDDF-5586
+          - digit-i18n-cli-demo
+          - FEATURE/HCMCONSOLE-99999
+          - bednet-prod-payments_ui
+          - sierra_workbench
+          - FEATURE/HDDF-4931
+          - BUGFIX/HCMPRE-2371
+          - popup-timer-blank-minutes
+          - feat/app-config-pill-toggle
+          - vapt-dashboard-ui
+          - afro_login_logout_changes
+          - borno-ProdUat_Build-v1
+          - vapt-tenant-specific-locale
+          - BUGFIX/HCMPRE-0000-pin-react-datepicker
+          - BUGFIX/HCMPRE-0000-a11y-pages-round2
+          - BUGFIX/HCMPRE-0000-a11y-role-home
+          - HDDF-5586-Console_Access
+          - nigeria_mc
+          - HDDF-5585
+          - HDDF-5439-v2
+          - vapt-single-web
+          - BUGFIX/HCMPRE-0000-appconfig-button-card-checklist-errors
+          - vapt-single-web-tenant-specific-dashboard
+          - FEATURE/HCMPRE-0000
+          - bednet-prod-copy-v1
+          - loc1
+          - FIX/HCMPRE-0000-ds-audit-followup
+          - FEATURE/HCMPRE-4321
+          - bednet-prod-copy-v2
+          - feature/unified-template-download-fixes
+          - FEATURE/appconfig-preview-state-switcher
+          - payment_expense_bugfix-v1
+          - FEATURE/form-config-corrector-ci
+          - BUGFIX/VAPT-pdfjs-fix-9fcd8db
+          - bugfix/campaign-setup-loader-and-delivery-guards
+          - taraba-reportsui-changes
+          - 4931_stock_filter_changes
+          - studio-demo
+          - FEATURE/HCMPRE-8282
+          - FEATURE/status-hierarchy
+          - vapt-single-web-url-fix
+          - FEATURE/hcm-digit-ui-single-build
+          - master-nginx
+          - FEATURE/loc-toolchain
+          - FEATURE/HDDF-4931-8July-CR
+          - FEATURE/HDDF-4931-ekfrazo
+          - FEATURE/HCMPRE-999
+          - studio-dev-ui-rc19-6
+          - bednet_comments_feature
+          - studio-dev-ui-rc19-4
+          - BUGFIX/VAPT-pdfjs-fix-86a9e07
+          - BUGFIX/VAPT-pdfjs-fix-payments
+          - FEATURE/form-config-corrector
+          - BUGFIX/HCMPRE-5000
+          - BUGFIX/HCMPRE-4074
+          - UI/ux-audit-hcm-app-2005
+          - feature/form-config-corrector
+          - FEATURE/HCMPRE-3966
+          - attendance_p1
+          - taraba_commodity_limit_changes
+          - taraba_commodity_changes_merge
+          - TEST-HCMPRE-3928
+          - FEATURE/HCMPRE-3928
+          - BUGFIX/HCMPRE-4059
+          - FEATURE/HDDF-5555
+          - Sandbox-Inbound
+          - kaduna-stock-fix
+          - kaduna-frontend
+          - kaduna-stock-project-search-fix
+          - FEATURE/HCMPRE-4064
+          - single-web-app-hcm-digit-ui
+          - SANDBOX
+          - HDDF-5095
+          - BUGFIX/HCMPRE-1111
+          - default-tenant
+          - dev
+          - FEATURE/DUCE-3333
+          - FEATURE/DUCE-1000
+          - studio-dev-ui-rc19-5
+          - studio-dev-ui-rc19-3
+          - master-nigeria
+          - default-tenaant-bkp
+          - default-tenat-hrms
+          - resolve_conflicts_4931_v2
+          - go_deep_payment_editor_changes
+          - go_deep_merge_congo_changes
+          - payments-fast-build-test
+          - FEATURE/HDDF-5041
+          - FEATURE-ATTENDENCE
+          - delete_attendee_changes_26march
+          - FEATURE/CCSD-1646
+          - go_deep_attendee_mapping
+          - attendee_mapping_fixes
+          - FEATURE/HDDF-5032-1
+          - user-preference-publish
+          - user
+          - FEATURE/HDDF-5032
+          - userPreferance
+          - studio
+          - alginment-fixes
+          - CCSD-1651
+          - v0.4.1-workbench-ui-multiarch
+          - v0.4.0-workbench-ui-multiarch
+          - test=build
+          - cms-github-actions
+          - BUGFIX/HCMPRE-0099
+          - copilot/find-source-repo-for-image
+          - studio-dev-ui-rc19
+          - Nigeria-Go-Deep-Stock
+          - FEATURE/HCMPRE-6666
+          - PAYMENT19/HCMPRE-2020
+          - master-v1.1-patch
+          - PAYMENTUPGRADE/HCMPRE-2019
+          - FEATURE/HCMPRE-3872
+          - congo_changes_payments
+          - build-fix-2
+          - build-fix-
+          - cms-migrate
+          - FEATURE/CCPS-1616
+          - CONSOLE-AI-COPILOT
+          - CCSD-1616
+          - BUGFIX/HCMPRE-4455
+          - pdf-js-fix-main
+          - BUGFIX/HCMPRE-4400
+          - pdfJS-fix
+          - BUGFIX/HCMPRE-3555
+          - nigeria-go-deep
+          - hrms_filter_fix
+          - CMS-Upgrade
+          - BUGFIX/HCMPRE-Translator-missiing
+          - snyk-fix-b6880decee44b6e66452e3246bd2f95e
+          - snyk-fix-56f98ac339ce0d7873fe516f678fb488
+          - snyk-fix-7041236a5758c08b52b3f5f304d1b7a3
+          - BUGFIX-HCMPRE-0003
+          - delivery-strategy-fix
+          - BUGFIX-HCMPRE-0002
+          - snyk-fix-9ccfab565d8ebb48b3e8f0932da1bab1
+          - ui-ux-fixes
+          - studio-dev-ui
+          - snyk-fix-d3ec1feb2bf5d2e7d85efe7a1b56f1ae
+          - console
+          - payment-verify-bills
+          - studio-dev-ui-rc19-2
+          - MUKTA-SOR
+          - hf_referral_config_update
+          - BACKUP-CONSOLE-DEVELOP-v1.0
+          - console-v1.0
+          - TL_Upgrade_2
+          - FEATURE/DUCE-0473
+          - core-rc19-from-rc17
+          - TL_Upgrade
+          - studio-rc19
+          - Micro-UI-Property-Tax-Module
+          - CCSD-1538-Fix
+          - CCSD-1538-3
+          - CCSD-1538-Build
+          - CCSD-1536
+          - Build-mseva
+          - CCSD-1280
+          - CCSD-1535
+          - CCSD-1269-22
+          - moz_payments_customisations
+          - CCSD-1220
+          - CCSD-1510
+          - rachana-egov-patch-1
+          - CCSD-1253
+          - CCSD-1281
+          - analysis
+          - Core-Changes-Dynamic-Configs
+          - Core-HRMS-Configs-Update
+          - test-val
+          - validations-update
+          - Shreya-egov-patch-1
+          - core-validations
+          - Ramkrishna-egov-patch-1
+          - backup_payment_ui_alignment
+          - 3381-new
+          - date-format-config-update
+          - pgr_filter
+          - CCSD-1353
+          - hrms-validation-pkg
+          - develop-improve
+          - Help-console
+      all_services:
+        description: "Build ALL services from build-config.yml (ignores the Service pick)"
+        required: false
+        type: boolean
+        default: false
+      service:
+        description: "Service image to build (from build-config.yml) — ignored when All services is on"
+        required: false
+        type: choice
+        options:
+          - console
+          - core-digit-ui
+          - core-ui
+          - dashboard-ui
+          - digit-ui
+          - dss-ui
+          - egov-bff
+          - hcm-flow-preview
+          - hrms-ui
+          - karnataka-ui
+          - mSeva-ui
+          - meghalaya-ui
+          - microplan-ui
+          - payments-ui
+          - sandbox-ui
+          - storybook
+          - storybook-svg
+          - workbench-ui
+  # Auto-build on merge: only the services whose paths changed (see the resolve job).
+  push:
+    branches: [develop, master]
+jobs:
+  # Resolve the build matrix: every service when all_services is on, else the one
+  # picked. Read from the branch being built so new services need no re-sync.
+  resolve:
+    name: Resolve services
+    # Repo switch DELIVERY_MODE: automatic = auto build+deliver on push; build = auto build+scan
+    # on push but NEVER deliver (deliver gate below stays automatic-only); manual/unset = a merge
+    # does nothing (dispatch builds by hand). Dispatch always runs regardless.
+    if: ${{ github.event_name == 'workflow_dispatch' || vars.DELIVERY_MODE == 'automatic' || vars.DELIVERY_MODE == 'build' }}
+    runs-on: ${{ vars.BUILD_RUNNER || 'ubuntu-latest' }}
+    outputs:
+      services: ${{ steps.list.outputs.services }}
+      image_tag: ${{ steps.list.outputs.image_tag }}
+    steps:
+      - name: Checkout build branch
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ inputs.build_branch || github.ref_name }}
+      - name: Install yq
+        run: |
+          VERSION="v4.54.1"
+          sudo curl -fsSL "https://github.com/mikefarah/yq/releases/download/${VERSION}/yq_linux_amd64" -o /usr/local/bin/yq
+          sudo chmod +x /usr/local/bin/yq
+      - name: Build the service matrix
+        id: list
+        env:
+          ALL: ${{ inputs.all_services }}
+          SERVICE: ${{ inputs.service }}
+          CONFIG: build/build-config.yml
+          BRANCH: ${{ inputs.build_branch || github.ref_name }}
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "push" ]; then
+            test -f "$CONFIG" || { echo "::error::$CONFIG not found on $BRANCH"; exit 1; }
+            # Changed files in this push; on a first push (no before) fall back to HEAD~1.
+            if printf '%s' "$BEFORE" | grep -qE '^0+$' || [ -z "$BEFORE" ]; then
+              CHANGED=$(git diff --name-only HEAD~1 HEAD 2>/dev/null || true)
+            else
+              CHANGED=$(gh api "repos/$REPO/compare/$BEFORE...$SHA" --jq '.files[].filename' 2>/dev/null || true)
+            fi
+            SVC=""
+            while read -r IMG WD; do
+              { [ -n "$IMG" ] && [ -n "$WD" ]; } || continue
+              case "$IMG" in *-db) continue;; esac
+              if printf '%s\n' "$CHANGED" | grep -q "^$WD/"; then SVC="$SVC$IMG"$'\n'; fi
+            done < <(yq eval '.config[].build[] | .["image-name"] + " " + .["work-dir"]' "$CONFIG" 2>/dev/null)
+            SVC=$(printf '%s' "$SVC" | grep -v '^$' | grep -vxF placeholder | sort -u)
+            if [ -z "$SVC" ]; then
+              echo "No service paths changed on $BRANCH; nothing to build or deliver."
+              echo "services=[]" >> "$GITHUB_OUTPUT"
+              echo "image_tag=" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          elif [ "$ALL" = "true" ]; then
+            test -f "$CONFIG" || { echo "::error::$CONFIG not found on $BRANCH"; exit 1; }
+            SVC=$(yq eval '.config[].build[]."image-name"' "$CONFIG" | grep -vE -- '-db$' | grep -vxF placeholder | sort -u)
+            [ -n "$SVC" ] || { echo "::error::no services found in $CONFIG"; exit 1; }
+          else
+            SVC="$SERVICE"
+            { [ -n "$SVC" ] && [ "$SVC" != "placeholder" ]; } || { echo "::error::pick a service, or turn on All services"; exit 1; }
+          fi
+          JSON=$(printf '%s\n' "$SVC" | grep -v '^$' | jq -R . | jq -cs .)
+          echo "services=$JSON" >> "$GITHUB_OUTPUT"
+          # The tag the build uses: <branch>-<short-sha> (same for every service this commit).
+          echo "image_tag=${BRANCH##*/}-$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+          echo "Will build: $JSON"
+  # One engine call per service, run in parallel (fail-fast:false so a blocked or
+  # failed service doesn't cancel the rest). The Trivy gate blocks CRITICALs;
+  # findings go to the job summary and the security dashboard ingest.
+  build:
+    name: Build
+    needs: resolve
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        service: ${{ fromJSON(needs.resolve.outputs.services) }}
+    uses: egovernments/DIGIT-DevOps/.github/workflows/reusable-build.yaml@reusable-build-v1
+    with:
+      service: ${{ matrix.service }}
+      build_branch: ${{ inputs.build_branch }}
+      # Repo var BUILD_RUNNER overrides the runner (e.g. a self-hosted label); default GitHub-hosted.
+      runs_on: ${{ vars.BUILD_RUNNER || 'ubuntu-latest' }}
+      enable_trivy: true
+      scan_branches: ${{ vars.TRIVY_SCAN_BRANCHES }}
+    secrets:
+      DOCKER_USERNAME: ${{ vars.DOCKER_USERNAME }}
+      DOCKER_ACCESS_TOKEN: ${{ secrets.DOCKER_ACCESS_TOKEN }}
+      # Streams each code/image scan (findings + score + gate) to the central security
+      # dashboard. Org-level secret; ingest is skipped when it is unset.
+      dashboard_ingest_token: ${{ secrets.DASHBOARD_INGEST_TOKEN }}
+      # Container-scoped (create+write) SAS for the private security-reports blob
+      # store (durable source of record). Per-repo secret; upload skipped when unset.
+      SECURITY_REPORTS_WRITE_SAS: ${{ secrets.SECURITY_REPORTS_WRITE_SAS }}
+  # Deliver: on a develop/master build, promote each built service to its env's Kargo
+  # stage. No-op unless KARGO_STAGES is set. Auto-promotes to DEV (unified-dev).
+  deliver:
+    name: Deliver to Kargo (DEV)
+    needs: [resolve, build]
+    if: ${{ needs.build.result == 'success' && vars.DELIVERY_MODE == 'automatic' && vars.KARGO_STAGES != '' && contains(fromJSON('["develop","master"]'), inputs.build_branch || github.ref_name) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        service: ${{ fromJSON(needs.resolve.outputs.services) }}
+    uses: egovernments/DIGIT-DevOps/.github/workflows/reusable-deliver.yaml@reusable-build-v1
+    with:
+      service: ${{ matrix.service }}
+      image_tag: ${{ needs.resolve.outputs.image_tag }}
+      environment: DEV
+      runs_on: ${{ vars.BUILD_RUNNER || 'ubuntu-latest' }}
+      kargo_url: ${{ vars.KARGO_URL }}
+      kargo_stages: ${{ vars.KARGO_STAGES }}
+    secrets: inherit
+  # All-services: roll up the overall outcome into the run summary.
+  publish:
+    name: Build summary (all services)
+    needs: [resolve, build]
+    if: ${{ always() && inputs.all_services }}
+    runs-on: ${{ vars.BUILD_RUNNER || 'ubuntu-latest' }}
+    permissions:
+      contents: read
+    steps:
+      - name: Roll-up
+        env:
+          RESULT: ${{ needs.build.result }}
+          SERVICES: ${{ needs.resolve.outputs.services }}
+          BRANCH: ${{ inputs.build_branch }}
+        run: |
+          set -euo pipefail
+          COUNT=$(printf '%s' "$SERVICES" | jq 'length' 2>/dev/null || echo "?")
+          {
+            echo "### Build — Code · all services"
+            echo ""
+            echo "- Branch: \`$BRANCH\`"
+            echo "- Services dispatched: **$COUNT** (built in parallel)"
+            echo "- Matrix result: **$RESULT** — each service is a separate job above; a red leg means that service's build or Trivy gate failed, the others still ran."
+            echo "- Per-service scan findings: each build job's summary and the security dashboard (security.digit.org)."
+          } >> "$GITHUB_STEP_SUMMARY"
