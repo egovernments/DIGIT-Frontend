@@ -151,7 +151,7 @@ export const UICustomizations = {
               <Button
                 type="button"
                 size="medium"
-                style={{ width: "8rem" }}
+                style={{ minWidth: "8rem" }}
                 // icon="View"
                 variation="secondary"
                 label={t(I18N_KEYS.CONFIGS.HCM_CHECKLIST_VIEW)}
@@ -168,7 +168,7 @@ export const UICustomizations = {
               <Button
                 type="button"
                 size="medium"
-                style={{ width: "8rem" }}
+                style={{ minWidth: "8rem" }}
                 // icon="View"
                 variation="secondary"
                 label={t(I18N_KEYS.CONFIGS.HCM_CHECKLIST_CREATE)}
