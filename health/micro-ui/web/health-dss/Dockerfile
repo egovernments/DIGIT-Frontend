@@ -41,6 +41,8 @@ RUN yarn build:webpack
 
 FROM nginx:mainline-alpine
 #FROM ghcr.io/egovernments/nginx:mainline-alpine
+# Pull patched Alpine packages so fixable OS CVEs don't fail the Trivy security gate
+RUN apk upgrade --no-cache
 ENV WORK_DIR=/var/web/dashboard-ui
 
 RUN mkdir -p ${WORK_DIR}
