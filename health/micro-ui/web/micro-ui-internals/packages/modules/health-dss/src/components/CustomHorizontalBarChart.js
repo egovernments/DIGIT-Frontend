@@ -67,24 +67,16 @@ const CustomHorizontalBarChart = ({
   const [chartKey, setChartKey] = useState(id);
   const [selectedStack, setSelectedStack] = useState(null);
   const [filterStack, setFilterStack] = useState([{ id: id }]);
-  const [drillDownFilters, setDrillDownFilters] = useState({});
   const [symbolKeyMap, setSymbolKeyMap] = useState({});
   const [brushRange, setBrushRange] = useState(null);
   const tenantId = Digit?.ULBService?.getCurrentTenantId();
   const { campaignNumber } = Digit.Hooks.useQueryParams();
 
-  useEffect(() => {
-    if (filterStack.length > 1) {
-      let filterKeyValue = {};
-      filterStack.forEach((elem, index) => {
-        if (index === 0) {
-          return;
-        }
-        filterKeyValue[elem["filterKey"]] = elem["filterValue"];
-      });
-      setDrillDownFilters(filterKeyValue);
-    }
-  }, [filterStack]);
+  // Every drill step's filter (e.g. district then chiefdom), derived from the stack so it is never stale
+  const drillDownFilters = useMemo(
+    () => filterStack.slice(1).reduce((acc, f) => (f?.filterKey ? { ...acc, [f.filterKey]: f.filterValue } : acc), {}),
+    [filterStack]
+  );
   const { startDate, endDate, interval } = getInitialRange();
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -158,7 +150,7 @@ const CustomHorizontalBarChart = ({
                }
             : {
                 ...value?.filters,
-                [filterStack[filterStack.length - 1]["filterKey"]]: filterStack[filterStack.length - 1]?.filterValue,
+                ...drillDownFilters,
                 campaignNumber:campaignNumber
 
               },
@@ -316,11 +308,6 @@ const CustomHorizontalBarChart = ({
   };
   const removeFilter = (id, filterKey) => {
     const nextState = filterStack?.filter((filter, index) => index < id);
-    const nextFilterState = drillDownFilters;
-    if (isNational && nextFilterState[filterKey]) {
-      delete nextFilterState[filterKey];
-      setDrillDownFilters(nextFilterState);
-    }
     setFilterStack(nextState);
     setSelectedStack(null);
     setChartKey(nextState[nextState?.length - 1]?.id);

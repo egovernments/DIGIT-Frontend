@@ -69,28 +69,30 @@ const getInitialRange = () => {
   if (campaignData && projectType) {
     let nestedData = campaignData[projectType];
     let descendantDateRange = Digit.SessionStorage.get("descendantDateRange");
+    // Only use a date range when both ends parse; a boundary without project dates is stored as {} and would crash format()
+    const applyIfValid = (rawStart, rawEnd) => {
+      if (!rawStart || !rawEnd || Number(rawStart) === 0 || Number(rawEnd) === 0) return;
+      const s = new Date(rawStart);
+      const e = new Date(rawEnd);
+      if (!isNaN(s) && !isNaN(e)) {
+        startDate = s;
+        endDate = e;
+      }
+    };
 
     if (nestedData) {
       // legacy nested format: { [projectType]: [{ startDate, endDate, boundaries }] }
       startDate = nestedData?.[0].startDate ? new Date(nestedData?.[0].startDate) : Digit.Utils.dss.getDefaultFinacialYear().startDate;
       endDate = nestedData?.[0].endDate ? new Date(nestedData?.[0].endDate) : Digit.Utils.dss.getDefaultFinacialYear().endDate;
       boundaries = nestedData?.[0].boundaries;
-      if (descendantDateRange?.[boundaryValue]) {
-        startDate = new Date(descendantDateRange[boundaryValue]?.startDate);
-        endDate = new Date(descendantDateRange[boundaryValue]?.endDate);
-      }
+      applyIfValid(descendantDateRange?.[boundaryValue]?.startDate, descendantDateRange?.[boundaryValue]?.endDate);
       if (filteredInfo !== null && filteredInfo?.length !== 0) {
-        startDate = new Date(filteredInfo[0]["startDate"]);
-        endDate = new Date(filteredInfo[0]["endDate"]);
+        applyIfValid(filteredInfo[0]["startDate"], filteredInfo[0]["endDate"]);
       }
     } else if (campaignData.startDate) {
       // flat campaign object: { startDate, endDate, ... }
-      startDate = new Date(campaignData.startDate);
-      endDate = new Date(campaignData.endDate);
-      if (descendantDateRange?.[boundaryValue]) {
-        startDate = new Date(descendantDateRange[boundaryValue]?.startDate);
-        endDate = new Date(descendantDateRange[boundaryValue]?.endDate);
-      }
+      applyIfValid(campaignData.startDate, campaignData.endDate);
+      applyIfValid(descendantDateRange?.[boundaryValue]?.startDate, descendantDateRange?.[boundaryValue]?.endDate);
     }
 
     const resolvedTitle = `${format(startDate, "MMM d, yyyy")} - ${format(endDate, "MMM d, yyyy")}`;
@@ -109,8 +111,8 @@ const overrideDescendantDateRange = (boundaryValue) => {
     const endRaw = descendantDateRange[boundaryValue]?.endDate;
     const startDate = new Date(startRaw);
     const endDate = new Date(endRaw);
-    const isStartValid = startDate instanceof Date && !isNaN(startDate);
-    const isEndValid = endDate instanceof Date && !isNaN(endDate);
+    const isStartValid = !!startRaw && Number(startRaw) !== 0 && startDate instanceof Date && !isNaN(startDate);
+    const isEndValid = !!endRaw && Number(endRaw) !== 0 && endDate instanceof Date && !isNaN(endDate);
     if (isStartValid && isEndValid) {
       dssFilters.filters = dssFilters.filters || {};
       dssFilters.range = dssFilters.range || {};

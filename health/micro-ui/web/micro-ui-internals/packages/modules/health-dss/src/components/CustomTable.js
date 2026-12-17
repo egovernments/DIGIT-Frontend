@@ -12,6 +12,15 @@ import Icon from "./Icon";
 
 const rowNamesToBeLocalised = ["Department", "", "Usage Type", "Ward", "Wards", "City Name", "Complaint Type", "Event Type"];
 
+// Visible horizontal scrollbar for DSS tables: health-css paints .data-table scrollbar thumb and track the same grey (#d6d5d4)
+const TABLE_SCROLLBAR_CSS = `
+  .data-table.health-dss-inbox-table::-webkit-scrollbar { height: 12px !important; width: 12px !important; background-color: #F2F2F2 !important; }
+  .data-table.health-dss-inbox-table::-webkit-scrollbar-track { background-color: #F2F2F2 !important; border-radius: 6px !important; }
+  .data-table.health-dss-inbox-table::-webkit-scrollbar-thumb { background-color: #8A8A8A !important; border-radius: 6px !important; border: 2px solid #F2F2F2; }
+  .data-table.health-dss-inbox-table::-webkit-scrollbar-thumb:hover { background-color: #5E5E5E !important; }
+  @-moz-document url-prefix() { .data-table.health-dss-inbox-table { scrollbar-color: #8A8A8A #F2F2F2; } }
+`;
+
 const localizeIfExists = (t, key, fallback) => {
   const translated = t(key);
   return translated === key ? fallback : translated;
@@ -53,6 +62,11 @@ const CustomTable = ({ data = {}, onSearch = { searchQuery }, setChartData, setC
   const tenantId = Digit?.ULBService?.getCurrentTenantId();
   const dssTenants = Digit.SessionStorage.get("DSS_TENANTS");
   const { campaignNumber } = Digit.Hooks.useQueryParams();
+  // Every drill step's filter (e.g. district then chiefdom), not just the last one
+  const drillFilters = useMemo(
+    () => filterStack.slice(1).reduce((acc, f) => (f?.filterKey ? { ...acc, [f.filterKey]: f.filterValue } : acc), {}),
+    [filterStack]
+  );
   const lastYearDate = {
     startDate: subYears(value?.range?.startDate, 1).getTime(),
     endDate: subYears(value?.range?.endDate, 1).getTime(),
@@ -72,7 +86,7 @@ const CustomTable = ({ data = {}, onSearch = { searchQuery }, setChartData, setC
           }
         : {
             ...value?.filters,
-            [filterStack[filterStack.length - 1]?.filterKey]: filterStack[filterStack.length - 1]?.filterValue,
+            ...drillFilters,
             campaignNumber: campaignNumber,
           },
     addlFilter: filterStack[filterStack.length - 1]?.addlFilter,
@@ -93,7 +107,7 @@ const CustomTable = ({ data = {}, onSearch = { searchQuery }, setChartData, setC
           }
         : {
             ...value?.filters,
-            [filterStack[filterStack.length - 1]?.filterKey]: filterStack[filterStack.length - 1]?.filterValue,
+            ...drillFilters,
             campaignNumber: campaignNumber,
           },
     addlFilter: filterStack[filterStack.length - 1]?.addlFilter,
@@ -419,10 +433,16 @@ const CustomTable = ({ data = {}, onSearch = { searchQuery }, setChartData, setC
             const cellValue = row?.[localizedHeader];
 
             if (typeof cellValue === "object") {
+              // Thousands separators for numeric cells (744555 -> 744,555); amounts keep their raw value
+              const rawValue = cellValue?.value;
+              const displayValue =
+                plot?.symbol !== "amount" && typeof rawValue === "number" && Number.isFinite(rawValue)
+                  ? Digit.Utils.dss.formatter(rawValue, "number", "Lac", true, t)
+                  : rawValue;
               return (
                 <InsightView
                   insight={cellValue?.insight}
-                  rowValue={cellValue?.value}
+                  rowValue={displayValue}
                   t={t}
                   shouldHideInsights={response?.responseData?.hideInsights}
                 />
@@ -528,6 +548,7 @@ const CustomTable = ({ data = {}, onSearch = { searchQuery }, setChartData, setC
   }
   return (
     <div style={{maxWidth:"100%"}}>
+      <style>{TABLE_SCROLLBAR_CSS}</style>
       {/* Filters stack */}
       {filterStack?.length > 1 && (
         <div className="digit-tag-container customTable">
@@ -552,6 +573,8 @@ const CustomTable = ({ data = {}, onSearch = { searchQuery }, setChartData, setC
           customStyles={tableCustomStyle}
           defaultSortFieldId={tableColumns[0]?.id}
           fixedHeader={true}
+          // Cap the scroll box below the viewport height so the horizontal scrollbar stays on screen
+          fixedHeaderScrollHeight="60vh"
           paginationComponentOptions={{ rowsPerPageText: t("CS_COMMON_ROWS_PER_PAGE") }}
           sortIcon={<SVG.ArrowUpward width={"16px"} height={"16px"} fill={"#0b4b66"}/>}
         />
