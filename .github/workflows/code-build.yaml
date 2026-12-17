@@ -17,14 +17,14 @@ on:
         options:
           - master
           - develop
-          - studio-develop-dev
+          - feature/hcm-flow-preview-embed
           - FEATURE/HCMPRE-4746
+          - studio-develop-dev
           - studio-keycloak-ui
           - gh-pages
           - master-configs
           - fix-4789-popup-filter-default-on
           - FEATURE/digit-3.0-platform-routes
-          - feature/hcm-flow-preview-embed
           - HDDF-4931-maps
           - sierra-regional-warehouse
           - gabon_payments_currency
@@ -232,6 +232,7 @@ on:
           - digit-ui
           - dss-ui
           - egov-bff
+          - hcm-flow-preview
           - hrms-ui
           - karnataka-ui
           - mSeva-ui
