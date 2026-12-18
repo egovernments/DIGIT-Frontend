@@ -29,6 +29,9 @@ RUN yarn install \
 
 # Production stage
 FROM nginx:mainline-alpine
+# nginx:mainline-alpine can ship Alpine packages that already have security fixes (busybox,
+# ssl_client and zlib were flagged by the image scan). Upgrading picks up whatever Alpine has fixed.
+RUN apk upgrade --no-cache
 ARG BUILD_VARIANT=core-ui
 ENV BUILD_VARIANT=${BUILD_VARIANT}
 ENV WORK_DIR=/var/web/${BUILD_VARIANT}
