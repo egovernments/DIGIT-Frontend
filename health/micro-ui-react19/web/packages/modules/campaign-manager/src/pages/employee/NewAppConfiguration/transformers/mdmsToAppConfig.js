@@ -63,7 +63,15 @@ export const transformMdmsToAppConfig = (fullData, version, existingFlows) => {
         };
       }
       // Add page to form
-      forms[flowName].pages.push(transformFormPage(item));
+      const formPage = transformFormPage(item);
+      // A page's analytics block (which of its buttons the field app records) is not edited in
+      // the console. Pages set up before it was carried through the editor do not have it, so it
+      // is taken from the config saved last time rather than dropped on this save.
+      if (formPage.analytics === undefined) {
+        const previousPage = existingFlows?.find((f) => f?.name === flowName)?.pages?.find((p) => p?.page === formPage.page);
+        if (previousPage?.analytics !== undefined) formPage.analytics = previousPage.analytics;
+      }
+      forms[flowName].pages.push(formPage);
 
       // Store onAction from the last page (or first one that has it)
       if (item.order >= forms[flowName].lastOrder) {

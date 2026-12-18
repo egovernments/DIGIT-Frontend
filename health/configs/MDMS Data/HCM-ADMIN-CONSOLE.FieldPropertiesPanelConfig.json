@@ -629,6 +629,42 @@
           "visibilityEnabledFor": [
             " "
           ]
+        },
+        {
+          "id": "analyticsTrack",
+          "label": "TRACK_TAPS",
+          "order": 35,
+          "bindTo": "analytics.track",
+          "fieldType": "toggle",
+          "defaultValue": false,
+          "conditionalField": [],
+          "showFieldOnToggle": false,
+          "visibilityEnabledFor": [],
+          "visibleWhenPathExists": "analytics"
+        },
+        {
+          "id": "primaryActionAnalyticsTrack",
+          "label": "PRIMARY_ACTION_TRACK_TAPS",
+          "order": 36,
+          "bindTo": "primaryAction.analytics.track",
+          "fieldType": "toggle",
+          "defaultValue": false,
+          "conditionalField": [],
+          "showFieldOnToggle": false,
+          "visibilityEnabledFor": [],
+          "visibleWhenPathExists": "primaryAction.analytics"
+        },
+        {
+          "id": "secondaryActionAnalyticsTrack",
+          "label": "SECONDARY_ACTION_TRACK_TAPS",
+          "order": 37,
+          "bindTo": "secondaryAction.analytics.track",
+          "fieldType": "toggle",
+          "defaultValue": false,
+          "conditionalField": [],
+          "showFieldOnToggle": false,
+          "visibilityEnabledFor": [],
+          "visibleWhenPathExists": "secondaryAction.analytics"
         }
       ],
       "validation": [

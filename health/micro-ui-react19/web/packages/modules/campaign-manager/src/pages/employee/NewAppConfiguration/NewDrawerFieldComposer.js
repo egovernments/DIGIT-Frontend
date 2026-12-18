@@ -12,6 +12,7 @@ import {
   getFieldTypeFromMasterData2,
   getFieldTypeOptionFromMasterData,
   isPanelItemEnabledForField,
+  isPanelItemEnabledForFieldData,
   toSentenceCase,
   withoutEmojis,
   isOutsideLimits,
@@ -2143,6 +2144,12 @@ function NewDrawerFieldComposer({ activeTab, onTabChange, viewMode }) {
         return false;
       }
 
+      // Skip properties that need a part of the field this one does not have (e.g. a tap-tracking
+      // switch on a button the base config did not make trackable)
+      if (!isPanelItemEnabledForFieldData(panelItem, selectedField)) {
+        return false;
+      }
+
       // If visibilityEnabledFor is empty, the field is always visible
       if (!panelItem?.visibilityEnabledFor || panelItem.visibilityEnabledFor.length === 0) {
         return true;
@@ -2150,7 +2157,7 @@ function NewDrawerFieldComposer({ activeTab, onTabChange, viewMode }) {
       // Check if current field type matches any of the enabled types
       return panelItem.visibilityEnabledFor.includes(fieldType) && panelItem?.isPopupProperty !== true;
     });
-  }, [currentTabProperties, fieldType, selectedField?.fieldName]);
+  }, [currentTabProperties, fieldType, selectedField]);
 
   // Function to collect validation errors for the selected field (group validations only)
   // Note: Mandatory conditional field validation is now handled in AppConfigurationWrapper for ALL fields

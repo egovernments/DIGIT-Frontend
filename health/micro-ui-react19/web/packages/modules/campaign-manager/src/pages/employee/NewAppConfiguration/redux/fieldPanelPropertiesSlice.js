@@ -433,6 +433,47 @@ const supplementalContentProperties = [
     showFieldOnToggle: false,
     visibilityEnabledFor: ["noResultCard"],
   },
+  // Whether the field app records taps on a button. Shown only on an element whose config already
+  // has an analytics block (visibleWhenPathExists), so the base config decides which buttons can
+  // be tracked and this switch only turns them on or off. An element left alone keeps the value
+  // the base config gave it. A panel card's two buttons carry their own blocks, hence the two
+  // entries after the first.
+  {
+    id: "analyticsTrack",
+    label: "TRACK_TAPS",
+    order: 35,
+    bindTo: "analytics.track",
+    fieldType: "toggle",
+    defaultValue: false,
+    conditionalField: [],
+    showFieldOnToggle: false,
+    visibilityEnabledFor: [],
+    visibleWhenPathExists: "analytics",
+  },
+  {
+    id: "primaryActionAnalyticsTrack",
+    label: "PRIMARY_ACTION_TRACK_TAPS",
+    order: 36,
+    bindTo: "primaryAction.analytics.track",
+    fieldType: "toggle",
+    defaultValue: false,
+    conditionalField: [],
+    showFieldOnToggle: false,
+    visibilityEnabledFor: [],
+    visibleWhenPathExists: "primaryAction.analytics",
+  },
+  {
+    id: "secondaryActionAnalyticsTrack",
+    label: "SECONDARY_ACTION_TRACK_TAPS",
+    order: 37,
+    bindTo: "secondaryAction.analytics.track",
+    fieldType: "toggle",
+    defaultValue: false,
+    conditionalField: [],
+    showFieldOnToggle: false,
+    visibilityEnabledFor: [],
+    visibleWhenPathExists: "secondaryAction.analytics",
+  },
 ];
 
 // Returns only content and validation: every other key becomes a tab in the drawer.

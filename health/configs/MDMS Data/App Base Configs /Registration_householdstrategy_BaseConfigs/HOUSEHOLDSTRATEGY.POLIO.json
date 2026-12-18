@@ -40,6 +40,9 @@
                 }
               ],
               "fieldName": "viewHouseholdButton",
+              "analytics": {
+                "track": false
+              },
               "mandatory": true,
               "properties": {
                 "type": "primary"
@@ -60,6 +63,9 @@
                 }
               ],
               "fieldName": "goBack",
+              "analytics": {
+                "track": false
+              },
               "mandatory": true,
               "properties": {
                 "type": "secondary"
@@ -198,8 +204,8 @@
                           "format": "textTemplate",
                           "fieldName": "cycleNumber",
                           "properties": {
-                            "isFieldValue": false,
-                            "style": "headingS"
+                            "style": "headingS",
+                            "isFieldValue": false
                           }
                         },
                         {
@@ -322,6 +328,9 @@
               }
             ],
             "fieldName": "recordCycle",
+            "analytics": {
+              "track": true
+            },
             "mandatory": true,
             "properties": {
               "size": "large",
@@ -704,6 +713,10 @@
                         {
                           "key": "isEdit",
                           "value": "true"
+                        },
+                        {
+                          "key": "purpose",
+                          "value": "edit_household"
                         }
                       ],
                       "name": "HOUSEHOLD",
@@ -712,6 +725,9 @@
                   }
                 ],
                 "fieldName": "householdEditButton",
+                "analytics": {
+                  "track": true
+                },
                 "properties": {
                   "icon": "Edit",
                   "size": "large",
@@ -820,6 +836,10 @@
                                   {
                                     "key": "headMobileNumber",
                                     "value": "{{contextData.0.headIndividual.IndividualModel.mobileNumber}}"
+                                  },
+                                  {
+                                    "key": "purpose",
+                                    "value": "edit_member"
                                   }
                                 ],
                                 "name": "ADD_MEMBER",
@@ -828,6 +848,9 @@
                             }
                           ],
                           "fieldName": "editIndividualButton",
+                          "analytics": {
+                            "track": true
+                          },
                           "properties": {
                             "icon": "Edit",
                             "size": "large",
@@ -851,8 +874,8 @@
                       "format": "textTemplate",
                       "fieldName": "genderAge",
                       "properties": {
-                        "isFieldValue": false,
-                        "bottomGap": 16
+                        "bottomGap": 16,
+                        "isFieldValue": false
                       }
                     },
                     {
@@ -955,6 +978,9 @@
                       "format": "actionPopup",
                       "visible": "{{fn:checkPolioEligibility(item.individual.0.dateOfBirth, item.task)}} == true  && {{fn:checkAllDoseDelivered(item.task)}} == false && {{fn:hasReferralForCurrentCycle(item.hFReferral)}}==false && {{fn:hasRedoseForCurrentCycle(item.task)}}==false && {{fn:isHead(item.member)}}==false",
                       "fieldName": "actionButton",
+                      "analytics": {
+                        "track": false
+                      },
                       "mandatory": true,
                       "properties": {
                         "size": "medium",
@@ -1017,6 +1043,9 @@
                                 }
                               ],
                               "fieldName": "goForVaccinateButton",
+                              "analytics": {
+                                "track": true
+                              },
                               "properties": {
                                 "size": "medium",
                                 "type": "primary",
@@ -1067,6 +1096,10 @@
                                       {
                                         "key": "householdLatLng",
                                         "value": "{{fn:joinLatLng(contextData.0.household.HouseholdModel.address.latitude, contextData.0.household.HouseholdModel.address.longitude, contextData.0.household.HouseholdModel.address.locationAccuracy)}}"
+                                      },
+                                      {
+                                        "key": "purpose",
+                                        "value": "record_vaccinated_elsewhere"
                                       }
                                     ],
                                     "name": "VACCINATED_ELSEWHERE",
@@ -1083,6 +1116,9 @@
                                 }
                               ],
                               "fieldName": "vaccinatedElsewhereButton",
+                              "analytics": {
+                                "track": false
+                              },
                               "properties": {
                                 "size": "medium",
                                 "type": "secondary",
@@ -1133,6 +1169,9 @@
                                 }
                               ],
                               "fieldName": "unableToDeliverButton",
+                              "analytics": {
+                                "track": true
+                              },
                               "properties": {
                                 "size": "medium",
                                 "type": "secondary",
@@ -1156,6 +1195,9 @@
                       "format": "actionPopup",
                       "visible": "{{fn:hasUnableToDeliverForCurrentCycle(item.task)}}==true && {{fn:hasRedoseForCurrentCycle(item.task)}}==false && {{fn:checkPolioEligibility(item.individual.0.dateOfBirth, item.task)}}==true && {{fn:hasReferralForCurrentCycle(item.hFReferral)}}==false && {{fn:isHead(item.member)}}==false",
                       "fieldName": "revisitActionButton",
+                      "analytics": {
+                        "track": false
+                      },
                       "mandatory": true,
                       "properties": {
                         "size": "medium",
@@ -1215,6 +1257,9 @@
                                 }
                               ],
                               "fieldName": "redoseButton",
+                              "analytics": {
+                                "track": true
+                              },
                               "mandatory": true,
                               "properties": {
                                 "size": "medium",
@@ -1265,6 +1310,10 @@
                                       {
                                         "key": "householdLatLng",
                                         "value": "{{fn:joinLatLng(contextData.0.household.HouseholdModel.address.latitude, contextData.0.household.HouseholdModel.address.longitude, contextData.0.household.HouseholdModel.address.locationAccuracy)}}"
+                                      },
+                                      {
+                                        "key": "purpose",
+                                        "value": "revisit_vaccinated_elsewhere"
                                       }
                                     ],
                                     "name": "VACCINATED_ELSEWHERE",
@@ -1281,6 +1330,9 @@
                                 }
                               ],
                               "fieldName": "revisitVaccinatedElsewhereButton",
+                              "analytics": {
+                                "track": false
+                              },
                               "mandatory": true,
                               "properties": {
                                 "size": "medium",
@@ -1351,6 +1403,9 @@
                         }
                       ],
                       "fieldName": "viewDetails",
+                      "analytics": {
+                        "track": false
+                      },
                       "properties": {
                         "icon": "add",
                         "size": "medium",
@@ -1386,6 +1441,9 @@
                 "format": "actionPopup",
                 "visible": "{{fn:hasMinimumBeneficiaryId(singleton.beneficiaryIdMinCount, uniqueIdPoolCount)}}==false",
                 "fieldName": "beneficiaryIdMinCheck",
+                "analytics": {
+                  "track": false
+                },
                 "properties": {
                   "icon": "FileDownload",
                   "size": "medium",
@@ -1423,6 +1481,10 @@
                                 {
                                   "key": "UNIQUE_BENEFICIARY_ID",
                                   "value": "{{latestBeneficiaryId}}"
+                                },
+                                {
+                                  "key": "purpose",
+                                  "value": "add_member"
                                 }
                               ],
                               "name": "ADD_MEMBER",
@@ -1431,6 +1493,9 @@
                           }
                         ],
                         "fieldName": "clearFilter",
+                        "analytics": {
+                          "track": false
+                        },
                         "properties": {
                           "size": "large",
                           "type": "secondary",
@@ -1454,6 +1519,9 @@
                           }
                         ],
                         "fieldName": "saveFilter",
+                        "analytics": {
+                          "track": true
+                        },
                         "properties": {
                           "size": "large",
                           "type": "primary",
@@ -1490,6 +1558,10 @@
                         {
                           "key": "UNIQUE_BENEFICIARY_ID",
                           "value": "{{latestBeneficiaryId}}"
+                        },
+                        {
+                          "key": "purpose",
+                          "value": "add_member"
                         }
                       ],
                       "name": "ADD_MEMBER",
@@ -1498,6 +1570,9 @@
                   }
                 ],
                 "fieldName": "addMemberButton",
+                "analytics": {
+                  "track": true
+                },
                 "properties": {
                   "size": "medium",
                   "type": "tertiary",
@@ -1852,6 +1927,9 @@
                 "label": "HCM_SEARCH_FILTER_LABEL",
                 "format": "actionPopup",
                 "fieldName": "filterPopUp",
+                "analytics": {
+                  "track": false
+                },
                 "properties": {
                   "icon": "FilterAlt",
                   "size": "medium",
@@ -2007,6 +2085,9 @@
                           }
                         ],
                         "fieldName": "clearFilter",
+                        "analytics": {
+                          "track": false
+                        },
                         "properties": {
                           "size": "large",
                           "type": "secondary",
@@ -2151,6 +2232,9 @@
                           }
                         ],
                         "fieldName": "saveFilter",
+                        "analytics": {
+                          "track": true
+                        },
                         "properties": {
                           "size": "large",
                           "type": "primary",
@@ -2267,6 +2351,10 @@
                                   {
                                     "key": "isClosedHousehold",
                                     "value": "true"
+                                  },
+                                  {
+                                    "key": "purpose",
+                                    "value": "reopen_closed_household"
                                   }
                                 ],
                                 "name": "HOUSEHOLD",
@@ -2280,6 +2368,9 @@
                         }
                       ],
                       "fieldName": "openMemberCard",
+                      "analytics": {
+                        "track": true
+                      },
                       "mandatory": true,
                       "properties": {
                         "size": "medium",
@@ -2352,6 +2443,9 @@
             "visible": "{{fn:hasMinimumBeneficiaryId(singleton.beneficiaryIdMinCount, uniqueIdPoolCount)}}==false",
             "disabled": "{{searchBar}} == null || {{searchBar}} == ''",
             "fieldName": "beneficiaryIdMinCheck",
+            "analytics": {
+              "track": true
+            },
             "properties": {
               "icon": "FileDownload",
               "size": "large",
@@ -2388,6 +2482,10 @@
                             {
                               "key": "uniqueBeneficiaryIdModel",
                               "value": "{{latestBeneficiaryIdModel}}"
+                            },
+                            {
+                              "key": "purpose",
+                              "value": "register_household"
                             }
                           ],
                           "name": "HOUSEHOLD",
@@ -2396,6 +2494,9 @@
                       }
                     ],
                     "fieldName": "clearFilter2",
+                    "analytics": {
+                      "track": true
+                    },
                     "properties": {
                       "size": "large",
                       "type": "secondary",
@@ -2419,6 +2520,9 @@
                       }
                     ],
                     "fieldName": "saveFilter2",
+                    "analytics": {
+                      "track": true
+                    },
                     "properties": {
                       "size": "large",
                       "type": "primary",
@@ -2456,6 +2560,10 @@
                     {
                       "key": "uniqueBeneficiaryIdModel",
                       "value": "{{latestBeneficiaryIdModel}}"
+                    },
+                    {
+                      "key": "purpose",
+                      "value": "register_household"
                     }
                   ],
                   "name": "HOUSEHOLD",
@@ -2464,6 +2572,9 @@
               }
             ],
             "fieldName": "registerBeneficiary",
+            "analytics": {
+              "track": true
+            },
             "mandatory": true,
             "properties": {
               "size": "large",
@@ -2508,6 +2619,9 @@
               }
             ],
             "fieldName": "searchScanBeneficiaryButton",
+            "analytics": {
+              "track": true
+            },
             "scanLimit": 1,
             "showLabel": true,
             "properties": {
@@ -2719,6 +2833,9 @@
             "body": null,
             "flow": "DELIVERY",
             "page": "DeliveryDetails",
+            "analytics": {
+              "track": true
+            },
             "type": "object",
             "label": "HCM_DELIVERY_DETAILS_HEADING",
             "order": 1,
@@ -2868,6 +2985,10 @@
                     {
                       "key": "HouseholdClientReferenceId",
                       "value": "{{navigation.HouseholdClientReferenceId}}"
+                    },
+                    {
+                      "key": "purpose",
+                      "value": "record_delivery"
                     }
                   ],
                   "name": "deliverySuccess",
@@ -3245,6 +3366,10 @@
                 {
                   "key": "HouseholdClientReferenceId",
                   "value": "{{navigation.HouseholdClientReferenceId}}"
+                },
+                {
+                  "key": "purpose",
+                  "value": "record_delivery"
                 }
               ],
               "name": "deliverySuccess",
@@ -3276,6 +3401,9 @@
             "body": null,
             "flow": "ADD_MEMBER",
             "page": "beneficiaryDetails",
+            "analytics": {
+              "track": true
+            },
             "type": "object",
             "label": "HCM_ADD_MEMBER_HEADING",
             "order": 4,
@@ -3990,6 +4118,9 @@
             "body": null,
             "flow": "HOUSEHOLD",
             "page": "beneficiaryDetails",
+            "analytics": {
+              "track": true
+            },
             "type": "object",
             "label": "HCM_REGISTRATION_HOUSEHOLD_HEAD_DETAILS_HEADING",
             "order": 4,
@@ -4556,6 +4687,9 @@
             "body": null,
             "flow": "HOUSEHOLD",
             "page": "householdDetails",
+            "analytics": {
+              "track": true
+            },
             "type": "object",
             "label": "HCM_REGISTRATION_HOUSEHOLD_DETAILS_HEADING",
             "order": 3,
@@ -4836,6 +4970,9 @@
             "body": null,
             "flow": "HOUSEHOLD",
             "page": "beneficiaryLocation",
+            "analytics": {
+              "track": true
+            },
             "type": "object",
             "label": "HCM_REGISTRATION_BENEFICIARY_LOCATION_HEADING",
             "order": 1,
@@ -5290,6 +5427,9 @@
                 "readOnly": false,
                 "required": true,
                 "fieldName": "latLng",
+                "analytics": {
+                  "track": true
+                },
                 "mandatory": true,
                 "deleteFlag": false,
                 "innerLabel": "",
@@ -5615,6 +5755,9 @@
             "body": null,
             "flow": "UNABLETODELIVER",
             "page": "unableToDeliver",
+            "analytics": {
+              "track": true
+            },
             "type": "object",
             "label": "UNABLETODELIVERY_FLOW_LABEL",
             "order": 2,
@@ -6741,6 +6884,10 @@
                 {
                   "key": "HouseholdClientReferenceId",
                   "value": "{{navigation.HouseholdClientReferenceId}}"
+                },
+                {
+                  "key": "purpose",
+                  "value": "record_redose"
                 }
               ],
               "name": "deliverySuccess",
@@ -6771,13 +6918,18 @@
     "version": 1,
     "disabled": false,
     "isSelected": true,
-    "initialPage": "searchBeneficiary"
+    "initialPage": "searchBeneficiary",
+    "analytics": {
+      "enabled": true,
+      "track": ["SCREENS", "NAVIGATION", "BACK_NAVIGATION", "TIME_ON_SCREEN"],
+      "screenContext": ["purpose"]
+    }
   },
   "isActive": true,
   "auditDetails": {
     "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
     "lastModifiedBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
     "createdTime": 1790055959929,
-    "lastModifiedTime": 1796289641250
+    "lastModifiedTime": 1797503266552
   }
 }

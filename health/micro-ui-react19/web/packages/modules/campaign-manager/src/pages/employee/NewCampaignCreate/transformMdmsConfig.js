@@ -126,7 +126,9 @@ export const transformMdmsToAppConfig = (mdmsData) => {
           conditions: page.conditions || null,
           // Preview-only, as above: form screens can declare states too.
           stateGroups: page.stateGroups,
-
+          // Whether the field app records taps on this page's buttons. Not edited here, only
+          // carried, so that saving the module does not drop it.
+          analytics: page.analytics,
         };
 
         appConfig.push(transformedPage);

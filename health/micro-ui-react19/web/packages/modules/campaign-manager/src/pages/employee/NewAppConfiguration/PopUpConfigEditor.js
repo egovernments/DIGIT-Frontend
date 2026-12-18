@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useSelector, useDispatch } from "react-redux";
-import { Tag, FieldV1 } from "@egovernments/digit-ui-components";
+import { Tag, FieldV1, Switch } from "@egovernments/digit-ui-components";
 import { updateLocalizationEntry } from "./redux/localizationSlice";
 import { updateSelectedField } from "./redux/remoteConfigSlice";
 import { useCustomT, useCustomTranslate } from "./hooks/useCustomT";
@@ -144,6 +144,7 @@ const PopupConfigEditor = ({ selectedField, viewMode }) => {
                         selectedField={selectedField}
                         viewMode={viewMode}
                       />
+                      <PopupTrackTapsToggle item={bodyItem} path={`body.${index}`} selectedField={selectedField} viewMode={viewMode} />
                     </div>
                   )}
 
@@ -198,6 +199,7 @@ const PopupConfigEditor = ({ selectedField, viewMode }) => {
                       selectedField={selectedField}
                       viewMode={viewMode}
                     />
+                    <PopupTrackTapsToggle item={footerAction} path={`footerActions.${index}`} selectedField={selectedField} viewMode={viewMode} />
                   </div>
                 );
               }
@@ -214,6 +216,57 @@ const PopupConfigEditor = ({ selectedField, viewMode }) => {
         )}
       </div>
     </>
+  );
+};
+
+/**
+ * Whether the field app records taps on one of the popup's buttons.
+ *
+ * Shown only for a button whose config already has an analytics block, the same rule the field
+ * properties panel uses, so the base config decides which popup buttons can be tracked. Turning it
+ * off saves `analytics.track: false`; a button left alone keeps what the base config gave it.
+ *
+ * @param {Object} item - the popup body item or footer action
+ * @param {string} path - its place in popupConfig, e.g. "footerActions.1"
+ */
+const PopupTrackTapsToggle = ({ item, path, selectedField, viewMode }) => {
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
+  const buttonLabel = useCustomT(item?.label || "");
+
+  if (!item?.analytics || typeof item.analytics !== "object") {
+    return null;
+  }
+
+  const switchLabel = t(I18N_KEYS.APP_CONFIGURATION.APPCONFIG_TRACK_TAPS);
+
+  const handleToggle = (value) => {
+    const newProperties = structuredClone(selectedField.properties);
+    let node = newProperties.popupConfig;
+    for (const key of path.split(".")) {
+      node = node?.[key];
+    }
+    if (!node || typeof node !== "object") return;
+    node.analytics = { ...(node.analytics || {}), track: Boolean(value) };
+    dispatch(updateSelectedField({ properties: newProperties }));
+  };
+
+  return (
+    // 8px between the button's label box above and this switch
+    <div style={{ marginTop: "0.5rem" }}>
+      <Switch
+        label={switchLabel}
+        // Every popup button gets one of these switches, so the visible "Track taps" alone would
+        // announce the same name several times; the button's own label tells them apart.
+        ariaLabel={buttonLabel ? `${switchLabel}: ${buttonLabel}` : switchLabel}
+        onToggle={handleToggle}
+        isCheckedInitially={item.analytics.track === true}
+        shapeOnOff
+        disable={viewMode}
+        isLabelFirst={true}
+        className={"digit-sidepanel-switch-wrap sidepanel"}
+      />
+    </div>
   );
 };
 
