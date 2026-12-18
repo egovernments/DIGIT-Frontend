@@ -5,6 +5,7 @@ import { useLocation } from "react-router-dom";
 
 import { CustomisedHooks } from "./hooks";
 import { UICustomizations } from "./configs/UICustomizations";
+import { installKeyboardFocusMode } from "./utils/keyboardFocusMode";
 import CampaignCard from "./components/CampaignCard";
 import CycleConfiguration from "./pages/employee/CycleConfiguration";
 import DeliverySetup from "./pages/employee/deliveryRule";
@@ -354,6 +355,7 @@ const updateCustomConfigs = () => {
 const initCampaignComponents = () => {
   overrideHooks();
   updateCustomConfigs();
+  installKeyboardFocusMode();
   Object.entries(componentsToRegister).forEach(([key, value]) => {
     Digit.ComponentRegistryService.setComponent(key, value);
   });

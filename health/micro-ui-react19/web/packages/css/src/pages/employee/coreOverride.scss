@@ -441,3 +441,39 @@ header {
   font-size: var(--digitv2-fontSize-heading-xl-desktop);
   color: var(--digitv2-lightTheme-primary-2) !important;
 }
+
+.digit-dropdown-select .wrapperSpan,
+.digit-dropdown-select-active .wrapperSpan {
+  float: right;
+}
+
+label.digit-multiselectdropodwn-menuitem,
+label.digit-category-selectAll {
+  cursor: auto;
+}
+
+.digit-multiselectdropodwn-menuitem input:focus-visible ~ .digit-multiselectdropodwn-custom-checkbox,
+.digit-multiselectdropodwn-menuitem input:focus-visible ~ .digit-multiselectdropodwn-custom-checkbox-selectAll,
+.digit-category-selectAll input:focus-visible ~ .digit-multiselectdropodwn-custom-checkbox-selectAll {
+  outline: 2px solid var(--digitv2-lightTheme-focus-visible-color, #b91900);
+  outline-offset: 2px;
+}
+
+html.keyboard-nav {
+  .digit-dropdown-select:has(> input:focus),
+  .digit-dropdown-select-active:has(> input:focus),
+  .digit-multiselectdropdown-master:has(> input:focus),
+  .digit-multiselectdropdown-master-active:has(> input:focus),
+  .full-config-wrapper__flow-search-container:has(> input:focus) {
+    outline: 2px solid var(--digitv2-lightTheme-focus-visible-color, #b91900);
+    outline-offset: -2px;
+  }
+
+  .search-bar-template input:focus {
+    box-shadow: inset 0 0 0 2px var(--digitv2-lightTheme-focus-visible-color, #b91900);
+  }
+
+  .react-datepicker__input-container input:focus {
+    box-shadow: 0 0 0 2px var(--digitv2-lightTheme-focus-visible-color, #b91900);
+  }
+}
