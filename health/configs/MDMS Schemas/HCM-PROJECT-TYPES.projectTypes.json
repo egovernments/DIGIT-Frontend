@@ -1,0 +1,194 @@
+{
+  "id": "e9b541bf-6835-4ac2-bb2d-cd776faa7fb9",
+  "tenantId": "qa",
+  "code": "HCM-PROJECT-TYPES.projectTypes",
+  "description": " HCM Project Types",
+  "definition": {
+    "type": "object",
+    "title": "Generated schema for Root",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "required": [
+      "id",
+      "name",
+      "code",
+      "group",
+      "beneficiaryType",
+      "dashboardUrls"
+    ],
+    "x-unique": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "code": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      },
+      "group": {
+        "enum": [
+          "MALARIA",
+          "POLIO",
+          "OTHERS"
+        ],
+        "type": "string"
+      },
+      "cycles": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "deliveries"
+          ],
+          "properties": {
+            "id": {
+              "type": "number"
+            },
+            "endDate": {
+              "type": "number"
+            },
+            "startDate": {
+              "type": "number"
+            },
+            "deliveries": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "deliveryStrategy"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "number"
+                  },
+                  "doseCriteria": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "condition",
+                        "ProductVariants"
+                      ],
+                      "properties": {
+                        "condition": {
+                          "type": "string"
+                        },
+                        "ProductVariants": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "productVariantId",
+                              "quantity"
+                            ],
+                            "properties": {
+                              "quantity": {
+                                "type": "number"
+                              },
+                              "productVariantId": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "ProductVariants": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "productVariantId",
+                        "quantity"
+                      ],
+                      "properties": {
+                        "quantity": {
+                          "type": "number"
+                        },
+                        "productVariantId": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "deliveryStrategy": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "resources": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "productVariantId",
+            "isBaseUnitVariant"
+          ],
+          "properties": {
+            "productVariantId": {
+              "type": "string"
+            },
+            "isBaseUnitVariant": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        }
+      },
+      "validMaxAge": {
+        "type": "number"
+      },
+      "validMinAge": {
+        "type": "number"
+      },
+      "dashboardUrls": {
+        "type": "object",
+        "required": [
+          "NATIONAL_SUPERVISOR",
+          "PROVINCIAL_SUPERVISOR",
+          "DISTRICT_SUPERVISOR"
+        ],
+        "properties": {
+          "DISTRICT_SUPERVISOR": {
+            "type": "string",
+            "default": "/health-ui/employee/dss/dashboard/district-health-dashboard"
+          },
+          "NATIONAL_SUPERVISOR": {
+            "type": "string",
+            "default": "/health-ui/employee/dss/landing/national-health-dashboard"
+          },
+          "PROVINCIAL_SUPERVISOR": {
+            "type": "string",
+            "default": "/health-ui/employee/dss/dashboard/provincial-health-dashboard"
+          }
+        }
+      },
+      "beneficiaryType": {
+        "enum": [
+          "HOUSEHOLD",
+          "INDIVIDUAL",
+          "TEST"
+        ],
+        "type": "string"
+      },
+      "observationStrategy": {
+        "type": "string"
+      }
+    }
+  },
+  "isActive": true,
+  "auditDetails": {
+    "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "lastModifiedBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "createdTime": 1777546408814,
+    "lastModifiedTime": 1777546408814
+  }
+}

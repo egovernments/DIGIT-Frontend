@@ -9,6 +9,7 @@ import GenericChart from "./GenericChart";
 import CommodityShipmentPopup from "./CommodityShipmentPopup";
 import getProjectServiceUrl from "../../utils/getProjectServiceUrl";
 import { I18N_KEYS } from "../../utils/i18nKeyConstants";
+import { activateOnKey } from "../../utils";
 import usePaginatedSearch from "../../hooks/usePaginatedSearch";
 
 const toCamelCase = (str) =>
@@ -912,12 +913,21 @@ const StockSummaryTab = ({ rawStockData, stockLoading, stockSummary, tenantId, c
           <div
             className={activeSubTab === "transactions" ? "digit-dss-switch-tab-selected" : "digit-dss-switch-tab-unselected"}
             onClick={() => setActiveSubTab("transactions")}
+            // Keyboard access: Tab reaches the switch, Enter/Space select it; aria-pressed says which is on.
+            role="button"
+            tabIndex={0}
+            aria-pressed={activeSubTab === "transactions"}
+            onKeyDown={activateOnKey}
           >
             {t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_TRANSACTION_LIST)}
           </div>
           <div
             className={activeSubTab === "stockSummary" ? "digit-dss-switch-tab-selected" : "digit-dss-switch-tab-unselected"}
             onClick={() => setActiveSubTab("stockSummary")}
+            role="button"
+            tabIndex={0}
+            aria-pressed={activeSubTab === "stockSummary"}
+            onKeyDown={activateOnKey}
           >
             {t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_STOCK_SUMMARY_LIST)}
           </div>

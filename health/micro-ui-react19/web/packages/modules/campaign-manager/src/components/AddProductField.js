@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { LabelFieldPair, Dropdown, TextInput, Button, Card, CardText, HeaderComponent } from "@egovernments/digit-ui-components";
 import { DustbinIcon } from "./icons/DustbinIcon";
 // import { productType } from "../configs/productType";
-import { PRIMARY_COLOR } from "../utils";
+import { PRIMARY_COLOR, activateOnKey } from "../utils";
 import { CONSOLE_MDMS_MODULENAME } from "../Module";
 import { I18N_KEYS } from "../utils/i18nKeyConstants";
 
@@ -72,6 +72,11 @@ const AddProductField = ({ onSelect }) => {
               {productFieldData?.length > 1 && (
                 <div
                   onClick={() => deleteProductField(field.key)}
+                  // Keyboard access for the dustbin icon: Tab reaches it, Enter/Space click it.
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`${t(I18N_KEYS.COMMON.DELETE)}: ${t(I18N_KEYS.COMPONENTS.ES_ADD_PRODUCT_TITLE)} ${field?.key}`}
+                  onKeyDown={activateOnKey}
                   style={{
                     cursor: "pointer",
                     fontWeight: "600",

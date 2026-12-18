@@ -1,0 +1,92 @@
+[
+  {
+    "id": "18e5bb16-86c1-4660-9bcd-349c009240ca",
+    "tenantId": "qa",
+    "schemaCode": "HCM.HOUSE_STRUCTURE_TYPES",
+    "uniqueIdentifier": "GLASS",
+    "data": {
+      "code": "GLASS",
+      "name": "Glass",
+      "active": true
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777540013291,
+      "lastModifiedTime": 1790056005811
+    }
+  },
+  {
+    "id": "e004bc2d-41de-4beb-ae15-46c0371540ee",
+    "tenantId": "qa",
+    "schemaCode": "HCM.HOUSE_STRUCTURE_TYPES",
+    "uniqueIdentifier": "METAL",
+    "data": {
+      "code": "METAL",
+      "name": "Metal",
+      "active": true
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777540013241,
+      "lastModifiedTime": 1790056005861
+    }
+  },
+  {
+    "id": "ab076bc7-f857-4bfe-b51e-4966fe4f97b5",
+    "tenantId": "qa",
+    "schemaCode": "HCM.HOUSE_STRUCTURE_TYPES",
+    "uniqueIdentifier": "CLAY",
+    "data": {
+      "code": "CLAY",
+      "name": "Clay",
+      "active": true
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777540013179,
+      "lastModifiedTime": 1790056005912
+    }
+  },
+  {
+    "id": "d8c63f53-6e15-47bc-81f1-00d516553e14",
+    "tenantId": "qa",
+    "schemaCode": "HCM.HOUSE_STRUCTURE_TYPES",
+    "uniqueIdentifier": "REEDS",
+    "data": {
+      "code": "REEDS",
+      "name": "Reeds",
+      "active": true
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777540013122,
+      "lastModifiedTime": 1790056006032
+    }
+  },
+  {
+    "id": "387af5d8-73cc-4aaf-8a3f-4e696226702f",
+    "tenantId": "qa",
+    "schemaCode": "HCM.HOUSE_STRUCTURE_TYPES",
+    "uniqueIdentifier": "CEMENT",
+    "data": {
+      "code": "CEMENT",
+      "name": "Cement",
+      "active": true
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777540013069,
+      "lastModifiedTime": 1790056006130
+    }
+  }
+]

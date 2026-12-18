@@ -1,0 +1,61 @@
+{
+  "id": "27aaa0ae-957c-4ae9-bff3-75b35d003c7e",
+  "tenantId": "qa",
+  "code": "HCM-ADMIN-CONSOLE.LabelFieldPairConfig",
+  "description": "",
+  "definition": {
+    "type": "object",
+    "title": "Generated schema for Root",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "required": [
+      "entity"
+    ],
+    "x-unique": [
+      "entity"
+    ],
+    "properties": {
+      "entity": {
+        "type": "string"
+      },
+      "modules": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "labelFields": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "fieldKey": {
+              "type": "string"
+            },
+            "jsonPath": {
+              "type": "string"
+            },
+            "mandatory": {
+              "type": "string"
+            },
+            "additionalField": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "isActive": true,
+  "auditDetails": {
+    "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "lastModifiedBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "createdTime": 1777538600971,
+    "lastModifiedTime": 1777538600971
+  }
+}

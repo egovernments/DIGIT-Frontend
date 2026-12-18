@@ -220,7 +220,7 @@ const UserActivitySummaryTable = ({ data }) => {
       cell: (row) => (
         <div style={{display:"flex",flexDirection:"column",gap:'4px'}}>
           <span title={row.userName} style={{ ...ellipsisStyle, fontWeight: 600, color: "#0B4B66" }}>{row.userName}</span>
-          <span title={row.userId} style={{ ...ellipsisStyle, fontSize: "12px", color: "#787878" }}>{row.userId}</span>
+          <span title={row.userId} style={{ ...ellipsisStyle, fontSize: "12px", color: "#6B6B6B" }}>{row.userId}</span>
         </div>
       ),
       sortable: true,
@@ -315,7 +315,7 @@ const UserActivitySummaryTable = ({ data }) => {
                 {t(I18N_KEYS.USER_ACTIVITY.DEVICE_MANAGEMENT)}
               </span>
             </HeaderComponent>
-            <div style={{ fontSize: "14px", color: "#787878", marginTop: "8px" }}>
+            <div style={{ fontSize: "14px", color: "#6B6B6B", marginTop: "8px" }}>
               {t(I18N_KEYS.USER_ACTIVITY.DEVICE_MANAGEMENT_DESC)}
             </div>
           </div>
@@ -388,7 +388,7 @@ const UserActivitySummaryTable = ({ data }) => {
         </div>
         {
           /* SHOWING ROWS DETAILS */ 
-          <div style={{ marginLeft: "auto", fontSize: "12px", color: "#787878" }}>
+          <div style={{ marginLeft: "auto", fontSize: "12px", color: "#6B6B6B" }}>
             {t(I18N_KEYS.USER_ACTIVITY.SHOWING)} {filteredData.length} {t(I18N_KEYS.USER_ACTIVITY.OF)} {usersSummary.length} {t(I18N_KEYS.USER_ACTIVITY.USERS)}
           </div>
         }
@@ -403,7 +403,7 @@ const UserActivitySummaryTable = ({ data }) => {
             pagination
             paginationPerPage={10}
             progressComponent={<Loader />}
-            noDataComponent={<div style={{ padding: "24px", color: "#787878" }}>{t(I18N_KEYS.USER_ACTIVITY.NO_DATA)}</div>}
+            noDataComponent={<div style={{ padding: "24px", color: "#6B6B6B" }}>{t(I18N_KEYS.USER_ACTIVITY.NO_DATA)}</div>}
             className="data-table user-tracking-inbox-table"
             sortIcon={<SVG.ArrowUpward width="16px" height="16px" fill="#0b4b66" />}
             persistTableHead

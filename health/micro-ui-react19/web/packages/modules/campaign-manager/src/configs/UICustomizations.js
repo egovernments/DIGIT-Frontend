@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { I18N_KEYS } from "../utils/i18nKeyConstants";
-import _ from "lodash";
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Fragment } from "react";
@@ -152,7 +151,7 @@ export const UICustomizations = {
               <Button
                 type="button"
                 size="medium"
-                style={{ width: "8rem" }}
+                style={{ minWidth: "8rem" }}
                 // icon="View"
                 variation="secondary"
                 label={t(I18N_KEYS.CONFIGS.HCM_CHECKLIST_VIEW)}
@@ -169,7 +168,7 @@ export const UICustomizations = {
               <Button
                 type="button"
                 size="medium"
-                style={{ width: "8rem" }}
+                style={{ minWidth: "8rem" }}
                 // icon="View"
                 variation="secondary"
                 label={t(I18N_KEYS.CONFIGS.HCM_CHECKLIST_CREATE)}

@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback } from "react";
+import React, { useState, useMemo, useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Loader, Button, Toast, PopUp, TextArea } from "@egovernments/digit-ui-components";
 import ReusableTableWrapper from "./ReusableTableWrapper";
@@ -18,6 +18,8 @@ const PendingTransactionsTab = ({
   userBoundary,
   isTopLevel,
   refetchStockData,
+  actionedStockIds,
+  onStockActioned,
 }) => {
   const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState("");
@@ -26,6 +28,11 @@ const PendingTransactionsTab = ({
   const [acceptPopup, setAcceptPopup] = useState(null); // { stockId }
   const [rejectPopup, setRejectPopup] = useState(null); // { stockId }
   const [rejectComment, setRejectComment] = useState("");
+
+  // IDs that must not be submitted twice: either in flight, or already done.
+  // A ref rather than state so the check is immediate — state updates are batched,
+  // so two clicks in the same tick would both read the same stale set.
+  const lockedIdsRef = useRef(new Set());
 
   // Fetch project facilities using the selected project (passed from CommodityDashboard)
   const projectFacilityCriteria = useMemo(
@@ -153,6 +160,9 @@ const PendingTransactionsTab = ({
       .filter((stock) => {
         if (stock.stockEntryType !== "RETURNED") return false;
         if (stock.status !== "IN_TRANSIT") return false;
+        // Already actioned by this user. The index may still say pending, but
+        // what the user just did is the better answer.
+        if (actionedStockIds && actionedStockIds.has(stock.id)) return false;
         // Only show where user's facility is the receiver (original sender getting stock back)
         if (projectFacilityIds.size > 0 && !projectFacilityIds.has(stock.receiverId))
           return false;
@@ -197,7 +207,7 @@ const PendingTransactionsTab = ({
         };
       })
       .sort((a, b) => (b.createdTime || 0) - (a.createdTime || 0));
-  }, [rawStockData, facilityNameMap, productNameMap, projectFacilityIds]);
+  }, [rawStockData, facilityNameMap, productNameMap, projectFacilityIds, actionedStockIds]);
 
   const filteredData = useMemo(() => {
     if (!tableData?.length) return [];
@@ -207,7 +217,9 @@ const PendingTransactionsTab = ({
   // Accept or Reject a pending return transaction
   const handleAction = useCallback(
     async (stockId, action, comments) => {
-      if (updatingIds.has(stockId)) return;
+      if (!stockId) return;
+      if (lockedIdsRef.current.has(stockId)) return;
+      lockedIdsRef.current.add(stockId);
       setUpdatingIds((prev) => new Set(prev).add(stockId));
 
       try {
@@ -222,6 +234,8 @@ const PendingTransactionsTab = ({
 
         const stockObject = searchResponse?.Stock?.[0];
         if (!stockObject) {
+          // Nothing was written, so let the user try again.
+          lockedIdsRef.current.delete(stockId);
           setShowToast({
             key: "error",
             label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_STOCK_RECORD_NOT_FOUND),
@@ -269,6 +283,11 @@ const PendingTransactionsTab = ({
           },
         });
 
+        // Hide the row now. The write is done, but the index can take a few
+        // seconds to agree, and until then the row would sit here with both
+        // buttons live. The ID stays locked, so it cannot be actioned again.
+        if (onStockActioned) onStockActioned(stockId);
+
         setShowToast({
           key: "success",
           label:
@@ -277,11 +296,15 @@ const PendingTransactionsTab = ({
               : t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_RETURN_REJECTED_SUCCESS),
         });
 
-        // Refetch stock data to update all tabs
+        // Refresh the other tabs' totals. The row here has already gone, so this
+        // is no longer what makes the list correct.
         if (refetchStockData) {
           setTimeout(() => refetchStockData(), 2000);
         }
       } catch (error) {
+        // The write failed, or we cannot tell. Unlock so the user can retry —
+        // retrying the same action just writes the same status again.
+        lockedIdsRef.current.delete(stockId);
         console.error("Stock update error:", error);
         setShowToast({
           key: "error",
@@ -295,7 +318,7 @@ const PendingTransactionsTab = ({
         });
       }
     },
-    [tenantId, t, updatingIds, refetchStockData]
+    [tenantId, t, refetchStockData, onStockActioned]
   );
 
   // Open accept confirmation popup

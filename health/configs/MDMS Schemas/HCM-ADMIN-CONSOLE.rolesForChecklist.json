@@ -1,0 +1,33 @@
+{
+  "id": "51395b72-eb55-4678-a373-095bad9d5401",
+  "tenantId": "qa",
+  "code": "HCM-ADMIN-CONSOLE.rolesForChecklist",
+  "description": null,
+  "definition": {
+    "type": "object",
+    "title": "Generated schema for Root",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "required": [
+      "key",
+      "code"
+    ],
+    "x-unique": [
+      "code"
+    ],
+    "properties": {
+      "key": {
+        "type": "number"
+      },
+      "code": {
+        "type": "string"
+      }
+    }
+  },
+  "isActive": true,
+  "auditDetails": {
+    "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "lastModifiedBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "createdTime": 1777538843071,
+    "lastModifiedTime": 1777538843071
+  }
+}

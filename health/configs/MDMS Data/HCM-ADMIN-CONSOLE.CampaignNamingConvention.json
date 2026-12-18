@@ -1,0 +1,25 @@
+[
+  {
+    "id": "ca79f83b-ee1b-4ac5-a307-859f501e895f",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.CampaignNamingConvention",
+    "uniqueIdentifier": "1",
+    "data": {
+      "id": 1,
+      "data": [
+        "CONSOLE_NAMING_CONVENTION_LENGTH_5_TO_32",
+        "CONSOLE_NAMING_CONVENTION_NO_LEADING_TRAILING_SPACE",
+        "CONSOLE_NAMING_CONVENTION_NO_SPECIAL_SYMBOLS",
+        "CONSOLE_NAMING_CONVENTION_NO_REPEAT_SEPARATOR"
+      ],
+      "isActive": true
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790055936909,
+      "lastModifiedTime": 1790055936909
+    }
+  }
+]

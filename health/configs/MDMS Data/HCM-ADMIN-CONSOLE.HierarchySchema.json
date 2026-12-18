@@ -1,0 +1,141 @@
+[
+  {
+    "id": "95b85352-d3e8-4c0c-9f95-46f348923b6d",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.HierarchySchema",
+    "uniqueIdentifier": "microplan",
+    "data": {
+      "type": "microplan",
+      "group": [
+        "MALARIA"
+      ],
+      "hierarchy": "NIGERIA",
+      "department": [],
+      "lowestHierarchy": "WARD",
+      "highestHierarchy": "COUNTRY",
+      "splitBoundariesOn": "STATE"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538674017,
+      "lastModifiedTime": 1790055975117
+    }
+  },
+  {
+    "id": "cc645406-2dbf-4c24-9dfb-bf8f1166e73b",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.HierarchySchema",
+    "uniqueIdentifier": "console",
+    "data": {
+      "type": "console",
+      "group": [
+        "MALARIA"
+      ],
+      "hierarchy": "NIGERIA",
+      "department": [],
+      "consolidateUsersAt": "COMMUNITY"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "f4dd0b5d-5ed0-4633-80ec-d8c760cbc5f6",
+      "createdTime": 1777538673844,
+      "lastModifiedTime": 1790328373564
+    }
+  },
+  {
+    "id": "05e69c93-442f-4f5a-a0a3-4aaf0076166a",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.HierarchySchema",
+    "uniqueIdentifier": "default",
+    "data": {
+      "type": "default",
+      "group": [
+        "MALARIA"
+      ],
+      "hierarchy": "NIGERIA",
+      "department": [],
+      "lowestlevel": "ADMINISTRATIVEPOST",
+      "splitBasedOn": "DISTRICT",
+      "lowestHierarchy": "WARD",
+      "highestHierarchy": "COUNTRY",
+      "splitBoundariesOn": "STATE"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538673794,
+      "lastModifiedTime": 1790055975323
+    }
+  },
+  {
+    "id": "896176e1-7fcf-4be6-a129-322a389953fe",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.HierarchySchema",
+    "uniqueIdentifier": "boundary",
+    "data": {
+      "type": "boundary",
+      "group": [
+        "MALARIA"
+      ],
+      "hierarchy": "CONSOLEHCM",
+      "department": [],
+      "lowestHierarchy": "WARD",
+      "highestHierarchy": "COUNTRY",
+      "splitBoundariesOn": "STATE"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538673738,
+      "lastModifiedTime": 1777538673738
+    }
+  },
+  {
+    "id": "d0556321-2cc2-4505-9802-5fdce9b5188d",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.HierarchySchema",
+    "uniqueIdentifier": "campaign",
+    "data": {
+      "type": "campaign",
+      "group": [
+        "MALARIA"
+      ],
+      "hierarchy": "NIGERIA",
+      "department": []
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538673738,
+      "lastModifiedTime": 1790055975276
+    }
+  },
+  {
+    "id": "5237b973-df38-4052-959f-6b3710ba9cb2",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.HierarchySchema",
+    "uniqueIdentifier": "others",
+    "data": {
+      "type": "others",
+      "group": [],
+      "hierarchy": "TEST_7500",
+      "department": [],
+      "lowestHierarchy": "BLOCK",
+      "highestHierarchy": "COUNTRY",
+      "splitBoundariesOn": "STATE"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538673738,
+      "lastModifiedTime": 1777538673738
+    }
+  }
+]

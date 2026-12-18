@@ -156,7 +156,7 @@ const LocalisationBulkUpload = () => {
               ? `hcm-base-outsidehousehold-${projectTypeSuffix}`
               : null,
           },
-          {
+                    {
             name: t(
               I18N_KEYS.CAMPAIGN_CREATE.DIGIT_HCM_AEFI_IMMUNISATION_MODULE,
             ),

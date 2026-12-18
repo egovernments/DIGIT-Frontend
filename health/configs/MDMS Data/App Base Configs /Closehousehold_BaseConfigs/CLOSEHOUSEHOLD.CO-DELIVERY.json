@@ -1,0 +1,292 @@
+{
+  "id": "e4e5b783-9617-4790-9e8e-d8225eb8ad9f",
+  "tenantId": "qa",
+  "schemaCode": "HCM-ADMIN-CONSOLE.FormConfigTemplate",
+  "uniqueIdentifier": "CLOSEHOUSEHOLD.CO-DELIVERY",
+  "data": {
+    "name": "CLOSEHOUSEHOLD",
+    "flows": [
+      {
+        "name": "closeHouseholdRegistration",
+        "order": 1,
+        "pages": [
+          {
+            "page": "closeHouseholdDetails",
+            "type": "object",
+            "label": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_HEADING",
+            "order": 1,
+            "value": null,
+            "hidden": null,
+            "endDate": null,
+            "tooltip": null,
+            "helpText": null,
+            "readOnly": null,
+            "required": null,
+            "charCount": null,
+            "startDate": null,
+            "autoEnable": null,
+            "conditions": {
+              "infoCardText": "HCM_CLOSE_HOUSEHOLD_INFO_CARD_TEXT"
+            },
+            "innerLabel": null,
+            "properties": [
+              {
+                "type": "string",
+                "label": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_administrativeArea_LABEL",
+                "order": 1,
+                "value": "",
+                "format": "locality",
+                "hidden": false,
+                "tooltip": "",
+                "helpText": "",
+                "infoText": "",
+                "readOnly": false,
+                "fieldName": "administrativeArea",
+                "mandatory": true,
+                "deleteFlag": false,
+                "innerLabel": "",
+                "systemDate": false,
+                "validations": [
+                  {
+                    "type": "required",
+                    "value": true,
+                    "message": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_administrativeArea_REQUIRED_ERROR"
+                  }
+                ],
+                "errorMessage": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDREGISTRATION_administrativeArea_ERROR",
+                "isMultiSelect": false
+              },
+              {
+                "type": "string",
+                "enums": [],
+                "label": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_headName_LABEL",
+                "order": 3,
+                "value": "",
+                "format": "text",
+                "hidden": false,
+                "tooltip": "",
+                "helpText": "",
+                "infoText": "",
+                "readOnly": false,
+                "fieldName": "headName",
+                "mandatory": true,
+                "deleteFlag": false,
+                "innerLabel": "",
+                "systemDate": false,
+                "validations": [
+                  {
+                    "type": "minLength",
+                    "value": "2",
+                    "message": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_headname_length_error"
+                  },
+                  {
+                    "type": "maxLength",
+                    "value": "200",
+                    "message": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_headname_length_error"
+                  },
+                  {
+                    "type": "required",
+                    "value": true,
+                    "message": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_name_REQUIRED_ERROR"
+                  }
+                ],
+                "errorMessage": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDREGISTRATION_headName_ERROR",
+                "includeInForm": true,
+                "isMultiSelect": false
+              },
+              {
+                "type": "string",
+                "label": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_scanner_LABEL",
+                "order": 4,
+                "value": "",
+                "format": "scanner",
+                "hidden": true,
+                "tooltip": "",
+                "helpText": "",
+                "infoText": "",
+                "readOnly": false,
+                "fieldName": "scanner",
+                "deleteFlag": false,
+                "innerLabel": "",
+                "systemDate": false,
+                "validations": [],
+                "errorMessage": "",
+                "isMultiSelect": false,
+                "includeInSummary": true
+              },
+              {
+                "type": "string",
+                "label": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_latLng_LABEL",
+                "order": 5,
+                "value": "",
+                "format": "latLng",
+                "hidden": false,
+                "tooltip": "",
+                "helpText": "",
+                "infoText": "",
+                "readOnly": false,
+                "fieldName": "latLng",
+                "mandatory": true,
+                "deleteFlag": false,
+                "innerLabel": "",
+                "systemDate": false,
+                "validations": [
+                  {
+                    "type": "required",
+                    "value": true,
+                    "message": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_latLng_REQUIRED_ERROR"
+                  }
+                ],
+                "errorMessage": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDREGISTRATION_latLng_ERROR",
+                "isMultiSelect": false
+              }
+            ],
+            "systemDate": null,
+            "actionLabel": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_ACTION_LABEL",
+            "description": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_DESCRIPTION",
+            "validations": null,
+            "includeInForm": null,
+            "isMultiSelect": null,
+            "includeInSummary": null
+          }
+        ],
+        "summary": true,
+        "version": 1,
+        "category": "CLOSE_HOUSEHOLD",
+        "disabled": false,
+        "onAction": [
+          {
+            "actionType": "FETCH_TRANSFORMER_CONFIG",
+            "properties": {
+              "data": [],
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDREGISTRATION_MESSAGE"
+                  }
+                }
+              ],
+              "configName": "closeHouseholdRegistration"
+            }
+          },
+          {
+            "actionType": "CREATE_EVENT",
+            "properties": {
+              "entity": "HOUSEHOLD, INDIVIDUAL, MEMBER, PROJECTBENEFICIARY",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDREGISTRATION_MESSAGE"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [],
+              "name": "closeHouseholdSuccess",
+              "type": "TEMPLATE",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDSUCCESS_MESSAGE"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "isSelected": true,
+        "screenType": "FORM"
+      },
+      {
+        "body": [
+          {
+            "type": "template",
+            "label": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDSUCCESS_HEADING1",
+            "format": "panelCard",
+            "heading": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDSUCCESS_HEADING1",
+            "fieldName": "closeHouseholdSuccess",
+            "mandatory": true,
+            "properties": {
+              "type": "success"
+            },
+            "description": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDSUCCESS_DESCRIPTION1",
+            "primaryAction": {
+              "type": "template",
+              "label": "CLOSEHOUSEHOLD_SUCCESS_MARK_ANOTHER_CLOSED",
+              "format": "button",
+              "hidden": false,
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "data": [],
+                    "name": "closeHouseholdRegistration",
+                    "type": "FORM"
+                  }
+                }
+              ],
+              "fieldName": "markAnotherClosed",
+              "mandatory": true,
+              "properties": {
+                "type": "primary"
+              }
+            },
+            "secondaryAction": {
+              "type": "template",
+              "label": "CLOSEHOUSEHOLD_SUCCESS_BACK_TO_HOME",
+              "format": "button",
+              "hidden": false,
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "name": "Home",
+                    "type": "HOME"
+                  }
+                }
+              ],
+              "fieldName": "GoHome",
+              "mandatory": true,
+              "properties": {
+                "type": "secondary"
+              }
+            },
+            "primaryActionLabel": "CLOSEHOUSEHOLD_SUCCESS_MARK_ANOTHER_CLOSED",
+            "secondaryActionLabel": "CLOSEHOUSEHOLD_SUCCESS_BACK_TO_HOME"
+          }
+        ],
+        "name": "closeHouseholdSuccess",
+        "order": 2,
+        "footer": [],
+        "header": [],
+        "heading": "",
+        "category": "CLOSE_HOUSEHOLD",
+        "screenType": "TEMPLATE",
+        "description": "",
+        "initActions": [],
+        "isSuccessorErrorScreen": true
+      }
+    ],
+    "order": 2,
+    "active": true,
+    "project": "CO-DELIVERY",
+    "version": 1,
+    "disabled": false,
+    "isSelected": true,
+    "initialPage": "closeHouseholdRegistration"
+  },
+  "isActive": true,
+  "auditDetails": {
+    "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "lastModifiedBy": "f4dd0b5d-5ed0-4633-80ec-d8c760cbc5f6",
+    "createdTime": 1782475121219,
+    "lastModifiedTime": 1792736886010
+  }
+}

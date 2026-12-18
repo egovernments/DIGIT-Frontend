@@ -1,0 +1,696 @@
+[
+  {
+    "id": "f94c051d-60df-4b58-9006-ea7286794f95",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.ReadMeConfig",
+    "uniqueIdentifier": "unified-console",
+    "data": {
+      "type": "unified-console",
+      "texts": [
+        {
+          "header": "UNIFIED_CONSOLE_README_HEADER_1",
+          "inSheet": false,
+          "inUiInfo": true,
+          "descriptions": [
+            {
+              "text": "UNIFIED_CONSOLE_README_HEADER_1_DESC_1",
+              "isStepRequired": true
+            },
+            {
+              "text": "UNIFIED_CONSOLE_README_HEADER_1_DESC_2",
+              "isStepRequired": true
+            }
+          ],
+          "isHeaderBold": true
+        }
+      ]
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538943150,
+      "lastModifiedTime": 1790055981101
+    }
+  },
+  {
+    "id": "59254bc7-7d97-4261-9555-ed74b724d68f",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.ReadMeConfig",
+    "uniqueIdentifier": "user",
+    "data": {
+      "type": "user",
+      "texts": [
+        {
+          "header": "USERWITHBOUNDARY_README_HEADER_1",
+          "inSheet": false,
+          "inUiInfo": true,
+          "descriptions": [
+            {
+              "text": "USERWITHBOUNDARY_README_HEADER_1_DESC_1",
+              "isStepRequired": true
+            },
+            {
+              "text": "USERWITHBOUNDARY_README_HEADER_1_DESC_2",
+              "isStepRequired": true
+            }
+          ],
+          "isHeaderBold": true
+        },
+        {
+          "header": "USERWITHBOUNDARY_README_HEADER_2",
+          "inSheet": true,
+          "inUiInfo": true,
+          "descriptions": [
+            {
+              "text": "USERWITHBOUNDARY_README_HEADER_2_DESC_1",
+              "isStepRequired": true
+            },
+            {
+              "text": "USERWITHBOUNDARY_README_HEADER_2_DESC_2",
+              "isStepRequired": true
+            },
+            {
+              "text": "USERWITHBOUNDARY_README_HEADER_2_DESC_3",
+              "isStepRequired": true
+            },
+            {
+              "text": "USERWITHBOUNDARY_README_HEADER_2_DESC_4",
+              "isStepRequired": true
+            }
+          ],
+          "isHeaderBold": true
+        },
+        {
+          "header": "USERWITHBOUNDARY_README_HEADER_3",
+          "inSheet": true,
+          "inUiInfo": true,
+          "descriptions": [
+            {
+              "text": "USERWITHBOUNDARY_README_HEADER_3_DESC_1",
+              "isStepRequired": false
+            },
+            {
+              "text": "USERWITHBOUNDARY_README_HEADER_3_DESC_2",
+              "isStepRequired": false
+            }
+          ],
+          "isHeaderBold": true
+        }
+      ]
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538943099,
+      "lastModifiedTime": 1790055981153
+    }
+  },
+  {
+    "id": "52753d50-47f0-43d5-bd7e-cadc5a839b01",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.ReadMeConfig",
+    "uniqueIdentifier": "facility",
+    "data": {
+      "type": "facility",
+      "texts": [
+        {
+          "header": "FACILITYWITHBOUNDARY_README_HEADER_1",
+          "inSheet": false,
+          "inUiInfo": true,
+          "descriptions": [
+            {
+              "text": "FACILITYWITHBOUNDARY_README_HEADER_1_DESC_1",
+              "isStepRequired": true
+            },
+            {
+              "text": "FACILITYWITHBOUNDARY_README_HEADER_1_DESC_2",
+              "isStepRequired": true
+            }
+          ],
+          "isHeaderBold": true
+        },
+        {
+          "header": "FACILITYWITHBOUNDARY_README_HEADER_2",
+          "inSheet": true,
+          "inUiInfo": true,
+          "descriptions": [
+            {
+              "text": "FACILITYWITHBOUNDARY_README_HEADER_2_DESC_1",
+              "isStepRequired": true
+            },
+            {
+              "text": "FACILITYWITHBOUNDARY_README_HEADER_2_DESC_2",
+              "isStepRequired": true
+            },
+            {
+              "text": "FACILITYWITHBOUNDARY_README_HEADER_2_DESC_3",
+              "isStepRequired": true
+            },
+            {
+              "text": "FACILITYWITHBOUNDARY_README_HEADER_2_DESC_4",
+              "isStepRequired": true
+            },
+            {
+              "text": "FACILITYWITHBOUNDARY_README_HEADER_2_DESC_5",
+              "isStepRequired": false
+            },
+            {
+              "text": "FACILITYWITHBOUNDARY_README_HEADER_2_DESC_6",
+              "isStepRequired": false
+            },
+            {
+              "text": "FACILITYWITHBOUNDARY_README_HEADER_2_DESC_7",
+              "isStepRequired": false
+            }
+          ],
+          "isHeaderBold": true
+        },
+        {
+          "header": "FACILITYWITHBOUNDARY_README_HEADER_3",
+          "inSheet": true,
+          "inUiInfo": true,
+          "descriptions": [
+            {
+              "text": "FACILITYWITHBOUNDARY_README_HEADER_3_DESC_1",
+              "isStepRequired": false
+            },
+            {
+              "text": "FACILITYWITHBOUNDARY_README_HEADER_3_DESC_2",
+              "isStepRequired": false
+            },
+            {
+              "text": "FACILITYWITHBOUNDARY_README_HEADER_3_DESC_3",
+              "isStepRequired": false
+            }
+          ],
+          "isHeaderBold": true
+        }
+      ]
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538943048,
+      "lastModifiedTime": 1790055981209
+    }
+  },
+  {
+    "id": "e3de69a5-0543-427b-85c1-b1d0db3b23ce",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.ReadMeConfig",
+    "uniqueIdentifier": "facilityWithBoundary-MP",
+    "data": {
+      "type": "facilityWithBoundary-MP",
+      "texts": [
+        {
+          "header": "FACILITYWITHBOUNDARY_MP_README_HEADER_1",
+          "inSheet": false,
+          "inUiInfo": true,
+          "descriptions": [
+            {
+              "text": "FACILITYWITHBOUNDARY_MP_README_HEADER_1_DESC_1",
+              "isStepRequired": true
+            },
+            {
+              "text": "FACILITYWITHBOUNDARY_MP_README_HEADER_1_DESC_2",
+              "isStepRequired": true
+            }
+          ],
+          "isHeaderBold": true
+        }
+      ]
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538942998,
+      "lastModifiedTime": 1790055981263
+    }
+  },
+  {
+    "id": "9bb618bc-7973-4127-818f-15cea4e33db6",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.ReadMeConfig",
+    "uniqueIdentifier": "boundary-MP",
+    "data": {
+      "type": "boundary-MP",
+      "texts": [
+        {
+          "header": "BOUNDARY_MP_README_HEADER_1",
+          "inSheet": false,
+          "inUiInfo": true,
+          "descriptions": [
+            {
+              "text": "BOUNDARY_MP_README_HEADER_1_DESC_1",
+              "isStepRequired": true
+            },
+            {
+              "text": "BOUNDARY_MP_README_HEADER_1_DESC_2",
+              "isStepRequired": true
+            }
+          ],
+          "isHeaderBold": true
+        }
+      ]
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538942945,
+      "lastModifiedTime": 1790055981318
+    }
+  },
+  {
+    "id": "8ec7be0b-548e-481f-ab74-a5102c08d330",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.ReadMeConfig",
+    "uniqueIdentifier": "userWithBoundary_MICROPLAN",
+    "data": {
+      "type": "userWithBoundary_MICROPLAN",
+      "texts": [
+        {
+          "header": "USERWITHBOUNDARY_MICROPLAN_README_HEADER_1",
+          "inSheet": true,
+          "inUiInfo": false,
+          "descriptions": [
+            {
+              "text": "USERWITHBOUNDARY_MICROPLAN_README_HEADER_1_DESC_1",
+              "isStepRequired": false
+            },
+            {
+              "text": "USERWITHBOUNDARY_MICROPLAN_README_HEADER_1_DESC_2",
+              "isStepRequired": false
+            },
+            {
+              "text": "USERWITHBOUNDARY_MICROPLAN_README_HEADER_1_DESC_3",
+              "isStepRequired": false
+            },
+            {
+              "text": "USERWITHBOUNDARY_MICROPLAN_README_HEADER_1_DESC_4",
+              "isStepRequired": false
+            },
+            {
+              "text": "USERWITHBOUNDARY_MICROPLAN_README_HEADER_1_DESC_5",
+              "isStepRequired": false
+            }
+          ],
+          "isHeaderBold": true
+        }
+      ]
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538942894,
+      "lastModifiedTime": 1790055981432
+    }
+  },
+  {
+    "id": "d45df21b-f997-4c53-8a87-4943f68c0fde",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.ReadMeConfig",
+    "uniqueIdentifier": "facilityWithBoundary_MICROPLAN",
+    "data": {
+      "type": "facilityWithBoundary_MICROPLAN",
+      "texts": [
+        {
+          "header": "FACILITYWITHBOUNDARY_MICROPLAN_README_HEADER_1",
+          "inSheet": true,
+          "inUiInfo": false,
+          "descriptions": [
+            {
+              "text": "FACILITYWITHBOUNDARY_MICROPLAN_README_HEADER_1_DESC_1",
+              "isStepRequired": false
+            },
+            {
+              "text": "FACILITYWITHBOUNDARY_MICROPLAN_README_HEADER_1_DESC_2",
+              "isStepRequired": false
+            },
+            {
+              "text": "FACILITYWITHBOUNDARY_MICROPLAN_README_HEADER_1_DESC_3",
+              "isStepRequired": false
+            },
+            {
+              "text": "FACILITYWITHBOUNDARY_MICROPLAN_README_HEADER_1_DESC_4",
+              "isStepRequired": false
+            }
+          ],
+          "isHeaderBold": true
+        },
+        {
+          "header": "FACILITYWITHBOUNDARY_MICROPLAN_README_HEADER_2",
+          "inSheet": true,
+          "inUiInfo": false,
+          "descriptions": [
+            {
+              "text": "FACILITYWITHBOUNDARY_MICROPLAN_README_HEADER_2_DESC_1",
+              "isStepRequired": false
+            },
+            {
+              "text": "FACILITYWITHBOUNDARY_MICROPLAN_README_HEADER_2_DESC_2",
+              "isStepRequired": false
+            }
+          ],
+          "isHeaderBold": true
+        },
+        {
+          "header": "FACILITYWITHBOUNDARY_MICROPLAN_README_HEADER_3",
+          "inSheet": true,
+          "inUiInfo": false,
+          "descriptions": [
+            {
+              "text": "FACILITYWITHBOUNDARY_MICROPLAN_README_HEADER_3_DESC_1",
+              "isStepRequired": false
+            },
+            {
+              "text": "FACILITYWITHBOUNDARY_MICROPLAN_README_HEADER_3_DESC_2",
+              "isStepRequired": false
+            },
+            {
+              "text": "FACILITYWITHBOUNDARY_MICROPLAN_README_HEADER_3_DESC_3",
+              "isStepRequired": false
+            }
+          ],
+          "isHeaderBold": true
+        }
+      ]
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538942843,
+      "lastModifiedTime": 1790055981491
+    }
+  },
+  {
+    "id": "2b4b6888-46d7-482b-b226-7dd1c2655a79",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.ReadMeConfig",
+    "uniqueIdentifier": "boundary_MICROPLAN",
+    "data": {
+      "type": "boundary_MICROPLAN",
+      "texts": [
+        {
+          "header": "BOUNDARY_MICROPLAN_README_HEADER_1",
+          "inSheet": true,
+          "inUiInfo": false,
+          "descriptions": [
+            {
+              "text": "BOUNDARY_MICROPLAN_README_HEADER_1_DESC_1",
+              "isStepRequired": false
+            },
+            {
+              "text": "BOUNDARY_MICROPLAN_README_HEADER_1_DESC_2",
+              "isStepRequired": false
+            },
+            {
+              "text": "BOUNDARY_MICROPLAN_README_HEADER_1_DESC_3",
+              "isStepRequired": false
+            },
+            {
+              "text": "BOUNDARY_MICROPLAN_README_HEADER_1_DESC_4",
+              "isStepRequired": false
+            }
+          ],
+          "isHeaderBold": true
+        },
+        {
+          "header": "BOUNDARY_MICROPLAN_README_HEADER_2",
+          "inSheet": true,
+          "inUiInfo": false,
+          "descriptions": [
+            {
+              "text": "BOUNDARY_MICROPLAN_README_HEADER_2_DESC_1",
+              "isStepRequired": false
+            },
+            {
+              "text": "BOUNDARY_MICROPLAN_README_HEADER_2_DESC_2",
+              "isStepRequired": false
+            },
+            {
+              "text": "BOUNDARY_MICROPLAN_README_HEADER_2_DESC_3",
+              "isStepRequired": false
+            }
+          ],
+          "isHeaderBold": true
+        }
+      ]
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538942793,
+      "lastModifiedTime": 1790055981543
+    }
+  },
+  {
+    "id": "ad7f23c8-1980-4840-bd0c-65f296b9964e",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.ReadMeConfig",
+    "uniqueIdentifier": "boundary",
+    "data": {
+      "type": "boundary",
+      "texts": [
+        {
+          "header": "BOUNDARY_README_HEADER_1",
+          "inSheet": false,
+          "inUiInfo": true,
+          "descriptions": [
+            {
+              "text": "BOUNDARY_README_HEADER_1_DESC_1",
+              "isStepRequired": true
+            },
+            {
+              "text": "BOUNDARY_README_HEADER_1_DESC_2",
+              "isStepRequired": true
+            }
+          ],
+          "isHeaderBold": true
+        },
+        {
+          "header": "BOUNDARY_README_HEADER_2",
+          "inSheet": true,
+          "inUiInfo": true,
+          "descriptions": [
+            {
+              "text": "BOUNDARY_README_HEADER_2_DESC_1",
+              "isStepRequired": true
+            },
+            {
+              "text": "BOUNDARY_README_HEADER_2_DESC_2",
+              "isStepRequired": true
+            },
+            {
+              "text": "BOUNDARY_README_HEADER_2_DESC_3",
+              "isStepRequired": true
+            },
+            {
+              "text": "BOUNDARY_README_HEADER_2_DESC_4",
+              "isStepRequired": true
+            }
+          ],
+          "isHeaderBold": true
+        },
+        {
+          "header": "BOUNDARY_README_HEADER_3",
+          "inSheet": true,
+          "inUiInfo": true,
+          "descriptions": [
+            {
+              "text": "BOUNDARY_README_HEADER_3_DESC_1",
+              "isStepRequired": false
+            },
+            {
+              "text": "BOUNDARY_README_HEADER_3_DESC_2",
+              "isStepRequired": false
+            },
+            {
+              "text": "BOUNDARY_README_HEADER_3_DESC_3",
+              "isStepRequired": false
+            }
+          ],
+          "isHeaderBold": true
+        }
+      ]
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538942742,
+      "lastModifiedTime": 1790055981597
+    }
+  },
+  {
+    "id": "962bd14b-a712-48bf-b012-bccde48a2a55",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.ReadMeConfig",
+    "uniqueIdentifier": "userWithBoundary",
+    "data": {
+      "type": "userWithBoundary",
+      "texts": [
+        {
+          "header": "USERWITHBOUNDARY_README_HEADER_1",
+          "inSheet": false,
+          "inUiInfo": true,
+          "descriptions": [
+            {
+              "text": "USERWITHBOUNDARY_README_HEADER_1_DESC_1",
+              "isStepRequired": true
+            },
+            {
+              "text": "USERWITHBOUNDARY_README_HEADER_1_DESC_2",
+              "isStepRequired": true
+            }
+          ],
+          "isHeaderBold": true
+        },
+        {
+          "header": "USERWITHBOUNDARY_README_HEADER_2",
+          "inSheet": true,
+          "inUiInfo": true,
+          "descriptions": [
+            {
+              "text": "USERWITHBOUNDARY_README_HEADER_2_DESC_1",
+              "isStepRequired": true
+            },
+            {
+              "text": "USERWITHBOUNDARY_README_HEADER_2_DESC_2",
+              "isStepRequired": true
+            },
+            {
+              "text": "USERWITHBOUNDARY_README_HEADER_2_DESC_3",
+              "isStepRequired": true
+            },
+            {
+              "text": "USERWITHBOUNDARY_README_HEADER_2_DESC_4",
+              "isStepRequired": true
+            }
+          ],
+          "isHeaderBold": true
+        },
+        {
+          "header": "USERWITHBOUNDARY_README_HEADER_3",
+          "inSheet": true,
+          "inUiInfo": true,
+          "descriptions": [
+            {
+              "text": "USERWITHBOUNDARY_README_HEADER_3_DESC_1",
+              "isStepRequired": false
+            },
+            {
+              "text": "USERWITHBOUNDARY_README_HEADER_3_DESC_2",
+              "isStepRequired": false
+            }
+          ],
+          "isHeaderBold": true
+        }
+      ]
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538942690,
+      "lastModifiedTime": 1790055981652
+    }
+  },
+  {
+    "id": "76b9bbaa-3090-49fb-aa75-9c3381c4a8ed",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.ReadMeConfig",
+    "uniqueIdentifier": "facilityWithBoundary",
+    "data": {
+      "type": "facilityWithBoundary",
+      "texts": [
+        {
+          "header": "FACILITYWITHBOUNDARY_README_HEADER_1",
+          "inSheet": false,
+          "inUiInfo": true,
+          "descriptions": [
+            {
+              "text": "FACILITYWITHBOUNDARY_README_HEADER_1_DESC_1",
+              "isStepRequired": true
+            },
+            {
+              "text": "FACILITYWITHBOUNDARY_README_HEADER_1_DESC_2",
+              "isStepRequired": true
+            }
+          ],
+          "isHeaderBold": true
+        },
+        {
+          "header": "FACILITYWITHBOUNDARY_README_HEADER_2",
+          "inSheet": true,
+          "inUiInfo": true,
+          "descriptions": [
+            {
+              "text": "FACILITYWITHBOUNDARY_README_HEADER_2_DESC_1",
+              "isStepRequired": true
+            },
+            {
+              "text": "FACILITYWITHBOUNDARY_README_HEADER_2_DESC_2",
+              "isStepRequired": true
+            },
+            {
+              "text": "FACILITYWITHBOUNDARY_README_HEADER_2_DESC_3",
+              "isStepRequired": true
+            },
+            {
+              "text": "FACILITYWITHBOUNDARY_README_HEADER_2_DESC_4",
+              "isStepRequired": true
+            },
+            {
+              "text": "FACILITYWITHBOUNDARY_README_HEADER_2_DESC_5",
+              "isStepRequired": false
+            },
+            {
+              "text": "FACILITYWITHBOUNDARY_README_HEADER_2_DESC_6",
+              "isStepRequired": false
+            },
+            {
+              "text": "FACILITYWITHBOUNDARY_README_HEADER_2_DESC_7",
+              "isStepRequired": false
+            }
+          ],
+          "isHeaderBold": true
+        },
+        {
+          "header": "FACILITYWITHBOUNDARY_README_HEADER_3",
+          "inSheet": true,
+          "inUiInfo": true,
+          "descriptions": [
+            {
+              "text": "FACILITYWITHBOUNDARY_README_HEADER_3_DESC_1",
+              "isStepRequired": false
+            },
+            {
+              "text": "FACILITYWITHBOUNDARY_README_HEADER_3_DESC_2",
+              "isStepRequired": false
+            },
+            {
+              "text": "FACILITYWITHBOUNDARY_README_HEADER_3_DESC_3",
+              "isStepRequired": false
+            }
+          ],
+          "isHeaderBold": true
+        }
+      ]
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538942638,
+      "lastModifiedTime": 1790055981704
+    }
+  }
+]

@@ -118,7 +118,7 @@ const UserActivityMetrics = ({ data }) => {
               {labelKey ? t(labelKey) : ""}
             </div>
             <div style={{ fontSize: "32px", fontWeight: 700, color: valueColor }}>{value}</div>
-            <div style={{ fontSize: "12px", color: "#787878" }}>{description}</div>
+            <div style={{ fontSize: "12px", color: "#6B6B6B" }}>{description}</div>
           </Card>
         );
       })}

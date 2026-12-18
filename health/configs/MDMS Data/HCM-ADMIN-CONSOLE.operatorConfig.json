@@ -1,0 +1,70 @@
+[
+  {
+    "id": "8359b829-b7d1-4164-916b-5360a9bbfab5",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.operatorConfig",
+    "uniqueIdentifier": "6",
+    "data": {
+      "key": 6,
+      "code": "LESS_THAN_EQUAL_TO"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538941713,
+      "lastModifiedTime": 1790055978884
+    }
+  },
+  {
+    "id": "33e05e4d-8ad4-4411-9e68-4fa11bbf888c",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.operatorConfig",
+    "uniqueIdentifier": "5",
+    "data": {
+      "key": 5,
+      "code": "GREATER_THAN_EQUAL_TO"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538941662,
+      "lastModifiedTime": 1790055978947
+    }
+  },
+  {
+    "id": "d2c67ec4-8ba7-4bf3-8214-91ae76477337",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.operatorConfig",
+    "uniqueIdentifier": "4",
+    "data": {
+      "key": 4,
+      "code": "EQUAL_TO"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538941607,
+      "lastModifiedTime": 1790055979033
+    }
+  },
+  {
+    "id": "8760197b-ff31-4702-a3e2-72df7bb26b41",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.operatorConfig",
+    "uniqueIdentifier": "3",
+    "data": {
+      "key": 3,
+      "code": "IN_BETWEEN"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538941558,
+      "lastModifiedTime": 1790055979130
+    }
+  }
+]

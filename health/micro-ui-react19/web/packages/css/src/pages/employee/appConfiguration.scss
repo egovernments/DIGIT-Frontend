@@ -46,7 +46,7 @@
   }
 
   &__error-description {
-    color: #787878;
+    color: #6B6B6B;
     font-size: 1rem;
     max-width: 27.5rem;
     font-family: Roboto;
@@ -241,7 +241,7 @@
   }
 
   &__slide-panel-title {
-      color: #787878;
+      color: #6B6B6B;
       font-family: var(--digitv2-fontFamily-sans);
       font-style: var(--digitv2-fontStyle-normal);
       font-weight: var(--digitv2-fontWeight-bold);
@@ -505,6 +505,29 @@
     width: fit-content;
     transition: left 0.3s ease-out;
   }
+
+  /* 
+    //Default preview tag (parked - not wanted for now).
+    // Follows the flow tag: same left, same transition, one row below it.
+    &__default-preview-tag {
+    position: fixed;
+    top: 15.25rem;
+    left: 17.5rem;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.75rem;
+    background-color: var(--digitv2-lightTheme-generic-background);
+    border: 1px solid var(--digitv2-lightTheme-generic-divider);
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--digitv2-lightTheme-text-secondary);
+    width: fit-content;
+    transition: left 0.3s ease-out;
+    }
+  */
 
   &__container--panel-open &__flow-tag {
     left: 35rem; /* 240px + 280px (side panel width) */
@@ -1493,7 +1516,7 @@
       color: #363636;
 
       &.false{
-        color: #787878;
+        color: #6B6B6B;
       }
     }
   }

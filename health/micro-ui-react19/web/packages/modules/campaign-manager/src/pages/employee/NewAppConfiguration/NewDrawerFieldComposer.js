@@ -1,6 +1,7 @@
 import React, { Fragment, useMemo, useState, useCallback, useRef, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useSelector, useDispatch } from "react-redux";
+import { useSearchParams } from "react-router-dom";
 import { AlertCard, FieldV1, Switch, TextBlock, Tag, Divider, MultiSelectDropdown, RadioButtons, Loader,HeaderComponent,Card,SVG } from "@egovernments/digit-ui-components";
 import { updateSelectedField, hideField } from "./redux/remoteConfigSlice";
 import { updateLocalizationEntry } from "./redux/localizationSlice";
@@ -53,6 +54,10 @@ const RenderField = React.memo(({ panelItem, selectedField, onFieldChange, field
   const { currentLocale } = useSelector((state) => state.localization);
   const { byName: fieldTypeMaster } = useSelector((state) => state.fieldTypeMaster);
   const { pageType, currentData } = useSelector((state) => state.remoteConfig);
+  // Campaign type from the URL (for example POLIO or INT-CAMP).
+  // The label pair list uses it to show only the fields for this campaign type.
+  const [searchParams] = useSearchParams();
+  const campaignProjectType = searchParams.get("projectType");
 
   // Hoisted hooks from switch cases to avoid hooks-in-conditionals violation
   const labelFieldPairState = useSelector((state) => state?.labelFieldPair);
@@ -1020,37 +1025,64 @@ const RenderField = React.memo(({ panelItem, selectedField, onFieldChange, field
           return null;
         }
 
-        // Filter label pairs based on module and page
-        const isEnabledForModuleAndPage = (modules = [], module, page) =>
-          modules.some((m) => m?.[module]?.enabledPages?.includes(page));
-
         /**
-         * Whether a label field belongs on the page currently being configured.
+         * Should this label field be shown on the current page?
          *
-         * A field normally names the flows it serves itself. An entity can also be shared by
-         * several flows that reuse the same page, and declares those flows on the entity rather
-         * than repeating them on every one of its fields. Reading only the field level hid every
-         * field of a shared entity from the flows that were declared that way, leaving the
-         * selector with nothing to offer.
+         * Yes, when the field's `modules` has an entry for the current module (flow)
+         * whose `enabledPages` includes the current page.
          *
-         * The entity-level route is a fallback, and still requires the page to match, so a field
-         * can only appear on a page some flow of that entity already enables it for.
+         * The entry can also limit the field by campaign type:
+         * - `projectTypes`: show only for these campaign types.
+         * - `excludeProjectTypes`: hide for these campaign types.
+         * If the campaign type is not in the URL, these two limits are skipped.
+         *
+         * The entity-level `modules` list is not checked. Using it showed fields
+         * from other modules on the same page, which caused duplicate options.
          */
-        const isFieldEnabled = (entity, field) => {
+        const isFieldEnabled = (field) => {
           const module = currentData?.module;
           const page = currentData?.page;
+          const fieldModules = Array.isArray(field?.modules) ? field.modules : [];
 
-          if (isEnabledForModuleAndPage(field?.modules, module, page)) return true;
+          return fieldModules.some((moduleEntry) => {
+            const entry = moduleEntry?.[module];
+            if (!entry?.enabledPages?.includes(page)) return false;
+            if (!campaignProjectType) return true;
+            if (Array.isArray(entry.projectTypes) && entry.projectTypes.length > 0 && !entry.projectTypes.includes(campaignProjectType)) {
+              return false;
+            }
+            if (Array.isArray(entry.excludeProjectTypes) && entry.excludeProjectTypes.includes(campaignProjectType)) {
+              return false;
+            }
+            return true;
+          });
+        };
 
-          const entityModules = Array.isArray(entity?.modules) ? entity.modules : [];
-          if (!entityModules.includes(module)) return false;
-
-          return entityModules.some((entityModule) => isEnabledForModuleAndPage(field?.modules, entityModule, page));
+        // A key already saved on this page is still shown, even if the rules above hide it
+        // (for example, a campaign saved before these rules). If it were hidden, closing the
+        // dropdown would save the list again without that key.
+        //
+        // This is done only when no shown field already has that name, and only once per name.
+        // The same name can exist in more than one entity (for example the Group Vaccination
+        // entities), and adding every copy would show the option twice.
+        const savedLabelKeys = new Set((selectedField?.data || []).map((item) => item?.key).filter(Boolean));
+        const allowedLabelNames = new Set();
+        allLabelPairConfig.forEach((entity) =>
+          (entity.labelFields || []).forEach((field) => {
+            if (isFieldEnabled(field)) allowedLabelNames.add(field?.name);
+          })
+        );
+        const keptSavedLabelNames = new Set();
+        const isKeptForSavedKey = (field) => {
+          const name = field?.name;
+          if (!savedLabelKeys.has(name) || allowedLabelNames.has(name) || keptSavedLabelNames.has(name)) return false;
+          keptSavedLabelNames.add(name);
+          return true;
         };
 
         const labelPairConfig = allLabelPairConfig
           .map((entity) => {
-            const labelFields = (entity.labelFields || []).filter((field) => isFieldEnabled(entity, field));
+            const labelFields = (entity.labelFields || []).filter((field) => isFieldEnabled(field) || isKeptForSavedKey(field));
 
             return labelFields.length
               ? { ...entity, labelFields }

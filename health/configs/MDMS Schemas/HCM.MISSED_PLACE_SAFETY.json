@@ -1,0 +1,30 @@
+{
+  "id": "1285a49b-2d3e-4232-b303-3ae141596313",
+  "tenantId": "qa",
+  "code": "HCM.MISSED_PLACE_SAFETY",
+  "description": "Safety level of a missed place",
+  "definition": {
+    "type": "object",
+    "title": "MissedPlaceSafety",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "required": ["code", "active"],
+    "x-unique": ["code"],
+    "properties": {
+      "code": {
+        "type": "string"
+      },
+      "active": {
+        "type": "boolean",
+        "default": true
+      }
+    },
+    "additionalProperties": false
+  },
+  "isActive": true,
+  "auditDetails": {
+    "createdBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
+    "lastModifiedBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
+    "createdTime": 1793269815076,
+    "lastModifiedTime": 1793269815076
+  }
+}
