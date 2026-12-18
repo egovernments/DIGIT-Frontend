@@ -41,6 +41,9 @@ RUN yarn build:webpack
 
 FROM nginx:mainline-alpine
 #FROM ghcr.io/egovernments/nginx:mainline-alpine
+# nginx:mainline-alpine can ship Alpine packages that already have security fixes (busybox,
+# ssl_client and zlib were flagged by the image scan). Upgrading picks up whatever Alpine has fixed.
+RUN apk upgrade --no-cache
 ENV WORK_DIR=/var/web/microplan-ui
 
 RUN mkdir -p ${WORK_DIR}
