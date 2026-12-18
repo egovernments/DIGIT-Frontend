@@ -5,6 +5,7 @@ import { updateLocalizationEntry } from "../pages/employee/NewAppConfiguration/r
 import { updatePopupFieldProperty } from "../pages/employee/NewAppConfiguration/redux/remoteConfigSlice";
 import { useCustomT } from "../pages/employee/NewAppConfiguration/hooks/useCustomT";
 import { I18N_KEYS } from "../utils/i18nKeyConstants";
+import { mergeMdmsOptions } from "../utils/mergeMdmsOptions";
 
 /**
  * PopupFieldConfigurator - Component for configuring popup field properties
@@ -55,19 +56,12 @@ const PopupFieldConfigurator = ({ field, t, disabled = false }) => {
   ) || {};
 
   // Master order, keeping the label code and show/hide state of any existing enums entry.
-  // The config's enums is the per-campaign SELECTION of master options (the app renders enums),
-  // so master options absent from enums are listed switched OFF — behaviour stays unchanged
-  // until the user turns them on.
-  const mergedOptions = React.useMemo(() => {
-    if (!isMdmsDriven || !Array.isArray(mdmsOptions) || mdmsOptions.length === 0) return null;
-    const enums = Array.isArray(field?.enums) ? field.enums : [];
-    return mdmsOptions.map((opt) => {
-      const existing = enums.find((e) => e?.code === opt.code);
-      return existing
-        ? { code: opt.code, name: existing.name || opt.name, isActive: existing.isActive !== false }
-        : { code: opt.code, name: opt.name, isActive: false };
-    });
-  }, [isMdmsDriven, mdmsOptions, field?.enums]);
+  // With no saved selection every option starts ON; once a selection exists, master options
+  // absent from it are listed OFF (see mergeMdmsOptions).
+  const mergedOptions = React.useMemo(
+    () => (isMdmsDriven ? mergeMdmsOptions(mdmsOptions, field?.enums) : null),
+    [isMdmsDriven, mdmsOptions, field?.enums]
+  );
 
   // Write the merged list into the config once it differs, so panel, preview and app agree
   useEffect(() => {
