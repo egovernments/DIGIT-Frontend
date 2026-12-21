@@ -1,0 +1,29 @@
+{
+  "id": "4870144e-9733-4eb7-8a13-fe9f93cebbaf",
+  "tenantId": "qa",
+  "code": "HCM-ADMIN-CONSOLE.dateWithBoundary",
+  "description": null,
+  "definition": {
+    "type": "object",
+    "title": "Generated schema for Root",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "required": [
+      "dateWithBoundary"
+    ],
+    "x-unique": [
+      "dateWithBoundary"
+    ],
+    "properties": {
+      "dateWithBoundary": {
+        "type": "boolean"
+      }
+    }
+  },
+  "isActive": true,
+  "auditDetails": {
+    "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "createdTime": 1793771880489,
+    "lastModifiedTime": 1793771880489
+  }
+}

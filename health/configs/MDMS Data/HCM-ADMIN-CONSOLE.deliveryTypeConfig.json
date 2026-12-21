@@ -1,0 +1,50 @@
+[
+  {
+    "id": "1f9669ca-6d76-4a2d-8a7a-06d0d012a6bc",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.deliveryTypeConfig",
+    "uniqueIdentifier": "1",
+    "data": {
+      "key": 1,
+      "code": "DIRECT",
+      "projectTypes": [
+        "NTD1",
+        "Oncho",
+        "Schisto",
+        "DEFAULT",
+        "Bednets",
+        "MR-DN",
+        "INT-CAMP",
+        "CO-DELIVERY"
+      ]
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777534834209,
+      "lastModifiedTime": 1790055947197
+    }
+  },
+  {
+    "id": "733ab3e4-dc10-4586-b598-e9ec61e4eb61",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.deliveryTypeConfig",
+    "uniqueIdentifier": "2",
+    "data": {
+      "key": 2,
+      "code": "INDIRECT",
+      "projectTypes": [
+        "MR-DN",
+        "CO-DELIVERY"
+      ]
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777534834097,
+      "lastModifiedTime": 1790055947251
+    }
+  }
+]

@@ -349,7 +349,7 @@ const SelectingBoundariesDuplicate = ({ onSelect, formData, ...props }) => {
                 </div>
               ) : null} */}
             </div>
-            <HeaderComponent className="select-boundary-screen-heading">{t(I18N_KEYS.COMPONENTS.CAMPAIGN_SELECT_BOUNDARY)}</HeaderComponent>
+            <HeaderComponent headingLevel={2} className="select-boundary-screen-heading">{t(I18N_KEYS.COMPONENTS.CAMPAIGN_SELECT_BOUNDARY)}</HeaderComponent>
             <p className="dates-description">{t(I18N_KEYS.COMPONENTS.CAMPAIGN_SELECT_BOUNDARIES_DESCRIPTION)}</p>
             <Wrapper
               hierarchyType={hierarchyType}

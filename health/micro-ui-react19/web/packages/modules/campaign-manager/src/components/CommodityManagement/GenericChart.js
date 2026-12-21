@@ -3,6 +3,7 @@ import React, { useRef, Fragment, useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import html2canvas from "html2canvas";
 import { I18N_KEYS } from "../../utils/i18nKeyConstants";
+import { activateOnKey } from "../../utils";
 
 // React 19 removed ReactDOM.findDOMNode, so Digit.Download.Image/PDF break.
 // All helpers use chart.current (already a DOM element) directly via html2canvas.
@@ -345,6 +346,11 @@ const Chip = (props) => {
               props.onClick && props.onClick(item.index);
               setState((prev) => prev + 1);
             }}
+            // Keyboard access: Tab reaches the switch, Enter/Space select it; aria-pressed says which is on.
+            role="button"
+            tabIndex={0}
+            aria-pressed={!!item.active}
+            onKeyDown={activateOnKey}
           >
             {props.t(`DSS_TAB_${item?.tabName?.toUpperCase()}`)}
           </div>

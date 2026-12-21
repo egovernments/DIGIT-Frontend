@@ -19,6 +19,7 @@ import { updatePageConditionalNav } from "./redux/remoteConfigSlice";
 import { fetchFlowPages, clearFlowPages } from "./redux/flowPagesSlice";
 import { fetchPageFields } from "./redux/pageFieldsSlice";
 import { I18N_KEYS } from "../../../utils/i18nKeyConstants";
+import { activateOnKey } from "../../../utils";
 
 /** Portal so the popup escapes side panels and fills the viewport layer */
 function BodyPortal({ children }) {
@@ -898,6 +899,9 @@ function NewNavigationLogicWrapper({ t, targetPages = [], viewMode }) {
             <div style={{ display: "inline-flex", alignItems: "center", gap: "0.75rem", whiteSpace: "nowrap" }}>
                 <div
                     role="button"
+                    // Was announced as a button but could not be reached with Tab or used with Enter/Space.
+                    tabIndex={0}
+                    onKeyDown={activateOnKey}
                     title={navLogicTitle}
                     aria-label={navLogicTitle}
                     onClick={() => openEditor(idx)}
@@ -913,6 +917,8 @@ function NewNavigationLogicWrapper({ t, targetPages = [], viewMode }) {
                 {/* Show delete icon for all rules, but only when more than 1 rule exists */}
                 {rules.length > 1 && !viewMode && (<div
                     role="button"
+                    tabIndex={0}
+                    onKeyDown={activateOnKey}
                     title={deleteRuleLabel}
                     aria-label={deleteRuleLabel}
                     onClick={() => deleteRuleFromList(idx)}
@@ -1245,6 +1251,9 @@ function NewNavigationLogicWrapper({ t, targetPages = [], viewMode }) {
                                                                             title={removeConditionLabel}
                                                                             aria-label={removeConditionLabel}
                                                                             role="button"
+                                                                            // Reachable with Tab and usable with Enter/Space, like a mouse click.
+                                                                            tabIndex={0}
+                                                                            onKeyDown={activateOnKey}
                                                                         >
                                                                             <SVG.Delete fill={"#C84C0E"} width={"1.25rem"} height={"1.25rem"} />
                                                                                 <span className="navigation-logic-popup__delete-condition-text">

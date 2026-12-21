@@ -1,0 +1,74 @@
+{
+  "id": "208f65b9-f913-465c-a4f4-d355ddc6a225",
+  "tenantId": "qa",
+  "code": "HCM-ADMIN-CONSOLE.ReadMeConfig",
+  "description": null,
+  "definition": {
+    "type": "object",
+    "title": "Generated schema for Root",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "required": [
+      "type"
+    ],
+    "x-unique": [
+      "type"
+    ],
+    "properties": {
+      "type": {
+        "type": "string"
+      },
+      "texts": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "header",
+            "isHeaderBold",
+            "inSheet",
+            "inUiInfo",
+            "descriptions"
+          ],
+          "properties": {
+            "header": {
+              "type": "string"
+            },
+            "inSheet": {
+              "type": "boolean"
+            },
+            "inUiInfo": {
+              "type": "boolean"
+            },
+            "descriptions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "text",
+                  "isStepRequired"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "isStepRequired": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            },
+            "isHeaderBold": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    }
+  },
+  "isActive": true,
+  "auditDetails": {
+    "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "lastModifiedBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "createdTime": 1777538842508,
+    "lastModifiedTime": 1777538842508
+  }
+}

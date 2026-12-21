@@ -266,6 +266,7 @@ const AddProducts = React.memo(({
               },
             }}
             id={"add-new-resource-popup"}
+            style={{ padding: "0.188rem 0" }}
           >
             {t(I18N_KEYS.COMPONENTS.ES_CAMPAIGN_ADD_PRODUCT_LINK)}
           </Link>

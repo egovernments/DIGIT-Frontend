@@ -1,0 +1,22 @@
+[
+  {
+    "tenantId": "qa",
+    "schemaCode": "HCM.MISSED_PLACE_REACHABILITY",
+    "uniqueIdentifier": "ROAD",
+    "data": {
+      "code": "ROAD",
+      "active": true
+    },
+    "isActive": true
+  },
+  {
+    "tenantId": "qa",
+    "schemaCode": "HCM.MISSED_PLACE_REACHABILITY",
+    "uniqueIdentifier": "WATER",
+    "data": {
+      "code": "WATER",
+      "active": true
+    },
+    "isActive": true
+  }
+]

@@ -1,0 +1,289 @@
+[
+  {
+    "id": "8f96d355-4733-418e-a612-ff41c8a26c8d",
+    "tenantId": "qa",
+    "schemaCode": "HCM.CHECKLIST_TYPES",
+    "uniqueIdentifier": "PERFORMANCE_STANDARD",
+    "data": {
+      "code": "PERFORMANCE_STANDARD",
+      "name": "PERFORMANCE_STANDARD",
+      "type": "DEFAULT"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790055996190,
+      "lastModifiedTime": 1790055996190
+    }
+  },
+  {
+    "id": "732a4e27-167f-4846-a017-f5b33808e47e",
+    "tenantId": "qa",
+    "schemaCode": "HCM.CHECKLIST_TYPES",
+    "uniqueIdentifier": "HEALTH_FACILITY_REFERRAL",
+    "data": {
+      "code": "HEALTH_FACILITY_REFERRAL",
+      "name": "HEALTH_FACILITY_REFERRAL",
+      "type": "DEFAULT"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790055996131,
+      "lastModifiedTime": 1790055996131
+    }
+  },
+  {
+    "id": "3dd15142-a648-41fd-a3da-f4882d9e33d2",
+    "tenantId": "qa",
+    "schemaCode": "HCM.CHECKLIST_TYPES",
+    "uniqueIdentifier": "SPAQ_PLANNING",
+    "data": {
+      "code": "SPAQ_PLANNING",
+      "name": "SPAQ_PLANNING",
+      "type": "INDIVIDUAL"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790055996064,
+      "lastModifiedTime": 1790055996064
+    }
+  },
+  {
+    "id": "bfab4256-7e27-46e3-bf2d-36702c7eb7bb",
+    "tenantId": "qa",
+    "schemaCode": "HCM.CHECKLIST_TYPES",
+    "uniqueIdentifier": "WAREHOUSE",
+    "data": {
+      "code": "WAREHOUSE",
+      "name": "WAREHOUSE",
+      "type": "DEFAULT"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777539931320,
+      "lastModifiedTime": 1790055996876
+    }
+  },
+  {
+    "id": "3b93bc4d-2863-40b8-aa4f-dcf579539099",
+    "tenantId": "qa",
+    "schemaCode": "HCM.CHECKLIST_TYPES",
+    "uniqueIdentifier": "TRAINING_SUPERVISION",
+    "data": {
+      "code": "TRAINING_SUPERVISION",
+      "name": "TRAINING_SUPERVISION",
+      "type": "DEFAULT"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777539931265,
+      "lastModifiedTime": 1790055996825
+    }
+  },
+  {
+    "id": "e871a149-7b6a-48d9-b44f-9e92fb7de52b",
+    "tenantId": "qa",
+    "schemaCode": "HCM.CHECKLIST_TYPES",
+    "uniqueIdentifier": "TEAM_FORMATION",
+    "data": {
+      "code": "TEAM_FORMATION",
+      "name": "TEAM_FORMATION",
+      "type": "DEFAULT"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777539931212,
+      "lastModifiedTime": 1790055996777
+    }
+  },
+  {
+    "id": "cfa0f6dd-ff7a-404f-977f-fc3b21f80d42",
+    "tenantId": "qa",
+    "schemaCode": "HCM.CHECKLIST_TYPES",
+    "uniqueIdentifier": "HF_RF_SICK",
+    "data": {
+      "code": "HF_RF_SICK",
+      "name": "HF_RF_SICK",
+      "type": "ASSESSMENT"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777539931162,
+      "lastModifiedTime": 1790055996728
+    }
+  },
+  {
+    "id": "099453a8-2c9c-4dd6-b3d8-854ea9554c0c",
+    "tenantId": "qa",
+    "schemaCode": "HCM.CHECKLIST_TYPES",
+    "uniqueIdentifier": "HF_RF_FEVER",
+    "data": {
+      "code": "HF_RF_FEVER",
+      "name": "HF_RF_FEVER",
+      "type": "ASSESSMENT"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777539931103,
+      "lastModifiedTime": 1790055996674
+    }
+  },
+  {
+    "id": "fc977015-fcdc-4f27-865e-1d6b404a0fd9",
+    "tenantId": "qa",
+    "schemaCode": "HCM.CHECKLIST_TYPES",
+    "uniqueIdentifier": "HF_RF_DRUG_SE_PC",
+    "data": {
+      "code": "HF_RF_DRUG_SE_PC",
+      "name": "HF_RF_DRUG_SE_PC",
+      "type": "ASSESSMENT"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777539931047,
+      "lastModifiedTime": 1790055996626
+    }
+  },
+  {
+    "id": "de82d424-c565-419c-b692-14e572a94cc6",
+    "tenantId": "qa",
+    "schemaCode": "HCM.CHECKLIST_TYPES",
+    "uniqueIdentifier": "HF_RF_DRUG_SE_CC",
+    "data": {
+      "code": "HF_RF_DRUG_SE_CC",
+      "name": "HF_RF_DRUG_SE_CC",
+      "type": "ASSESSMENT"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777539930984,
+      "lastModifiedTime": 1790055996571
+    }
+  },
+  {
+    "id": "a5a8967e-e259-49b6-b506-ba1c87e31883",
+    "tenantId": "qa",
+    "schemaCode": "HCM.CHECKLIST_TYPES",
+    "uniqueIdentifier": "IEC",
+    "data": {
+      "code": "IEC",
+      "name": "IEC",
+      "type": "ASSESSMENT"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777539930924,
+      "lastModifiedTime": 1790055996516
+    }
+  },
+  {
+    "id": "0b2fb492-1cb4-4645-bc22-b1931036fef1",
+    "tenantId": "qa",
+    "schemaCode": "HCM.CHECKLIST_TYPES",
+    "uniqueIdentifier": "TRAINING_MONITORING",
+    "data": {
+      "code": "TRAINING_MONITORING",
+      "name": "TRAINING_MONITORING",
+      "type": "DEFAULT"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "createdTime": 1777539930873,
+      "lastModifiedTime": 1777539930873
+    }
+  },
+  {
+    "id": "5b9983ec-1772-455e-92ea-3b9a6290561a",
+    "tenantId": "qa",
+    "schemaCode": "HCM.CHECKLIST_TYPES",
+    "uniqueIdentifier": "WAREHOUSE_MONITORING",
+    "data": {
+      "code": "WAREHOUSE_MONITORING",
+      "name": "WAREHOUSE_MONITORING",
+      "type": "DEFAULT"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "createdTime": 1777539930819,
+      "lastModifiedTime": 1777539930819
+    }
+  },
+  {
+    "id": "66577277-0743-4e3b-a002-0e7bb4046d9f",
+    "tenantId": "qa",
+    "schemaCode": "HCM.CHECKLIST_TYPES",
+    "uniqueIdentifier": "ELIGIBILITY",
+    "data": {
+      "code": "ELIGIBILITY",
+      "name": "ELIGIBILITY"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777539930771,
+      "lastModifiedTime": 1790055996463
+    }
+  },
+  {
+    "id": "6f30391a-7c41-48a2-9976-06be433cdb5d",
+    "tenantId": "qa",
+    "schemaCode": "HCM.CHECKLIST_TYPES",
+    "uniqueIdentifier": "HOUSEHOLD",
+    "data": {
+      "code": "HOUSEHOLD",
+      "name": "HOUSEHOLD",
+      "type": "ASSESSMENT"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777539930724,
+      "lastModifiedTime": 1790055996408
+    }
+  },
+  {
+    "id": "1c548f65-d92d-4647-992a-3acb0931dadd",
+    "tenantId": "qa",
+    "schemaCode": "HCM.CHECKLIST_TYPES",
+    "uniqueIdentifier": "INDIVIDUAL",
+    "data": {
+      "code": "INDIVIDUAL",
+      "name": "INDIVIDUAL",
+      "type": "ASSESSMENT"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777539930669,
+      "lastModifiedTime": 1790055996350
+    }
+  }
+]

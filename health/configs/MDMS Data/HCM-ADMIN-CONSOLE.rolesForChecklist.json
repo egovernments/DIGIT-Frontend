@@ -1,0 +1,138 @@
+[
+  {
+    "id": "8d2602e5-b9af-4934-b41d-a69f37ff51bc",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.rolesForChecklist",
+    "uniqueIdentifier": "DISTRIBUTOR",
+    "data": {
+      "key": 1,
+      "code": "DISTRIBUTOR"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790055982579,
+      "lastModifiedTime": 1790055982579
+    }
+  },
+  {
+    "id": "ed820307-dcad-4298-bf88-4453fe4d4591",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.rolesForChecklist",
+    "uniqueIdentifier": "WAREHOUSE_MANAGER",
+    "data": {
+      "key": 2,
+      "code": "WAREHOUSE_MANAGER"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790055982523,
+      "lastModifiedTime": 1790055982523
+    }
+  },
+  {
+    "id": "ee7db728-e009-4a83-949f-c22fa217ef18",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.rolesForChecklist",
+    "uniqueIdentifier": "HEALTH_FACILITY_WORKER",
+    "data": {
+      "key": 3,
+      "code": "HEALTH_FACILITY_WORKER"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790055982468,
+      "lastModifiedTime": 1790055982468
+    }
+  },
+  {
+    "id": "2a22a3a3-31fa-4640-915c-2102071cf2e5",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.rolesForChecklist",
+    "uniqueIdentifier": "COMMUNITY_SUPERVISOR",
+    "data": {
+      "key": 8,
+      "code": "COMMUNITY_SUPERVISOR"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790055982101,
+      "lastModifiedTime": 1790055982101
+    }
+  },
+  {
+    "id": "6a5a3b99-5160-4a86-9f8d-5b6571b8437f",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.rolesForChecklist",
+    "uniqueIdentifier": "DISTRICT_SUPERVISOR",
+    "data": {
+      "key": 4,
+      "code": "DISTRICT_SUPERVISOR"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538943641,
+      "lastModifiedTime": 1790055982412
+    }
+  },
+  {
+    "id": "0bfff3c8-e6c8-418e-be2b-a79019b40862",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.rolesForChecklist",
+    "uniqueIdentifier": "NATIONAL_SUPERVISOR",
+    "data": {
+      "key": 5,
+      "code": "NATIONAL_SUPERVISOR"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538943592,
+      "lastModifiedTime": 1790055982352
+    }
+  },
+  {
+    "id": "d0187bd5-bd11-470d-8e10-1c53c37dd07d",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.rolesForChecklist",
+    "uniqueIdentifier": "PROVINCIAL_SUPERVISOR",
+    "data": {
+      "key": 6,
+      "code": "PROVINCIAL_SUPERVISOR"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538943540,
+      "lastModifiedTime": 1790055982295
+    }
+  },
+  {
+    "id": "9948f766-4d0a-4865-ad04-913c716de999",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.rolesForChecklist",
+    "uniqueIdentifier": "TEAM_SUPERVISOR",
+    "data": {
+      "key": 7,
+      "code": "TEAM_SUPERVISOR"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538943490,
+      "lastModifiedTime": 1790055982236
+    }
+  }
+]

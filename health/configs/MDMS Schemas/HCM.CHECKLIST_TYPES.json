@@ -1,0 +1,32 @@
+{
+  "id": "b964f09f-74c9-4daa-910f-80d68e499624",
+  "tenantId": "qa",
+  "code": "HCM.CHECKLIST_TYPES",
+  "description": null,
+  "definition": {
+    "type": "object",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "required": [
+      "code",
+      "name"
+    ],
+    "x-unique": [
+      "code"
+    ],
+    "properties": {
+      "code": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      }
+    }
+  },
+  "isActive": true,
+  "auditDetails": {
+    "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "lastModifiedBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "createdTime": 1777539870297,
+    "lastModifiedTime": 1777539870297
+  }
+}

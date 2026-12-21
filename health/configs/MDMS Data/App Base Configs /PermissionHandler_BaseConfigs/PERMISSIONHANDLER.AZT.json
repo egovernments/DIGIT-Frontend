@@ -1,0 +1,688 @@
+{
+  "id": "1e2b9485-7fc1-42d1-8cd0-c894edf39137",
+  "tenantId": "qa",
+  "schemaCode": "HCM-ADMIN-CONSOLE.FormConfigTemplate",
+  "uniqueIdentifier": "PERMISSIONHANDLER.AZT",
+  "data": {
+    "name": "PERMISSIONHANDLER",
+    "flows": [
+      {
+        "body": [
+          {
+            "type": "template",
+            "format": "column",
+            "children": [
+              {
+                "type": "template",
+                "format": "card",
+                "children": [
+                  {
+                    "type": "template",
+                    "format": "row",
+                    "children": [
+                      {
+                        "type": "template",
+                        "format": "row",
+                        "children": [
+                          {
+                            "type": "template",
+                            "value": "NotificationsActive",
+                            "format": "icon",
+                            "fieldName": "notificansIcon",
+                            "properties": {
+                              "style": {
+                                "width": "1.5rem",
+                                "height": "1.5rem"
+                              },
+                              "wrapperStyle": {
+                                "width": "40px",
+                                "height": "40px",
+                                "display": "flex",
+                                "padding": "0.5rem",
+                                "alignItems": "center",
+                                "borderRadius": "8px",
+                                "justifyContent": "center",
+                                "backgroundColor": "#FEEFE7"
+                              }
+                            },
+                            "templateWrapperclassName": "menuCardIconTemplate"
+                          },
+                          {
+                            "type": "template",
+                            "format": "column",
+                            "children": [
+                              {
+                                "type": "template",
+                                "value": "CORE_COMMON_PERMISSION_NOTIFICATION",
+                                "format": "textTemplate",
+                                "required": true,
+                                "fieldName": "coreCommonPermissionNotification",
+                                "properties": {
+                                  "style": "title"
+                                }
+                              },
+                              {
+                                "type": "template",
+                                "value": "CORE_COMMON_PERMISSION_NOTIFICATION_DESC",
+                                "format": "textTemplate",
+                                "fieldName": "coreCommonPermissionNotificationDesc",
+                                "properties": {
+                                  "style": "description"
+                                }
+                              }
+                            ],
+                            "expanded": true,
+                            "fieldName": "column",
+                            "properties": {
+                              "mainAxisSize": "min",
+                              "mainAxisAlignment": "start"
+                            }
+                          }
+                        ],
+                        "expanded": true,
+                        "fieldName": "row2",
+                        "properties": {
+                          "mainAxisSize": "min",
+                          "mainAxisAlignment": "start"
+                        }
+                      }
+                    ],
+                    "fieldName": "row",
+                    "properties": {
+                      "mainAxisSize": "max",
+                      "mainAxisAlignment": "spaceBetween"
+                    }
+                  },
+                  {
+                    "type": "template",
+                    "label": "{{context.notificationPermissionStatus}}",
+                    "format": "tag",
+                    "fieldName": "notificationPermissionStatus"
+                  }
+                ],
+                "fieldName": "card"
+              },
+              {
+                "type": "template",
+                "format": "card",
+                "children": [
+                  {
+                    "type": "template",
+                    "format": "row",
+                    "children": [
+                      {
+                        "type": "template",
+                        "format": "row",
+                        "children": [
+                          {
+                            "type": "template",
+                            "value": "SettingsCell",
+                            "format": "icon",
+                            "fieldName": "icon2",
+                            "properties": {
+                              "style": {
+                                "width": "1.5rem",
+                                "height": "1.5rem"
+                              },
+                              "wrapperStyle": {
+                                "width": "40px",
+                                "height": "40px",
+                                "display": "flex",
+                                "padding": "0.5rem",
+                                "alignItems": "center",
+                                "borderRadius": "8px",
+                                "justifyContent": "center",
+                                "backgroundColor": "#FEEFE7"
+                              }
+                            },
+                            "templateWrapperclassName": "menuCardIconTemplate"
+                          },
+                          {
+                            "type": "template",
+                            "format": "column",
+                            "children": [
+                              {
+                                "type": "template",
+                                "value": "CORE_COMMON_PERMISSION_IGNOREBATTERYOPTIMIZATIONS",
+                                "format": "textTemplate",
+                                "required": true,
+                                "fieldName": "coreCommonPermissionIgnorebatteryoptimizations",
+                                "properties": {
+                                  "style": "title"
+                                }
+                              },
+                              {
+                                "type": "template",
+                                "value": "PERMISSION_HANDLER_ALLOW_BACKGROUND_ACTIVITY",
+                                "format": "textTemplate",
+                                "fieldName": "permissionHandlerAllowBackGroundActivity",
+                                "properties": {
+                                  "style": "description"
+                                }
+                              }
+                            ],
+                            "expanded": true,
+                            "fieldName": "column2",
+                            "properties": {
+                              "mainAxisSize": "min",
+                              "mainAxisAlignment": "start"
+                            }
+                          }
+                        ],
+                        "expanded": true,
+                        "fieldName": "row4",
+                        "properties": {
+                          "mainAxisSize": "min",
+                          "mainAxisAlignment": "start"
+                        }
+                      }
+                    ],
+                    "fieldName": "row3",
+                    "properties": {
+                      "mainAxisSize": "max",
+                      "mainAxisAlignment": "spaceBetween"
+                    }
+                  },
+                  {
+                    "type": "template",
+                    "label": "{{context.ignoreBatteryOptimizationsPermissionStatus}}",
+                    "format": "tag",
+                    "fieldName": "batteryStatus"
+                  }
+                ],
+                "fieldName": "card2"
+              },
+              {
+                "type": "template",
+                "format": "card",
+                "children": [
+                  {
+                    "type": "template",
+                    "format": "row",
+                    "children": [
+                      {
+                        "type": "template",
+                        "format": "row",
+                        "children": [
+                          {
+                            "id": "locationPermissionStatus_1",
+                            "type": "template",
+                            "value": "LocationOn",
+                            "format": "icon",
+                            "fieldName": "locationPermissionStatus",
+                            "properties": {
+                              "style": {
+                                "width": "1.5rem",
+                                "height": "1.5rem"
+                              },
+                              "wrapperStyle": {
+                                "width": "40px",
+                                "height": "40px",
+                                "display": "flex",
+                                "padding": "0.5rem",
+                                "alignItems": "center",
+                                "borderRadius": "8px",
+                                "justifyContent": "center",
+                                "backgroundColor": "#FEEFE7"
+                              }
+                            },
+                            "templateWrapperclassName": "menuCardIconTemplate"
+                          },
+                          {
+                            "type": "template",
+                            "format": "column",
+                            "children": [
+                              {
+                                "type": "template",
+                                "value": "CORE_COMMON_PERMISSION_LOCATION",
+                                "format": "textTemplate",
+                                "required": true,
+                                "fieldName": "coreCommonPermissionLocation",
+                                "properties": {
+                                  "style": "title"
+                                }
+                              },
+                              {
+                                "type": "template",
+                                "value": "CORE_COMMON_PERMISSION_LOCATION_DESC",
+                                "format": "textTemplate",
+                                "fieldName": "coreCommonPermissionLocationDesc",
+                                "properties": {
+                                  "style": "description"
+                                }
+                              }
+                            ],
+                            "expanded": true,
+                            "fieldName": "column3",
+                            "properties": {
+                              "mainAxisSize": "min",
+                              "mainAxisAlignment": "start"
+                            }
+                          }
+                        ],
+                        "expanded": true,
+                        "fieldName": "row6",
+                        "properties": {
+                          "mainAxisSize": "min",
+                          "mainAxisAlignment": "start"
+                        }
+                      }
+                    ],
+                    "fieldName": "row5",
+                    "properties": {
+                      "mainAxisSize": "max",
+                      "mainAxisAlignment": "spaceBetween"
+                    }
+                  },
+                  {
+                    "id": "locationPermissionStatus_2",
+                    "type": "template",
+                    "label": "{{context.locationPermissionStatus}}",
+                    "format": "tag",
+                    "fieldName": "locationPermissionStatus"
+                  }
+                ],
+                "fieldName": "card3"
+              },
+              {
+                "type": "template",
+                "format": "card",
+                "visible": "{{ context.showNearbyWifiDevices }}",
+                "children": [
+                  {
+                    "type": "template",
+                    "format": "row",
+                    "children": [
+                      {
+                        "type": "template",
+                        "format": "row",
+                        "children": [
+                          {
+                            "type": "template",
+                            "value": "Share",
+                            "format": "icon",
+                            "fieldName": "icon4",
+                            "properties": {
+                              "style": {
+                                "width": "1.5rem",
+                                "height": "1.5rem"
+                              },
+                              "wrapperStyle": {
+                                "width": "40px",
+                                "height": "40px",
+                                "display": "flex",
+                                "padding": "0.5rem",
+                                "alignItems": "center",
+                                "borderRadius": "8px",
+                                "justifyContent": "center",
+                                "backgroundColor": "#FEEFE7"
+                              }
+                            },
+                            "templateWrapperclassName": "menuCardIconTemplate"
+                          },
+                          {
+                            "type": "template",
+                            "format": "column",
+                            "children": [
+                              {
+                                "type": "template",
+                                "value": "CORE_COMMON_PERMISSION_NEARBYWIFIDEVICES",
+                                "format": "textTemplate",
+                                "required": true,
+                                "fieldName": "coreCommonPermissionNearbywifidevices",
+                                "properties": {
+                                  "style": "title"
+                                }
+                              },
+                              {
+                                "type": "template",
+                                "value": "CORE_COMMON_PERMISSION_NEARBYWIFIDEVICES_DESC",
+                                "format": "textTemplate",
+                                "fieldName": "coreCommonPermissionNearbywifidevicesDesc",
+                                "properties": {
+                                  "style": "description"
+                                }
+                              }
+                            ],
+                            "expanded": true,
+                            "fieldName": "column4",
+                            "properties": {
+                              "mainAxisSize": "min",
+                              "mainAxisAlignment": "start"
+                            }
+                          }
+                        ],
+                        "expanded": true,
+                        "fieldName": "row8",
+                        "properties": {
+                          "mainAxisSize": "min",
+                          "mainAxisAlignment": "start"
+                        }
+                      }
+                    ],
+                    "fieldName": "row7",
+                    "properties": {
+                      "mainAxisSize": "max",
+                      "mainAxisAlignment": "spaceBetween"
+                    }
+                  },
+                  {
+                    "type": "template",
+                    "label": "{{context.nearbyWifiDevicesPermissionStatus}}",
+                    "format": "tag",
+                    "fieldName": "nearByDevicesStatus"
+                  }
+                ],
+                "fieldName": "card4"
+              },
+              {
+                "type": "template",
+                "format": "card",
+                "visible": "{{ context.showBluetoothScan }}",
+                "children": [
+                  {
+                    "type": "template",
+                    "format": "row",
+                    "children": [
+                      {
+                        "type": "template",
+                        "format": "row",
+                        "children": [
+                          {
+                            "type": "template",
+                            "value": "Share",
+                            "format": "icon",
+                            "fieldName": "icon5",
+                            "properties": {
+                              "style": {
+                                "width": "1.5rem",
+                                "height": "1.5rem"
+                              },
+                              "wrapperStyle": {
+                                "width": "40px",
+                                "height": "40px",
+                                "display": "flex",
+                                "padding": "0.5rem",
+                                "alignItems": "center",
+                                "borderRadius": "8px",
+                                "justifyContent": "center",
+                                "backgroundColor": "#FEEFE7"
+                              }
+                            },
+                            "templateWrapperclassName": "menuCardIconTemplate"
+                          },
+                          {
+                            "type": "template",
+                            "format": "column",
+                            "children": [
+                              {
+                                "type": "template",
+                                "value": "CORE_COMMON_PERMISSION_BLUETOOTHSCAN",
+                                "format": "textTemplate",
+                                "required": true,
+                                "fieldName": "coreCommonPermissionBluetoothscan",
+                                "properties": {
+                                  "style": "title"
+                                }
+                              },
+                              {
+                                "type": "template",
+                                "value": "CORE_COMMON_PERMISSION_BLUETOOTHSCAN_DESC",
+                                "format": "textTemplate",
+                                "fieldName": "coreCommonPermissionBluetoothscanDesc",
+                                "properties": {
+                                  "style": "description"
+                                }
+                              }
+                            ],
+                            "expanded": true,
+                            "fieldName": "column5",
+                            "properties": {
+                              "mainAxisSize": "min",
+                              "mainAxisAlignment": "start"
+                            }
+                          }
+                        ],
+                        "expanded": true,
+                        "fieldName": "row10",
+                        "properties": {
+                          "mainAxisSize": "min",
+                          "mainAxisAlignment": "start"
+                        }
+                      }
+                    ],
+                    "fieldName": "row9",
+                    "properties": {
+                      "mainAxisSize": "max",
+                      "mainAxisAlignment": "spaceBetween"
+                    }
+                  },
+                  {
+                    "type": "template",
+                    "label": "{{context.bluetoothScanPermissionStatus}}",
+                    "format": "tag",
+                    "fieldName": "blueToothPermissionStatus"
+                  }
+                ],
+                "fieldName": "card5"
+              },
+              {
+                "type": "template",
+                "format": "card",
+                "children": [
+                  {
+                    "type": "template",
+                    "format": "row",
+                    "children": [
+                      {
+                        "type": "template",
+                        "format": "row",
+                        "children": [
+                          {
+                            "type": "template",
+                            "value": "CameraAltRounded",
+                            "format": "icon",
+                            "fieldName": "icon6",
+                            "properties": {
+                              "style": {
+                                "width": "1.5rem",
+                                "height": "1.5rem"
+                              },
+                              "wrapperStyle": {
+                                "width": "40px",
+                                "height": "40px",
+                                "display": "flex",
+                                "padding": "0.5rem",
+                                "alignItems": "center",
+                                "borderRadius": "8px",
+                                "justifyContent": "center",
+                                "backgroundColor": "#FEEFE7"
+                              }
+                            },
+                            "templateWrapperclassName": "menuCardIconTemplate"
+                          },
+                          {
+                            "type": "template",
+                            "format": "column",
+                            "children": [
+                              {
+                                "type": "template",
+                                "value": "CORE_COMMON_PERMISSION_CAMERA",
+                                "format": "textTemplate",
+                                "fieldName": "coreCommonPermissionCamera",
+                                "properties": {
+                                  "style": "title"
+                                }
+                              },
+                              {
+                                "type": "template",
+                                "value": "CORE_COMMON_PERMISSION_CAMERA_DESC",
+                                "format": "textTemplate",
+                                "fieldName": "coreCommonPermissionCameraDesc",
+                                "properties": {
+                                  "style": "description"
+                                }
+                              }
+                            ],
+                            "expanded": true,
+                            "fieldName": "column6",
+                            "properties": {
+                              "mainAxisSize": "min",
+                              "mainAxisAlignment": "start"
+                            }
+                          }
+                        ],
+                        "expanded": true,
+                        "fieldName": "row12",
+                        "properties": {
+                          "mainAxisSize": "min",
+                          "mainAxisAlignment": "start"
+                        }
+                      }
+                    ],
+                    "fieldName": "row11",
+                    "properties": {
+                      "mainAxisSize": "max",
+                      "mainAxisAlignment": "spaceBetween"
+                    }
+                  },
+                  {
+                    "type": "template",
+                    "label": "{{context.cameraPermissionStatus}}",
+                    "format": "tag",
+                    "fieldName": "cameraPermissionStatus"
+                  }
+                ],
+                "fieldName": "card6"
+              }
+            ],
+            "fieldName": "permissionHandler_column",
+            "properties": {
+              "mainAxisSize": "min",
+              "mainAxisAlignment": "start"
+            }
+          }
+        ],
+        "name": "permissionHandler",
+        "order": 1,
+        "footer": [
+          {
+            "type": "template",
+            "label": "CORE_COMMON_ALLOW_ACCESS",
+            "format": "button",
+            "onAction": [
+              {
+                "actionType": "REQUEST_PERMISSION",
+                "properties": {
+                  "required": false,
+                  "permission": "camera"
+                }
+              },
+              {
+                "actionType": "REQUEST_PERMISSION",
+                "properties": {
+                  "required": true,
+                  "permission": "nearbyWifiDevices"
+                }
+              },
+              {
+                "actionType": "REQUEST_PERMISSION",
+                "properties": {
+                  "required": "true",
+                  "permission": "notification"
+                }
+              },
+              {
+                "actionType": "REQUEST_PERMISSION",
+                "properties": {
+                  "required": true,
+                  "permission": "ignoreBatteryOptimizations"
+                }
+              },
+              {
+                "actionType": "REQUEST_PERMISSION",
+                "properties": {
+                  "required": "true",
+                  "permission": "bluetoothScan"
+                }
+              },
+              {
+                "actionType": "REQUEST_PERMISSION",
+                "properties": {
+                  "required": true,
+                  "permission": "location"
+                }
+              },
+              {
+                "actionType": "REQUEST_ALL_PERMISSIONS",
+                "properties": {}
+              },
+              {
+                "actionType": "ATTEMPT_NAVIGATION",
+                "properties": {}
+              }
+            ],
+            "fieldName": "permissionHandlerButton",
+            "properties": {
+              "size": "large",
+              "type": "primary",
+              "mainAxisSize": "max"
+            }
+          },
+          {
+            "type": "template",
+            "label": "CORE_COMMON_DONT_ALLOW",
+            "format": "button",
+            "onAction": [
+              {
+                "actionType": "SHOW_DIALOG",
+                "properties": {}
+              }
+            ],
+            "fieldName": "permissionHandlerButton2",
+            "properties": {
+              "size": "large",
+              "type": "secondary",
+              "mainAxisSize": "max"
+            }
+          }
+        ],
+        "header": [
+          {
+            "label": "CORE_COMMON_BACK",
+            "format": "backLink",
+            "onAction": [
+              {
+                "actionType": "BACK_NAVIGATION",
+                "properties": {}
+              }
+            ]
+          }
+        ],
+        "heading": "CORE_COMMON_ALLOW_PERMISSIONS",
+        "category": "PERMISSIONHANDLER",
+        "screenType": "TEMPLATE",
+        "description": "CORE_COMMON_PERMISSION_ACCESS_PAGE_DESC",
+        "initActions": [],
+        "wrapperConfig": {
+          "rootEntity": "PermissionModel",
+          "wrapperName": "PermissionWrapper"
+        }
+      }
+    ],
+    "order": 8,
+    "active": true,
+    "project": "AZT",
+    "version": 1,
+    "disabled": false,
+    "isSelected": true,
+    "initialPage": "permissionHandler"
+  },
+  "isActive": true,
+  "auditDetails": {
+    "createdBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+    "lastModifiedBy": "f4dd0b5d-5ed0-4633-80ec-d8c760cbc5f6",
+    "createdTime": 1796191786831,
+    "lastModifiedTime": 1796213961236
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "c50381b6-9f08-4aab-9439-1107a7603a35",
+  "tenantId": "qa",
+  "code": "HCM.MISSED_PLACE_TYPES",
+  "description": "Type of a missed place added at the lowest boundary level",
+  "definition": {
+    "type": "object",
+    "title": "MissedPlaceType",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "required": ["code", "active"],
+    "x-unique": ["code"],
+    "properties": {
+      "code": {
+        "type": "string"
+      },
+      "active": {
+        "type": "boolean",
+        "default": true
+      }
+    },
+    "additionalProperties": false
+  },
+  "isActive": true,
+  "auditDetails": {
+    "createdBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
+    "lastModifiedBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
+    "createdTime": 1793269779836,
+    "lastModifiedTime": 1793269779836
+  }
+}

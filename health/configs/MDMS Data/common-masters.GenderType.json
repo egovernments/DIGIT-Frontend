@@ -1,0 +1,38 @@
+[
+  {
+    "id": "1ffb502d-05ea-4428-8a0e-c81b7740afe8",
+    "tenantId": "qa",
+    "schemaCode": "common-masters.GenderType",
+    "uniqueIdentifier": "MALE",
+    "data": {
+      "code": "MALE",
+      "name": "MALE",
+      "active": true
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
+      "createdTime": 1777528448628,
+      "lastModifiedTime": 1795512640205
+    }
+  },
+  {
+    "id": "1b00ca77-f7ee-41f7-a32e-95f68f38ba19",
+    "tenantId": "qa",
+    "schemaCode": "common-masters.GenderType",
+    "uniqueIdentifier": "FEMALE",
+    "data": {
+      "code": "FEMALE",
+      "name": "FEMALE",
+      "active": true
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
+      "createdTime": 1777528448570,
+      "lastModifiedTime": 1795512661903
+    }
+  }
+]

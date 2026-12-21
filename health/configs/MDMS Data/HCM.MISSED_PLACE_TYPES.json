@@ -1,0 +1,32 @@
+[
+  {
+    "tenantId": "qa",
+    "schemaCode": "HCM.MISSED_PLACE_TYPES",
+    "uniqueIdentifier": "RURAL",
+    "data": {
+      "code": "RURAL",
+      "active": true
+    },
+    "isActive": true
+  },
+  {
+    "tenantId": "qa",
+    "schemaCode": "HCM.MISSED_PLACE_TYPES",
+    "uniqueIdentifier": "URBAN",
+    "data": {
+      "code": "URBAN",
+      "active": true
+    },
+    "isActive": true
+  },
+  {
+    "tenantId": "qa",
+    "schemaCode": "HCM.MISSED_PLACE_TYPES",
+    "uniqueIdentifier": "SLUM",
+    "data": {
+      "code": "SLUM",
+      "active": true
+    },
+    "isActive": true
+  }
+]

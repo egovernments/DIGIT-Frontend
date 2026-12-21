@@ -20,6 +20,7 @@ import { updateSelectedField } from "./redux/remoteConfigSlice";
 import { fetchFlowPages } from "./redux/flowPagesSlice";
 import { fetchPageFields } from "./redux/pageFieldsSlice";
 import { I18N_KEYS } from "../../../utils/i18nKeyConstants";
+import { activateOnKey } from "../../../utils";
 import useCampaignStore from "../../../hooks/useCampaignStore";
 
 /** Portal so the popup escapes side panels and fills the viewport layer */
@@ -1097,6 +1098,9 @@ function NewDependentFieldWrapper({ t, viewMode }) {
             <div style={{ display: "inline-flex", alignItems: "center", gap: "0.75rem", whiteSpace: "nowrap" }}>
                 <div
                     role="button"
+                    // Was announced as a button but could not be reached with Tab or used with Enter/Space.
+                    tabIndex={0}
+                    onKeyDown={activateOnKey}
                     title={addDisplayLogicLabel}
                     aria-label={addDisplayLogicLabel}
                     onClick={() => onEdit(idx)}
@@ -1107,6 +1111,8 @@ function NewDependentFieldWrapper({ t, viewMode }) {
 
                 {!viewMode && (<div
                     role="button"
+                    tabIndex={0}
+                    onKeyDown={activateOnKey}
                     title={deleteRuleLabel}
                     aria-label={deleteRuleLabel}
                     onClick={() => onDelete(idx)}

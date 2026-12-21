@@ -1,0 +1,33 @@
+{
+  "id": "7fa1c3ff-e795-4c19-8766-39c061674a61",
+  "tenantId": "qa",
+  "code": "HCM-ADMIN-CONSOLE.MobileAppLink",
+  "description": "HCM-ADMIN-CONSOLE.MobileAppLink",
+  "definition": {
+    "type": "object",
+    "title": "Generated schema for Root",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "required": [
+      "appLink",
+      "hierarchy"
+    ],
+    "x-unique": [
+      "hierarchy"
+    ],
+    "properties": {
+      "appLink": {
+        "type": "string"
+      },
+      "hierarchy": {
+        "type": "string"
+      }
+    }
+  },
+  "isActive": true,
+  "auditDetails": {
+    "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "lastModifiedBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "createdTime": 1777538602039,
+    "lastModifiedTime": 1777538602039
+  }
+}

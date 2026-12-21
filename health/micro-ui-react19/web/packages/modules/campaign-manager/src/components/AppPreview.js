@@ -135,7 +135,7 @@ const AppPreview = ({ data = {}, selectedField, t, onFieldClick }) => {
         >
           <Card className="app-card" style={{}}>
             {/* RENDERING HEADER AND SUB-HEADING */}
-            {data.heading && <CardHeader className="app-preview-card-header">{t(data.heading)}</CardHeader>}
+            {data.heading && <CardHeader className="app-preview-card-header" role="heading" aria-level={2}>{t(data.heading)}</CardHeader>}
             {data.description && <CardText className="app-preview-sub-heading">{t(data.description)}</CardText>}
 
             {/* Info card driven by the page-level conditions.infoCardText (mirrors the mobile app) */}
