@@ -11,7 +11,7 @@ window.Digit.Hooks = Hooks;
 const DigitUILazy = lazy(() => import("@egovernments/digit-ui-module-core").then((module) => ({ default: module.DigitUI })));
 
 // Enabled modules for console variant.
-const enabledModules = ["assignment", "Workbench", "Utilities", "Campaign", "DSS", "PGR", "HRMS"];
+const enabledModules = ["assignment", "Workbench", "Utilities", "Campaign", "DSS", "PGR", "HRMS", "Dedupe"];
 
 const initTokens = (stateCode) => {
   const userType = window.sessionStorage.getItem("userType") || process.env.REACT_APP_USER_TYPE || "EMPLOYEE";
@@ -57,12 +57,13 @@ const MainApp = ({ stateCode, enabledModules }) => {
       try {
         // Every module named in enabledModules has to be registered here too -
         // listing it alone only exposes the route, with nothing behind it.
-        const [campaignModule, workbenchModule, dssModule, paymentsModule, pgrModule, hrmsModule] = await Promise.all([
+        const [campaignModule, workbenchModule, dssModule, pgrModule, hrmsModule, dedupeModule] = await Promise.all([
           import(/* webpackChunkName: "campaign-manager" */ "@egovernments/digit-ui-module-campaign-manager"),
           import(/* webpackChunkName: "workbench" */ "@egovernments/digit-ui-module-workbench"),
           import(/* webpackChunkName: "health-dss" */ "@egovernments/digit-ui-module-health-dss"),
           import(/* webpackChunkName: "pgr" */ "@egovernments/digit-ui-module-health-pgr"),
           import(/* webpackChunkName: "health-hrms" */ "@egovernments/digit-ui-module-health-hrms"),
+          import(/* webpackChunkName: "health-dedupe" */ "@egovernments/digit-ui-module-health-dedupe"),
         ]);
 
         if (campaignModule?.initCampaignComponents) {
@@ -79,6 +80,9 @@ const MainApp = ({ stateCode, enabledModules }) => {
         }
         if (hrmsModule?.initHRMSComponents) {
           hrmsModule.initHRMSComponents();
+        }
+        if (dedupeModule?.initDedupeComponents) {
+          dedupeModule.initDedupeComponents();
         }
       } catch (error) {
         console.log("Error loading modules:", error);
