@@ -44,6 +44,7 @@ const PendingTransactionsTab = ({
   actionedStockIds,
   onStockActioned,
   onStockSettled,
+  refreshToken,
 }) => {
   const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState("");
@@ -548,6 +549,19 @@ const PendingTransactionsTab = ({
     setSearchQuery(e.target.value);
   };
 
+  /**
+   * The dashboard bumps this when a write lands, after waiting for the search
+   * index to show it. Skipped on first render: the queries have just run.
+   */
+  const firstRefreshRef = useRef(true);
+  useEffect(() => {
+    if (firstRefreshRef.current) {
+      firstRefreshRef.current = false;
+      return;
+    }
+    refetchRecords();
+  }, [refreshToken]);
+
   // The lookup calls only cover the current page now, so they no longer gate
   // first paint on the whole campaign.
   const isLoading =
@@ -576,6 +590,7 @@ const PendingTransactionsTab = ({
     onSortChange: handleSortChange,
     isFetching,
   };
+
 
   return (
     <div>

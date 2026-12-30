@@ -6,8 +6,6 @@ import StockSummaryTab from "./StockSummaryTab";
 import PendingTransactionsTab from "./PendingTransactionsTab";
 import DateRangePicker from "./DateRangePicker";
 import { useLocation } from "react-router-dom";
-import useStockData from "../../hooks/useStockData";
-import { computeStockSummary } from "../../utils/stockDataProcessor";
 import { I18N_KEYS } from "../../utils/i18nKeyConstants";
 import useWarehouseManagerSync from "../../hooks/useWarehouseManagerSync";
 import { useCommodityProject } from "./CommodityProjectContext";
@@ -208,7 +206,57 @@ const CommodityDashboard = () => {
     reset: resetBatchState,
     abort: abortBatchProcessing,
     isRecovered,
+    createdIds: batchCreatedIds,
   } = useBatchStockCreation({ tenantId, campaignNumber });
+
+  const { waitForRecords } = useStockIndexSync({ campaignNumber, tenantId });
+
+  /**
+   * Bumped when a write lands, to tell the tabs to re-read.
+   *
+   * The dashboard used to hold every stock record for the campaign and hand the
+   * same array to all three tabs, so one refetch here refreshed all of them.
+   * Each tab now fetches only the page, totals or facilities it displays, which
+   * is the whole point of the contract, and this counter is what replaces that
+   * shared refetch.
+   */
+  const [refreshToken, setRefreshToken] = useState(0);
+  const refreshTabs = useCallback(() => setRefreshToken((n) => n + 1), []);
+
+  /**
+   * Waits for newly written records to appear in the search index, then tells
+   * the tabs to re-read.
+   *
+   * The write path and the read path are different stores: a shipment is
+   * created against the stock service and only reaches the index 30-60 seconds
+   * later (§4.1). Refreshing the moment the write returns therefore re-reads a
+   * list that provably cannot contain the new rows yet, which is what made a
+   * 97-record shipment look like it had not happened until a manual refresh.
+   *
+   * Refreshes either way: if the index has not caught up within the poll's
+   * timeout, a stale list is still better than none, and the user is told.
+   */
+  const awaitIndexThenRefresh = useCallback(
+    (ids) => {
+      if (!ids || !ids.length) {
+        // Nothing to wait for, so fall back to asking again shortly.
+        setTimeout(refreshTabs, 2000);
+        return;
+      }
+      waitForRecords(ids, (rows) => ids.every((id) => rows.some((row) => row.id === id)))
+        .then((seen) => {
+          refreshTabs();
+          if (!seen) {
+            setShowToast({
+              key: "warning",
+              label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_SHIPMENT_SYNC_TIMEOUT),
+            });
+          }
+        })
+        .catch(() => refreshTabs());
+    },
+    [waitForRecords, refreshTabs, t]
+  );
 
   // Store original sheet data and clientRef mapping for result sheet generation
   const originalSheetDataRef = useRef(null);
@@ -285,7 +333,10 @@ const CommodityDashboard = () => {
 
     if (batchResult === "success") {
       setShowToast({ key: "success", label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_STOCK_UPLOAD_SUCCESS) });
-      refetchStockData?.();
+      // The write has landed; the search index trails it by 30-60s (§4.1).
+      // Wait for the records to appear before telling the tabs to re-read,
+      // instead of refreshing immediately into a list that cannot show them yet.
+      awaitIndexThenRefresh(batchCreatedIds);
     } else if (batchResult === "partial_failure") {
       setShowToast({
         key: "warning",
@@ -295,7 +346,7 @@ const CommodityDashboard = () => {
           failed: batchStatus.failedRecords,
         }),
       });
-      refetchStockData?.();
+      awaitIndexThenRefresh(batchCreatedIds);
     } else if (batchResult === "all_failed") {
       setShowToast({ key: "error", label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_BATCH_ALL_FAILED_TOAST) });
     }
@@ -393,15 +444,6 @@ const CommodityDashboard = () => {
     };
   }, [dateRange, campaignCreatedDate, campaignEndDate]);
 
-  const { data: rawStockData, isLoading: stockLoading, metadata, source, refetch: refetchStockData } = useStockData({
-    tenantId,
-    dateRange: effectiveDateRange,
-    referenceId: projectId,
-    campaignId,
-    campaignNumber,
-    useKibana: useKibanaFlag,
-  });
-
   // Stock IDs the user has just accepted or rejected.
   //
   // The pending list reads from the search index, which catches up a few seconds
@@ -444,26 +486,32 @@ const CommodityDashboard = () => {
     });
   }, []);
 
-  const stockSummary = useMemo(
-    () => computeStockSummary({ source, metadata, data: rawStockData }),
-    [source, metadata, rawStockData]
-  );
-
   const { totalManagers, syncedManagers, syncRate, isLoading: syncLoading } = useWarehouseManagerSync({
     enabled: useKibanaFlag,
     dateRange: effectiveDateRange,
     campaignNumber,
   });
 
+  /**
+   * The Data Sync card's figures.
+   *
+   * These used to have a second source: every stock record in the campaign was
+   * loaded and the distinct facilities counted. That fallback was not worth the
+   * call it cost. It set totalFacilities and syncedFacilities to the same
+   * number and syncRate to a hardcoded 0, so it always read "N of N synced, 0%"
+   * — a figure that says nothing and is wrong twice. useWarehouseManagerSync
+   * asks the server for the real counts, so it is now the only source, and when
+   * it has nothing the card says so rather than showing an invented pair.
+   */
   const enrichedStockSummary = useMemo(() => {
-    if (!syncLoading && (totalManagers > 0 || syncedManagers > 0)) {
-      return {
-        ...stockSummary,
-        dataSyncStats: { totalFacilities: totalManagers, syncedFacilities: syncedManagers, syncRate },
-      };
-    }
-    return stockSummary;
-  }, [stockSummary, syncLoading, totalManagers, syncedManagers, syncRate]);
+    const haveCounts = !syncLoading && (totalManagers > 0 || syncedManagers > 0);
+    return {
+      commoditySummaries: [],
+      dataSyncStats: haveCounts
+        ? { totalFacilities: totalManagers, syncedFacilities: syncedManagers, syncRate }
+        : null,
+    };
+  }, [syncLoading, totalManagers, syncedManagers, syncRate]);
 
   const handleDateRangeSelect = (name, { startDate, endDate }) => {
     setDateRange({
@@ -705,8 +753,11 @@ const CommodityDashboard = () => {
                   : "digit-dss-switch-tab-unselected"
               }
               onClick={() => {
+                // No refetch here any more. Each tab owns its own query and
+                // react-query decides whether its data is stale; forcing a
+                // round trip on every tab click existed only because all three
+                // tabs shared one array that any of them could have dirtied.
                 setActiveTab(tab.key);
-                if (refetchStockData) refetchStockData();
               }}
             >
               {tab.label}
@@ -717,10 +768,11 @@ const CommodityDashboard = () => {
 
       {activeTab === "transaction" && (
         // Migrated to the API contract: fetches its own tiles (§3.2) and page
-        // (§3.1) rather than counting and filtering the shared rawStockData
-        // array. stockSummary stays: it feeds the warehouse-manager sync card,
-        // which is a different data source.
+        // (§3.1) rather than counting and filtering a shared array of every
+        // record in the campaign. stockSummary carries only the
+        // warehouse-manager sync figures now, which come from their own query.
         <TransactionSummaryTab
+          refreshToken={refreshToken}
           campaignNumber={campaignNumber}
           dateRange={effectiveDateRange}
           stockSummary={enrichedStockSummary}
@@ -738,6 +790,7 @@ const CommodityDashboard = () => {
         // Stock Summary List. stockSummary stays for the warehouse-manager sync
         // card, which is a different data source.
         <StockSummaryTab
+          refreshToken={refreshToken}
           stockSummary={enrichedStockSummary}
           dateRange={effectiveDateRange}
           tenantId={tenantId}
@@ -753,9 +806,9 @@ const CommodityDashboard = () => {
       )}
       {activeTab === "pending" && (
         // Migrated to the API contract: fetches its own page via §3.1 rather
-        // than filtering the shared rawStockData array. The remaining tabs still
-        // take rawStockData until they are migrated too.
+        // than filtering a shared array of every record in the campaign.
         <PendingTransactionsTab
+          refreshToken={refreshToken}
           campaignNumber={campaignNumber}
           tenantId={tenantId}
           campaignId={campaignId}
@@ -777,10 +830,10 @@ const CommodityDashboard = () => {
           userBoundary={userBoundary}
           isTopLevel={isTopLevel}
           onClose={() => setShowNewShipmentPopup(false)}
-          onSuccess={() => {
+          onSuccess={(createdIds) => {
             setShowNewShipmentPopup(false);
             setShowToast({ key: "success", label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_STOCK_UPLOAD_SUCCESS) });
-            refetchStockData?.();
+            awaitIndexThenRefresh(createdIds);
           }}
           onBatchStart={handleBatchStart}
         />

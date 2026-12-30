@@ -119,9 +119,11 @@ These were found while reading the validation path and do not depend on any back
 step forward from a known position; there is no way to address page 7 without walking pages
 1–6. The footer therefore shows Previous, Next and a range.
 
-**Export is disabled rather than wrong.** Under cursor paging the existing Excel button
-would have exported the current page and called it the full data set. It is hidden unless a
-caller supplies a real paginated `onExport`. Implementing that is tracked in §6.
+**Export walks the cursor; it never writes a partial file.** Under cursor paging there is no
+single call that returns a whole list, so `useCommodityExport` pages to the end itself — 5,000
+rows a page for record lists, 200 facilities a page for §3.4 — passing the same filters, sort
+and search the table is showing. If any page fails the export fails and writes nothing: a short
+file that looks complete is worse than no file, because the user cannot tell the difference.
 
 **Pending Returns deliberately sends no date filter.** `createdTime` comes from the mobile
 device's clock. A phone a few days out would push a return outside the selected window and
@@ -160,16 +162,25 @@ both the old array and the new `campaignNumber` during the transition.
 | Pending Returns (§3.1) | **Done** |
 | Transaction Summary (§3.2 tiles + §3.1 list) | **Done** |
 | Stock Summary (§3.3 cards + §3.1 list + §3.4 facilities) | **Done** |
-| Ship / New Shipment stock check (§3.3) | Ship Commodity now validates against §3.3; the dialogs' own migration is outstanding |
-| `CommodityDashboard.js` — stop loading every record | Outstanding. No tab uses `rawStockData` any more; it survives only as the `dataSyncStats` fallback when the Kibana sync query returns nothing. Removing it changes what the Data Sync card shows, so it needs its own decision. |
-| `useBatchStockCreation.js` — capture `r.id` | Not started |
-| Paginated export (§5) | Not started |
-| Delete `utils/stockDataProcessor.js`; drop the `/stock/v1/_search` fallback | Not started |
+| Ship / New Shipment stock check (§3.3) | **Done** |
+| `useBatchStockCreation.js` — capture `r.id` | **Done** |
+| `CommodityDashboard.js` — stop loading every record | **Done** |
+| Paginated export (§5) | **Done** |
+| Delete `stockDataProcessor.js` and the `/stock/v1/_search` fallback | **Done** |
+
+Nothing loads a whole campaign any more. `useStockData`, `useKibanaStockSearch`,
+`useStockSearch` and `stockDataProcessor` are deleted, and `useStockData` is no longer
+exported from the module's hook registry.
 
 ### Before release
 
 - **Seed the new localisation keys** in `en_MZ`, `fr_MZ`, `pt_MZ`. French and Portuguese need
-  a native speaker. Three pre-existing keys are also unseeded: `HCM_UPDATING`,
+  a native speaker. Added by this work: `HCM_STOCK_COULD_NOT_BE_VERIFIED`,
+  `HCM_PAGINATION_PREVIOUS`, `HCM_PAGINATION_NEXT`, `HCM_PAGINATION_RANGE`,
+  `HCM_DATA_LOAD_FAILED`, `HCM_RETRY`, `HCM_PRODUCTS_DROPPED`, `HCM_NO_MEASURES_MATCHED`,
+  `HCM_STOCK_CHECK_FAILED`, `HCM_AVAILABLE_WITH_IN_TRANSIT`, `HCM_RETURN_ALREADY_ACTIONED`,
+  `HCM_IN_TRANSIT_IN`, `HCM_EXPORTING`, `HCM_EXPORT_FAILED`, `HCM_SHIPMENT_SYNCING`,
+  `HCM_SHIPMENT_SYNC_TIMEOUT`. Three pre-existing keys are also unseeded: `HCM_UPDATING`,
   `HCM_STOCK_UPDATE_FAILED`, `HCM_STOCK_RECORD_NOT_FOUND`.
 - **Nothing here is end-to-end testable on dev yet.** The commodity chart configuration is not
   merged on dev, so the dashboard does not load there at all. A test campaign above 10,000

@@ -253,9 +253,9 @@ export const hasNextPage = (completeness, pageSize) => {
 /**
  * Normalises a §3.1 record into the shape the commodity screens already consume.
  *
- * The sender/receiver derivation is deliberately preserved from
+ * The sender/receiver derivation is deliberately carried over from the deleted
  * useKibanaStockSearch — §5 says to keep it, and `facilityFilter.role` on the
- * server side uses the same rule.
+ * server side applies the same rule, so the two agree about direction.
  */
 export const mapStockRecord = (record) => {
   const stockEntryType = record.stockEntryType || "";

@@ -14,6 +14,7 @@ import useStockRecords from "../../hooks/useStockRecords";
 import useStockIndexSync from "../../hooks/useStockIndexSync";
 import useFacilityBalances from "../../hooks/useFacilityBalances";
 import useFacilityStockList from "../../hooks/useFacilityStockList";
+import useCommodityExport from "../../hooks/useCommodityExport";
 import {
   SORT_FIELDS,
   TERM_FIELDS,
@@ -57,7 +58,7 @@ const toCamelCase = (str) =>
     .map((word, i) => (i === 0 ? word.toLowerCase() : word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()))
     .join("");
 
-const StockSummaryTab = ({ stockSummary, dateRange, tenantId, campaignId, campaignNumber, projectId, isCompleted, userBoundary, userBoundaries, isTopLevel, sortedHierarchy }) => {
+const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, campaignId, campaignNumber, projectId, isCompleted, userBoundary, userBoundaries, isTopLevel, sortedHierarchy }) => {
   const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
@@ -240,6 +241,11 @@ const StockSummaryTab = ({ stockSummary, dateRange, tenantId, campaignId, campai
   });
 
   const { waitForRecords } = useStockIndexSync({ campaignNumber, tenantId });
+
+  // §5 — walks the cursor to the end so an export covers the whole list, not
+  // the page on screen.
+  const { exportRecords, exportFacilityStock, isExporting, progress: exportProgress } =
+    useCommodityExport({ campaignNumber, tenantId });
 
   /**
    * §4.3 — resolve names for what is actually on screen: the current record
@@ -446,17 +452,21 @@ const StockSummaryTab = ({ stockSummary, dateRange, tenantId, campaignId, campai
    * away here. Ordering comes from the `sort` sent with the request; re-sorting
    * would only reorder one page against itself.
    */
-  const warehouseData = useMemo(() => {
-    if (!records.length) return [];
-
-    // Map raw status to display status
-    const statusDisplayMap = {
-      ACCEPTED: "Completed",
-      IN_TRANSIT: "In-Transit",
-      REJECTED: "Rejected",
-    };
-
-    return records.map((stock) => {
+  /**
+   * Shapes one §3.1 record into a table row.
+   *
+   * A useCallback rather than inline, so the §5 export runs every exported row
+   * through exactly the same mapping the table uses. An export that formatted
+   * rows separately would drift from the screen it claims to be a copy of.
+   */
+  const transformRecordForExport = useCallback(
+    (stock) => {
+      // Map raw status to display status
+      const statusDisplayMap = {
+        ACCEPTED: "Completed",
+        IN_TRANSIT: "In-Transit",
+        REJECTED: "Rejected",
+      };
       const senderId = stock.senderId;
       const receiverId = stock.receiverId;
       const status = stock.status || "";
@@ -495,8 +505,14 @@ const StockSummaryTab = ({ stockSummary, dateRange, tenantId, campaignId, campai
         productVariantId: stock.productVariantId,
         createdTime: stock.auditDetails?.createdTime || 0,
       };
-    });
-  }, [records, facilityNameMap, userNameMap, productNameMap, userOwnFacilityId, getBoundaryDisplay, t]);
+    },
+    [facilityNameMap, userNameMap, productNameMap, userOwnFacilityId, getBoundaryDisplay, t]
+  );
+
+  const warehouseData = useMemo(
+    () => (records.length ? records.map(transformRecordForExport) : []),
+    [records, transformRecordForExport]
+  );
 
   /**
    * §3.4 — the Stock Summary List: facilities below the user's own, with their
@@ -513,9 +529,8 @@ const StockSummaryTab = ({ stockSummary, dateRange, tenantId, campaignId, campai
    * Staff who received stock are included, which is why a row can carry
    * `nameOfUser` where a facility name would otherwise be.
    */
-  const facilityStockSummaryRows = useMemo(() => {
-    if (!facilityStockRows.length) return [];
-
+  const transformFacilityRowForExport = useCallback(
+    (row) => {
     const getBoundaryHierarchyDisplay = (fId) => {
       const bhc = facilityBoundaryHierarchyMap[fId];
       if (!bhc) return "N/A";
@@ -533,11 +548,10 @@ const StockSummaryTab = ({ stockSummary, dateRange, tenantId, campaignId, campai
       return userNameMap[fId] || fId;
     };
 
-    return facilityStockRows.map((row) => {
-      // §3.3/§3.4: availability is received - issued - returned, NOT `balance`,
-      // which leaves out returns that were accepted back in.
-      const available = availableFromRow(row);
-      return {
+    // §3.3/§3.4: availability is received - issued - returned, NOT `balance`,
+    // which leaves out returns that were accepted back in.
+    const available = availableFromRow(row);
+    return {
         facilityId: row.facilityId,
         facilityName: resolveName(row.facilityId, row.facilityName),
         staffName: !facilityNameMap[row.facilityId] ? (userNameMap[row.facilityId] || null) : null,
@@ -558,10 +572,16 @@ const StockSummaryTab = ({ stockSummary, dateRange, tenantId, campaignId, campai
         // facility appear to hold -1411 units.
         balance: available < 0 ? NO_FIGURE : available,
       };
-    });
-    // No local sort: §3.4 always returns facilities A to Z and offers no sort
-    // field, so every column of this table has its sort control turned off.
-  }, [facilityStockRows, facilityNameMap, facilityUsageMap, userNameMap, productNameMap, getBoundaryDisplay, facilityBoundaryHierarchyMap, t]);
+    },
+    [facilityNameMap, facilityUsageMap, userNameMap, productNameMap, getBoundaryDisplay, facilityBoundaryHierarchyMap, t]
+  );
+
+  // No local sort: §3.4 always returns facilities A to Z and offers no sort
+  // field, so every column of this table has its sort control turned off.
+  const facilityStockSummaryRows = useMemo(
+    () => (facilityStockRows.length ? facilityStockRows.map(transformFacilityRowForExport) : []),
+    [facilityStockRows, transformFacilityRowForExport]
+  );
 
   /**
    * Stock the Ship Commodity dialog validates against:
@@ -581,6 +601,20 @@ const StockSummaryTab = ({ stockSummary, dateRange, tenantId, campaignId, campai
       map[facilityId] = {};
       Object.keys(balancesByFacility[facilityId]).forEach((pvId) => {
         map[facilityId][pvId] = availableFromRow(balancesByFacility[facilityId][pvId]);
+      });
+    });
+    return map;
+  }, [balancesByFacility]);
+
+  // Stock dispatched to the facility but not yet accepted (§3.3
+  // totalInTransitIn). Passed alongside the balance so a refusal at zero can
+  // say why the stock is not countable yet.
+  const facilityInTransitMap = useMemo(() => {
+    const map = {};
+    Object.keys(balancesByFacility).forEach((facilityId) => {
+      map[facilityId] = {};
+      Object.keys(balancesByFacility[facilityId]).forEach((pvId) => {
+        map[facilityId][pvId] = balancesByFacility[facilityId][pvId].totalInTransitIn || 0;
       });
     });
     return map;
@@ -717,11 +751,11 @@ const StockSummaryTab = ({ stockSummary, dateRange, tenantId, campaignId, campai
   /**
    * Generic XLSX export — accepts any data array + column definitions.
    *
-   * The two buttons that called this are gone: §3.1 and §3.4 both page by
-   * cursor, so `data` can only ever be the page on screen, and writing that to
-   * a file called "Stock Summary List" would misrepresent it as the whole list.
-   * The helper is kept because the §5 paginated export will reuse it verbatim —
-   * it only needs to be handed every page instead of one.
+   * Unchanged by the migration: it writes whatever rows it is handed. What
+   * changed is where those rows come from. Under cursor paging the table holds
+   * one page, so the callers below now walk the cursor to the end first (§5)
+   * rather than passing the page on screen, which would have produced a file
+   * named for the whole list while containing a fraction of it.
    */
   const exportTableToXlsx = useCallback((data, exportColumns, sheetName, fileName) => {
     if (!data?.length) return;
@@ -763,22 +797,84 @@ const StockSummaryTab = ({ stockSummary, dateRange, tenantId, campaignId, campai
     }
   }, []);
 
-  // Transaction List export — called by onActionSelect (ES_DSS_DOWNLOAD_EXCEL) and the inline button
-  const handleExcelDownload = useCallback(() => {
+  /**
+   * Transaction List export (§5).
+   *
+   * Walks the cursor to the end rather than writing the page on screen. The
+   * same filters, sort and search the table is showing are passed through, so
+   * the file matches what the user is looking at.
+   *
+   * Nothing is written if any page fails: a short file that looks complete is
+   * worse than no file, because the user cannot tell the difference.
+   */
+  const handleExcelDownload = useCallback(async () => {
     const label = t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_TRANSACTION_LIST);
-    exportTableToXlsx(
-      filteredData,
-      columns.filter((col) => col.key !== "action"),
-      label,
-      label
-    );
-  }, [filteredData, columns, exportTableToXlsx, t]);
+    try {
+      const { cancelled, rows } = await exportRecords({
+        sort,
+        termFilters: recordTermFilters,
+        rangeFilters,
+        facilityFilter: recordFacilityFilter,
+        searchText: debouncedSearch,
+      });
+      if (cancelled) return;
+      if (!rows.length) {
+        setShowToast({ key: "info", label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_NO_STOCK_DATA_FOUND) });
+        return;
+      }
+      exportTableToXlsx(
+        rows.map((stock) => transformRecordForExport(stock)),
+        columns.filter((col) => col.key !== "action"),
+        label,
+        label
+      );
+    } catch (error) {
+      console.error("Transaction list export failed:", error);
+      setShowToast({ key: "error", label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_EXPORT_FAILED) });
+    }
+  }, [
+    exportRecords,
+    sort,
+    recordTermFilters,
+    rangeFilters,
+    recordFacilityFilter,
+    debouncedSearch,
+    transformRecordForExport,
+    columns,
+    exportTableToXlsx,
+    t,
+  ]);
 
-  // Stock Summary List export
-  const handleSummaryExport = useCallback(() => {
+  /** Stock Summary List export (§5). Pages by facility, same rules as above. */
+  const handleSummaryExport = useCallback(async () => {
     const label = t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_STOCK_SUMMARY_LIST);
-    exportTableToXlsx(summaryFilteredData, summaryColumns, label, label);
-  }, [summaryFilteredData, summaryColumns, exportTableToXlsx, t]);
+    try {
+      const { cancelled, rows } = await exportFacilityStock({
+        rootFacilityIds: ownFacilityIdList,
+        includeRoots: false,
+        facilitySearchText: debouncedSummarySearch,
+        dateRange,
+      });
+      if (cancelled) return;
+      if (!rows.length) {
+        setShowToast({ key: "info", label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_NO_STOCK_DATA_FOUND) });
+        return;
+      }
+      exportTableToXlsx(rows.map((row) => transformFacilityRowForExport(row)), summaryColumns, label, label);
+    } catch (error) {
+      console.error("Stock summary export failed:", error);
+      setShowToast({ key: "error", label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_EXPORT_FAILED) });
+    }
+  }, [
+    exportFacilityStock,
+    ownFacilityIdList,
+    debouncedSummarySearch,
+    dateRange,
+    transformFacilityRowForExport,
+    summaryColumns,
+    exportTableToXlsx,
+    t,
+  ]);
 
   // Share options - DSS pattern
   const shareOptions = navigator.share
@@ -925,6 +1021,21 @@ const StockSummaryTab = ({ stockSummary, dateRange, tenantId, campaignId, campai
     setSearchQuery(value);
   };
 
+  /**
+   * The dashboard bumps this when a write lands, after waiting for the search
+   * index to show it. Skipped on first render: the queries have just run.
+   */
+  const firstRefreshRef = useRef(true);
+  useEffect(() => {
+    if (firstRefreshRef.current) {
+      firstRefreshRef.current = false;
+      return;
+    }
+    refetchRecords();
+    refetchBalances();
+    refetchSummary();
+  }, [refreshToken]);
+
   // The §3.4 list is only fetched when its sub-tab is open, so it must not gate
   // the first paint of the Transaction List.
   const allLoading =
@@ -981,6 +1092,7 @@ const StockSummaryTab = ({ stockSummary, dateRange, tenantId, campaignId, campai
     onPrev: summaryGoPrev,
     isFetching: summaryFetching,
   };
+
 
   return (
     <div ref={fullPageRef}>
@@ -1067,10 +1179,23 @@ const StockSummaryTab = ({ stockSummary, dateRange, tenantId, campaignId, campai
                   size="medium"
                 />
               )}
-              {/* The Export button is gone until the §5 paginated export lands.
-                  Under cursor paging it had no way to reach past the current
-                  page, so it would have written one page to a file named as if
-                  it were the whole list. */}
+              {filteredData.length > 0 && (
+                <Button
+                  type="button"
+                  variation="secondary"
+                  label={
+                    isExporting
+                      ? `${t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_EXPORTING)}${
+                          exportProgress ? ` (${exportProgress.fetched})` : ""
+                        }`
+                      : t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_EXPORT_XLSX)
+                  }
+                  icon="FileDownload"
+                  onClick={handleExcelDownload}
+                  isDisabled={isExporting}
+                  size="medium"
+                />
+              )}
             </div>
           }
         >
@@ -1106,8 +1231,25 @@ const StockSummaryTab = ({ stockSummary, dateRange, tenantId, campaignId, campai
           className={"digit-stock-transactions-summary-tab"}
           subHeader={""}
           onChange={(e) => setSummarySearchQuery(e.target.value)}
-          // No Export button here either, for the same reason: §3.4 pages by
-          // cursor, so one page is all this screen can reach today.
+          exportButton={
+            summaryFilteredData.length > 0 ? (
+              <Button
+                type="button"
+                variation="secondary"
+                label={
+                  isExporting
+                    ? `${t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_EXPORTING)}${
+                        exportProgress ? ` (${exportProgress.fetched})` : ""
+                      }`
+                    : t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_EXPORT_XLSX)
+                }
+                icon="FileDownload"
+                onClick={handleSummaryExport}
+                isDisabled={isExporting}
+                size="medium"
+              />
+            ) : null
+          }
         >
           {summaryHasFailed ? (
             <CommodityDataState
@@ -1155,6 +1297,8 @@ const StockSummaryTab = ({ stockSummary, dateRange, tenantId, campaignId, campai
           selectedCommodity={shipmentFacility.productVariantId}
           productVariants={productVariantList}
           warehouseStock={facilityStockMap[shipmentFacility.id] || {}}
+          warehouseInTransit={facilityInTransitMap[shipmentFacility.id] || {}}
+          stockCheckFailed={balancesFailed}
           isTopLevel={isTopLevel}
           onClose={() => setShipmentFacility(null)}
           onSuccess={(createdIds) => {

@@ -1054,6 +1054,12 @@ export const I18N_KEYS = {
     // cards and list so that a low balance has a visible explanation.
     HCM_IN_TRANSIT_IN: "HCM_IN_TRANSIT_IN",
 
+    // Paginated export (contract §5). An export walks the cursor to the end, so
+    // it takes several round trips and needs a progress label; and it writes
+    // nothing at all if any page fails, so it needs a failure message.
+    HCM_EXPORTING: "HCM_EXPORTING",
+    HCM_EXPORT_FAILED: "HCM_EXPORT_FAILED",
+
     // Index-sync messaging (issue 4). The write has landed; only the read lags.
     HCM_SHIPMENT_SYNCING: "HCM_SHIPMENT_SYNCING",
     HCM_SHIPMENT_SYNC_TIMEOUT: "HCM_SHIPMENT_SYNC_TIMEOUT",

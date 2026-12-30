@@ -15,6 +15,7 @@ import {
 import BulkUpload from "../BulkUpload";
 import { I18N_KEYS } from "../../utils/i18nKeyConstants";
 import usePaginatedSearch from "../../hooks/usePaginatedSearch";
+import useFacilityBalances from "../../hooks/useFacilityBalances";
 
 const NewShipmentPopup = ({
   campaignNumber,
@@ -655,99 +656,54 @@ const NewShipmentPopup = ({
     [toFacilityList, selectedFacilityIds],
   );
 
-  // Fetch stock balance data for validation using 2-query config:
-  // Query 1 filters Data.facilityId = fromFacilityId (covers RECEIPT/ISSUED)
-  // Query 2 filters Data.transactingFacilityId = fromFacilityId (covers REJECTED/RETURNED back)
-  const stockBalanceCriteria = useMemo(() => ({
-    url: `/dashboard-analytics/dashboard/getChartV2`,
-    body: {
-      aggregationRequestDto: {
-        visualizationCode: "commodityFacilityStockByFacility",
-        visualizationType: "metric",
-        queryType: "",
-        requestDate: { startDate: 0, endDate: Date.now(), interval: "day", title: "home" },
-        filters: { campaignNumber: campaignNumber || "", facilityId: fromFacilityId || "" },
-        aggregationFactors: null,
-      },
-      headers: { tenantId: tenantId || "" },
-    },
-    config: {
-      enabled: !isTopLevel && !!tenantId && !!campaignNumber && !!fromFacilityId,
-      select: (data) => {
-        // Combine results from both queries and dedup by record id
-        const r1 = data?.responseData?.customData?.rawResponse?.facilityStockTransformer || [];
-        const r2 = data?.responseData?.customData?.rawResponse?.transactingStockTransformer || [];
-        const seen = new Set();
-        const combined = [];
-        [...r1, ...r2].forEach((r) => {
-          if (r.id && !seen.has(r.id)) {
-            seen.add(r.id);
-            combined.push(r);
-          }
-        });
-        return combined;
-      },
-    },
-    changeQueryName: `stockBalance_shipment_${campaignNumber}_${fromFacilityId}`,
-  }), [tenantId, campaignNumber, isTopLevel, fromFacilityId]);
+  // The products this dialog can ship. Sent as §3.3 termFilters so the server's
+  // productLimit cannot drop one of them from the balances response.
+  const shipmentProductVariantIds = useMemo(
+    () => productVariants.map((pv) => pv.productVariantId).filter(Boolean),
+    [productVariants]
+  );
 
-  const { data: stockRecords } = Digit.Hooks.useCustomAPIHook(stockBalanceCriteria);
+  /**
+   * §3.3 — stock available at the dispatching facility, for validation.
+   *
+   * This replaces a two-query call to a different chart
+   * (`commodityFacilityStockByFacility`) whose raw records were then tallied
+   * here by hand, applying the RECEIPT/EXCESS/LESS de-duplication rules for the
+   * fifth time in this module. The server returns the totals now.
+   *
+   * No date is sent (§2.3): a balance needs every earlier movement.
+   */
+  const {
+    getAvailability,
+    productsDropped: stockProductsDropped,
+    hasFailed: stockCheckFailed,
+    isLoading: stockCheckLoading,
+  } = useFacilityBalances({
+    campaignNumber,
+    tenantId,
+    facilityIds: fromFacilityId ? [fromFacilityId] : [],
+    // Send the products being shipped as termFilters so productLimit cannot
+    // trim the very product under validation out of the response.
+    productVariantIds: shipmentProductVariantIds,
+    enabled: !isTopLevel && !!tenantId && !!campaignNumber && !!fromFacilityId,
+  });
 
-  // Compute per-facility stock map from raw ES records using stockEntryType + status
-  // Records come from 2-query config: facilityId=fromFacilityId OR transactingFacilityId=fromFacilityId
-  // Direction: RECEIVED → facilityId is receiver; DISPATCHED → facilityId is sender
+  /**
+   * { facilityId: { productVariantId: available } }, the shape the validation
+   * below already expects.
+   *
+   * The raw figure is kept, negatives included: a negative is not a quantity,
+   * it means dispatches have outrun confirmed arrivals, and the caller has to
+   * be able to tell that apart from a genuine zero to say so.
+   */
   const facilityStockMap = useMemo(() => {
-    if (!stockRecords?.length || !fromFacilityId) return {};
-    const map = {};
-    const init = (fId, pvId) => {
-      if (!map[fId]) map[fId] = {};
-      if (!map[fId][pvId]) map[fId][pvId] = 0;
-    };
-    stockRecords.forEach((record) => {
-      const pvId = record.productVariantId;
-      const qty = record.quantity || 0;
-      const entryType = record.stockEntryType || "";
-      const eventType = record.eventType || record.transactionType || "";
-      if (!pvId) return;
-
-      // Determine direction: RECEIVED → facilityId is receiver, DISPATCHED → facilityId is sender
-      const isInbound = eventType === "RECEIVED";
-      const senderId = isInbound ? record.transactingFacilityId : record.facilityId;
-      const receiverId = isInbound ? record.facilityId : record.transactingFacilityId;
-
-      if (entryType === "ISSUED") {
-        const status = record.status || "";
-        if (status === "REJECTED") {
-          // Rejected dispatch: stock came back, net zero
-        } else {
-          // ACCEPTED or IN_TRANSIT: stock physically left sender
-          if (senderId === fromFacilityId) {
-            init(fromFacilityId, pvId); map[fromFacilityId][pvId] -= qty;
-          }
-          // ACCEPTED: receiver gained stock
-          if (status === "ACCEPTED" && receiverId === fromFacilityId) {
-            init(fromFacilityId, pvId); map[fromFacilityId][pvId] += qty;
-          }
-        }
-      // RECEIPT/EXCESS/LESS are duplicate entries of ISSUED/ACCEPTED — skip to avoid double-counting
-      } else if (entryType === "RETURNED") {
-        const retStatus = record.status || "";
-        if (retStatus === "REJECTED") {
-          // Return rejected by receiver, stock stays with returner, net zero
-        } else {
-          // ACCEPTED or IN_TRANSIT: stock has physically left the returner
-          if (senderId === fromFacilityId) {
-            init(fromFacilityId, pvId); map[fromFacilityId][pvId] -= qty;
-          }
-          // Only ACCEPTED: receiver (original sender) gains stock back
-          if (retStatus === "ACCEPTED" && receiverId === fromFacilityId) {
-            init(fromFacilityId, pvId); map[fromFacilityId][pvId] += qty;
-          }
-        }
-      }
+    if (!fromFacilityId || !shipmentProductVariantIds.length) return {};
+    const inner = {};
+    shipmentProductVariantIds.forEach((pvId) => {
+      inner[pvId] = getAvailability(fromFacilityId, pvId).raw;
     });
-    return map;
-  }, [stockRecords, fromFacilityId]);
+    return { [fromFacilityId]: inner };
+  }, [fromFacilityId, shipmentProductVariantIds, getAvailability]);
 
   // Determine if the "From" level is top level (skip stock validation)
   const topLevelBoundaryType = sortedHierarchy[0]?.boundaryType;
@@ -1215,7 +1171,21 @@ const NewShipmentPopup = ({
         });
       });
 
-      // Stock balance validation: check that dispatched quantities don't exceed available stock
+      // Stock balance validation: check that dispatched quantities don't exceed available stock.
+      //
+      // §2.4: if the balances call failed, there is no stock figure to validate
+      // against. Treating that as "0 available" would reject every row for a
+      // reason that has nothing to do with the data the user entered, so the
+      // upload is stopped with an honest message instead.
+      if (!isFromTopLevel && stockCheckFailed) {
+        setShowToast({
+          key: "error",
+          label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_STOCK_CHECK_FAILED),
+        });
+        setIsSubmitting(false);
+        return;
+      }
+
       if (!isFromTopLevel) {
         // Aggregate total quantities per senderId per productVariantId across all data rows
         const aggregatedQty = {};
@@ -1235,10 +1205,24 @@ const NewShipmentPopup = ({
 
         // Compare each against available stock
         Object.values(aggregatedQty).forEach(({ senderId, productVariantId, name, total }) => {
-          const available = facilityStockMap[senderId]?.[productVariantId] || 0;
-          if (total > available) {
-            const facilityName = facilityNameMap[senderId] || senderId;
-            errors.push(`"${name}" from "${facilityName}": shipping ${total} but only ${Math.max(0, available)} available`);
+          const raw = facilityStockMap[senderId]?.[productVariantId] || 0;
+          const facilityName = facilityNameMap[senderId] || senderId;
+
+          // A negative figure is not an amount of stock: it means dispatches
+          // have outrun confirmed arrivals at that facility. Reporting it as
+          // "only -1411 available" tells the user nothing they can act on.
+          if (raw < 0) {
+            errors.push(`"${name}" from "${facilityName}": ${t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_STOCK_COULD_NOT_BE_VERIFIED)}`);
+            return;
+          }
+          if (total > raw) {
+            const inTransit = getAvailability(senderId, productVariantId).inTransitIn;
+            // Mention stock on the way in, so a refusal at zero is explicable
+            // rather than looking like missing data (§3.3 totalInTransitIn).
+            const suffix = inTransit > 0
+              ? ` ${t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_AVAILABLE_WITH_IN_TRANSIT)} (${inTransit})`
+              : "";
+            errors.push(`"${name}" from "${facilityName}": shipping ${total} but only ${raw} available${suffix}`);
           }
         });
       }
@@ -1350,6 +1334,8 @@ const NewShipmentPopup = ({
     isFromTopLevel,
     facilityStockMap,
     facilityNameMap,
+    stockCheckFailed,
+    getAvailability,
   ]);
 
   // Only count hierarchy/boundary loading when the queries are actually enabled.

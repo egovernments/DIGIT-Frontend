@@ -28,7 +28,6 @@ import useUpdateAppConfig from "./useUpdateAppConfig";
 import useUpdateAppConfigForFeatures from "./useUpdateAppConfigForFeatures";
 import { useProcessData } from "./useProcessData";
 import useBatchStockCreation from "./useBatchStockCreation";
-import useStockData from "./useStockData";
 import useWarehouseManagerSync from "./useWarehouseManagerSync";
 import useCampaignTemplateSearch from "./useCampaignTemplateSearch";
 
@@ -69,7 +68,6 @@ const campaign = {
   useUpdateAppConfigForFeatures,
   useProcessData,
   useBatchStockCreation,
-  useStockData,
   useWarehouseManagerSync,
   useCampaignTemplateSearch,
 };

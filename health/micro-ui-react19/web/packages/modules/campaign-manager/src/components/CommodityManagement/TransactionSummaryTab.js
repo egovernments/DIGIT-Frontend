@@ -12,6 +12,7 @@ import { I18N_KEYS } from "../../utils/i18nKeyConstants";
 import usePaginatedSearch from "../../hooks/usePaginatedSearch";
 import useStockRecords from "../../hooks/useStockRecords";
 import useTransactionCounts from "../../hooks/useTransactionCounts";
+import useCommodityExport from "../../hooks/useCommodityExport";
 import { SORT_FIELDS, buildRangeFilters } from "../../utils/commodityApi";
 
 /** §5 — do not send a search on every keystroke. */
@@ -121,7 +122,7 @@ const transformStock = (stock, facilityNameMap = {}, productNameMap = {}) => {
   };
 };
 
-const TransactionSummaryTab = ({ campaignNumber, dateRange, stockSummary, tenantId, campaignId, projectId, userBoundary, userBoundaries, isTopLevel }) => {
+const TransactionSummaryTab = ({ campaignNumber, dateRange, refreshToken, stockSummary, tenantId, campaignId, projectId, userBoundary, userBoundaries, isTopLevel }) => {
   const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
@@ -203,6 +204,7 @@ const TransactionSummaryTab = ({ campaignNumber, dateRange, stockSummary, tenant
     counts,
     hasFailed: countsFailed,
     isLoading: countsLoading,
+    refetch: refetchCounts,
   } = useTransactionCounts({
     campaignNumber,
     tenantId,
@@ -238,6 +240,12 @@ const TransactionSummaryTab = ({ campaignNumber, dateRange, stockSummary, tenant
     // Waiting for the facility scope: calling first would briefly show every
     // facility's transactions before narrowing to this project's.
     enabled: !projectFacilitiesLoading && hasFacilityScope,
+  });
+
+  // §5 — walks the cursor to the end so an export covers the whole list.
+  const { exportRecords, isExporting, progress: exportProgress } = useCommodityExport({
+    campaignNumber,
+    tenantId,
   });
 
   // §4.3 — look up names only for what is on this page, not the whole campaign.
@@ -361,6 +369,20 @@ const TransactionSummaryTab = ({ campaignNumber, dateRange, stockSummary, tenant
 
   // The lookup calls cover the current page only, so they no longer gate first
   // paint on the whole campaign.
+  /**
+   * The dashboard bumps this when a write lands, after waiting for the search
+   * index to show it. Skipped on first render: the queries have just run.
+   */
+  const firstRefreshRef = useRef(true);
+  useEffect(() => {
+    if (firstRefreshRef.current) {
+      firstRefreshRef.current = false;
+      return;
+    }
+    refetchRecords();
+    refetchCounts();
+  }, [refreshToken]);
+
   const isLoading =
     recordsLoading ||
     countsLoading ||
@@ -380,23 +402,30 @@ const TransactionSummaryTab = ({ campaignNumber, dateRange, stockSummary, tenant
   // campaign rather than only the ones this page happens to hold.
 
   /**
-   * Exports the CURRENT PAGE only.
+   * Exports every matching record (§5), not the page on screen.
    *
-   * Nothing calls this today. It belongs to the Share/Download footer below,
-   * which is not rendered — the markup for it was already commented out before
-   * this change, and has now been removed because it referenced state that the
-   * §3.1 migration deleted.
-   *
-   * Reinstating that footer needs the §5 paginated export first (5,000 rows a
-   * call, resuming on the same cursor). Under cursor paging there is no way to
-   * gather every row in one pass, so wiring this up as it stands would hand the
-   * user one page and present it as the full data set.
+   * Walks the cursor to the end with the same filters, sort and search the
+   * table is showing, so the file matches what the user is looking at. Writes
+   * nothing if any page fails: a short file that looks complete is worse than
+   * no file, because the user cannot tell the difference.
    */
-  const handleExcelDownload = useCallback(() => {
-    if (!tableData?.length) return;
+  const handleExcelDownload = useCallback(async () => {
     try {
+      const { cancelled, rows } = await exportRecords({
+        sort,
+        rangeFilters,
+        facilityFilter,
+        searchText: debouncedSearch,
+      });
+      if (cancelled) return;
+      if (!rows.length) {
+        setShowToast({ key: "info", label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_NO_TRANSACTIONS_FOUND) });
+        return;
+      }
       const XLSX = require("xlsx");
-      const exportData = tableData.map((row) => {
+      const exportData = rows
+        .map((stock) => transformStock(stock, facilityNameMap, productNameMap))
+        .map((row) => {
         const exportRow = {};
         columns.forEach((col) => {
           exportRow[col.label] =
@@ -413,8 +442,9 @@ const TransactionSummaryTab = ({ campaignNumber, dateRange, stockSummary, tenant
       XLSX.writeFile(wb, `transaction_summary_${timestamp}.xlsx`);
     } catch (error) {
       console.error("Error exporting transactions:", error);
+      setShowToast({ key: "error", label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_EXPORT_FAILED) });
     }
-  }, [tableData]);
+  }, [exportRecords, sort, rangeFilters, facilityFilter, debouncedSearch, facilityNameMap, productNameMap, columns, t]);
 
   // Share and download options - DSS pattern.
   //
@@ -642,6 +672,7 @@ const TransactionSummaryTab = ({ campaignNumber, dateRange, stockSummary, tenant
     onSortChange: handleSortChange,
     isFetching,
   };
+
 
   return (
     <div ref={fullPageRef}>

@@ -26,9 +26,18 @@ const COMMODITY_KEYS = I18N_KEYS.COMMODITY_MANAGEMENT;
  *  - campaignNumber: campaign number for fetching campaign data (like BulkStockUpload)
  *  - fromFacility: { id, name } of the source warehouse (auto-filled, read-only)
  *  - productVariants: [{ productVariantId, name }] available commodities
- *  - warehouseStock: { [productVariantId]: currentStock } available stock at source
+ *  - warehouseStock: { [productVariantId]: available } at source, from §3.3.
+ *    Values may be negative: a negative is not a quantity, it means dispatches
+ *    have outrun confirmed arrivals, and this dialog has to tell that apart
+ *    from a genuine zero to say so rather than silently refusing.
+ *  - warehouseInTransit: { [productVariantId]: totalInTransitIn } stock on the
+ *    way in but not yet accepted. Shown beside a refusal so that being blocked
+ *    at zero is explicable.
+ *  - stockCheckFailed: the §3.3 call failed, so there is no figure to validate
+ *    against. Shipping is blocked with a stated reason rather than every item
+ *    being rejected as if the facility held nothing.
  *  - onClose: callback to close the popup
- *  - onSuccess: callback after successful shipment
+ *  - onSuccess: (createdIds) => void, called after a successful shipment
  */
 const CommodityShipmentPopup = ({
   tenantId,
@@ -39,6 +48,8 @@ const CommodityShipmentPopup = ({
   productVariants = [],
   selectedCommodity: defaultCommodityId,
   warehouseStock = {},
+  warehouseInTransit = {},
+  stockCheckFailed = false,
   isTopLevel = false,
   onClose,
   onSuccess,
@@ -172,6 +183,25 @@ const CommodityShipmentPopup = ({
     return productVariants.filter((pv) => !addedIds.has(pv.productVariantId));
   }, [productVariants, shipmentItems]);
 
+  /**
+   * Builds the "exceeds available stock" message for one product.
+   *
+   * Appends stock that is on the way in but not yet accepted (§3.3
+   * totalInTransitIn). Without it, being refused at 0 available looks like
+   * missing data rather than the consequence of an unconfirmed delivery.
+   */
+  const stockErrorFor = useCallback(
+    (productVariantId, available) => {
+      const inTransit = warehouseInTransit[productVariantId] || 0;
+      const base = `${t(COMMODITY_KEYS.HCM_QUANTITY_EXCEEDS_STOCK)} (${available})`;
+      if (inTransit > 0) {
+        return `${base} ${t(COMMODITY_KEYS.HCM_AVAILABLE_WITH_IN_TRANSIT)} (${inTransit})`;
+      }
+      return base;
+    },
+    [warehouseInTransit, t]
+  );
+
   // Validate and add commodity to shipment list
   const handleAddCommodity = useCallback(() => {
     const newErrors = {};
@@ -185,16 +215,21 @@ const CommodityShipmentPopup = ({
       newErrors.quantity = t(COMMODITY_KEYS.HCM_QUANTITY_EXCEEDS_MAX) || "Quantity cannot exceed 10,000,000";
     }
     if (!isTopLevel && selectedCommodity && qty > 0 && qty <= 10000000) {
-      const available = warehouseStock[selectedCommodity.productVariantId] || 0;
-      if (available < 0) {
-        // A negative balance is not a quantity owed, it means the figure could
-        // not be computed. Block, but do not show the number: printing
-        // "exceeds available stock (-1411)" tells the user nothing they can act on.
-        newErrors.quantity = t(COMMODITY_KEYS.HCM_STOCK_COULD_NOT_BE_VERIFIED);
-      } else if (qty > available) {
-        newErrors.quantity = `${t(
-          COMMODITY_KEYS.HCM_QUANTITY_EXCEEDS_STOCK,
-        )} (${available})`;
+      if (stockCheckFailed) {
+        // §2.4: no figure came back, so there is nothing to validate against.
+        // Treating that as 0 would reject the item for a reason that has
+        // nothing to do with what the user typed.
+        newErrors.quantity = t(COMMODITY_KEYS.HCM_STOCK_CHECK_FAILED);
+      } else {
+        const available = warehouseStock[selectedCommodity.productVariantId] || 0;
+        if (available < 0) {
+          // A negative balance is not a quantity owed, it means the figure could
+          // not be computed. Block, but do not show the number: printing
+          // "exceeds available stock (-1411)" tells the user nothing they can act on.
+          newErrors.quantity = t(COMMODITY_KEYS.HCM_STOCK_COULD_NOT_BE_VERIFIED);
+        } else if (qty > available) {
+          newErrors.quantity = stockErrorFor(selectedCommodity.productVariantId, available);
+        }
       }
     }
     if (Object.keys(newErrors).length) {
@@ -213,7 +248,7 @@ const CommodityShipmentPopup = ({
     setSelectedCommodity(null);
     setQuantity("");
     setErrors((prev) => ({ ...prev, commodity: null, quantity: null, items: null, itemStock: null }));
-  }, [selectedCommodity, quantity, warehouseStock, t]);
+  }, [selectedCommodity, quantity, warehouseStock, stockCheckFailed, stockErrorFor, isTopLevel, t]);
 
   // Remove commodity from shipment list
   const handleRemoveItem = useCallback((index) => {
@@ -256,10 +291,12 @@ const CommodityShipmentPopup = ({
         // genuinely empty balance skipped validation and auto-added any quantity.
         // It only ever looked harmless because the re-validation loop below
         // caught the case afterwards.
-        if (!isTopLevel && available < 0) {
+        if (!isTopLevel && stockCheckFailed) {
+          newErrors.quantity = t(COMMODITY_KEYS.HCM_STOCK_CHECK_FAILED);
+        } else if (!isTopLevel && available < 0) {
           newErrors.quantity = t(COMMODITY_KEYS.HCM_STOCK_COULD_NOT_BE_VERIFIED);
         } else if (!isTopLevel && qty > available) {
-          newErrors.quantity = `${t(COMMODITY_KEYS.HCM_QUANTITY_EXCEEDS_STOCK)} (${available})`;
+          newErrors.quantity = stockErrorFor(selectedCommodity.productVariantId, available);
         } else {
           const autoItem = {
             productVariantId: selectedCommodity.productVariantId,
@@ -290,7 +327,11 @@ const CommodityShipmentPopup = ({
     }
 
     // Re-validate all items against current stock (skip for top-level)
-    if (!isTopLevel) {
+    if (!isTopLevel && stockCheckFailed) {
+      // §2.4: no stock figure arrived, so every item would fail against an
+      // assumed 0. Say that the check failed rather than blaming the entries.
+      newErrors.itemStock = t(COMMODITY_KEYS.HCM_STOCK_CHECK_FAILED);
+    } else if (!isTopLevel) {
       effectiveItems.forEach((item) => {
         const available = warehouseStock[item.productVariantId] || 0;
         // Deliberately a different key from `items`. That one renders only when
@@ -300,7 +341,7 @@ const CommodityShipmentPopup = ({
         if (available < 0) {
           newErrors.itemStock = `${item.name}: ${t(COMMODITY_KEYS.HCM_STOCK_COULD_NOT_BE_VERIFIED)}`;
         } else if (item.quantity > available) {
-          newErrors.itemStock = `${item.name}: ${t(COMMODITY_KEYS.HCM_QUANTITY_EXCEEDS_STOCK)} (${available})`;
+          newErrors.itemStock = `${item.name}: ${stockErrorFor(item.productVariantId, available)}`;
         }
       });
     }
@@ -398,7 +439,26 @@ const CommodityShipmentPopup = ({
           label: t(COMMODITY_KEYS.HCM_SHIPMENT_FAILED),
         });
       } else {
-        onSuccess?.();
+        // Look up the server-assigned ids so the caller can poll the search
+        // index for these exact records (§3.1 filters on Data.id.keyword; the
+        // backend declined to make clientReferenceId filterable). Without them
+        // the caller can only refetch on a timer and hope the index has caught
+        // up, which is what left a shipment invisible until a manual refresh.
+        let createdIds = [];
+        try {
+          const clientReferenceIds = stockPayload.map((s) => s.clientReferenceId);
+          const found = await Digit.CustomService.getResponse({
+            url: "/stock/v1/_search",
+            params: { offset: 0, limit: clientReferenceIds.length, tenantId },
+            body: { Stock: { clientReferenceId: clientReferenceIds } },
+          });
+          createdIds = (found?.Stock || []).map((s) => s.id).filter(Boolean);
+        } catch (error) {
+          // The write succeeded; only the id lookup did not. Report success and
+          // let the caller fall back to a plain refetch.
+          console.error("Could not resolve created stock ids:", error);
+        }
+        onSuccess?.(createdIds);
       }
     } catch (error) {
       console.error("Shipment error:", error);
@@ -425,6 +485,9 @@ const CommodityShipmentPopup = ({
     comment,
     t,
     onSuccess,
+    stockCheckFailed,
+    stockErrorFor,
+    isTopLevel,
   ]);
 
   const isLoadingInitialData =

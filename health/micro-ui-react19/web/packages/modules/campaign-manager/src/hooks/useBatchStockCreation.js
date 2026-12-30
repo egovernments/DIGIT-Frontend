@@ -84,6 +84,10 @@ const useBatchStockCreation = ({ tenantId, campaignNumber }) => {
     const recovered = recoveredData.current;
     return recovered?.result || null;
   });
+  // Server-assigned ids of the records the last run created. Deliberately not
+  // persisted to sessionStorage: a recovered run is minutes old at least, so
+  // the index has long since caught up and there is nothing left to poll for.
+  const [createdIds, setCreatedIds] = useState([]);
   // Flag: true if current state was loaded from sessionStorage (not from a live run)
   const [isRecovered, setIsRecovered] = useState(() => {
     const recovered = recoveredData.current;
@@ -140,17 +144,24 @@ const useBatchStockCreation = ({ tenantId, campaignNumber }) => {
 
   /**
    * Search stock records by clientReferenceIds with retry logic.
+   *
+   * Also collects the server-assigned record ids. The console needs them to
+   * confirm that the search index has caught up with the write: §3.1 can filter
+   * on `Data.id.keyword`, and the backend declined to make `clientReferenceId`
+   * filterable, because not every indexing-service version writes that field.
+   * Discarding the ids here is what left the caller with nothing to poll for.
    */
   const searchStockWithRetry = useCallback(
     async (clientReferenceIds, batchIndex, totalBatches, updateStatus) => {
       let missingIds = [...clientReferenceIds];
+      const createdIds = [];
 
       for (let attempt = 1; attempt <= STOCK_SEARCH_MAX_RETRIES; attempt++) {
-        if (abortRef.current) return { allVerified: false, failedIds: missingIds };
+        if (abortRef.current) return { allVerified: false, failedIds: missingIds, createdIds };
 
         await delay(STOCK_SEARCH_RETRY_INTERVAL);
 
-        if (abortRef.current) return { allVerified: false, failedIds: missingIds };
+        if (abortRef.current) return { allVerified: false, failedIds: missingIds, createdIds };
 
         updateStatus("HCM_BATCH_VERIFYING", {
           current: batchIndex + 1,
@@ -182,29 +193,39 @@ const useBatchStockCreation = ({ tenantId, campaignNumber }) => {
 
           const foundRecords = response?.Stock || [];
           const foundIds = new Set(foundRecords.map((r) => r.clientReferenceId));
+          // Keep the server-assigned id, not just the fact that it was found.
+          foundRecords.forEach((r) => {
+            if (r.id) createdIds.push(r.id);
+          });
           missingIds = missingIds.filter((id) => !foundIds.has(id));
 
           if (missingIds.length === 0) {
-            return { allVerified: true, failedIds: [] };
+            return { allVerified: true, failedIds: [], createdIds };
           }
         } catch (error) {
           console.error(`Search attempt ${attempt} failed for batch ${batchIndex + 1}:`, error);
         }
       }
 
-      return { allVerified: false, failedIds: missingIds };
+      return { allVerified: false, failedIds: missingIds, createdIds };
     },
     [tenantId]
   );
 
   /**
    * Verify a batch of stock records by searching for their clientReferenceIds.
+   * Returns both what failed and the ids of what succeeded.
    */
   const verifyBatch = useCallback(
     async (batchRecords, batchIndex, totalBatches, updateStatus) => {
       const clientReferenceIds = batchRecords.map((r) => r.clientReferenceId);
-      const { failedIds } = await searchStockWithRetry(clientReferenceIds, batchIndex, totalBatches, updateStatus);
-      return failedIds;
+      const { failedIds, createdIds } = await searchStockWithRetry(
+        clientReferenceIds,
+        batchIndex,
+        totalBatches,
+        updateStatus
+      );
+      return { failedIds, createdIds };
     },
     [searchStockWithRetry]
   );
@@ -227,6 +248,8 @@ const useBatchStockCreation = ({ tenantId, campaignNumber }) => {
       let completedBatches = 0;
       let processedRecords = 0;
       let allFailed = [];
+      // Server-assigned ids of everything that was created and confirmed.
+      let allCreatedIds = [];
 
       const initialStatus = {
         ...INITIAL_BATCH_STATUS,
@@ -295,7 +318,10 @@ const useBatchStockCreation = ({ tenantId, campaignNumber }) => {
           allFailed = [...allFailed, ...batchFailed];
           setFailedRecords((prev) => [...prev, ...batchFailed]);
         } else {
-          const failedIds = await verifyBatch(batch, i, totalBatches, updateStatus);
+          const { failedIds, createdIds } = await verifyBatch(batch, i, totalBatches, updateStatus);
+          // Collected so the caller can wait for the search index to show them
+          // rather than refetching on a timer and hoping (§4.1).
+          allCreatedIds = [...allCreatedIds, ...createdIds];
 
           if (abortRef.current) break;
 
@@ -360,11 +386,16 @@ const useBatchStockCreation = ({ tenantId, campaignNumber }) => {
 
       setBatchStatus(finalStatus);
       setResult(finalResult);
+      setCreatedIds(allCreatedIds);
       setIsProcessing(false);
       setIsComplete(true);
 
       // Persist final state
       persistProgress(finalStatus, allFailed, finalResult, true);
+
+      // Returned as well as stored, so a caller that awaits processBatches can
+      // start polling the index without waiting for a re-render.
+      return { result: finalResult, createdIds: allCreatedIds };
     },
     [tenantId, stockMutation, verifyBatch, persistProgress]
   );
@@ -376,6 +407,7 @@ const useBatchStockCreation = ({ tenantId, campaignNumber }) => {
     setFailedRecords([]);
     setIsComplete(false);
     setResult(null);
+    setCreatedIds([]);
     setIsRecovered(false);
     clearSession(sessionKeyRef.current);
   }, []);
@@ -386,6 +418,8 @@ const useBatchStockCreation = ({ tenantId, campaignNumber }) => {
 
   return {
     processBatches,
+    // Server-assigned ids of the records this run created, for index-sync.
+    createdIds,
     batchStatus,
     isProcessing,
     failedRecords,
