@@ -9,6 +9,10 @@
     position: relative;
     transition: all 0.3s ease-out;
     margin-right: -1.5rem;
+
+    @media (max-width: 480px) {
+      overflow: auto;
+    }
   }
 
   &__loader-container {
@@ -86,6 +90,10 @@
     display: flex;
     align-items: center;
     gap: 1rem;
+
+    @media (max-width: 480px) {
+      flex-wrap: wrap;
+    }
   }
 
   &__back-button {
@@ -1936,6 +1944,17 @@ button.digit-button-tertiary.disabled {
   /* in row-reverse, flex-start packs to the right edge; !important beats the
      library's flex-end which would leave a gap after the Search button */
   justify-content: flex-start !important;
+}
+
+@media (max-width: 480px) {
+  .digit-inbox-search-wrapper .digit-search-wrapper .digit-search-field-wrapper {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .digit-inbox-search-wrapper .digit-search-button-wrapper {
+    flex-wrap: wrap;
+  }
 }
 
 /* The editor toast slides up from the bottom edge, where the sticky footer
