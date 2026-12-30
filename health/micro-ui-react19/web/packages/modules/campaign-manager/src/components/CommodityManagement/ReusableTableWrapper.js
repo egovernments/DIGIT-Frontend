@@ -7,6 +7,7 @@ import { tableCustomStyle } from "../tableCustomStyle";
 import XLSX from "xlsx";
 import { SVG } from "@egovernments/digit-ui-components";
 import { I18N_KEYS } from "../../utils/i18nKeyConstants";
+import CursorPagination from "./CursorPagination";
 
 const ReusableTableWrapper = ({
   title,
@@ -34,6 +35,19 @@ const ReusableTableWrapper = ({
   excelButtonText = "Download Excel",
   defaultSortField = null,
   defaultSortAsc = true,
+  /**
+   * Server-side cursor paging (contract §3.1). When supplied, `data` is already
+   * one page and must not be sliced again. Shape:
+   *   { pageIndex, pageSize, total, canNext, canPrev, onNext, onPrev,
+   *     onPageSizeChange, onSortChange, isFetching }
+   */
+  cursorPagination = null,
+  /**
+   * Required alongside cursorPagination to offer an export. The built-in
+   * download reads `data`, which is one page, so exporting it would quietly
+   * produce a partial file.
+   */
+  onExport = null,
 }) => {
   const { t } = useTranslation();
 
@@ -108,6 +122,14 @@ const ReusableTableWrapper = ({
   };
 
   const handleSort = (column, sortDirection) => {
+    // Cursor paging sorts on the server: the sort field is part of the query
+    // that produced the cursor, so changing it has to restart from page 1.
+    if (cursorPagination) {
+      if (typeof cursorPagination.onSortChange === "function") {
+        cursorPagination.onSortChange(column.id, sortDirection);
+      }
+      return;
+    }
     if (manualPagination) {
       setSortState({ columnKey: column.id, direction: sortDirection });
       setCurrentPage(1);
@@ -193,12 +215,15 @@ const ReusableTableWrapper = ({
           <Header className={headerClassName}>{t(title)}</Header>
         </div>
       )}
-      {enableExcelDownload && data && data.length > 0 && (
+      {/* With cursor paging `data` holds one page, so the built-in download would
+          silently produce a partial file. Offer export only when the caller has
+          supplied a handler that walks every page (§5). */}
+      {enableExcelDownload && data && data.length > 0 && (!cursorPagination || onExport) && (
         <Button
           type="button"
           variation="secondary"
           label={t(excelButtonText)}
-          onClick={handleExcelDownload}
+          onClick={cursorPagination ? onExport : handleExcelDownload}
           style={{ fontSize: "14px", marginBottom: "8px" }}
         />
       )}
@@ -208,19 +233,40 @@ const ReusableTableWrapper = ({
         <div className={`commodity-management-inbox-table-wrapper`}>
           <DataTable
             columns={tableColumns}
-            data={manualPagination ? paginatedData : data}
+            data={cursorPagination ? data : manualPagination ? paginatedData : data}
             pagination={pagination}
-            paginationServer={manualPagination || paginationServer}
+            paginationServer={!!cursorPagination || manualPagination || paginationServer}
             paginationTotalRows={
               manualPagination
                 ? data?.length || 0
                 : paginationTotalRows || data.length
             }
-            paginationPerPage={perPage}
+            paginationPerPage={cursorPagination ? cursorPagination.pageSize : perPage}
             paginationRowsPerPageOptions={paginationRowsPerPageOptions}
             onChangePage={handlePageChange}
             onChangeRowsPerPage={handlePerRowsChange}
-            sortServer={manualPagination}
+            /* Replaces first/previous/next/last and the page count, none of
+               which cursor paging can honour (§3.1). */
+            paginationComponent={
+              cursorPagination
+                ? () => (
+                    <CursorPagination
+                      pageIndex={cursorPagination.pageIndex}
+                      pageSize={cursorPagination.pageSize}
+                      rowCount={data ? data.length : 0}
+                      total={cursorPagination.total}
+                      canNext={cursorPagination.canNext}
+                      canPrev={cursorPagination.canPrev}
+                      onNext={cursorPagination.onNext}
+                      onPrev={cursorPagination.onPrev}
+                      onPageSizeChange={cursorPagination.onPageSizeChange}
+                      rowsPerPageOptions={paginationRowsPerPageOptions}
+                      isFetching={cursorPagination.isFetching}
+                    />
+                  )
+                : undefined
+            }
+            sortServer={!!cursorPagination || manualPagination}
             onSort={handleSort}
             defaultSortFieldId={defaultSortField}
             defaultSortAsc={defaultSortAsc}

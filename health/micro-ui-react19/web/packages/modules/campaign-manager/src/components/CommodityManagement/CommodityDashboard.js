@@ -427,19 +427,22 @@ const CommodityDashboard = () => {
   // the source of truth again. Only a confirmed non-pending status clears it — a
   // record briefly missing from a response stays hidden, so a row the user has
   // already actioned never flashes back. Returning `prev` avoids a re-render.
-  useEffect(() => {
-    if (!rawStockData?.length) return;
+  //
+  // The Pending Returns tab drives this: it is the only screen that loads the
+  // pending records, and under cursor paging (contract §3.1) the dashboard no
+  // longer holds every record to scan. The tab calls this with the IDs its
+  // current page reports as settled.
+  const clearActionedStockIds = useCallback((settledIds) => {
+    if (!settledIds || !settledIds.length) return;
     setActionedStockIds((prev) => {
       if (prev.size === 0) return prev;
       const next = new Set(prev);
-      rawStockData.forEach((stock) => {
-        if (stock?.id && stock?.status && stock.status !== "IN_TRANSIT") {
-          next.delete(stock.id);
-        }
+      settledIds.forEach((id) => {
+        if (id) next.delete(id);
       });
       return next.size === prev.size ? prev : next;
     });
-  }, [rawStockData]);
+  }, []);
 
   const stockSummary = useMemo(
     () => computeStockSummary({ source, metadata, data: rawStockData }),
@@ -743,17 +746,19 @@ const CommodityDashboard = () => {
         />
       )}
       {activeTab === "pending" && (
+        // Migrated to the API contract: fetches its own page via §3.1 rather
+        // than filtering the shared rawStockData array. The remaining tabs still
+        // take rawStockData until they are migrated too.
         <PendingTransactionsTab
-          rawStockData={rawStockData}
-          stockLoading={stockLoading}
+          campaignNumber={campaignNumber}
           tenantId={tenantId}
           campaignId={campaignId}
           projectId={projectId}
           userBoundary={userBoundary}
           isTopLevel={isTopLevel}
-          refetchStockData={refetchStockData}
           actionedStockIds={actionedStockIds}
           onStockActioned={markStockActioned}
+          onStockSettled={clearActionedStockIds}
         />
       )}
 

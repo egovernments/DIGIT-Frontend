@@ -1,0 +1,329 @@
+/**
+ * Commodity Management — backend API contract (v4, 30 December 2026).
+ *
+ * Every commodity screen goes through POST /dashboard-analytics/dashboard/getChartV2
+ * with the chart `commodityFacilityStockBalance`. What differs per screen is which
+ * block of the request is populated:
+ *
+ *   §3.1  pagination + facilityFilter + searchText   -> record lists
+ *   §3.2  transactionCounts: true                    -> the four tiles
+ *   §3.3  stockSummary.facilityIds                   -> balances for known facilities
+ *   §3.4  stockSummary.facilityScope                 -> facility list with balances
+ *
+ * This module owns the request shapes, the response envelope, and the §2.4 error
+ * ladder, so no component has to know about `stockBalanceTransformer` or where
+ * `apiVersion` lives.
+ */
+
+export const CHART_URL = "/dashboard-analytics/dashboard/getChartV2";
+export const VISUALIZATION_CODE = "commodityFacilityStockBalance";
+
+/** Every block of customData is keyed by the dataset name. */
+const DATASET = "stockBalanceTransformer";
+
+/** Responses below this came from a backend that silently ignored our NEW fields. */
+const MIN_API_VERSION = 2;
+
+/** §2.3 — the only date field. Never fall back to dateOfEntry. */
+export const DATE_FIELD = "Data.createdTime";
+
+/** §3.1 — sorting on anything outside this list must be turned off in the UI. */
+export const SORT_FIELDS = {
+  createdTime: "Data.createdTime",
+  quantity: "Data.physicalCount",
+  recordId: "Data.id.keyword",
+  facilityName: "Data.facilityName.keyword",
+  transactingFacilityName: "Data.transactingFacilityName.keyword",
+  productName: "Data.productName.keyword",
+  nameOfUser: "Data.nameOfUser.keyword",
+  status: "Data.additionalDetails.status.keyword",
+};
+
+/** §2.3 — term filter paths used by the commodity screens. */
+export const TERM_FIELDS = {
+  stockEntryType: "Data.additionalDetails.stockEntryType.keyword",
+  status: "Data.additionalDetails.status.keyword",
+  transactingFacilityId: "Data.transactingFacilityId.keyword",
+  productVariant: "Data.productVariant.keyword",
+  recordId: "Data.id.keyword",
+};
+
+/**
+ * How a failed call should be presented. §2.4 is emphatic that a refused query is
+ * never "no data" — showing 0 rows for one of these is the bug this contract exists
+ * to remove.
+ */
+export const FAILURE = {
+  NONE: "NONE",
+  /** Our request was malformed. A console bug to fix; retrying will not help. */
+  BAD_REQUEST: "BAD_REQUEST",
+  /** Transient — search store unreachable, tenant missing. Offer Retry. */
+  RETRYABLE: "RETRYABLE",
+  /** The search store refused the query. Empty list, but NOT "no data found". */
+  QUERY_FAILED: "QUERY_FAILED",
+  /** An old backend answered: facilityFilter/searchText were silently dropped. */
+  STALE_BACKEND: "STALE_BACKEND",
+};
+
+/** §2.4 — 400s that mean we built the request wrong. */
+const BAD_REQUEST_CODES = [
+  "INVALID_PAGINATION",
+  "INVALID_RANGE_FILTER",
+  "INVALID_REQUEST_FIELD",
+  "INVALID_STOCK_SUMMARY",
+  "MISSING_CAMPAIGN_NUMBER",
+  "INVALID_FACILITY_FILTER",
+  "INVALID_SEARCH_TEXT",
+];
+
+/**
+ * §3.3 / §3.4 — the ceiling moves with how many facilities one call covers.
+ * Always send it: the server default is only 15.
+ */
+export const productLimitFor = (facilityCount) => {
+  if (facilityCount <= 50) return 85;
+  if (facilityCount <= 100) return 42;
+  return 21;
+};
+
+/** §3.3 — "1 to 200 ids. For more ids, make more calls." Chunk at 50 for the 85 ceiling. */
+export const FACILITY_CHUNK_SIZE = 50;
+
+/** §5 — export reads 5,000 at a time for record lists, 200 facilities for §3.4. */
+export const EXPORT_PAGE_SIZE = 5000;
+export const EXPORT_FACILITY_PAGE_SIZE = 200;
+
+const toEpoch = (value) => {
+  if (value instanceof Date) return value.getTime();
+  if (typeof value === "number") return value;
+  return undefined;
+};
+
+/**
+ * §2.3 date rule, per screen.
+ *
+ *   "cumulative"  -> no rangeFilters at all
+ *   "window"      -> from and to (lists and tiles)
+ *   "upTo"        -> only to (balances need every earlier movement)
+ *   "none"        -> never a date (shipment checks, and Pending Returns)
+ *
+ * Pending Returns deliberately sends no date: createdTime comes from the mobile
+ * device's clock, and a wrong clock would otherwise push a return outside the
+ * window and off the screen entirely.
+ */
+export const buildRangeFilters = (mode, dateRange) => {
+  if (mode === "cumulative" || mode === "none") return undefined;
+
+  const from = toEpoch(dateRange && dateRange.startDate);
+  const to = toEpoch(dateRange && dateRange.endDate);
+
+  if (mode === "upTo") {
+    if (to === undefined) return undefined;
+    return [{ field: DATE_FIELD, to }];
+  }
+
+  if (from === undefined && to === undefined) return undefined;
+  const filter = { field: DATE_FIELD };
+  if (from !== undefined) filter.from = from;
+  if (to !== undefined) filter.to = to;
+  return [filter];
+};
+
+/**
+ * Builds a getChartV2 body. `extra` holds the per-screen blocks — pagination,
+ * facilityFilter, searchText, termFilters, rangeFilters, transactionCounts,
+ * stockSummary — which §2.1 says go inside aggregationRequestDto.
+ *
+ * requestDate is sent because the endpoint expects the field, but it does NOT
+ * filter stock data (§2.1). Dates come from rangeFilters.
+ */
+export const buildChartRequest = ({ campaignNumber, tenantId, extra }) => {
+  const body = {
+    aggregationRequestDto: {
+      visualizationCode: VISUALIZATION_CODE,
+      visualizationType: "metric",
+      queryType: "",
+      requestDate: { startDate: 0, endDate: Date.now(), interval: "day", title: "home" },
+      filters: { campaignNumber: campaignNumber || "" },
+      aggregationFactors: null,
+    },
+    headers: { tenantId: tenantId || "" },
+  };
+
+  if (extra) {
+    Object.keys(extra).forEach((key) => {
+      if (extra[key] !== undefined) {
+        body.aggregationRequestDto[key] = extra[key];
+      }
+    });
+  }
+
+  return body;
+};
+
+/** Digs an Errors[0].code out of whatever shape the transport hands back. */
+const errorCodeOf = (error) => {
+  if (!error) return undefined;
+  const candidates = [error.response && error.response.data, error.data, error];
+  for (const candidate of candidates) {
+    const list = candidate && candidate.Errors;
+    if (Array.isArray(list) && list.length && list[0] && list[0].code) {
+      return list[0].code;
+    }
+  }
+  return undefined;
+};
+
+const errorMessageOf = (error) => {
+  if (!error) return undefined;
+  const candidates = [error.response && error.response.data, error.data, error];
+  for (const candidate of candidates) {
+    const list = candidate && candidate.Errors;
+    if (Array.isArray(list) && list.length && list[0] && list[0].message) {
+      return list[0].message;
+    }
+  }
+  return undefined;
+};
+
+/**
+ * Applies the §2.4 ladder, in the order the contract gives, and returns the
+ * decoded customData when the call is usable.
+ *
+ * Callers must branch on `failure` before reading anything else: an empty
+ * `records` with failure QUERY_FAILED is a refused query, not an empty result.
+ */
+export const readChartResponse = ({ response, error, sentNewFields = true }) => {
+  // 1-3. HTTP 400. A recognised code means we built the request wrong; anything
+  //      else (unhandled exception on the server) is worth a Retry.
+  if (error) {
+    const code = errorCodeOf(error);
+    return {
+      failure: BAD_REQUEST_CODES.indexOf(code) !== -1 ? FAILURE.BAD_REQUEST : FAILURE.RETRYABLE,
+      errorCode: code,
+      errorMessage: errorMessageOf(error),
+      customData: null,
+    };
+  }
+
+  // 4. HTTP 200 with no responseData: tenant missing.
+  const customData = response && response.responseData && response.responseData.customData;
+  if (!customData) {
+    return { failure: FAILURE.RETRYABLE, errorCode: "NO_RESPONSE_DATA", customData: null };
+  }
+
+  // An old backend ignored every NEW field we sent, so facilityFilter had no
+  // effect and this is whole-campaign data wearing the wrong label (§2.2).
+  const apiVersion = customData.apiVersion;
+  if (sentNewFields && !(typeof apiVersion === "number" && apiVersion >= MIN_API_VERSION)) {
+    return { failure: FAILURE.STALE_BACKEND, errorCode: "STALE_BACKEND", customData: null };
+  }
+
+  // 5. The search store refused the query. The list is empty but this is not "no data".
+  const completeness = customData.completeness && customData.completeness[DATASET];
+  if (completeness && completeness.queryFailed === true) {
+    return { failure: FAILURE.QUERY_FAILED, errorCode: "QUERY_FAILED", customData: null };
+  }
+
+  return { failure: FAILURE.NONE, errorCode: undefined, customData, completeness };
+};
+
+/** Pulls the four blocks out of a decoded customData. */
+export const recordsOf = (customData) => {
+  const raw = customData && customData.rawResponse && customData.rawResponse[DATASET];
+  return Array.isArray(raw) ? raw : [];
+};
+export const transactionCountsOf = (customData) =>
+  (customData && customData.transactionCounts && customData.transactionCounts[DATASET]) || null;
+export const stockSummaryOf = (customData) =>
+  (customData && customData.stockSummary && customData.stockSummary[DATASET]) || null;
+
+/**
+ * §3.1 Next-button rule: Next is offered only when a token came back AND the page
+ * was full. `truncated` is true on every page including the last, so it must not
+ * be used for this.
+ */
+export const hasNextPage = (completeness, pageSize) => {
+  if (!completeness) return false;
+  const token = completeness.nextPageToken;
+  if (token === undefined || token === null) return false;
+  return completeness.returned === pageSize;
+};
+
+/**
+ * Normalises a §3.1 record into the shape the commodity screens already consume.
+ *
+ * The sender/receiver derivation is deliberately preserved from
+ * useKibanaStockSearch — §5 says to keep it, and `facilityFilter.role` on the
+ * server side uses the same rule.
+ */
+export const mapStockRecord = (record) => {
+  const stockEntryType = record.stockEntryType || "";
+  const eventType = record.eventType || record.transactionType || "";
+
+  // RETURNED: facilityId is always the returner (sender), transactingFacilityId
+  // the receiver. Otherwise direction follows transactionType.
+  let senderId;
+  let receiverId;
+  if (stockEntryType === "RETURNED") {
+    senderId = record.facilityId;
+    receiverId = record.transactingFacilityId;
+  } else {
+    const isInbound = eventType === "RECEIVED";
+    senderId = isInbound ? record.transactingFacilityId : record.facilityId;
+    receiverId = isInbound ? record.facilityId : record.transactingFacilityId;
+  }
+
+  return {
+    id: record.id,
+    productVariantId: record.productVariantId,
+    senderId,
+    receiverId,
+    transactionType: record.transactionType || record.eventType,
+    stockEntryType,
+    quantity: record.quantity,
+    facilityId: record.facilityId,
+    facilityName: record.facilityName,
+    transactingFacilityId: record.transactingFacilityId,
+    transactingFacilityName: record.transactingFacilityName,
+    productName: record.productName,
+    userName: record.userName,
+    nameOfUser: record.nameOfUser,
+    status: record.status || "",
+    additionalFields: record.additionalFields || null,
+    // §2.3: the date column must show the same field the filter uses. Falling
+    // back to dateOfEntry would let a record display a date that contradicts
+    // the filter excluding it.
+    auditDetails: { createdTime: record.createdTime },
+    boundaryHierarchyCode: record.boundaryHierarchyCode,
+  };
+};
+
+/** Splits facility ids into §3.3-sized calls that still allow 85 products each. */
+export const chunkFacilityIds = (facilityIds, size = FACILITY_CHUNK_SIZE) => {
+  const ids = Array.isArray(facilityIds) ? facilityIds : [];
+  const chunks = [];
+  for (let i = 0; i < ids.length; i += size) {
+    chunks.push(ids.slice(i, i + size));
+  }
+  return chunks;
+};
+
+/**
+ * §3.3 shipment check. Deliberately NOT `balance`, which leaves out accepted
+ * returns.
+ *
+ * This can still go negative: totalIssued counts dispatches that are ACCEPTED or
+ * IN_TRANSIT, while totalReceived counts only accepted arrivals. A facility that
+ * ships onward before accepting its own incoming stock therefore shows a deficit.
+ * Callers must clamp the display to 0, block the shipment, and show
+ * `totalInTransitIn` alongside, until the §6 product decision says whether
+ * in-transit stock may be shipped onward.
+ */
+export const availableFromRow = (row) => {
+  if (!row) return 0;
+  const received = row.totalReceived || 0;
+  const issued = row.totalIssued || 0;
+  const returned = row.totalReturned || 0;
+  return received - issued - returned;
+};

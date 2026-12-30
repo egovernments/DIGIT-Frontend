@@ -1,30 +1,58 @@
-import React, { useState, useMemo, useCallback, useRef } from "react";
+import React, { useState, useMemo, useCallback, useRef, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Loader, Button, Toast, PopUp, TextArea } from "@egovernments/digit-ui-components";
 import ReusableTableWrapper from "./ReusableTableWrapper";
-import { applyGenericFilters } from "../../utils/genericFilterUtils";
 import GenericChart from "./GenericChart";
 import UserDetails from "./UserDetails";
+import CommodityDataState from "./CommodityDataState";
 import getProjectServiceUrl from "../../utils/getProjectServiceUrl";
 import { I18N_KEYS } from "../../utils/i18nKeyConstants";
 import usePaginatedSearch from "../../hooks/usePaginatedSearch";
+import useStockRecords from "../../hooks/useStockRecords";
+import useStockIndexSync from "../../hooks/useStockIndexSync";
+import { SORT_FIELDS, TERM_FIELDS } from "../../utils/commodityApi";
+
+/** §5 — do not send a search on every keystroke. */
+const SEARCH_DEBOUNCE_MS = 400;
+
+/**
+ * Column key -> §3.1 sort field. Every column of this table has a backing field,
+ * so all of them stay sortable; sorting is now done by the server.
+ *
+ * `sentFrom` is "Returned by". For a RETURNED record `facilityName` is the
+ * facility sending the stock back, which is exactly that column — the same raw
+ * field means the dispatcher on the Stock Summary list, so the mapping is not
+ * transferable between tabs.
+ */
+const SORT_FIELD_BY_COLUMN = {
+  trn: SORT_FIELDS.recordId,
+  creationDate: SORT_FIELDS.createdTime,
+  sentFrom: SORT_FIELDS.facilityName,
+  sentTo: SORT_FIELDS.transactingFacilityName,
+  createdBy: SORT_FIELDS.nameOfUser,
+  commodity: SORT_FIELDS.productName,
+  quantity: SORT_FIELDS.quantity,
+};
 
 const PendingTransactionsTab = ({
-  rawStockData,
-  stockLoading,
+  campaignNumber,
   tenantId,
   campaignId,
   projectId,
   userBoundary,
   isTopLevel,
-  refetchStockData,
   actionedStockIds,
   onStockActioned,
+  onStockSettled,
 }) => {
   const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [pageSize, setPageSize] = useState(10);
   const [showToast, setShowToast] = useState(null);
-  const [updatingIds, setUpdatingIds] = useState(new Set());
+  // stockId -> "accept" | "reject". A plain Set recorded only *that* a row was
+  // busy, so both buttons read the same flag and both showed "Updating…".
+  const [updatingIds, setUpdatingIds] = useState(() => new Map());
   const [acceptPopup, setAcceptPopup] = useState(null); // { stockId }
   const [rejectPopup, setRejectPopup] = useState(null); // { stockId }
   const [rejectComment, setRejectComment] = useState("");
@@ -57,18 +85,82 @@ const PendingTransactionsTab = ({
   const { data: projectFacilityIds = new Set(), isLoading: projectFacilitiesLoading } =
     usePaginatedSearch(projectFacilityCriteria);
 
-  // Extract unique facility IDs and product variant IDs from stock data
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedSearch(searchQuery), SEARCH_DEBOUNCE_MS);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
+
+  /**
+   * §3.1 — the backend applies these filters, so the browser no longer sees
+   * records it is going to throw away.
+   *
+   * Deliberately NO rangeFilters. §2.3 makes Pending Returns the one exception
+   * to the date rule: createdTime comes from the mobile device's clock, and a
+   * phone that is a few days out would otherwise drop a return outside the
+   * selected window and off this screen entirely — a return nobody can action.
+   */
+  const termFilters = useMemo(() => {
+    const filters = {
+      [TERM_FIELDS.stockEntryType]: "RETURNED",
+      [TERM_FIELDS.status]: "IN_TRANSIT",
+    };
+    // A user with no own facility sees every pending return, same as today.
+    if (projectFacilityIds.size > 0) {
+      filters[TERM_FIELDS.transactingFacilityId] = [...projectFacilityIds];
+    }
+    return filters;
+  }, [projectFacilityIds]);
+
+  const [sort, setSort] = useState({ field: SORT_FIELDS.createdTime, order: "desc" });
+
+  const handleSortChange = useCallback((columnKey, direction) => {
+    const field = SORT_FIELD_BY_COLUMN[columnKey];
+    // A column with no backing field must not silently sort one page only.
+    if (!field) return;
+    setSort({ field, order: direction === "desc" ? "desc" : "asc" });
+  }, []);
+
+  const {
+    records,
+    total,
+    pageIndex,
+    canNext,
+    canPrev,
+    goNext,
+    goPrev,
+    goFirst,
+    failure,
+    errorCode,
+    hasFailed,
+    isLoading: recordsLoading,
+    isFetching,
+    refetch: refetchRecords,
+  } = useStockRecords({
+    campaignNumber,
+    tenantId,
+    queryName: "commodityPendingReturns",
+    pageSize,
+    sort,
+    termFilters,
+    searchText: debouncedSearch,
+    // Wait for the facility scope: calling first would briefly show every
+    // facility's returns before narrowing to the user's own.
+    enabled: !projectFacilitiesLoading,
+  });
+
+  const { waitForRecords } = useStockIndexSync({ campaignNumber, tenantId });
+
+  // §4.3 — look up names only for what is on this page, not the whole campaign.
   const { facilityIds, productVariantIds } = useMemo(() => {
-    const stocks = rawStockData || [];
     const fIds = new Set();
     const pvIds = new Set();
-    stocks.forEach((stock) => {
+    records.forEach((stock) => {
       if (stock.senderId) fIds.add(stock.senderId);
       if (stock.receiverId) fIds.add(stock.receiverId);
       if (stock.productVariantId) pvIds.add(stock.productVariantId);
     });
     return { facilityIds: [...fIds], productVariantIds: [...pvIds] };
-  }, [rawStockData]);
+  }, [records]);
 
   // Fetch facility details
   const facilitySearchCriteria = useMemo(
@@ -153,21 +245,19 @@ const PendingTransactionsTab = ({
     return map;
   }, [productVariants, products]);
 
-  // Filter: RETURNED + IN_TRANSIT where user's facility is the receiver
+  /**
+   * The RETURNED / IN_TRANSIT / own-facility filtering now happens server-side
+   * (see termFilters above), so this only shapes rows for display.
+   *
+   * The one filter left is local by necessity: a row the user has just actioned
+   * should disappear at once, but the search store trails the stock service by
+   * 30-60 seconds (§4.1) and will keep reporting it as pending until it catches
+   * up. What the user just did is the better answer in that window.
+   */
   const tableData = useMemo(() => {
-    if (!rawStockData?.length) return [];
-    return rawStockData
-      .filter((stock) => {
-        if (stock.stockEntryType !== "RETURNED") return false;
-        if (stock.status !== "IN_TRANSIT") return false;
-        // Already actioned by this user. The index may still say pending, but
-        // what the user just did is the better answer.
-        if (actionedStockIds && actionedStockIds.has(stock.id)) return false;
-        // Only show where user's facility is the receiver (original sender getting stock back)
-        if (projectFacilityIds.size > 0 && !projectFacilityIds.has(stock.receiverId))
-          return false;
-        return true;
-      })
+    if (!records.length) return [];
+    return records
+      .filter((stock) => !(actionedStockIds && actionedStockIds.has(stock.id)))
       .map((stock) => {
         const createdTime = stock?.auditDetails?.createdTime;
         const creationDate = createdTime
@@ -205,14 +295,11 @@ const PendingTransactionsTab = ({
           commodity: productName,
           quantity: stock?.quantity || 0,
         };
-      })
-      .sort((a, b) => (b.createdTime || 0) - (a.createdTime || 0));
-  }, [rawStockData, facilityNameMap, productNameMap, projectFacilityIds, actionedStockIds]);
-
-  const filteredData = useMemo(() => {
-    if (!tableData?.length) return [];
-    return applyGenericFilters(tableData, { searchText: searchQuery });
-  }, [tableData, searchQuery]);
+      });
+    // No local re-sort: the server returns the page already ordered by the
+    // `sort` sent with the request, and re-sorting here would only reorder the
+    // current page against itself.
+  }, [records, facilityNameMap, productNameMap, actionedStockIds]);
 
   // Accept or Reject a pending return transaction
   const handleAction = useCallback(
@@ -220,7 +307,7 @@ const PendingTransactionsTab = ({
       if (!stockId) return;
       if (lockedIdsRef.current.has(stockId)) return;
       lockedIdsRef.current.add(stockId);
-      setUpdatingIds((prev) => new Set(prev).add(stockId));
+      setUpdatingIds((prev) => new Map(prev).set(stockId, action));
 
       try {
         // Step 1: Search for the full stock object by ID
@@ -296,11 +383,31 @@ const PendingTransactionsTab = ({
               : t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_RETURN_REJECTED_SUCCESS),
         });
 
-        // Refresh the other tabs' totals. The row here has already gone, so this
-        // is no longer what makes the list correct.
-        if (refetchStockData) {
-          setTimeout(() => refetchStockData(), 2000);
-        }
+        // The row has already gone from the list, so this is not what makes the
+        // screen correct — it is what makes the server agree. One refetch after
+        // 2 seconds used to race the indexing pipeline and lose; poll until the
+        // status actually changes, then refresh (§3.1, §4.1).
+        waitForRecords([stockId], (rows) =>
+          rows.some((row) => row.id === stockId && row.status !== "IN_TRANSIT")
+        ).then((seen) => {
+          if (seen) {
+            // The index now reports the record as settled, so the server is the
+            // source of truth again and the local hide can be released (§5).
+            // The poll is what confirms it: this screen's own query filters to
+            // IN_TRANSIT, so a settled record simply stops appearing, and mere
+            // absence is not proof — a page that momentarily omits a row would
+            // otherwise un-hide a row the user has already actioned.
+            if (onStockSettled) onStockSettled([stockId]);
+            refetchRecords();
+          } else {
+            // 60 seconds and the index still disagrees. Say so rather than
+            // leaving the user to wonder whether the action took.
+            setShowToast({
+              key: "info",
+              label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_SHIPMENT_SYNC_TIMEOUT),
+            });
+          }
+        });
       } catch (error) {
         // The write failed, or we cannot tell. Unlock so the user can retry —
         // retrying the same action just writes the same status again.
@@ -312,13 +419,13 @@ const PendingTransactionsTab = ({
         });
       } finally {
         setUpdatingIds((prev) => {
-          const next = new Set(prev);
+          const next = new Map(prev);
           next.delete(stockId);
           return next;
         });
       }
     },
-    [tenantId, t, refetchStockData, onStockActioned]
+    [tenantId, t, onStockActioned, onStockSettled, waitForRecords, refetchRecords]
   );
 
   // Open accept confirmation popup
@@ -408,13 +515,18 @@ const PendingTransactionsTab = ({
       return "N/A";
     },
     action: (row) => {
-      const isUpdating = updatingIds.has(row.stockId);
+      // Which action is in flight, not merely that one is. Both buttons stay
+      // disabled while either runs; only the label becomes specific, so the
+      // user keeps their confirmation of what they chose on a screen where
+      // accept and reject are opposites and the row then disappears.
+      const updatingAction = updatingIds.get(row.stockId);
+      const isUpdating = updatingAction !== undefined;
       return (
         <div style={{ display: "flex", gap: "8px" }}>
           <Button
             type="button"
             variation="primary"
-            label={isUpdating ? t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_UPDATING) : t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_ACCEPT)}
+            label={updatingAction === "accept" ? t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_UPDATING) : t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_ACCEPT)}
             onClick={() => handleAcceptClick(row.stockId)}
             isDisabled={isUpdating}
             size="small"
@@ -422,7 +534,7 @@ const PendingTransactionsTab = ({
           <Button
             type="button"
             variation="secondary"
-            label={isUpdating ? t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_UPDATING) : t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_REJECT)}
+            label={updatingAction === "reject" ? t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_UPDATING) : t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_REJECT)}
             onClick={() => handleRejectClick(row.stockId)}
             isDisabled={isUpdating}
             size="small"
@@ -436,8 +548,10 @@ const PendingTransactionsTab = ({
     setSearchQuery(e.target.value);
   };
 
+  // The lookup calls only cover the current page now, so they no longer gate
+  // first paint on the whole campaign.
   const isLoading =
-    stockLoading ||
+    recordsLoading ||
     facilitiesLoading ||
     variantsLoading ||
     productsLoading ||
@@ -446,6 +560,22 @@ const PendingTransactionsTab = ({
   if (isLoading) {
     return <Loader page={true} variant={"PageLoader"} />;
   }
+
+  const cursorPagination = {
+    pageIndex,
+    pageSize,
+    total,
+    canNext,
+    canPrev,
+    onNext: goNext,
+    onPrev: goPrev,
+    onPageSizeChange: (next) => {
+      setPageSize(next);
+      goFirst();
+    },
+    onSortChange: handleSortChange,
+    isFetching,
+  };
 
   return (
     <div>
@@ -456,21 +586,26 @@ const PendingTransactionsTab = ({
         subHeader={""}
         onChange={handleSearch}
       >
-        <ReusableTableWrapper
-          data={filteredData}
-          columns={columns}
-          isLoading={false}
-          noDataMessage="HCM_NO_PENDING_RETURNS"
-          pagination={true}
-          manualPagination={true}
-          paginationPerPage={10}
-          paginationRowsPerPageOptions={[10, 20, 50, 100]}
-          customCellRenderer={customCellRenderer}
-          enableExcelDownload={false}
-          excelFileName="pending_transactions"
-          className=""
-          headerClassName=""
-        />
+        {/* §2.4: a refused query must never render as an empty table. Show the
+            failure INSTEAD of the list, not alongside it. */}
+        {hasFailed ? (
+          <CommodityDataState failure={failure} errorCode={errorCode} onRetry={refetchRecords} />
+        ) : (
+          <ReusableTableWrapper
+            data={tableData}
+            columns={columns}
+            isLoading={false}
+            noDataMessage="HCM_NO_PENDING_RETURNS"
+            pagination={true}
+            paginationRowsPerPageOptions={[10, 20, 50, 100]}
+            customCellRenderer={customCellRenderer}
+            enableExcelDownload={false}
+            excelFileName="pending_transactions"
+            className=""
+            headerClassName=""
+            cursorPagination={cursorPagination}
+          />
+        )}
       </GenericChart>
 
       {acceptPopup && (
