@@ -41,7 +41,12 @@ const SidePanelApp = ({ showPanelProperties, viewMode }) => {
     textAlign: "right"
   };
   
+  // The DndProvider wraps the whole panel so it stays mounted while a field is
+  // selected/deselected. Mounting it inside the toggle below re-created the
+  // react-dnd HTML5 backend on every selection, which could intermittently throw
+  // "Cannot have two HTML5 backends at the same time."
   return (
+    <DndProvider backend={HTML5Backend}>
     <SidePanel
       bgActive
       className="app-configuration-side-panel"
@@ -107,11 +112,10 @@ const SidePanelApp = ({ showPanelProperties, viewMode }) => {
       {showPanelProperties ? (
         <NewDrawerFieldComposer activeTab={activeTab} onTabChange={setActiveTab} viewMode={viewMode} />
       ) : (
-        <DndProvider backend={HTML5Backend}>
-          <NewAppFieldScreenWrapper viewMode={viewMode}/>
-        </DndProvider>
+        <NewAppFieldScreenWrapper viewMode={viewMode}/>
       )}
     </SidePanel>
+    </DndProvider>
   );
 };
 
