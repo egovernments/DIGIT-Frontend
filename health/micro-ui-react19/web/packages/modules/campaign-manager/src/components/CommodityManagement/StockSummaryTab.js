@@ -20,6 +20,7 @@ import {
   TERM_FIELDS,
   buildRangeFilters,
   availableFromRow,
+  resolveTransactionName,
 } from "../../utils/commodityApi";
 
 /** §5 — do not send a search on every keystroke. */
@@ -426,10 +427,10 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
     syncRate: syncStats?.syncRate || 0,
   };
 
-  // Helper: build boundary display string using boundaryHierarchyCode from stock records.
-  // Iterates from the lowest hierarchy level upward to find the most specific boundary available.
-  const getBoundaryDisplay = useCallback((facilityId) => {
-    const bhc = facilityBoundaryHierarchyMap[facilityId];
+  // Helper: build a boundary display string from one record's own
+  // boundaryHierarchyCode. Iterates from the lowest hierarchy level upward to
+  // find the most specific boundary available.
+  const boundaryDisplayFromCode = useCallback((bhc) => {
     if (!bhc || !sortedHierarchy?.length) return "N/A";
 
     // Search from lowest hierarchy level upward for the first available boundary
@@ -440,7 +441,15 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
       }
     }
     return "N/A";
-  }, [facilityBoundaryHierarchyMap, sortedHierarchy, t]);
+  }, [sortedHierarchy, t]);
+
+  // Same, for a facility id whose own record is not to hand. Only for rows that
+  // carry no boundaryHierarchyCode of their own — the map keeps first
+  // occurrence per id, so it can answer with a different record's boundary.
+  const getBoundaryDisplay = useCallback(
+    (facilityId) => boundaryDisplayFromCode(facilityBoundaryHierarchyMap[facilityId]),
+    [facilityBoundaryHierarchyMap, boundaryDisplayFromCode]
+  );
 
 
 
@@ -489,14 +498,31 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
       }
 
       return {
-        warehouseName:
-          facilityNameMap[senderId] || stock.facilityName || userNameMap[senderId] || senderId || "N/A",
+        // §3.1 does not return a `facilities[]` block on this list, so for an
+        // id the facility API was not asked about, the record's own name is
+        // the only one there is. `senderName`/`receiverName` already follow
+        // the direction of the transaction — reading `facilityName` directly
+        // would label an inbound row with the wrong end's name.
+        warehouseName: resolveTransactionName(
+          facilityNameMap[senderId] || userNameMap[senderId],
+          stock.senderName,
+          senderId
+        ),
         fromFacilityId: senderId || "N/A",
-        toFacility:
-          facilityNameMap[receiverId] || stock.transactingFacilityName || userNameMap[receiverId] || receiverId || "N/A",
+        toFacility: resolveTransactionName(
+          facilityNameMap[receiverId] || userNameMap[receiverId],
+          stock.receiverName,
+          receiverId
+        ),
         toFacilityId: receiverId || "N/A",
         type: rowType,
-        boundary: getBoundaryDisplay(senderId),
+        // Likewise the boundary: each record carries its own
+        // boundaryHierarchyCode, which is the one that belongs to this
+        // transaction. Going through the per-facility map would answer with
+        // whichever record for that facility happened to arrive first.
+        boundary: stock.boundaryHierarchyCode
+          ? boundaryDisplayFromCode(stock.boundaryHierarchyCode)
+          : getBoundaryDisplay(senderId),
         commodity: productName,
         quantity: qty,
         displayStatus: statusDisplayMap[status] || status || "N/A",
@@ -506,7 +532,7 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
         createdTime: stock.auditDetails?.createdTime || 0,
       };
     },
-    [facilityNameMap, userNameMap, productNameMap, userOwnFacilityId, getBoundaryDisplay, t]
+    [facilityNameMap, userNameMap, productNameMap, userOwnFacilityId, getBoundaryDisplay, boundaryDisplayFromCode, t]
   );
 
   const warehouseData = useMemo(
@@ -530,7 +556,10 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
    * `nameOfUser` where a facility name would otherwise be.
    */
   const transformFacilityRowForExport = useCallback(
-    (row) => {
+    // `noMeasuresOverride` is for the export, which makes its own calls and so
+    // gets its own noMeasuresMatched back rather than the screen's.
+    (row, noMeasuresOverride) => {
+    const noMeasures = noMeasuresOverride === undefined ? summaryNoMeasures : noMeasuresOverride;
     const getBoundaryHierarchyDisplay = (fId) => {
       const bhc = facilityBoundaryHierarchyMap[fId];
       if (!bhc) return "N/A";
@@ -539,14 +568,24 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
       return codes.map((code) => t(code)).join(", ");
     };
 
-    // Skip a name that is just the id echoed back: the API does that when no
-    // real name exists, and falling through to userNameMap gives the staff
-    // member's display name instead.
+    // A row belongs to a staff member when the facility API knows nothing about
+    // its id. For those rows §3.4 sends `nameOfUser`, the display name, and
+    // `facilityName`, which is that person's login name. `nameOfUser` can come
+    // back null, so fall through to the login name rather than show a bare
+    // UUID. A name that is just the id echoed back is skipped: the API does
+    // that when it holds neither.
     const resolveName = (fId, embedded) => {
       if (facilityNameMap[fId]) return facilityNameMap[fId];
+      if (userNameMap[fId]) return userNameMap[fId];
       if (embedded && embedded !== fId) return embedded;
-      return userNameMap[fId] || fId;
+      return fId;
     };
+
+    // §3.4 can report noMeasuresMatched for this list too, which means the
+    // totals were not calculated. A column of zeros would read as "this
+    // facility holds nothing", which is a different claim from "we could not
+    // work it out", so every figure on the row is withheld instead.
+    const figure = (value) => (noMeasures ? NO_FIGURE : value || 0);
 
     // §3.3/§3.4: availability is received - issued - returned, NOT `balance`,
     // which leaves out returns that were accepted back in.
@@ -554,32 +593,50 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
     return {
         facilityId: row.facilityId,
         facilityName: resolveName(row.facilityId, row.facilityName),
-        staffName: !facilityNameMap[row.facilityId] ? (userNameMap[row.facilityId] || null) : null,
+        // For a staff row, §3.4's `facilityName` is that person's login name.
+        // Kept separately so the cell can show it under the display name, and
+        // dropped when it is only the id echoed back.
+        staffName:
+          !facilityNameMap[row.facilityId] && row.facilityName && row.facilityName !== row.facilityId
+            ? row.facilityName
+            : null,
         facilityType:
           facilityUsageMap[row.facilityId] ||
           (!facilityNameMap[row.facilityId] ? t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_STAFF) : "\u2014"),
-        boundary: getBoundaryDisplay(row.facilityId),
+        boundary: row.boundaryHierarchyCode
+          ? boundaryDisplayFromCode(row.boundaryHierarchyCode)
+          : getBoundaryDisplay(row.facilityId),
         boundaryHierarchy: getBoundaryHierarchyDisplay(row.facilityId),
         productVariantId: row.productVariantId,
         commodity: productNameMap[row.productVariantId] || row.productName || "Unknown",
-        totalReceived: row.totalReceived || 0,
-        totalAccepted: row.totalAccepted || 0,
-        totalIssued: row.totalIssued || 0,
-        totalRejected: row.totalRejected || 0,
-        totalReturned: row.totalReturned || 0,
-        totalInTransitIn: row.totalInTransitIn || 0,
+        totalReceived: figure(row.totalReceived),
+        totalAccepted: figure(row.totalAccepted),
+        totalIssued: figure(row.totalIssued),
+        totalRejected: figure(row.totalRejected),
+        totalReturned: figure(row.totalReturned),
+        totalInTransitIn: figure(row.totalInTransitIn),
         // A deficit is not a stock figure. Showing it as one is what made a
         // facility appear to hold -1411 units.
-        balance: available < 0 ? NO_FIGURE : available,
+        balance: noMeasures || available < 0 ? NO_FIGURE : available,
       };
     },
-    [facilityNameMap, facilityUsageMap, userNameMap, productNameMap, getBoundaryDisplay, facilityBoundaryHierarchyMap, t]
+    [
+      facilityNameMap,
+      facilityUsageMap,
+      userNameMap,
+      productNameMap,
+      getBoundaryDisplay,
+      boundaryDisplayFromCode,
+      facilityBoundaryHierarchyMap,
+      summaryNoMeasures,
+      t,
+    ]
   );
 
   // No local sort: §3.4 always returns facilities A to Z and offers no sort
   // field, so every column of this table has its sort control turned off.
   const facilityStockSummaryRows = useMemo(
-    () => (facilityStockRows.length ? facilityStockRows.map(transformFacilityRowForExport) : []),
+    () => (facilityStockRows.length ? facilityStockRows.map((row) => transformFacilityRowForExport(row)) : []),
     [facilityStockRows, transformFacilityRowForExport]
   );
 
@@ -717,17 +774,17 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
   ];
 
   const summaryCellRenderer = {
-    facilityName: (row) => {
-      const isStaff = !facilityNameMap[row.facilityId];
-      return (
-        <div>
-          <div>{row.facilityName}</div>
-          <div style={{ fontSize: "0.75rem", color: "#505A5F" }}>
-            {isStaff ? (userNameMap[row.facilityId] || row.facilityId) : row.facilityId}
-          </div>
+    facilityName: (row) => (
+      // Second line is the login name for a staff row that has one, and the id
+      // otherwise. Repeating the name already on the first line would say
+      // nothing and cost a screen reader a second reading of it.
+      <div>
+        <div>{row.facilityName}</div>
+        <div style={{ fontSize: "0.75rem", color: "#505A5F" }}>
+          {row.staffName && row.staffName !== row.facilityName ? row.staffName : row.facilityId}
         </div>
-      );
-    },
+      </div>
+    ),
     totalReceived: (row) => <span className="cm-cell-stock">{row.totalReceived?.toLocaleString()}</span>,
     totalAccepted: (row) => <span className="cm-cell-stock">{row.totalAccepted?.toLocaleString()}</span>,
     totalIssued:   (row) => <span className="cm-cell-stock">{row.totalIssued?.toLocaleString()}</span>,
@@ -736,12 +793,15 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
     // the backend at our request). It is what makes a low balance explicable.
     totalInTransitIn: (row) => <span className="cm-cell-stock">{row.totalInTransitIn?.toLocaleString()}</span>,
     balance: (row) => {
-      // NO_FIGURE means the computed availability was negative. That is not a
-      // quantity, so it is shown as a dash rather than as a number the user
-      // could read as stock on hand.
+      // NO_FIGURE here means one of two things: the computed availability was
+      // negative, which is not a quantity and so is shown as a dash rather
+      // than as a number the user could read as stock on hand; or the server
+      // reported noMeasuresMatched and no total was computed at all. Only the
+      // first is a deficit, so only the first gets the deficit styling.
       const unverified = typeof row.balance !== "number";
+      const isDeficit = unverified && !summaryNoMeasures;
       return (
-        <span className={`cm-cell-stock${unverified ? " cm-balance-negative" : ""}`}>
+        <span className={`cm-cell-stock${isDeficit ? " cm-balance-negative" : ""}`}>
           {unverified ? row.balance : row.balance.toLocaleString()}
         </span>
       );
@@ -849,7 +909,7 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
   const handleSummaryExport = useCallback(async () => {
     const label = t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_STOCK_SUMMARY_LIST);
     try {
-      const { cancelled, rows } = await exportFacilityStock({
+      const { cancelled, rows, noMeasuresMatched } = await exportFacilityStock({
         rootFacilityIds: ownFacilityIdList,
         includeRoots: false,
         facilitySearchText: debouncedSummarySearch,
@@ -860,7 +920,18 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
         setShowToast({ key: "info", label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_NO_STOCK_DATA_FOUND) });
         return;
       }
-      exportTableToXlsx(rows.map((row) => transformFacilityRowForExport(row)), summaryColumns, label, label);
+      // §3.4: when the server could not compute the totals, the file says so
+      // with a dash in every figure. A column of zeros in a spreadsheet outlives
+      // any warning shown on screen and would be read as real stock.
+      if (noMeasuresMatched) {
+        setShowToast({ key: "warning", label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_NO_MEASURES_MATCHED) });
+      }
+      exportTableToXlsx(
+        rows.map((row) => transformFacilityRowForExport(row, !!noMeasuresMatched)),
+        summaryColumns,
+        label,
+        label
+      );
     } catch (error) {
       console.error("Stock summary export failed:", error);
       setShowToast({ key: "error", label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_EXPORT_FAILED) });

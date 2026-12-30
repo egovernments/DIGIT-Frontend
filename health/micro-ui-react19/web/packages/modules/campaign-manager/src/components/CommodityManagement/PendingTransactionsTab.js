@@ -10,7 +10,7 @@ import { I18N_KEYS } from "../../utils/i18nKeyConstants";
 import usePaginatedSearch from "../../hooks/usePaginatedSearch";
 import useStockRecords from "../../hooks/useStockRecords";
 import useStockIndexSync from "../../hooks/useStockIndexSync";
-import { SORT_FIELDS, TERM_FIELDS } from "../../utils/commodityApi";
+import { SORT_FIELDS, TERM_FIELDS, isStockAlreadyActioned, resolveTransactionName } from "../../utils/commodityApi";
 
 /** §5 — do not send a search on every keystroke. */
 const SEARCH_DEBOUNCE_MS = 400;
@@ -285,9 +285,11 @@ const PendingTransactionsTab = ({
           creationDate,
           createdTime: createdTime || 0,
           sentFrom:
-            facilityNameMap[stock?.senderId] || stock?.senderId || "N/A",
+            resolveTransactionName(facilityNameMap[stock?.senderId], stock?.senderName, stock?.senderId),
+          // §3.1 sends no `facilities[]`; the record carries the only name
+          // there is for a facility outside the facility API lookup.
           sentTo:
-            facilityNameMap[stock?.receiverId] || stock?.receiverId || "N/A",
+            resolveTransactionName(facilityNameMap[stock?.receiverId], stock?.receiverName, stock?.receiverId),
           senderId: stock?.senderId || "",
           receiverId: stock?.receiverId || "",
           nameOfUser: stock?.nameOfUser || "",
@@ -410,14 +412,31 @@ const PendingTransactionsTab = ({
           }
         });
       } catch (error) {
-        // The write failed, or we cannot tell. Unlock so the user can retry —
-        // retrying the same action just writes the same status again.
-        lockedIdsRef.current.delete(stockId);
         console.error("Stock update error:", error);
-        setShowToast({
-          key: "error",
-          label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_STOCK_UPDATE_FAILED),
-        });
+
+        // The write endpoint stamps every failure `VALIDATION_ERROR`, so the
+        // name that matters sits in the message text (see stockWriteErrorCode).
+        // INVALID_STOCK_STATUS_CHANGE means somebody already accepted or
+        // rejected this return; MISMATCHED_ROW_VERSION means somebody changed
+        // it after this screen loaded. Either way the row here is stale, so it
+        // stays locked — retrying would only write the same stale row again —
+        // and the list is refreshed to show what the return actually became.
+        if (isStockAlreadyActioned(error)) {
+          if (onStockActioned) onStockActioned(stockId);
+          setShowToast({
+            key: "warning",
+            label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_RETURN_ALREADY_ACTIONED),
+          });
+          refetchRecords();
+        } else {
+          // A genuine failure: nothing was written, or we cannot tell. Unlock
+          // so the user can retry — the same action writes the same status.
+          lockedIdsRef.current.delete(stockId);
+          setShowToast({
+            key: "error",
+            label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_STOCK_UPDATE_FAILED),
+          });
+        }
       } finally {
         setUpdatingIds((prev) => {
           const next = new Map(prev);

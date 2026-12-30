@@ -13,7 +13,7 @@ import usePaginatedSearch from "../../hooks/usePaginatedSearch";
 import useStockRecords from "../../hooks/useStockRecords";
 import useTransactionCounts from "../../hooks/useTransactionCounts";
 import useCommodityExport from "../../hooks/useCommodityExport";
-import { SORT_FIELDS, buildRangeFilters } from "../../utils/commodityApi";
+import { SORT_FIELDS, buildRangeFilters, resolveTransactionName } from "../../utils/commodityApi";
 
 /** §5 — do not send a search on every keystroke. */
 const SEARCH_DEBOUNCE_MS = 400;
@@ -103,8 +103,10 @@ const transformStock = (stock, facilityNameMap = {}, productNameMap = {}) => {
     trn,
     creationDate,
     createdTime,
-    sentFrom: facilityNameMap[stock?.senderId] || stock?.senderId || "N/A",
-    sentTo: facilityNameMap[stock?.receiverId] || stock?.receiverId || "N/A",
+    // §3.1 sends no `facilities[]`, so a sender or receiver the facility API
+    // was never asked about falls back to the name on the record itself.
+    sentFrom: resolveTransactionName(facilityNameMap[stock?.senderId], stock?.senderName, stock?.senderId),
+    sentTo: resolveTransactionName(facilityNameMap[stock?.receiverId], stock?.receiverName, stock?.receiverId),
     senderId: stock?.senderId || "",
     receiverId: stock?.receiverId || "",
     nameOfUser: stock?.nameOfUser || "",

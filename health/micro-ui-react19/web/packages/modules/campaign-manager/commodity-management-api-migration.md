@@ -1,6 +1,6 @@
 # Commodity Management — migration to the getChartV2 API contract
 
-**Branch:** `FEATURE/HCMPRE-4876` · **Base:** `81cd372493` · **Contract:** *Commodity Management: API Contracts for the Console*, v4 (30 December 2026)
+**Branch:** `FEATURE/HCMPRE-4876` · **Base:** `81cd372493` · **Contract:** *Commodity Management: API Contracts for the Console*, v4 (30 December 2026), plus the five corrections of 30 December 2026 recorded in §7
 
 This document records what the backend team built, what we changed in the console to
 use it, and what each change actually fixes. It is the companion to
@@ -167,6 +167,7 @@ both the old array and the new `campaignNumber` during the transition.
 | `CommodityDashboard.js` — stop loading every record | **Done** |
 | Paginated export (§5) | **Done** |
 | Delete `stockDataProcessor.js` and the `/stock/v1/_search` fallback | **Done** |
+| Contract corrections of 30 December 2026 (§7 below) | **Done** |
 
 Nothing loads a whole campaign any more. `useStockData`, `useKibanaStockSearch`,
 `useStockSearch` and `stockDataProcessor` are deleted, and `useStockData` is no longer
@@ -182,9 +183,18 @@ exported from the module's hook registry.
   `HCM_IN_TRANSIT_IN`, `HCM_EXPORTING`, `HCM_EXPORT_FAILED`, `HCM_SHIPMENT_SYNCING`,
   `HCM_SHIPMENT_SYNC_TIMEOUT`. Three pre-existing keys are also unseeded: `HCM_UPDATING`,
   `HCM_STOCK_UPDATE_FAILED`, `HCM_STOCK_RECORD_NOT_FOUND`.
-- **Nothing here is end-to-end testable on dev yet.** The commodity chart configuration is not
-  merged on dev, so the dashboard does not load there at all. A test campaign above 10,000
-  records is also outstanding. Both are with DevOps.
+- **Dev test campaigns are now available** (backend, 30 December 2026):
+
+  | Campaign number | What it is | Use it for |
+  |---|---|---|
+  | `CMP-2025-09-18-006990` | Large — 16,420 stock records. Old test data, so some record ids repeat. | Cursor paging past the old 10,000 ceiling; §5 export. |
+  | `CMP-2026-07-19-007743` | Small — 3 shipments. | Tiles (§3.2), cards (§3.3), both lists (§3.1, §3.4). |
+
+- **Known dev limitation:** a new shipment or an accepted return *is* saved, but does not appear
+  on the dashboard. Backend will say when that is corrected. So on dev, the index-sync poll in
+  Pending Returns and the shipment flow will always run to their 60-second timeout and show
+  `HCM_SHIPMENT_SYNC_TIMEOUT`. That is the dev environment, not a defect in this code — it is
+  exactly the state the poll was written to report rather than hide.
 
 ### Needs product sign-off
 
@@ -209,4 +219,89 @@ No owner and no date are assigned yet.
 The −1411 availability figure seen in the field has **not** been verified against data; the
 cause remains unconfirmed. Both a frontend calculation error and transformer truncation remain
 plausible explanations. The check — call §3.3 for that facility and product and read
-`totalInTransitIn` — can only run once dev loads.
+`totalInTransitIn` — is now **runnable**, against `CMP-2025-09-18-006990`.
+
+---
+
+## 7. Contract corrections of 30 December 2026
+
+Five points the backend team corrected after v4 was published. Each one changes what the
+console must do, so each is listed with what the document used to say, what is true now, and
+what changed in code.
+
+### 7.1 Accepting or rejecting a return: the error name is in the message, not the code
+
+`/stock/v1/_update` sets `Errors[0].code` to `VALIDATION_ERROR` for **every** failure. The name
+that distinguishes one failure from another is written into the *text* of `Errors[0].message`,
+as `errorCode=SOMETHING`.
+
+| Name in the message | What happened |
+|---|---|
+| `INVALID_STOCK_STATUS_CHANGE` | The return was already accepted or rejected. |
+| `MISMATCHED_ROW_VERSION` | Somebody changed the return after this screen loaded it. |
+
+Both mean the row on screen is stale, so both show **"This return was already updated"**
+(`HCM_RETURN_ALREADY_ACTIONED`) and refresh the list.
+
+**Code:** `stockWriteErrorCode()` and `isStockAlreadyActioned()` in `src/utils/commodityApi.js`;
+the `catch` in `handleAction` in `PendingTransactionsTab.js`. On a conflict the id stays in
+`lockedIdsRef` — retrying would write the same stale row again — and the row is hidden and the
+list refetched. Only a genuine failure unlocks for retry.
+
+This is specific to the stock write endpoint. getChartV2 (§2.4) does put its code in
+`Errors[0].code`, and `errorCodeOf()` still reads it there.
+
+### 7.2 Stock Summary List: `page` is mandatory
+
+Without `page`, the facility list does not come back — not an error, just an empty answer. Send
+it even when there is nothing to put in it: `"page": {}`.
+
+**Code:** already satisfied at both call sites (`useFacilityStockList.js`,
+`useCommodityExport.js`), which always send `page: { size: … }`. A comment now says why neither
+may drop it.
+
+### 7.3 Stock Summary List: `nameOfUser` can be null
+
+For a staff row, show `nameOfUser`; when it is null, show `facilityName`, which is that
+person's **login name**.
+
+**Code:** `resolveName()` in `StockSummaryTab.js` had the precedence the wrong way round — it
+checked `facilityName` before `nameOfUser`, so a staff member who *did* have a display name was
+shown their login name. Order is now facility API name → `nameOfUser` → `facilityName` → id.
+The cell shows the login name on its second line when it differs from the name on the first,
+and the id otherwise, so no name is announced twice.
+
+### 7.4 Transaction List inside Stock Summary: no `facilities[]` block
+
+That list does not return `facilities[]`. The receiver's name comes from each record's own
+`transactingFacilityName` and the boundary from its own `boundaryHierarchyCode`.
+
+**Code:** the boundary went through `facilityBoundaryHierarchyMap`, which keeps the first
+occurrence per facility id and could therefore answer with a *different* transaction's
+boundary. `boundaryDisplayFromCode()` now reads the record's own code; the map is only a
+fallback for rows that carry none.
+
+Chasing this down turned up a second, worse version of the same problem. `mapStockRecord()`
+swaps sender and receiver depending on direction — on a `RECEIVED` row the *transacting*
+facility is the sender — but the two names were not swapped with them. Any screen reading
+`facilityName` as "the sender" therefore labelled every inbound row with the wrong end's name.
+`mapStockRecord()` now emits `senderName` and `receiverName` alongside `senderId`/`receiverId`,
+derived together so they cannot disagree, and all three lists read those.
+
+A shared `resolveTransactionName(lookup, embedded, id)` now resolves every end of every
+transaction in one order: facility API name → the record's own name → the id. Transaction
+Summary and Pending Returns previously had no fallback at all and printed a raw UUID whenever
+the facility API had not been asked about an id — which, with no `facilities[]` block, is
+every staff member and every facility outside the project scope.
+
+### 7.5 `noMeasuresMatched` can come on the facility list too
+
+Previously documented as a commodity-cards-only warning. It means the totals could not be
+calculated. Show the same warning, and **do not show 0**.
+
+**Code:** the warning was already wired up for this list. What was missing is that the table
+still printed `0` in every total. All seven figure columns now render `—` when the flag is set,
+and the balance cell drops its deficit styling, because an uncomputed total is not a deficit.
+The §5 export gets its own flag back from `exportFacilityStock()` — it makes its own calls, so
+the screen's flag would not be the right one — and writes dashes in the file for the same
+reason: a column of zeros in a spreadsheet outlives any warning on screen.

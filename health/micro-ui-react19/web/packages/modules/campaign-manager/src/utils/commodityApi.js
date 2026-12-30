@@ -183,8 +183,50 @@ const errorMessageOf = (error) => {
       return list[0].message;
     }
   }
+  // Some transports flatten the envelope away and leave only the text.
+  if (typeof error.message === "string" && error.message) return error.message;
   return undefined;
 };
+
+/**
+ * The two ways a pending return can refuse to be accepted or rejected.
+ *
+ * INVALID_STOCK_STATUS_CHANGE - somebody already accepted or rejected it.
+ * MISMATCHED_ROW_VERSION      - somebody changed it after this screen loaded.
+ *
+ * Both mean the same thing to the user: the return has moved on, and the row
+ * in front of them is stale. Retrying writes the same stale row again, so
+ * neither is worth a retry.
+ */
+export const STOCK_WRITE_CONFLICT_CODES = [
+  "INVALID_STOCK_STATUS_CHANGE",
+  "MISMATCHED_ROW_VERSION",
+];
+
+/**
+ * Pulls the real error name out of a stock write failure.
+ *
+ * `/stock/v1/_update` answers every failure with `Errors[0].code` set to
+ * `VALIDATION_ERROR`, so that field cannot tell two failures apart. The name
+ * that can is written into the *text* of `Errors[0].message`, as
+ * `errorCode=SOMETHING`. This is specific to the stock write endpoint — the
+ * getChartV2 contract (§2.4) does put its code in `Errors[0].code`.
+ */
+export const stockWriteErrorCode = (error) => {
+  const message = errorMessageOf(error);
+  if (!message) return undefined;
+  const match = /errorCode\s*=\s*([A-Za-z0-9_]+)/.exec(message);
+  if (match) return match[1];
+  // Tolerate a build that names the code without the `errorCode=` prefix.
+  for (const known of STOCK_WRITE_CONFLICT_CODES) {
+    if (message.indexOf(known) !== -1) return known;
+  }
+  return undefined;
+};
+
+/** True when the return has already been accepted, rejected or edited elsewhere. */
+export const isStockAlreadyActioned = (error) =>
+  STOCK_WRITE_CONFLICT_CODES.indexOf(stockWriteErrorCode(error)) !== -1;
 
 /**
  * Applies the §2.4 ladder, in the order the contract gives, and returns the
@@ -263,15 +305,27 @@ export const mapStockRecord = (record) => {
 
   // RETURNED: facilityId is always the returner (sender), transactingFacilityId
   // the receiver. Otherwise direction follows transactionType.
+  //
+  // The names travel with the ids. §3.1 returns no `facilities[]` block, so
+  // `facilityName` and `transactingFacilityName` on the record are the only
+  // names there are — and which of them is the sender's flips with direction.
+  // Pairing them here is what stops each screen re-deriving it and getting an
+  // inbound row backwards.
   let senderId;
   let receiverId;
+  let senderName;
+  let receiverName;
   if (stockEntryType === "RETURNED") {
     senderId = record.facilityId;
+    senderName = record.facilityName;
     receiverId = record.transactingFacilityId;
+    receiverName = record.transactingFacilityName;
   } else {
     const isInbound = eventType === "RECEIVED";
     senderId = isInbound ? record.transactingFacilityId : record.facilityId;
+    senderName = isInbound ? record.transactingFacilityName : record.facilityName;
     receiverId = isInbound ? record.facilityId : record.transactingFacilityId;
+    receiverName = isInbound ? record.facilityName : record.transactingFacilityName;
   }
 
   return {
@@ -279,6 +333,8 @@ export const mapStockRecord = (record) => {
     productVariantId: record.productVariantId,
     senderId,
     receiverId,
+    senderName,
+    receiverName,
     transactionType: record.transactionType || record.eventType,
     stockEntryType,
     quantity: record.quantity,
@@ -297,6 +353,23 @@ export const mapStockRecord = (record) => {
     auditDetails: { createdTime: record.createdTime },
     boundaryHierarchyCode: record.boundaryHierarchyCode,
   };
+};
+
+/**
+ * Picks the best name available for one end of a transaction.
+ *
+ * §3.1 returns no `facilities[]` block, so when the facility API has not been
+ * asked about an id — a staff member, or a facility outside the project scope
+ * — the record's own name is all there is. Without this the cell falls through
+ * to a raw UUID even though the name arrived with the row.
+ *
+ * `embedded` is skipped when it is only the id echoed back, which the API does
+ * when it holds no name at all.
+ */
+export const resolveTransactionName = (lookupName, embedded, id) => {
+  if (lookupName) return lookupName;
+  if (embedded && embedded !== id) return embedded;
+  return id || "N/A";
 };
 
 /** Splits facility ids into §3.3-sized calls that still allow 85 products each. */
