@@ -1,44 +1,267 @@
-import React, { useState, useMemo, useCallback, useRef } from "react";
+import React, { useState, useMemo, useCallback, useRef, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Loader, Button, Toast, Tag } from "@egovernments/digit-ui-components";
 import DataSyncCard from "./DataSyncCard";
 import SummaryCard from "./SummaryCard";
 import ReusableTableWrapper from "./ReusableTableWrapper";
-import { applyGenericFilters } from "../../utils/genericFilterUtils";
+import CommodityDataState, { CommodityDataWarnings } from "./CommodityDataState";
 import GenericChart from "./GenericChart";
 import CommodityShipmentPopup from "./CommodityShipmentPopup";
 import getProjectServiceUrl from "../../utils/getProjectServiceUrl";
 import { I18N_KEYS } from "../../utils/i18nKeyConstants";
 import usePaginatedSearch from "../../hooks/usePaginatedSearch";
+import useStockRecords from "../../hooks/useStockRecords";
+import useStockIndexSync from "../../hooks/useStockIndexSync";
+import useFacilityBalances from "../../hooks/useFacilityBalances";
+import useFacilityStockList from "../../hooks/useFacilityStockList";
+import {
+  SORT_FIELDS,
+  TERM_FIELDS,
+  buildRangeFilters,
+  availableFromRow,
+} from "../../utils/commodityApi";
+
+/** §5 — do not send a search on every keystroke. */
+const SEARCH_DEBOUNCE_MS = 400;
+
+/** §3.4 pages count FACILITIES, not table rows: one facility with three products is three rows. */
+const FACILITY_PAGE_SIZE = 50;
+
+/** Shown instead of a figure that could not be loaded or is not a real quantity. */
+const NO_FIGURE = "—";
+
+/**
+ * Transaction List column -> §3.1 sort field.
+ *
+ * This list is ISSUED records where the user's facility is the SENDER, so
+ * `facilityName` is always the dispatcher and `transactingFacilityName` always
+ * the receiver — the mapping holds for every row, which is not true on the
+ * Pending Returns tab.
+ *
+ * Type and Boundary are absent on purpose and lose their sort control: both are
+ * derived in the browser (staff-vs-facility is inferred from whether the
+ * facility API knew the id; boundary is resolved against the campaign
+ * hierarchy), so no stored field can order them. Sorting them per page would
+ * order the page against itself and read as a campaign-wide sort.
+ */
+const SORT_FIELD_BY_COLUMN = {
+  warehouseName: SORT_FIELDS.facilityName,
+  toFacility: SORT_FIELDS.transactingFacilityName,
+  commodity: SORT_FIELDS.productName,
+  quantity: SORT_FIELDS.quantity,
+  displayStatus: SORT_FIELDS.status,
+};
 
 const toCamelCase = (str) =>
   str.split(" ")
     .map((word, i) => (i === 0 ? word.toLowerCase() : word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()))
     .join("");
 
-const StockSummaryTab = ({ rawStockData, stockLoading, stockSummary, tenantId, campaignId, campaignNumber, projectId, refetchStockData, isCompleted, userBoundary, userBoundaries, isTopLevel, sortedHierarchy }) => {
+const StockSummaryTab = ({ stockSummary, dateRange, tenantId, campaignId, campaignNumber, projectId, isCompleted, userBoundary, userBoundaries, isTopLevel, sortedHierarchy }) => {
   const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [summarySearchQuery, setSummarySearchQuery] = useState("");
+  const [debouncedSummarySearch, setDebouncedSummarySearch] = useState("");
+  const [pageSize, setPageSize] = useState(10);
   const [activeSubTab, setActiveSubTab] = useState("transactions");
   const [shipmentFacility, setShipmentFacility] = useState(null); // { id, name } for CommodityShipmentPopup
   const [showToast, setShowToast] = useState(null);
   const fullPageRef = useRef();
 
-  const finalStockData = rawStockData?.length ? rawStockData : undefined;
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedSearch(searchQuery), SEARCH_DEBOUNCE_MS);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
 
-  // Extract unique facility IDs and product variant IDs from stock data
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedSummarySearch(summarySearchQuery), SEARCH_DEBOUNCE_MS);
+    return () => clearTimeout(timer);
+  }, [summarySearchQuery]);
+
+  // Fetch project facilities using the selected project (not derived from context).
+  // Moved ahead of everything else: the facility scope is now sent WITH each
+  // query rather than applied to the answer, so nothing can be asked until it
+  // is known.
+  const projectFacilityCriteria = useMemo(() => ({
+    url: `${getProjectServiceUrl()}/facility/v1/_search`,
+    params: { tenantId },
+    body: { ProjectFacility: { projectId: [projectId] } },
+    dataKey: "ProjectFacilities",
+    config: {
+      enabled: !!projectId && !!tenantId,
+      select: (data) => {
+        const ids = new Set();
+        (data?.ProjectFacilities || []).forEach(pf => {
+          if (pf.facilityId) ids.add(pf.facilityId);
+        });
+        return ids;
+      },
+    },
+  }), [tenantId, projectId]);
+  const { data: userFacilityIds = new Set(), isLoading: projectFacilitiesLoading } = usePaginatedSearch(projectFacilityCriteria);
+
+  // User's own facility: first project facility (primary facility for shipment actions)
+  const userOwnFacilityId = useMemo(() => {
+    if (!userFacilityIds.size) return null;
+    return userFacilityIds.values().next().value;
+  }, [userFacilityIds]);
+
+  const ownFacilityIdList = useMemo(() => [...userFacilityIds], [userFacilityIds]);
+
+  /**
+   * §2.3 — dates filter on Data.createdTime through rangeFilters. The record
+   * list takes a window; balances take only an upper bound, because a balance
+   * needs every movement that came before it.
+   */
+  const rangeFilters = useMemo(
+    () =>
+      buildRangeFilters(
+        dateRange && dateRange.preset === "cumulative" ? "cumulative" : "window",
+        dateRange
+      ),
+    [dateRange]
+  );
+
+  /**
+   * §3.1 — the Transaction List: ISSUED records dispatched BY the user's own
+   * facilities. Both halves of that sentence are now sent to the server.
+   *
+   * With no own facility the scope is left off, which is what the screen did
+   * before: the local guard was `userFacilityIds.size > 0 && !has(senderId)`,
+   * so an unknown facility set showed every dispatch rather than none.
+   */
+  const recordTermFilters = useMemo(
+    () => ({ [TERM_FIELDS.stockEntryType]: "ISSUED" }),
+    []
+  );
+
+  const recordFacilityFilter = useMemo(() => {
+    if (!ownFacilityIdList.length) return undefined;
+    return { facilityIds: ownFacilityIdList, role: "SENDER" };
+  }, [ownFacilityIdList]);
+
+  const [sort, setSort] = useState({ field: SORT_FIELDS.createdTime, order: "desc" });
+
+  const handleSortChange = useCallback((columnKey, direction) => {
+    const field = SORT_FIELD_BY_COLUMN[columnKey];
+    // A column with no backing field must not silently sort one page only.
+    if (!field) return;
+    setSort({ field, order: direction === "desc" ? "desc" : "asc" });
+  }, []);
+
+  const {
+    records,
+    total: recordsTotal,
+    pageIndex,
+    canNext,
+    canPrev,
+    goNext,
+    goPrev,
+    goFirst,
+    failure: recordsFailure,
+    errorCode: recordsErrorCode,
+    hasFailed: recordsHaveFailed,
+    isLoading: recordsLoading,
+    isFetching: recordsFetching,
+    refetch: refetchRecords,
+  } = useStockRecords({
+    campaignNumber,
+    tenantId,
+    queryName: "commodityStockTransactionList",
+    pageSize,
+    sort,
+    termFilters: recordTermFilters,
+    rangeFilters,
+    facilityFilter: recordFacilityFilter,
+    searchText: debouncedSearch,
+    enabled: !projectFacilitiesLoading,
+  });
+
+  /**
+   * §3.3 — the commodity cards, and the stock figures the Ship Commodity dialog
+   * validates against. Both are balances for the user's own facilities, so one
+   * call serves both.
+   *
+   * No date is sent: a balance that ignored movements before the selected
+   * window would not be a balance.
+   */
+  const {
+    byProduct: balancesByProduct,
+    byFacility: balancesByFacility,
+    productsDropped: balanceProductsDropped,
+    facilitiesDropped: balanceFacilitiesDropped,
+    noMeasuresMatched: balanceNoMeasures,
+    failure: balancesFailure,
+    errorCode: balancesErrorCode,
+    hasFailed: balancesFailed,
+    isLoading: balancesLoading,
+    refetch: refetchBalances,
+  } = useFacilityBalances({
+    campaignNumber,
+    tenantId,
+    facilityIds: ownFacilityIdList,
+    enabled: !projectFacilitiesLoading && ownFacilityIdList.length > 0,
+  });
+
+  /**
+   * §3.4 — the Stock Summary List. The backend walks the dispatch graph that
+   * the browser used to walk with a BFS over every loaded record, so the list
+   * is no longer limited to the facilities that happened to fit under the
+   * 10,000-record ceiling.
+   */
+  const {
+    rows: facilityStockRows,
+    pageIndex: summaryPageIndex,
+    canNext: summaryCanNext,
+    canPrev: summaryCanPrev,
+    goNext: summaryGoNext,
+    goPrev: summaryGoPrev,
+    totalFacilities,
+    productsDropped: summaryProductsDropped,
+    facilitiesDropped: summaryFacilitiesDropped,
+    facilityScopeComplete,
+    noMeasuresMatched: summaryNoMeasures,
+    failure: summaryFailure,
+    errorCode: summaryErrorCode,
+    hasFailed: summaryHasFailed,
+    isLoading: summaryLoading,
+    isFetching: summaryFetching,
+    refetch: refetchSummary,
+  } = useFacilityStockList({
+    campaignNumber,
+    tenantId,
+    rootFacilityIds: ownFacilityIdList,
+    includeRoots: false,
+    facilitySearchText: debouncedSummarySearch,
+    dateRange,
+    pageSize: FACILITY_PAGE_SIZE,
+    enabled: !projectFacilitiesLoading && activeSubTab === "stockSummary",
+  });
+
+  const { waitForRecords } = useStockIndexSync({ campaignNumber, tenantId });
+
+  /**
+   * §4.3 — resolve names for what is actually on screen: the current record
+   * page, the current facility page, and the user's own balances. Previously
+   * this covered every facility in the campaign.
+   */
   const { facilityIds, productVariantIds } = useMemo(() => {
-    const stocks = finalStockData || [];
     const fIds = new Set();
     const pvIds = new Set();
-    stocks.forEach(stock => {
+    records.forEach(stock => {
       if (stock.senderId) fIds.add(stock.senderId);
       if (stock.receiverId) fIds.add(stock.receiverId);
       if (stock.productVariantId) pvIds.add(stock.productVariantId);
     });
+    facilityStockRows.forEach(row => {
+      if (row.facilityId) fIds.add(row.facilityId);
+      if (row.productVariantId) pvIds.add(row.productVariantId);
+    });
+    Object.keys(balancesByProduct).forEach(pvId => pvIds.add(pvId));
+    ownFacilityIdList.forEach(id => fIds.add(id));
     return { facilityIds: [...fIds], productVariantIds: [...pvIds] };
-  }, [finalStockData]);
+  }, [records, facilityStockRows, balancesByProduct, ownFacilityIdList]);
 
   // Fetch facility details by IDs (name + usage/type)
   const facilitySearchCriteria = useMemo(() => ({
@@ -82,33 +305,45 @@ const StockSummaryTab = ({ rawStockData, stockLoading, stockSummary, tenantId, c
 
   const facilityUsageMap = facilityMaps?.usageMap || {};
 
-  // Map facilityId/senderId/receiverId → boundaryHierarchyCode object from stock records.
+  // Map facilityId/senderId/receiverId → boundaryHierarchyCode object.
   // First occurrence wins (avoids overwriting with a less relevant record).
-
+  //
+  // Built from what is on screen now rather than from the whole campaign. Each
+  // §3.1 record carries its own boundaryHierarchyCode and §3.4 returns one per
+  // facility row, so every row on a page can still resolve its own boundary.
   const facilityBoundaryHierarchyMap = useMemo(() => {
     const map = {};
-    (finalStockData || []).forEach((stock) => {
-      if (stock.boundaryHierarchyCode) {
-        if (stock.facilityId && !map[stock.facilityId]) map[stock.facilityId] = stock.boundaryHierarchyCode;
-        if (stock.senderId && !map[stock.senderId]) map[stock.senderId] = stock.boundaryHierarchyCode;
-        if (stock.receiverId && !map[stock.receiverId]) map[stock.receiverId] = stock.boundaryHierarchyCode;
-      }
+    const take = (id, bhc) => {
+      if (id && bhc && !map[id]) map[id] = bhc;
+    };
+    records.forEach((stock) => {
+      take(stock.facilityId, stock.boundaryHierarchyCode);
+      take(stock.senderId, stock.boundaryHierarchyCode);
+      take(stock.receiverId, stock.boundaryHierarchyCode);
+    });
+    facilityStockRows.forEach((row) => {
+      take(row.facilityId, row.boundaryHierarchyCode);
     });
     return map;
-  }, [finalStockData]);
+  }, [records, facilityStockRows]);
 
-  // Map staff/user IDs → display name from stock records (nameOfUser field).
+  // Map staff/user IDs → display name (nameOfUser field).
   // facilityId on each record is the creator's own ID (staff UUID for staff members).
   // Used as fallback when facilityNameMap (from facility API) has no entry for an ID.
   const userNameMap = useMemo(() => {
     const map = {};
-    (finalStockData || []).forEach((stock) => {
+    records.forEach((stock) => {
       if (stock.nameOfUser && stock.facilityId && !map[stock.facilityId]) {
         map[stock.facilityId] = stock.nameOfUser;
       }
     });
+    facilityStockRows.forEach((row) => {
+      if (row.nameOfUser && row.facilityId && !map[row.facilityId]) {
+        map[row.facilityId] = row.nameOfUser;
+      }
+    });
     return map;
-  }, [finalStockData]);
+  }, [records, facilityStockRows]);
 
   // Fetch product variants
   const variantSearchCriteria = useMemo(() => ({
@@ -149,93 +384,32 @@ const StockSummaryTab = ({ rawStockData, stockLoading, stockSummary, tenantId, c
     return map;
   }, [productVariants, products]);
 
-  // Fetch project facilities using the selected project (not derived from context)
-  const projectFacilityCriteria = useMemo(() => ({
-    url: `${getProjectServiceUrl()}/facility/v1/_search`,
-    params: { tenantId },
-    body: { ProjectFacility: { projectId: [projectId] } },
-    dataKey: "ProjectFacilities",
-    config: {
-      enabled: !!projectId && !!tenantId,
-      select: (data) => {
-        const ids = new Set();
-        (data?.ProjectFacilities || []).forEach(pf => {
-          if (pf.facilityId) ids.add(pf.facilityId);
-        });
-        return ids;
-      },
-    },
-  }), [tenantId, projectId]);
-  const { data: userFacilityIds = new Set(), isLoading: projectFacilitiesLoading } = usePaginatedSearch(projectFacilityCriteria);
-
-  // User's own facility: first project facility (primary facility for shipment actions)
-  const userOwnFacilityId = useMemo(() => {
-    if (!userFacilityIds.size) return null;
-    return userFacilityIds.values().next().value;
-  }, [userFacilityIds]);
-
-  // Compute per-facility commodity summaries for SummaryCards (non-top-level users)
-  // Uses status field on ISSUED records: ACCEPTED→issued, REJECTED→returned, IN_TRANSIT→skip
-  // LESS/EXCESS adjust received totals; RETURNED adds to returned
+  // Per-facility commodity summaries for the SummaryCards (non-top-level users).
+  //
+  // These used to be recomputed here by replaying every stock record and
+  // applying the double-counting rules by hand. §3.3 returns the same totals
+  // already summed, over the whole campaign rather than the loaded slice.
   const facilityCommoditySummaries = useMemo(() => {
-    if (isTopLevel || !finalStockData?.length || !userFacilityIds.size) return [];
-    const commodityMap = {};
-    finalStockData.forEach((stock) => {
-      const stockEntryType = stock.stockEntryType || "";
-      const qty = stock.quantity || 0;
-      const productName =
-        productNameMap[stock?.productVariantId] ||
-        stock?.additionalFields?.fields?.find((f) => f.key === "productName")?.value ||
-        "Unknown";
-      if (!commodityMap[productName]) {
-        commodityMap[productName] = { name: productName, totalReceived: 0, totalAccepted: 0, totalIssued: 0, totalReturned: 0, totalRejected: 0 };
-      }
-      // RECEIPT/EXCESS/LESS are duplicate entries of ISSUED/ACCEPTED — skip to avoid double-counting
-      if (stockEntryType === "RECEIPT" || stockEntryType === "EXCESS" || stockEntryType === "LESS") {
-        // Ignored: receiver creates RECEIPT when accepting an ISSUED dispatch,
-        // which is already counted via ISSUED/ACCEPTED below
-      } else if (stockEntryType === "ISSUED") {
-        const status = stock.status || "";
-        if (status === "ACCEPTED" || status === "IN_TRANSIT") {
-          // ACCEPTED or IN_TRANSIT: stock has physically left sender, counts as issued
-          if (userFacilityIds.has(stock.senderId)) {
-            commodityMap[productName].totalIssued += qty;
-          }
-          // Only ACCEPTED counts as received for receiver (confirmation required)
-          if (status === "ACCEPTED" && userFacilityIds.has(stock.receiverId)) {
-            commodityMap[productName].totalReceived += qty;
-            commodityMap[productName].totalAccepted += qty;
-          }
-        } else if (status === "REJECTED") {
-          // Rejected dispatch → sender's stock came back
-          if (userFacilityIds.has(stock.senderId)) {
-            commodityMap[productName].totalRejected += qty;
-          }
-          // Receiver rejected incoming stock → also shows as rejected for them
-          if (userFacilityIds.has(stock.receiverId)) {
-            commodityMap[productName].totalRejected += qty;
-          }
-        }
-      } else if (stockEntryType === "RETURNED") {
-        const retStatus = stock.status || "";
-        if (retStatus === "ACCEPTED" || retStatus === "IN_TRANSIT") {
-          // Sender initiated the return → counts as their Total Returned (stock left)
-          if (userFacilityIds.has(stock.senderId)) {
-            commodityMap[productName].totalReturned += qty;
-          }
-          // ACCEPTED: receiver gets stock back → counts as received (not returned)
-          if (retStatus === "ACCEPTED" && userFacilityIds.has(stock.receiverId)) {
-            commodityMap[productName].totalReceived += qty;
-          }
-        }
-        // REJECTED: return rejected, stock stays with returner, no commodity impact
-      }
+    if (isTopLevel || !ownFacilityIdList.length || balancesFailed) return [];
+    return Object.values(balancesByProduct).map((row) => {
+      // §3.3: availability is received - issued - returned. NOT the `balance`
+      // field, which leaves out returns that were accepted back in.
+      const available = availableFromRow(row);
+      return {
+        name: productNameMap[row.productVariantId] || row.productVariantId,
+        totalReceived: row.totalReceived,
+        totalAccepted: row.totalAccepted,
+        totalIssued: row.totalIssued,
+        totalReturned: row.totalReturned,
+        totalInTransitIn: row.totalInTransitIn,
+        // A negative availability is not a quantity, it is a sign that
+        // dispatches have outrun confirmed arrivals. Showing it as a number
+        // would present a deficit as stock on hand.
+        balance: available < 0 ? NO_FIGURE : available,
+      };
     });
-    return Object.values(commodityMap).map((c) => ({
-      ...c,
-      balance: c.totalAccepted - c.totalIssued - c.totalReturned,
-    }));
-  }, [finalStockData, userFacilityIds, isTopLevel, productNameMap]);
+  }, [isTopLevel, ownFacilityIdList, balancesByProduct, balancesFailed, productNameMap]);
+
 
   // Use per-facility summaries when available, otherwise fall back to global
   const { commoditySummaries: globalCommoditySummaries = [], dataSyncStats: syncStats } = stockSummary || {};
@@ -264,9 +438,16 @@ const StockSummaryTab = ({ rawStockData, stockLoading, stockSummary, tenantId, c
 
 
 
-  // Per-transaction rows: all ISSUED transactions where user's facility is the sender
+  /**
+   * Per-transaction rows for the current page.
+   *
+   * "ISSUED" and "where the user's facility is the sender" are now termFilters
+   * and facilityFilter on the request, so no row arrives that would be thrown
+   * away here. Ordering comes from the `sort` sent with the request; re-sorting
+   * would only reorder one page against itself.
+   */
   const warehouseData = useMemo(() => {
-    if (!finalStockData?.length) return [];
+    if (!records.length) return [];
 
     // Map raw status to display status
     const statusDisplayMap = {
@@ -275,20 +456,14 @@ const StockSummaryTab = ({ rawStockData, stockLoading, stockSummary, tenantId, c
       REJECTED: "Rejected",
     };
 
-    const rows = [];
-    finalStockData.forEach((stock) => {
+    return records.map((stock) => {
       const senderId = stock.senderId;
       const receiverId = stock.receiverId;
-      const stockEntryType = stock.stockEntryType || "";
       const status = stock.status || "";
-
-      // Only show ISSUED transactions
-      if (stockEntryType !== "ISSUED") return;
-      // If user facilities are known, only show where user is the sender
-      if (userFacilityIds.size > 0 && !userFacilityIds.has(senderId)) return;
 
       const productName =
         productNameMap[stock?.productVariantId] ||
+        stock?.productName ||
         stock?.additionalFields?.fields?.find((f) => f.key === "productName")
           ?.value || "Unknown";
       const qty = stock.quantity || 0;
@@ -303,15 +478,14 @@ const StockSummaryTab = ({ rawStockData, stockLoading, stockSummary, tenantId, c
         rowType = "Facility";
       }
 
-      rows.push({
-        warehouseName: facilityNameMap[senderId] || userNameMap[senderId] || senderId || "N/A",
+      return {
+        warehouseName:
+          facilityNameMap[senderId] || stock.facilityName || userNameMap[senderId] || senderId || "N/A",
         fromFacilityId: senderId || "N/A",
-        toFacility: facilityNameMap[receiverId] || userNameMap[receiverId] || receiverId || "N/A",
+        toFacility:
+          facilityNameMap[receiverId] || stock.transactingFacilityName || userNameMap[receiverId] || receiverId || "N/A",
         toFacilityId: receiverId || "N/A",
         type: rowType,
-
-
-
         boundary: getBoundaryDisplay(senderId),
         commodity: productName,
         quantity: qty,
@@ -320,111 +494,27 @@ const StockSummaryTab = ({ rawStockData, stockLoading, stockSummary, tenantId, c
         facilityId: userOwnFacilityId || senderId,
         productVariantId: stock.productVariantId,
         createdTime: stock.auditDetails?.createdTime || 0,
-      });
+      };
     });
+  }, [records, facilityNameMap, userNameMap, productNameMap, userOwnFacilityId, getBoundaryDisplay, t]);
 
-    return rows.sort((a, b) => (b.createdTime || 0) - (a.createdTime || 0));
-  }, [finalStockData, facilityNameMap, userNameMap, productNameMap, userFacilityIds, userOwnFacilityId, getBoundaryDisplay]);
-
-  // Per-descendant-facility, per-commodity aggregated summary.
-  // Only includes facilities BELOW the user in the dispatch hierarchy (children, grandchildren, etc.).
-  // Parent/upstream facilities are excluded because BFS only follows edges outward from the user's
-  // own facilities — upstream facilities that dispatched TO the user are never reachable.
+  /**
+   * §3.4 — the Stock Summary List: facilities below the user's own, with their
+   * per-commodity totals.
+   *
+   * This replaces a two-pass computation over every loaded record: a BFS that
+   * followed ISSUED sender -> receiver edges out from the user's facilities to
+   * discover descendants, then a re-tally of the same records against that set.
+   * Both passes could only ever see the records that fitted under the search
+   * store's 10,000-row ceiling, so on a large campaign the list silently
+   * omitted facilities and under-reported the ones it did show.
+   *
+   * The backend applies the same dispatch-graph rule, over the whole campaign.
+   * Staff who received stock are included, which is why a row can carry
+   * `nameOfUser` where a facility name would otherwise be.
+   */
   const facilityStockSummaryRows = useMemo(() => {
-    if (!finalStockData?.length) return [];
-
-    // Build name fallback from stock records (each record embeds facilityName + transactingFacilityName).
-    // Skip entries where facilityName === facilityId — the API returning the raw ID as name means no
-    // real name is available; falling through to userNameMap gives the correct user display name.
-    const namesFromData = {};
-    finalStockData.forEach((stock) => {
-      if (stock.facilityId && stock.facilityName && stock.facilityName !== stock.facilityId)
-        namesFromData[stock.facilityId] = stock.facilityName;
-      if (stock.transactingFacilityId && stock.transactingFacilityName && stock.transactingFacilityName !== stock.transactingFacilityId)
-        namesFromData[stock.transactingFacilityId] = stock.transactingFacilityName;
-    });
-    const resolveName = (fId) => facilityNameMap[fId] || namesFromData[fId] || userNameMap[fId] || fId;
-
-    // Pass 1 — BFS to find all downstream facilities.
-    // ISSUED (DISPATCHED) records define a "parent dispatched to child" edge: senderId → receiverId.
-    // Starting from the user's own facilities and following these edges discovers all direct and
-    // indirect children. Upstream facilities that dispatched TO the user are not reachable this way.
-    const shippedTo = {};
-    finalStockData.forEach((stock) => {
-      if (stock.stockEntryType === "ISSUED" && stock.senderId && stock.receiverId) {
-        if (!shippedTo[stock.senderId]) shippedTo[stock.senderId] = new Set();
-        shippedTo[stock.senderId].add(stock.receiverId);
-      }
-    });
-
-    const descendantIds = new Set();
-    if (userFacilityIds.size > 0) {
-      const queue = [...userFacilityIds];
-      const visited = new Set([...userFacilityIds]);
-      while (queue.length) {
-        const current = queue.shift();
-        (shippedTo[current] || new Set()).forEach((childId) => {
-          if (!visited.has(childId)) {
-            visited.add(childId);
-            descendantIds.add(childId);
-            queue.push(childId);
-          }
-        });
-      }
-    } else {
-      // Fallback when user's facility is not yet known: include all IDs from stock data
-      // except anything that only appears as a sender (those are likely upstream)
-      const receiversInData = new Set();
-      finalStockData.forEach((stock) => {
-        if (stock.receiverId) receiversInData.add(stock.receiverId);
-      });
-      receiversInData.forEach((id) => descendantIds.add(id));
-    }
-
-    if (!descendantIds.size) return [];
-
-    // Pass 2 — compute per-facility, per-commodity stats using the same logic as facilityCommoditySummaries
-    const statsMap = {};
-    const getOrInit = (fId, pvId, productName) => {
-      if (!statsMap[fId]) statsMap[fId] = {};
-      if (!statsMap[fId][pvId]) statsMap[fId][pvId] = { productName, totalReceived: 0, totalAccepted: 0, totalIssued: 0, totalRejected: 0, totalReturned: 0 };
-      return statsMap[fId][pvId];
-    };
-
-    finalStockData.forEach((stock) => {
-      const stockEntryType = stock.stockEntryType || "";
-      const status = stock.status || "";
-      const qty = stock.quantity || 0;
-      const pvId = stock.productVariantId;
-      if (!pvId) return;
-      const productName = productNameMap[pvId] || stock.productName || "Unknown";
-
-      // RECEIPT/EXCESS/LESS are duplicate entries of ISSUED/ACCEPTED — skip to avoid double-counting
-      if (stockEntryType === "RECEIPT" || stockEntryType === "EXCESS" || stockEntryType === "LESS") {
-        // Ignored
-      } else if (stockEntryType === "ISSUED") {
-        if (status === "ACCEPTED" || status === "IN_TRANSIT") {
-          if (stock.senderId && descendantIds.has(stock.senderId))
-            getOrInit(stock.senderId, pvId, productName).totalIssued += qty;
-          if (status === "ACCEPTED" && stock.receiverId && descendantIds.has(stock.receiverId)) {
-            getOrInit(stock.receiverId, pvId, productName).totalReceived += qty;
-            getOrInit(stock.receiverId, pvId, productName).totalAccepted += qty;
-          }
-        } else if (status === "REJECTED") {
-          if (stock.senderId && descendantIds.has(stock.senderId))
-            getOrInit(stock.senderId, pvId, productName).totalRejected += qty;
-          if (stock.receiverId && descendantIds.has(stock.receiverId))
-            getOrInit(stock.receiverId, pvId, productName).totalRejected += qty;
-        }
-      } else if (stockEntryType === "RETURNED") {
-        if (status === "ACCEPTED" || status === "IN_TRANSIT") {
-          if (stock.senderId && descendantIds.has(stock.senderId))
-            getOrInit(stock.senderId, pvId, productName).totalReturned += qty;
-          if (status === "ACCEPTED" && stock.receiverId && descendantIds.has(stock.receiverId))
-            getOrInit(stock.receiverId, pvId, productName).totalReceived += qty;
-        }
-      }
-    });
+    if (!facilityStockRows.length) return [];
 
     const getBoundaryHierarchyDisplay = (fId) => {
       const bhc = facilityBoundaryHierarchyMap[fId];
@@ -434,71 +524,67 @@ const StockSummaryTab = ({ rawStockData, stockLoading, stockSummary, tenantId, c
       return codes.map((code) => t(code)).join(", ");
     };
 
-    const rows = [];
-    Object.entries(statsMap).forEach(([facilityId, products]) => {
-      Object.entries(products).forEach(([pvId, stats]) => {
-        rows.push({
-          facilityId,
-          facilityName: resolveName(facilityId),
-          staffName: !facilityNameMap[facilityId] ? (userNameMap[facilityId] || null) : null,
-          facilityType: facilityUsageMap[facilityId] || (!facilityNameMap[facilityId] ? t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_STAFF) : "—"),
-          boundary: getBoundaryDisplay(facilityId),
-          boundaryHierarchy: getBoundaryHierarchyDisplay(facilityId),
-          productVariantId: pvId,
-          commodity: stats.productName,
-          totalReceived: stats.totalReceived,
-          totalAccepted: stats.totalAccepted,
-          totalIssued: stats.totalIssued,
-          totalRejected: stats.totalRejected,
-          totalReturned: stats.totalReturned,
-          balance: stats.totalAccepted - stats.totalIssued - stats.totalReturned,
-        });
+    // Skip a name that is just the id echoed back: the API does that when no
+    // real name exists, and falling through to userNameMap gives the staff
+    // member's display name instead.
+    const resolveName = (fId, embedded) => {
+      if (facilityNameMap[fId]) return facilityNameMap[fId];
+      if (embedded && embedded !== fId) return embedded;
+      return userNameMap[fId] || fId;
+    };
+
+    return facilityStockRows.map((row) => {
+      // §3.3/§3.4: availability is received - issued - returned, NOT `balance`,
+      // which leaves out returns that were accepted back in.
+      const available = availableFromRow(row);
+      return {
+        facilityId: row.facilityId,
+        facilityName: resolveName(row.facilityId, row.facilityName),
+        staffName: !facilityNameMap[row.facilityId] ? (userNameMap[row.facilityId] || null) : null,
+        facilityType:
+          facilityUsageMap[row.facilityId] ||
+          (!facilityNameMap[row.facilityId] ? t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_STAFF) : "\u2014"),
+        boundary: getBoundaryDisplay(row.facilityId),
+        boundaryHierarchy: getBoundaryHierarchyDisplay(row.facilityId),
+        productVariantId: row.productVariantId,
+        commodity: productNameMap[row.productVariantId] || row.productName || "Unknown",
+        totalReceived: row.totalReceived || 0,
+        totalAccepted: row.totalAccepted || 0,
+        totalIssued: row.totalIssued || 0,
+        totalRejected: row.totalRejected || 0,
+        totalReturned: row.totalReturned || 0,
+        totalInTransitIn: row.totalInTransitIn || 0,
+        // A deficit is not a stock figure. Showing it as one is what made a
+        // facility appear to hold -1411 units.
+        balance: available < 0 ? NO_FIGURE : available,
+      };
+    });
+    // No local sort: §3.4 always returns facilities A to Z and offers no sort
+    // field, so every column of this table has its sort control turned off.
+  }, [facilityStockRows, facilityNameMap, facilityUsageMap, userNameMap, productNameMap, getBoundaryDisplay, facilityBoundaryHierarchyMap, t]);
+
+  /**
+   * Stock the Ship Commodity dialog validates against:
+   * { facilityId: { productVariantId: available } }.
+   *
+   * This used to be replayed from every stock record, applying the
+   * double-counting rules by hand. §3.3 returns the same totals, so the figure
+   * the dialog blocks on is now the one the server computed.
+   *
+   * The raw value is passed through WITHOUT clamping: a negative means the
+   * balance could not be verified, and the dialog has to be able to tell that
+   * apart from a genuine zero so it can say so rather than silently refusing.
+   */
+  const facilityStockMap = useMemo(() => {
+    const map = {};
+    Object.keys(balancesByFacility).forEach((facilityId) => {
+      map[facilityId] = {};
+      Object.keys(balancesByFacility[facilityId]).forEach((pvId) => {
+        map[facilityId][pvId] = availableFromRow(balancesByFacility[facilityId][pvId]);
       });
     });
-
-    return rows.sort((a, b) => a.facilityName.localeCompare(b.facilityName));
-  }, [finalStockData, facilityNameMap, facilityUsageMap, userNameMap, productNameMap, userFacilityIds, getBoundaryDisplay, facilityBoundaryHierarchyMap, t]);
-
-  // Compute per-facility stock map: { facilityId: { productVariantId: currentStock } }
-  // Used for stock balance validation — deducts IN_TRANSIT (physically left warehouse)
-  const facilityStockMap = useMemo(() => {
-    if (!finalStockData?.length) return {};
-    const map = {};
-    const init = (fId, pvId) => {
-      if (!map[fId]) map[fId] = {};
-      if (!map[fId][pvId]) map[fId][pvId] = 0;
-    };
-    finalStockData.forEach((stock) => {
-      const stockEntryType = stock.stockEntryType || "";
-      const pvId = stock.productVariantId;
-      const qty = stock.quantity || 0;
-      if (!pvId) return;
-
-      if (stockEntryType === "ISSUED") {
-        const status = stock.status || "";
-        if (status === "REJECTED") {
-          // Rejected dispatch: stock came back, net zero
-        } else {
-          // ACCEPTED or IN_TRANSIT: stock physically left sender
-          if (stock.senderId) { init(stock.senderId, pvId); map[stock.senderId][pvId] -= qty; }
-          // ACCEPTED: receiver gained stock
-          if (status === "ACCEPTED" && stock.receiverId) { init(stock.receiverId, pvId); map[stock.receiverId][pvId] += qty; }
-        }
-      // RECEIPT/EXCESS/LESS are duplicate entries of ISSUED/ACCEPTED — skip to avoid double-counting
-      } else if (stockEntryType === "RETURNED") {
-        const retStatus = stock.status || "";
-        if (retStatus === "REJECTED") {
-          // Return rejected by receiver, stock stays with returner, net zero
-        } else {
-          // ACCEPTED or IN_TRANSIT: stock has physically left the returner
-          if (stock.senderId) { init(stock.senderId, pvId); map[stock.senderId][pvId] -= qty; }
-          // Only ACCEPTED: receiver (original sender) gains stock back
-          if (retStatus === "ACCEPTED" && stock.receiverId) { init(stock.receiverId, pvId); map[stock.receiverId][pvId] += qty; }
-        }
-      }
-    });
     return map;
-  }, [finalStockData]);
+  }, [balancesByFacility]);
 
   // Build product variant list for the commodity dropdown
   const productVariantList = useMemo(() => {
@@ -508,10 +594,9 @@ const StockSummaryTab = ({ rawStockData, stockLoading, stockSummary, tenantId, c
     }));
   }, [productVariants, productNameMap]);
 
-  const filteredData = useMemo(() => {
-    if (!warehouseData?.length) return [];
-    return applyGenericFilters(warehouseData, { searchText: searchQuery });
-  }, [warehouseData, searchQuery]);
+  // Search is sent with the query now (§3.1 searchText), so it matches records
+  // across the whole campaign rather than only the ones on this page.
+  const filteredData = warehouseData;
 
   const columns = [
     {
@@ -529,18 +614,22 @@ const StockSummaryTab = ({ rawStockData, stockLoading, stockSummary, tenantId, c
       sortable: true,
     },
     {
+      // Not sortable: "Staff" vs "Warehouse" vs "Facility" is inferred here
+      // from whether the facility API knew the id, so no stored field orders it.
       label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_TYPE),
       key: "type",
       grow: 0.6,
       minWidth: "100px",
-      sortable: true,
+      sortable: false,
     },
     {
+      // Not sortable: resolved against the campaign boundary hierarchy in the
+      // browser, so the server has nothing to sort on.
       label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_BOUNDARY),
       key: "boundary",
       grow: 1.2,
       minWidth: "160px",
-      sortable: true,
+      sortable: false,
     },
     {
       label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_COMMODITY),
@@ -565,23 +654,32 @@ const StockSummaryTab = ({ rawStockData, stockLoading, stockSummary, tenantId, c
     },
   ];
 
-  // Stock Summary List tab — filtered data + columns + cell renderer
-  const summaryFilteredData = useMemo(() => {
-    if (!facilityStockSummaryRows?.length) return [];
-    return applyGenericFilters(facilityStockSummaryRows, { searchText: summarySearchQuery });
-  }, [facilityStockSummaryRows, summarySearchQuery]);
+  // Stock Summary List tab. The facility search is sent as §3.4
+  // `facilitySearchText`, so it narrows the facilities the server returns
+  // rather than hiding rows from a page that has already arrived.
+  const summaryFilteredData = facilityStockSummaryRows;
 
+  /**
+   * Every column has `sortable: false`, deliberately.
+   *
+   * §3.4 returns facilities in a fixed A-to-Z order and exposes no sort field.
+   * A sort control here could only reorder the facilities on the current page,
+   * which would read as a sort of the whole list and is not one. This is a
+   * visible regression from the old client-side sorting and is on the list of
+   * changes needing product sign-off.
+   */
   const summaryColumns = [
-    { label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_CHILD_FACILITY),      key: "facilityName",      grow: 1.5, minWidth: "180px", sortable: true },
-    { label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_TYPE),                key: "facilityType",      grow: 0.8, minWidth: "120px", sortable: true },
-    { label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_BOUNDARY),            key: "boundary",          grow: 1.2, minWidth: "160px", sortable: true },
+    { label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_CHILD_FACILITY),      key: "facilityName",      grow: 1.5, minWidth: "180px", sortable: false },
+    { label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_TYPE),                key: "facilityType",      grow: 0.8, minWidth: "120px", sortable: false },
+    { label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_BOUNDARY),            key: "boundary",          grow: 1.2, minWidth: "160px", sortable: false },
     { label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_BOUNDARY_HIERARCHY),  key: "boundaryHierarchy", grow: 2.5, minWidth: "280px", sortable: false },
-    { label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_COMMODITY),           key: "commodity",         grow: 0.8, minWidth: "120px", sortable: true },
-    { label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_TOTAL_RECEIVED), key: "totalReceived", grow: 0.7, minWidth: "110px", sortable: true },
-    { label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_TOTAL_ACCEPTED), key: "totalAccepted", grow: 0.7, minWidth: "110px", sortable: true },
-    { label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_TOTAL_ISSUED),   key: "totalIssued",   grow: 0.7, minWidth: "110px", sortable: true },
-    { label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_TOTAL_RETURNED), key: "totalReturned", grow: 0.7, minWidth: "110px", sortable: true },
-    { label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_BALANCE),        key: "balance",       grow: 0.7, minWidth: "110px", sortable: true },
+    { label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_COMMODITY),           key: "commodity",         grow: 0.8, minWidth: "120px", sortable: false },
+    { label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_TOTAL_RECEIVED), key: "totalReceived", grow: 0.7, minWidth: "110px", sortable: false },
+    { label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_TOTAL_ACCEPTED), key: "totalAccepted", grow: 0.7, minWidth: "110px", sortable: false },
+    { label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_TOTAL_ISSUED),   key: "totalIssued",   grow: 0.7, minWidth: "110px", sortable: false },
+    { label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_TOTAL_RETURNED), key: "totalReturned", grow: 0.7, minWidth: "110px", sortable: false },
+    { label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_IN_TRANSIT_IN),  key: "totalInTransitIn", grow: 0.7, minWidth: "110px", sortable: false },
+    { label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_BALANCE),        key: "balance",       grow: 0.7, minWidth: "110px", sortable: false },
   ];
 
   const summaryCellRenderer = {
@@ -600,14 +698,31 @@ const StockSummaryTab = ({ rawStockData, stockLoading, stockSummary, tenantId, c
     totalAccepted: (row) => <span className="cm-cell-stock">{row.totalAccepted?.toLocaleString()}</span>,
     totalIssued:   (row) => <span className="cm-cell-stock">{row.totalIssued?.toLocaleString()}</span>,
     totalReturned: (row) => <span className="cm-cell-stock">{row.totalReturned?.toLocaleString()}</span>,
-    balance: (row) => (
-      <span className={`cm-cell-stock${row.balance < 0 ? " cm-balance-negative" : ""}`}>
-        {row.balance?.toLocaleString()}
-      </span>
-    ),
+    // Stock on the way in but not yet accepted (§3.3 totalInTransitIn, added by
+    // the backend at our request). It is what makes a low balance explicable.
+    totalInTransitIn: (row) => <span className="cm-cell-stock">{row.totalInTransitIn?.toLocaleString()}</span>,
+    balance: (row) => {
+      // NO_FIGURE means the computed availability was negative. That is not a
+      // quantity, so it is shown as a dash rather than as a number the user
+      // could read as stock on hand.
+      const unverified = typeof row.balance !== "number";
+      return (
+        <span className={`cm-cell-stock${unverified ? " cm-balance-negative" : ""}`}>
+          {unverified ? row.balance : row.balance.toLocaleString()}
+        </span>
+      );
+    },
   };
 
-  // Generic XLSX export — accepts any data array + column definitions
+  /**
+   * Generic XLSX export — accepts any data array + column definitions.
+   *
+   * The two buttons that called this are gone: §3.1 and §3.4 both page by
+   * cursor, so `data` can only ever be the page on screen, and writing that to
+   * a file called "Stock Summary List" would misrepresent it as the whole list.
+   * The helper is kept because the §5 paginated export will reuse it verbatim —
+   * it only needs to be handed every page instead of one.
+   */
   const exportTableToXlsx = useCallback((data, exportColumns, sheetName, fileName) => {
     if (!data?.length) return;
     try {
@@ -810,11 +925,62 @@ const StockSummaryTab = ({ rawStockData, stockLoading, stockSummary, tenantId, c
     setSearchQuery(value);
   };
 
-  const allLoading = stockLoading || facilitiesLoading || projectFacilitiesLoading || variantsLoading || productsLoading;
+  // The §3.4 list is only fetched when its sub-tab is open, so it must not gate
+  // the first paint of the Transaction List.
+  const allLoading =
+    recordsLoading ||
+    balancesLoading ||
+    facilitiesLoading ||
+    projectFacilitiesLoading ||
+    variantsLoading ||
+    productsLoading ||
+    (activeSubTab === "stockSummary" && summaryLoading);
 
   if (allLoading) {
     return <Loader page={true} variant={"PageLoader"} />;
   }
+
+  // §3.1 paging is by cursor: no page N to jump to and no last page to seek.
+  const cursorPagination = {
+    pageIndex,
+    pageSize,
+    total: recordsTotal,
+    canNext,
+    canPrev,
+    onNext: goNext,
+    onPrev: goPrev,
+    onPageSizeChange: (next) => {
+      setPageSize(next);
+      goFirst();
+    },
+    onSortChange: handleSortChange,
+    isFetching: recordsFetching,
+  };
+
+  // §3.4 has its own cursor and counts FACILITIES per page, not rows: one
+  // facility with three products is three rows. The default range arithmetic
+  // would therefore describe a wider span than the page it is labelling, so the
+  // label is supplied explicitly and counts facilities. It offers no sort
+  // field, and no page-size choice, so neither callback is wired up.
+  const facilitiesOnPage = new Set(summaryFilteredData.map((row) => row.facilityId)).size;
+  const summaryFirstFacility = facilitiesOnPage === 0 ? 0 : summaryPageIndex * FACILITY_PAGE_SIZE + 1;
+  const summaryLastFacility = facilitiesOnPage === 0 ? 0 : summaryFirstFacility + facilitiesOnPage - 1;
+  const summaryRangeLabel =
+    typeof totalFacilities === "number"
+      ? `${summaryFirstFacility}-${summaryLastFacility} / ${totalFacilities}`
+      : `${summaryFirstFacility}-${summaryLastFacility}`;
+
+  const summaryCursorPagination = {
+    pageIndex: summaryPageIndex,
+    pageSize: FACILITY_PAGE_SIZE,
+    total: totalFacilities,
+    rangeLabel: summaryRangeLabel,
+    canNext: summaryCanNext,
+    canPrev: summaryCanPrev,
+    onNext: summaryGoNext,
+    onPrev: summaryGoPrev,
+    isFetching: summaryFetching,
+  };
 
   return (
     <div ref={fullPageRef}>
@@ -832,6 +998,20 @@ const StockSummaryTab = ({ rawStockData, stockLoading, stockSummary, tenantId, c
         ]}
       />
 
+      {/* §2.4: a refused balances query must not leave the cards showing zeros,
+          which would read as "this facility holds nothing". */}
+      {!isTopLevel && balancesFailed && (
+        <CommodityDataState failure={balancesFailure} errorCode={balancesErrorCode} onRetry={refetchBalances} />
+      )}
+
+      {!isTopLevel && !balancesFailed && (
+        <CommodityDataWarnings
+          productsDropped={balanceProductsDropped}
+          facilitiesDropped={balanceFacilitiesDropped}
+          noMeasuresMatched={balanceNoMeasures}
+        />
+      )}
+
       {!isTopLevel && commoditySummaries.map((commodity, index) => (
         <SummaryCard
           key={index}
@@ -842,70 +1022,14 @@ const StockSummaryTab = ({ rawStockData, stockLoading, stockSummary, tenantId, c
             { label: "HCM_TOTAL_ACCEPTED", value: commodity.totalAccepted },
             { label: "HCM_TOTAL_ISSUED", value: commodity.totalIssued },
             { label: "HCM_TOTAL_RETURNED", value: commodity.totalReturned },
+            // Stock on the way in. Added by the backend at our request so that
+            // a low balance has a visible explanation.
+            { label: "HCM_IN_TRANSIT_IN", value: commodity.totalInTransitIn },
             { label: "HCM_BALANCE", value: commodity.balance },
           ]}
         />
       ))}
 
-      {/* <div className="cm-table-card">
-        <div className="cm-table-header">
-          <div className="cm-table-title">{t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_TRANSACTION_LIST)}</div>
-          <input
-            type="text"
-            className="cm-search-input"
-            placeholder={t(I18N_KEYS.PAGES.ES_COMMON_SEARCH)}
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-          />
-        </div>
-        <ReusableTableWrapper
-          data={filteredData}
-          columns={columns}
-          isLoading={false}
-          noDataMessage="HCM_NO_STOCK_DATA_FOUND"
-          pagination={true}
-          manualPagination={true}
-          paginationPerPage={10}
-          paginationRowsPerPageOptions={[10, 20, 50, 100]}
-          customCellRenderer={customCellRenderer}
-          enableExcelDownload={false}
-          excelFileName="stock_summary"
-          className=""
-          headerClassName=""
-        />
-        <div className="cm-table-footer">
-          <Button
-            type="actionButton"
-            variation="teritiary"
-            label={t(I18N_KEYS.COMMODITY_MANAGEMENT.ES_DSS_SHARE)}
-            options={shareOptions}
-            optionsKey="label"
-            showBottom={true}
-            size={"medium"}
-            className={"digit-dss-options-header-option-button"}
-            isSearchable={false}
-            wrapperClassName={"digit-dss-options-header-options-button-wrapper"}
-            onOptionSelect={onActionSelect}
-            icon={"Share"}
-            iconFill={"#505a5f"}
-          />
-          <Button
-            type="actionButton"
-            variation="teritiary"
-            label={t(I18N_KEYS.COMMODITY_MANAGEMENT.ES_DSS_DOWNLOAD)}
-            options={downloadOptions}
-            optionsKey="label"
-            showBottom={true}
-            size={"medium"}
-            className={"digit-dss-options-header-option-button"}
-            isSearchable={false}
-            wrapperClassName={"digit-dss-options-header-options-button-wrapper"}
-            onOptionSelect={onActionSelect}
-            icon={"FileDownload"}
-            iconFill={"#505a5f"}
-          />
-        </div>
-      </div> */}
 
       <div className="digit-dss-switch-tabs" style={{ marginBottom: "8px",width:"100%" }}>
         <div className="digit-dss-switch-tab-wrapper">
@@ -943,34 +1067,35 @@ const StockSummaryTab = ({ rawStockData, stockLoading, stockSummary, tenantId, c
                   size="medium"
                 />
               )}
-              {filteredData.length > 0 && (
-                <Button
-                  type="button"
-                  variation="secondary"
-                  label={t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_EXPORT_XLSX)}
-                  icon="FileDownload"
-                  onClick={handleExcelDownload}
-                  size="medium"
-                />
-              )}
+              {/* The Export button is gone until the §5 paginated export lands.
+                  Under cursor paging it had no way to reach past the current
+                  page, so it would have written one page to a file named as if
+                  it were the whole list. */}
             </div>
           }
         >
-          <ReusableTableWrapper
-            data={filteredData}
-            columns={columns}
-            isLoading={false}
-            noDataMessage="HCM_NO_STOCK_DATA_FOUND"
-            pagination={true}
-            manualPagination={true}
-            paginationPerPage={10}
-            paginationRowsPerPageOptions={[10, 20, 50, 100]}
-            customCellRenderer={customCellRenderer}
-            enableExcelDownload={false}
-            excelFileName="stock_transactions"
-            className=""
-            headerClassName=""
-          />
+          {recordsHaveFailed ? (
+            <CommodityDataState
+              failure={recordsFailure}
+              errorCode={recordsErrorCode}
+              onRetry={refetchRecords}
+            />
+          ) : (
+            <ReusableTableWrapper
+              data={filteredData}
+              columns={columns}
+              isLoading={false}
+              noDataMessage="HCM_NO_STOCK_DATA_FOUND"
+              pagination={true}
+              paginationRowsPerPageOptions={[10, 20, 50, 100]}
+              customCellRenderer={customCellRenderer}
+              enableExcelDownload={false}
+              excelFileName="stock_transactions"
+              className=""
+              headerClassName=""
+              cursorPagination={cursorPagination}
+            />
+          )}
         </GenericChart>
       )}
 
@@ -981,34 +1106,42 @@ const StockSummaryTab = ({ rawStockData, stockLoading, stockSummary, tenantId, c
           className={"digit-stock-transactions-summary-tab"}
           subHeader={""}
           onChange={(e) => setSummarySearchQuery(e.target.value)}
-          exportButton={
-            summaryFilteredData.length > 0 ? (
-              <Button
-                type="button"
-                variation="secondary"
-                label={t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_EXPORT_XLSX)}
-                icon="FileDownload"
-                onClick={handleSummaryExport}
-                size="medium"
-              />
-            ) : null
-          }
+          // No Export button here either, for the same reason: §3.4 pages by
+          // cursor, so one page is all this screen can reach today.
         >
-          <ReusableTableWrapper
-            data={summaryFilteredData}
-            columns={summaryColumns}
-            isLoading={false}
-            noDataMessage="HCM_NO_STOCK_DATA_FOUND"
-            pagination={true}
-            manualPagination={true}
-            paginationPerPage={10}
-            paginationRowsPerPageOptions={[10, 20, 50, 100]}
-            customCellRenderer={summaryCellRenderer}
-            enableExcelDownload={false}
-            excelFileName="stock_summary"
-            className=""
-            headerClassName=""
-          />
+          {summaryHasFailed ? (
+            <CommodityDataState
+              failure={summaryFailure}
+              errorCode={summaryErrorCode}
+              onRetry={refetchSummary}
+            />
+          ) : (
+            <>
+              {/* facilityScopeComplete goes false only above 500,000 distinct
+                  sender/receiver pairs, where facilities may genuinely be
+                  missing from the list and the user has to be told. */}
+              <CommodityDataWarnings
+                productsDropped={summaryProductsDropped}
+                facilitiesDropped={summaryFacilitiesDropped}
+                facilityScopeComplete={facilityScopeComplete}
+                noMeasuresMatched={summaryNoMeasures}
+              />
+              <ReusableTableWrapper
+                data={summaryFilteredData}
+                columns={summaryColumns}
+                isLoading={false}
+                noDataMessage="HCM_NO_STOCK_DATA_FOUND"
+                pagination={true}
+                paginationRowsPerPageOptions={[FACILITY_PAGE_SIZE]}
+                customCellRenderer={summaryCellRenderer}
+                enableExcelDownload={false}
+                excelFileName="stock_summary"
+                className=""
+                headerClassName=""
+                cursorPagination={summaryCursorPagination}
+              />
+            </>
+          )}
         </GenericChart>
       )}
 
@@ -1024,12 +1157,34 @@ const StockSummaryTab = ({ rawStockData, stockLoading, stockSummary, tenantId, c
           warehouseStock={facilityStockMap[shipmentFacility.id] || {}}
           isTopLevel={isTopLevel}
           onClose={() => setShipmentFacility(null)}
-          onSuccess={() => {
+          onSuccess={(createdIds) => {
             setShipmentFacility(null);
             setShowToast({ key: "success", label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_SHIPMENT_CREATED_SUCCESS) });
-            if (refetchStockData) {
-              setTimeout(() => refetchStockData(), 2000);
+            // The write has landed; only the read lags (§4.1, 30-60s). Poll the
+            // index for the new records rather than refetching once after two
+            // seconds and hoping, which is what used to leave a shipment
+            // invisible until the user refreshed the page by hand.
+            if (createdIds && createdIds.length) {
+              waitForRecords(createdIds, (rows) =>
+                createdIds.every((id) => rows.some((row) => row.id === id))
+              ).then((seen) => {
+                refetchRecords();
+                refetchBalances();
+                if (!seen) {
+                  setShowToast({
+                    key: "info",
+                    label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_SHIPMENT_SYNC_TIMEOUT),
+                  });
+                }
+              });
+              return;
             }
+            // No ids came back, so there is nothing to poll for. Ask again
+            // shortly and accept that the list may trail the write.
+            setTimeout(() => {
+              refetchRecords();
+              refetchBalances();
+            }, 2000);
           }}
         />
       )}

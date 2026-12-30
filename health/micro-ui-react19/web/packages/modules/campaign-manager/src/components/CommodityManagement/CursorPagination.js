@@ -31,6 +31,7 @@ const CursorPagination = ({
   onPageSizeChange,
   rowsPerPageOptions = [10, 20, 50, 100],
   isFetching = false,
+  rangeLabel,
 }) => {
   const { t } = useTranslation();
 
@@ -40,8 +41,17 @@ const CursorPagination = ({
   // `total` comes from trackTotalHits on page 1. It is absent when the result
   // ran past 10,000 without that flag, in which case show the range alone
   // rather than inventing a denominator.
+  //
+  // `rangeLabel` overrides the arithmetic entirely, for a caller whose page
+  // size does not count table rows. §3.4 pages by FACILITY, and one facility
+  // with three products is three rows, so deriving a position from rowCount
+  // there would produce a range wider than the page it describes.
   const range =
-    typeof total === "number" ? `${first}-${last} / ${total}` : `${first}-${last}`;
+    rangeLabel !== undefined && rangeLabel !== null
+      ? rangeLabel
+      : typeof total === "number"
+      ? `${first}-${last} / ${total}`
+      : `${first}-${last}`;
 
   return (
     <div className="commodity-cursor-pagination">

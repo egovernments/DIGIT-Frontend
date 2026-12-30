@@ -1049,6 +1049,11 @@ export const I18N_KEYS = {
     HCM_AVAILABLE_WITH_IN_TRANSIT: "HCM_AVAILABLE_WITH_IN_TRANSIT",
     HCM_RETURN_ALREADY_ACTIONED: "HCM_RETURN_ALREADY_ACTIONED",
 
+    // Stock that has been dispatched to this facility but not yet accepted
+    // (contract §3.3 totalInTransitIn). Shown on the Stock Summary commodity
+    // cards and list so that a low balance has a visible explanation.
+    HCM_IN_TRANSIT_IN: "HCM_IN_TRANSIT_IN",
+
     // Index-sync messaging (issue 4). The write has landed; only the read lags.
     HCM_SHIPMENT_SYNCING: "HCM_SHIPMENT_SYNCING",
     HCM_SHIPMENT_SYNC_TIMEOUT: "HCM_SHIPMENT_SYNC_TIMEOUT",

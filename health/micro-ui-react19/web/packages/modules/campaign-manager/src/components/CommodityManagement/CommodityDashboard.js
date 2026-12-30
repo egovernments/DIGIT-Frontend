@@ -716,9 +716,13 @@ const CommodityDashboard = () => {
       </div>
 
       {activeTab === "transaction" && (
+        // Migrated to the API contract: fetches its own tiles (§3.2) and page
+        // (§3.1) rather than counting and filtering the shared rawStockData
+        // array. stockSummary stays: it feeds the warehouse-manager sync card,
+        // which is a different data source.
         <TransactionSummaryTab
-          rawStockData={rawStockData}
-          stockLoading={stockLoading}
+          campaignNumber={campaignNumber}
+          dateRange={effectiveDateRange}
           stockSummary={enrichedStockSummary}
           tenantId={tenantId}
           campaignId={campaignId}
@@ -729,15 +733,17 @@ const CommodityDashboard = () => {
         />
       )}
       {activeTab === "stock" && (
+        // Migrated to the API contract: §3.3 for the commodity cards and the
+        // shipment stock check, §3.1 for the Transaction List, §3.4 for the
+        // Stock Summary List. stockSummary stays for the warehouse-manager sync
+        // card, which is a different data source.
         <StockSummaryTab
-          rawStockData={rawStockData}
-          stockLoading={stockLoading}
           stockSummary={enrichedStockSummary}
+          dateRange={effectiveDateRange}
           tenantId={tenantId}
           campaignId={campaignId}
           campaignNumber={campaignNumber}
           projectId={projectId}
-          refetchStockData={refetchStockData}
           isCompleted={isCompleted}
           userBoundary={userBoundary}
           userBoundaries={userBoundaries}

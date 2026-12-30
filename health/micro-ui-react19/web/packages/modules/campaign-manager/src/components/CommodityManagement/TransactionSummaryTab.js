@@ -1,15 +1,49 @@
-import React, { useState, useMemo, useCallback, useRef } from "react";
+import React, { useState, useMemo, useCallback, useRef, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Loader, Button, Toast, Tag } from "@egovernments/digit-ui-components";
 import DataSyncCard from "./DataSyncCard";
 import SummaryCard from "./SummaryCard";
 import ReusableTableWrapper from "./ReusableTableWrapper";
 import UserDetails from "./UserDetails";
-import { applyGenericFilters } from "../../utils/genericFilterUtils";
+import CommodityDataState from "./CommodityDataState";
 import GenericChart from "./GenericChart";
 import getProjectServiceUrl from "../../utils/getProjectServiceUrl";
 import { I18N_KEYS } from "../../utils/i18nKeyConstants";
 import usePaginatedSearch from "../../hooks/usePaginatedSearch";
+import useStockRecords from "../../hooks/useStockRecords";
+import useTransactionCounts from "../../hooks/useTransactionCounts";
+import { SORT_FIELDS, buildRangeFilters } from "../../utils/commodityApi";
+
+/** §5 — do not send a search on every keystroke. */
+const SEARCH_DEBOUNCE_MS = 400;
+
+/** Shown in a tile whose figure could not be loaded. Never a 0 (§2.4). */
+const NO_FIGURE = "—";
+
+/**
+ * Column key -> §3.1 sort field.
+ *
+ * Only the columns backed by a single stored field appear here. The rest cannot
+ * be sorted correctly server-side and stay `sortable: false`, which is what they
+ * already were:
+ *
+ *   sentFrom / sentTo   derived from stockEntryType and eventType, so one raw
+ *                       field is the sender on some rows and the receiver on
+ *                       others. Sorting by either would interleave directions.
+ *   status              displayed as a label combining stockEntryType and
+ *                       status ("Return Rejected"), so sorting the raw status
+ *                       would not match the order on screen.
+ *   transactionType     derived the same way.
+ *   commodity           displayed from the product-variant lookup, which can
+ *                       differ from the record's own productName.
+ *   createdBy           `Data.nameOfUser.keyword` would sort it, but rows that
+ *                       only carry a login name sort last in BOTH directions.
+ *                       Left off until product signs that off.
+ */
+const SORT_FIELD_BY_COLUMN = {
+  creationDate: SORT_FIELDS.createdTime,
+  quantity: SORT_FIELDS.quantity,
+};
 
 const transformStock = (stock, facilityNameMap = {}, productNameMap = {}) => {
   const getFieldValue = (fieldKey) => {
@@ -87,11 +121,18 @@ const transformStock = (stock, facilityNameMap = {}, productNameMap = {}) => {
   };
 };
 
-const TransactionSummaryTab = ({ rawStockData, stockLoading, stockSummary, tenantId, campaignId, projectId, userBoundary, userBoundaries, isTopLevel }) => {
+const TransactionSummaryTab = ({ campaignNumber, dateRange, stockSummary, tenantId, campaignId, projectId, userBoundary, userBoundaries, isTopLevel }) => {
   const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [pageSize, setPageSize] = useState(10);
   const [showToast, setShowToast] = useState(null);
   const fullPageRef = useRef();
+
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedSearch(searchQuery), SEARCH_DEBOUNCE_MS);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
 
   // Fetch project facilities using the selected project (passed from CommodityDashboard)
   const projectFacilityCriteria = useMemo(() => ({
@@ -112,18 +153,104 @@ const TransactionSummaryTab = ({ rawStockData, stockLoading, stockSummary, tenan
   }), [tenantId, projectId]);
   const { data: projectFacilityIds = new Set(), isLoading: projectFacilitiesLoading } = usePaginatedSearch(projectFacilityCriteria);
 
-  // Extract unique facility IDs and product variant IDs from stock data
+  /**
+   * §3.1 — the facility scope the browser used to apply after loading every
+   * record. Role ANY keeps the old rule exactly: a transaction counts if this
+   * project's facility is on either end of it.
+   *
+   * A user whose project has no facilities saw nothing here before, because the
+   * local filter returned false for every row. That is preserved by not running
+   * the query at all rather than by sending an empty id list, which the server
+   * would read as "no facility restriction" and answer with the whole campaign.
+   */
+  const facilityFilter = useMemo(() => {
+    if (projectFacilityIds.size === 0) return undefined;
+    return { facilityIds: [...projectFacilityIds], role: "ANY" };
+  }, [projectFacilityIds]);
+
+  const hasFacilityScope = projectFacilityIds.size > 0;
+
+  /**
+   * §2.3 — dates filter on Data.createdTime through rangeFilters. requestDate
+   * does not filter stock data. A cumulative view sends no date bound at all.
+   */
+  const rangeFilters = useMemo(
+    () =>
+      buildRangeFilters(
+        dateRange && dateRange.preset === "cumulative" ? "cumulative" : "window",
+        dateRange
+      ),
+    [dateRange]
+  );
+
+  const [sort, setSort] = useState({ field: SORT_FIELDS.createdTime, order: "desc" });
+
+  const handleSortChange = useCallback((columnKey, direction) => {
+    const field = SORT_FIELD_BY_COLUMN[columnKey];
+    // A column with no backing field must not silently sort one page only.
+    if (!field) return;
+    setSort({ field, order: direction === "desc" ? "desc" : "asc" });
+  }, []);
+
+  /**
+   * §3.2 — the four tiles, counted by the server over the whole campaign.
+   *
+   * A separate call from the list, and deliberately without searchText: the
+   * tiles are campaign totals and should not move while the user searches the
+   * list beneath them.
+   */
+  const {
+    counts,
+    hasFailed: countsFailed,
+    isLoading: countsLoading,
+  } = useTransactionCounts({
+    campaignNumber,
+    tenantId,
+    rangeFilters,
+    facilityFilter,
+    enabled: !projectFacilitiesLoading && hasFacilityScope,
+  });
+
+  const {
+    records,
+    total,
+    pageIndex,
+    canNext,
+    canPrev,
+    goNext,
+    goPrev,
+    goFirst,
+    failure,
+    errorCode,
+    hasFailed,
+    isLoading: recordsLoading,
+    isFetching,
+    refetch: refetchRecords,
+  } = useStockRecords({
+    campaignNumber,
+    tenantId,
+    queryName: "commodityTransactionList",
+    pageSize,
+    sort,
+    rangeFilters,
+    facilityFilter,
+    searchText: debouncedSearch,
+    // Waiting for the facility scope: calling first would briefly show every
+    // facility's transactions before narrowing to this project's.
+    enabled: !projectFacilitiesLoading && hasFacilityScope,
+  });
+
+  // §4.3 — look up names only for what is on this page, not the whole campaign.
   const { facilityIds, productVariantIds } = useMemo(() => {
-    const stocks = rawStockData || [];
     const fIds = new Set();
     const pvIds = new Set();
-    stocks.forEach(stock => {
+    records.forEach(stock => {
       if (stock.senderId) fIds.add(stock.senderId);
       if (stock.receiverId) fIds.add(stock.receiverId);
       if (stock.productVariantId) pvIds.add(stock.productVariantId);
     });
     return { facilityIds: [...fIds], productVariantIds: [...pvIds] };
-  }, [rawStockData]);
+  }, [records]);
 
   // Fetch facility details by IDs and build name lookup map
   const facilitySearchCriteria = useMemo(() => ({
@@ -199,34 +326,48 @@ const TransactionSummaryTab = ({ rawStockData, stockLoading, stockSummary, tenan
     return map;
   }, [productVariants, products]);
 
-  // Transform stock data with resolved names, sorted by createdTime descending
-  // Filter to only show transactions involving the user's project facility
+  /**
+   * Shapes the current page for display. The facility scope now comes from
+   * `facilityFilter` and the order from the `sort` sent with the request, so
+   * neither is reapplied here — re-sorting would only reorder one page against
+   * itself and hide the fact that sorting is campaign-wide.
+   */
   const tableData = useMemo(() => {
-    if (!rawStockData?.length) return [];
-    return rawStockData
-      .filter(stock => {
-        if (projectFacilityIds.size === 0) return false;
-        return projectFacilityIds.has(stock.senderId) || projectFacilityIds.has(stock.receiverId);
-      })
-      .map(stock => transformStock(stock, facilityNameMap, productNameMap))
-      .sort((a, b) => (b.createdTime || 0) - (a.createdTime || 0));
-  }, [rawStockData, facilityNameMap, productNameMap, projectFacilityIds]);
+    if (!records.length) return [];
+    return records.map(stock => transformStock(stock, facilityNameMap, productNameMap));
+  }, [records, facilityNameMap, productNameMap]);
 
-  // Compute summary stats from the facility-filtered tableData (not the unfiltered stockSummary)
-  const filteredSummaryStats = useMemo(() => {
-    const stats = { total: 0, completed: 0, pending: 0, rejected: 0, returned: 0 };
-    if (!tableData?.length) return stats;
-    tableData.forEach((row) => {
-      stats.total++;
-      if (row.status === "Completed" || row.status === "Received") stats.completed++;
-      else if (row.status === "In-Transit" || row.status === "Return Initiated") stats.pending++;
-      else if (row.status === "Rejected" || row.status === "Return Rejected") stats.rejected++;
-      else if (row.status === "Returned") stats.returned++;
-    });
-    return stats;
-  }, [tableData]);
+  /**
+   * §3.2 tile figures.
+   *
+   * These used to be counted from the loaded array, which meant that past the
+   * 10,000-record ceiling they silently reported a fraction of the campaign.
+   * The server counts them now, over everything the filters match.
+   *
+   * `total` can exceed the sum of the other four: DAMAGED and LOSS records are
+   * counted in the total only.
+   */
+  const summaryStats = useMemo(() => {
+    if (countsFailed || !counts) {
+      return { total: NO_FIGURE, completed: NO_FIGURE, pending: NO_FIGURE, returned: NO_FIGURE };
+    }
+    return {
+      total: counts.total || 0,
+      completed: counts.completed || 0,
+      pending: counts.pending || 0,
+      returned: counts.returned || 0,
+    };
+  }, [counts, countsFailed]);
 
-  const isLoading = stockLoading || facilitiesLoading || variantsLoading || productsLoading || projectFacilitiesLoading;
+  // The lookup calls cover the current page only, so they no longer gate first
+  // paint on the whole campaign.
+  const isLoading =
+    recordsLoading ||
+    countsLoading ||
+    facilitiesLoading ||
+    variantsLoading ||
+    productsLoading ||
+    projectFacilitiesLoading;
 
   const { dataSyncStats: syncStats } = stockSummary || {};
   const dataSyncStats = {
@@ -235,17 +376,27 @@ const TransactionSummaryTab = ({ rawStockData, stockLoading, stockSummary, tenan
     syncRate: syncStats?.syncRate || 0,
   };
 
-  const filteredData = useMemo(() => {
-    if (!tableData?.length) return [];
-    return applyGenericFilters(tableData, { searchText: searchQuery });
-  }, [tableData, searchQuery]);
+  // Search is sent with the query now (§3.1), so it matches every record in the
+  // campaign rather than only the ones this page happens to hold.
 
-  // Download table data as Excel
+  /**
+   * Exports the CURRENT PAGE only.
+   *
+   * Nothing calls this today. It belongs to the Share/Download footer below,
+   * which is not rendered — the markup for it was already commented out before
+   * this change, and has now been removed because it referenced state that the
+   * §3.1 migration deleted.
+   *
+   * Reinstating that footer needs the §5 paginated export first (5,000 rows a
+   * call, resuming on the same cursor). Under cursor paging there is no way to
+   * gather every row in one pass, so wiring this up as it stands would hand the
+   * user one page and present it as the full data set.
+   */
   const handleExcelDownload = useCallback(() => {
-    if (!filteredData?.length) return;
+    if (!tableData?.length) return;
     try {
       const XLSX = require("xlsx");
-      const exportData = filteredData.map((row) => {
+      const exportData = tableData.map((row) => {
         const exportRow = {};
         columns.forEach((col) => {
           exportRow[col.label] =
@@ -263,9 +414,13 @@ const TransactionSummaryTab = ({ rawStockData, stockLoading, stockSummary, tenan
     } catch (error) {
       console.error("Error exporting transactions:", error);
     }
-  }, [filteredData]);
+  }, [tableData]);
 
-  // Share options - DSS pattern
+  // Share and download options - DSS pattern.
+  //
+  // Kept with handleExcelDownload for the footer described above: the PDF and
+  // image paths still work off fullPageRef and are unaffected by the contract,
+  // so only the Excel path is blocked on the §5 paginated export.
   const shareOptions = navigator.share
     ? [
         { code: "ES_DSS_SHARE_PDF", label: t(I18N_KEYS.COMMODITY_MANAGEMENT.ES_DSS_SHARE_PDF) },
@@ -470,6 +625,24 @@ const TransactionSummaryTab = ({ rawStockData, stockLoading, stockSummary, tenan
     return <Loader page={true} variant={"PageLoader"} />;
   }
 
+  // §3.1 paging is by cursor, so there is no page N to jump to and no last page
+  // to seek: Previous, Next and a range are all that can be offered honestly.
+  const cursorPagination = {
+    pageIndex,
+    pageSize,
+    total,
+    canNext,
+    canPrev,
+    onNext: goNext,
+    onPrev: goPrev,
+    onPageSizeChange: (next) => {
+      setPageSize(next);
+      goFirst();
+    },
+    onSortChange: handleSortChange,
+    isFetching,
+  };
+
   return (
     <div ref={fullPageRef}>
       {/* Data Sync Card */}
@@ -487,77 +660,18 @@ const TransactionSummaryTab = ({ rawStockData, stockLoading, stockSummary, tenan
         ]}
       />
 
-      {/* Transaction Summary Card */}
+      {/* Transaction Summary Card — §3.2. On a failed count the tiles show a
+          dash, never a 0: a refused query is not a campaign with no activity. */}
       <SummaryCard
         title="HCM_TRANSACTION_SUMMARY"
         items={[
-          { label: "HCM_TOTAL_TRANSACTIONS", value: filteredSummaryStats.total },
-          { label: "HCM_TOTAL_COMPLETED", value: filteredSummaryStats.completed },
-          { label: "HCM_TOTAL_PENDING", value: filteredSummaryStats.pending },
-          { label: "HCM_TOTAL_RETURNED", value: filteredSummaryStats.returned },
+          { label: "HCM_TOTAL_TRANSACTIONS", value: summaryStats.total },
+          { label: "HCM_TOTAL_COMPLETED", value: summaryStats.completed },
+          { label: "HCM_TOTAL_PENDING", value: summaryStats.pending },
+          { label: "HCM_TOTAL_RETURNED", value: summaryStats.returned },
         ]}
       />
 
-      {/* Transaction List */}
-      {/* <div className="cm-table-card">
-        <div className="cm-table-header">
-          <h3 className="cm-table-title">{t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_TRANSACTION_LIST)}</h3>
-          <input
-            type="text"
-            className="cm-search-input"
-            placeholder={t(I18N_KEYS.PAGES.ES_COMMON_SEARCH)}
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-          />
-        </div>
-        <ReusableTableWrapper
-          data={filteredData}
-          columns={columns}
-          isLoading={false}
-          noDataMessage="HCM_NO_TRANSACTIONS_FOUND"
-          pagination={true}
-          manualPagination={true}
-          paginationPerPage={10}
-          paginationRowsPerPageOptions={[10, 20, 50, 100]}
-          customCellRenderer={customCellRenderer}
-          enableExcelDownload={false}
-          excelFileName="transaction_summary"
-          className=""
-          headerClassName=""
-        />
-        <div className="cm-table-footer">
-          <Button
-            type="actionButton"
-            variation="teritiary"
-            label={t(I18N_KEYS.COMMODITY_MANAGEMENT.ES_DSS_SHARE)}
-            options={shareOptions}
-            optionsKey="label"
-            showBottom={true}
-            size={"medium"}
-            className={"digit-dss-options-header-option-button"}
-            isSearchable={false}
-            wrapperClassName={"digit-dss-options-header-options-button-wrapper"}
-            onOptionSelect={onActionSelect}
-            icon={"Share"}
-            iconFill={"#505a5f"}
-          />
-          <Button
-            type="actionButton"
-            variation="teritiary"
-            label={t(I18N_KEYS.COMMODITY_MANAGEMENT.ES_DSS_DOWNLOAD)}
-            options={downloadOptions}
-            optionsKey="label"
-            showBottom={true}
-            size={"medium"}
-            className={"digit-dss-options-header-option-button"}
-            isSearchable={false}
-            wrapperClassName={"digit-dss-options-header-options-button-wrapper"}
-            onOptionSelect={onActionSelect}
-            icon={"FileDownload"}
-            iconFill={"#505a5f"}
-          />
-        </div>
-      </div> */}
 
       <GenericChart
         header={t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_TRANSACTION_LIST)}
@@ -566,23 +680,26 @@ const TransactionSummaryTab = ({ rawStockData, stockLoading, stockSummary, tenan
         subHeader={""}
         onChange={handleSearch}
       >
-        <ReusableTableWrapper
-          data={filteredData}
-          columns={columns}
-          isLoading={false}
-          noDataMessage="HCM_NO_TRANSACTIONS_FOUND"
-          pagination={true}
-          manualPagination={true}
-          paginationPerPage={10}
-          paginationRowsPerPageOptions={[10, 20, 50, 100]}
-          customCellRenderer={customCellRenderer}
-          enableExcelDownload={false}
-          excelFileName="transaction_summary"
-          className=""
-          headerClassName=""
-          defaultSortField="creationDate"
-          defaultSortAsc={false}
-        />
+        {/* §2.4: a refused query must never render as an empty table. Show the
+            failure INSTEAD of the list, not alongside it. */}
+        {hasFailed ? (
+          <CommodityDataState failure={failure} errorCode={errorCode} onRetry={refetchRecords} />
+        ) : (
+          <ReusableTableWrapper
+            data={tableData}
+            columns={columns}
+            isLoading={false}
+            noDataMessage="HCM_NO_TRANSACTIONS_FOUND"
+            pagination={true}
+            paginationRowsPerPageOptions={[10, 20, 50, 100]}
+            customCellRenderer={customCellRenderer}
+            enableExcelDownload={false}
+            excelFileName="transaction_summary"
+            className=""
+            headerClassName=""
+            cursorPagination={cursorPagination}
+          />
+        )}
       </GenericChart>
 
       {showToast && (

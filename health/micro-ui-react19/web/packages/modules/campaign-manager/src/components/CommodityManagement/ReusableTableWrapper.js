@@ -260,6 +260,7 @@ const ReusableTableWrapper = ({
                       onNext={cursorPagination.onNext}
                       onPrev={cursorPagination.onPrev}
                       onPageSizeChange={cursorPagination.onPageSizeChange}
+                      rangeLabel={cursorPagination.rangeLabel}
                       rowsPerPageOptions={paginationRowsPerPageOptions}
                       isFetching={cursorPagination.isFetching}
                     />

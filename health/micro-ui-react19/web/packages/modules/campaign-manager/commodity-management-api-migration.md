@@ -1,0 +1,201 @@
+# Commodity Management — migration to the getChartV2 API contract
+
+**Branch:** `FEATURE/HCMPRE-4876` · **Base:** `81cd372493` · **Contract:** *Commodity Management: API Contracts for the Console*, v4 (30 December 2026)
+
+This document records what the backend team built, what we changed in the console to
+use it, and what each change actually fixes. It is the companion to
+[`commodity-management-issues.md`](./commodity-management-issues.md), which describes
+the defects themselves.
+
+---
+
+## 1. Why this migration exists
+
+Every Commodity Management screen worked the same way: load **all** stock records for
+the campaign in one call, then filter, count, sort and paginate them in the browser.
+
+That design has a hard ceiling. The search store refuses to return results past
+`index.max_result_window`, which is 10,000 by default. Beyond that point the screens did
+not fail — they went **quietly wrong**. The tiles counted a truncated array. The tables
+paged through a truncated array. Nothing told the user that two thirds of their campaign
+was missing, because from the console's point of view the data simply was not there.
+
+A second, smaller problem compounded it. The stock write path is
+`stock service → Kafka → transformer → search index`, which lags **30–60 seconds**
+(contract §4.1). The console treated that lag as an error — the user shipped 97 records,
+the list did not show them, and the only fix was a manual refresh.
+
+The contract moves filtering, counting, sorting and paging to the server, and gives us a
+defined way to tell *"nothing matched"* apart from *"the query was refused"*.
+
+---
+
+## 2. What the backend built, and what we did with it
+
+Every screen uses one endpoint, `POST /dashboard-analytics/dashboard/getChartV2`, with
+chart `commodityFacilityStockBalance`. What differs between screens is which request
+block is populated.
+
+| # | Backend change (contract §) | What the console now does | What it fixes |
+|---|---|---|---|
+| 1 | **Cursor pagination** — `pagination.searchAfter` + `nextPageToken` (§3.1) | `useStockRecords` keeps a stack of page tokens and walks forward and back | Removes the 10,000-row ceiling entirely. A campaign of any size pages correctly. |
+| 2 | **Server-side `termFilters`** (§3.1) | Each screen sends its own filter set — e.g. Pending Returns sends `stockEntryType: RETURNED`, `status: IN_TRANSIT` | The browser no longer filters a truncated array, so filters apply to the whole campaign |
+| 3 | **Server-side `searchText`**, now including `nameOfUser` (§3.1) | Search is debounced 400 ms and sent with the query | Search covers every matching record, not only the loaded page |
+| 4 | **A fixed list of sortable fields** (§3.1) | `SORT_FIELDS` in `commodityApi.js`; a column with no backing field refuses to sort rather than sorting one page | Sorting is campaign-wide and honest. A column that cannot sort correctly no longer pretends to. |
+| 5 | **`transactionCounts` block** (§3.2) | `useTransactionCounts` asks the server for the tile figures | Tiles count the whole campaign instead of the loaded array |
+| 6 | **`stockSummary` balances** (§3.3) | `useFacilityBalances` returns `totalReceived − totalIssued − totalReturned` | Gives a true availability figure. `balance` alone omits accepted returns, which is a likely cause of the negative figures seen in the field. |
+| 7 | **`totalInTransitIn`** added to §3.3/§3.4 *(added at our request)* | Surfaced next to availability | The user can see stock that is on the way, so "0 available" stops looking like a data error |
+| 8 | **Facility stock list** (§3.4) | `useFacilityStockList`, with its own cursor | Stock Summary List no longer derives facilities in the browser |
+| 9 | **`customData.apiVersion: 2`** *(added at our request)* | `readChartResponse` refuses anything below 2 | An old backend silently drops every new field. We now show "could not load" instead of rendering a response that is quietly missing its filters. |
+| 10 | **400 with a typed error code** *(added at our request)* | `BAD_REQUEST_CODES` distinguishes our bug from a transient fault | A malformed request no longer renders as an empty table. Retry is offered only where retrying can help. |
+| 11 | **`completeness.<ds>.queryFailed`** (§2.4) | Rendered as a failure state, never as 0 | **The core fix.** A refused query is no longer indistinguishable from "no data". |
+| 12 | **`Data.id.keyword` term filter** (§3.1) | `useStockIndexSync` polls by record ID until the write appears | Replaces the fixed 2-second refetch that raced the indexing pipeline and lost |
+
+### Declined, and why it does not block us
+
+We asked for `clientReferenceId` as a filterable field so the console could find a record
+it had just written without knowing the server-assigned ID. The backend declined: not
+every indexing-service version writes that field, so filtering on it returns
+`400 INVALID_REQUEST_FIELD`. We use `Data.id.keyword` instead, which means the write path
+must capture `r.id` from the create response. `useBatchStockCreation.js` currently
+discards it — that is tracked in §6 below.
+
+---
+
+## 3. What we built
+
+### Data layer (new)
+
+| File | Responsibility |
+|---|---|
+| `src/utils/commodityApi.js` | Request building, the §2.4 failure ladder, response decoding, record mapping, the sort and term field lists, product and facility limits |
+| `src/hooks/useCommodityChart.js` | Base hook over `getChartV2`; keeps the response envelope intact so callers can read `completeness` |
+| `src/hooks/useStockRecords.js` | §3.1 record lists with cursor paging |
+| `src/hooks/useTransactionCounts.js` | §3.2 tile figures |
+| `src/hooks/useFacilityBalances.js` | §3.3 availability, in-transit, and the negative-balance clamp |
+| `src/hooks/useFacilityStockList.js` | §3.4 facility stock list |
+| `src/hooks/useStockIndexSync.js` | Polls the index by record ID until a write is visible |
+
+### UI (new)
+
+| File | Responsibility |
+|---|---|
+| `src/components/CommodityManagement/CursorPagination.js` | Previous / Next / range / page size. No page numbers, no last-page button. |
+| `src/components/CommodityManagement/CommodityDataState.js` | Renders the §2.4 failure states; also exports `CommodityDataWarnings` for partial results |
+
+### Changed
+
+| File | Change |
+|---|---|
+| `ReusableTableWrapper.js` | Opt-in `cursorPagination` and `onExport` props. Existing callers are untouched, which is what lets the tabs migrate one at a time. |
+| `PendingTransactionsTab.js` | Fully migrated to §3.1; accept/reject now polls the index |
+| `TransactionSummaryTab.js` | Tiles on §3.2, list on §3.1 with facility scope as `facilityFilter` role `ANY` |
+| `StockSummaryTab.js` | Cards on §3.3, Transaction List on §3.1 (role `SENDER`, `ISSUED`), Stock Summary List on §3.4. The BFS that derived child facilities in the browser is gone. |
+| `CommodityDashboard.js` | Passes `campaignNumber` to the migrated tab; the "already actioned" bookkeeping no longer reads the campaign-wide array |
+| `CommodityShipmentPopup.js` | Stock validation fixes (see §4) |
+| `i18nKeyConstants.js` | New keys for pagination, failure states, index sync and stock verification |
+
+---
+
+## 4. Shipment dialog fixes (independent of the contract)
+
+These were found while reading the validation path and do not depend on any backend change.
+
+- **A negative available balance was compared against the entered quantity as if it were
+  a real number.** A negative balance is never a real quantity; it means the figure could
+  not be verified. The dialog now says so instead of silently allowing or blocking a shipment
+  on a meaningless comparison.
+- **The auto-add path guarded on `available > 0`.** With a balance of exactly zero that
+  test is false, so validation was skipped entirely and the item was added unchecked.
+- **Stale item errors survived adding and removing rows.** They are now cleared with the rows.
+- **Accept and Reject shared one pending flag**, so acting on either disabled both buttons.
+  Each now tracks its own action.
+
+---
+
+## 5. Decisions worth knowing when reviewing
+
+**Cursor paging removes "jump to page N".** This is not an oversight. `searchAfter` can only
+step forward from a known position; there is no way to address page 7 without walking pages
+1–6. The footer therefore shows Previous, Next and a range.
+
+**Export is disabled rather than wrong.** Under cursor paging the existing Excel button
+would have exported the current page and called it the full data set. It is hidden unless a
+caller supplies a real paginated `onExport`. Implementing that is tracked in §6.
+
+**Pending Returns deliberately sends no date filter.** `createdTime` comes from the mobile
+device's clock. A phone a few days out would push a return outside the selected window and
+off the screen — a pending return that nobody can action. Every other screen filters on
+`Data.createdTime` via `rangeFilters`; `requestDate` does not filter stock data at all (§2.1).
+
+**Settlement is confirmed by polling, not by absence.** The Pending Returns query filters to
+`status: IN_TRANSIT`, so a settled record simply stops appearing. Absence is not proof — a page
+that momentarily omits a row would un-hide a row the user had already actioned, which is the
+exact double-action bug this branch fixes. The index-sync poll queries by `Data.id.keyword`
+with no status filter, so it can confirm settlement positively.
+
+**A negative balance is shown as a dash, not a number.** Availability is
+`totalReceived − totalIssued − totalReturned`, and it goes negative when a facility ships
+onward before accepting its own incoming stock. A deficit is not a quantity of stock, so
+rendering it as one is what made a facility appear to hold −1411 units. The cards and the
+Stock Summary List show `—`; `totalInTransitIn` sits beside it so the gap is explicable.
+
+**§3.4 pages count facilities, not rows.** One facility with three products is three table
+rows, so the usual "showing 1–10 of N" arithmetic would describe a wider span than the page
+it labels. That table supplies its own range label, counted in facilities.
+
+**§3.3 caps at 200 facilities and reports it.** The contract allows 1–200 facility IDs per
+call. React cannot call a hook per chunk, so rather than silently trimming the list the hook
+returns `facilitiesDropped` and the UI says the figures are partial.
+
+---
+
+## 6. Not done yet
+
+Migration is incremental by design: `cursorPagination` is opt-in, and the dashboard passes
+both the old array and the new `campaignNumber` during the transition.
+
+| Screen / task | Status |
+|---|---|
+| Pending Returns (§3.1) | **Done** |
+| Transaction Summary (§3.2 tiles + §3.1 list) | **Done** |
+| Stock Summary (§3.3 cards + §3.1 list + §3.4 facilities) | **Done** |
+| Ship / New Shipment stock check (§3.3) | Ship Commodity now validates against §3.3; the dialogs' own migration is outstanding |
+| `CommodityDashboard.js` — stop loading every record | Outstanding. No tab uses `rawStockData` any more; it survives only as the `dataSyncStats` fallback when the Kibana sync query returns nothing. Removing it changes what the Data Sync card shows, so it needs its own decision. |
+| `useBatchStockCreation.js` — capture `r.id` | Not started |
+| Paginated export (§5) | Not started |
+| Delete `utils/stockDataProcessor.js`; drop the `/stock/v1/_search` fallback | Not started |
+
+### Before release
+
+- **Seed the new localisation keys** in `en_MZ`, `fr_MZ`, `pt_MZ`. French and Portuguese need
+  a native speaker. Three pre-existing keys are also unseeded: `HCM_UPDATING`,
+  `HCM_STOCK_UPDATE_FAILED`, `HCM_STOCK_RECORD_NOT_FOUND`.
+- **Nothing here is end-to-end testable on dev yet.** The commodity chart configuration is not
+  merged on dev, so the dashboard does not load there at all. A test campaign above 10,000
+  records is also outstanding. Both are with DevOps.
+
+### Needs product sign-off
+
+The contract makes some current behaviour impossible to keep. These are deliberate and need
+a decision, not a bug report:
+
+- Search narrows from "any visible text" to a named set of fields.
+- Stock Summary List becomes fixed A–Z with no sort control.
+- Type and Boundary lose sorting in record lists.
+- "Created by" sorts by `nameOfUser`, so rows showing a login name instead of a display name
+  sort last in **both** directions.
+- Users with no facility of their own lose the commodity cards.
+
+### Blocking product decision
+
+Contract §6: **can a facility ship stock that is on the way but not yet accepted?** This decides
+whether the shipment check uses availability alone or availability plus `totalInTransitIn`.
+No owner and no date are assigned yet.
+
+### Open data check
+
+The −1411 availability figure seen in the field has **not** been verified against data; the
+cause remains unconfirmed. Both a frontend calculation error and transformer truncation remain
+plausible explanations. The check — call §3.3 for that facility and product and read
+`totalInTransitIn` — can only run once dev loads.
