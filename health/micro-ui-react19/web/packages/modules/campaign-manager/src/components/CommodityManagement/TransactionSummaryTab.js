@@ -103,8 +103,7 @@ const transformStock = (stock, facilityNameMap = {}, productNameMap = {}) => {
     trn,
     creationDate,
     createdTime,
-    // §3.1 sends no `facilities[]`, so a sender or receiver the facility API
-    // was never asked about falls back to the name on the record itself.
+    // No facilities[] on this list, so fall back to the name on the record.
     sentFrom: resolveTransactionName(facilityNameMap[stock?.senderId], stock?.senderName, stock?.senderId),
     sentTo: resolveTransactionName(facilityNameMap[stock?.receiverId], stock?.receiverName, stock?.receiverId),
     senderId: stock?.senderId || "",
@@ -394,10 +393,18 @@ const TransactionSummaryTab = ({ campaignNumber, dateRange, refreshToken, stockS
     projectFacilitiesLoading;
 
   const { dataSyncStats: syncStats } = stockSummary || {};
+  // If the sync counts failed to load, show a dash. Showing 0 would look
+  // like a real count of zero.
+  const syncFailed = !!(syncStats && syncStats.failed);
+  const syncFigure = (value) =>
+    syncFailed || typeof value !== "number" ? NO_FIGURE : value.toLocaleString();
   const dataSyncStats = {
-    totalManagers: syncStats?.totalFacilities || 0,
-    syncedManagers: syncStats?.syncedFacilities || 0,
-    syncRate: syncStats?.syncRate || 0,
+    totalManagers: syncFigure(syncStats && syncStats.totalFacilities),
+    syncedManagers: syncFigure(syncStats && syncStats.syncedFacilities),
+    syncRate:
+      syncFailed || typeof (syncStats && syncStats.syncRate) !== "number"
+        ? NO_FIGURE
+        : `${syncStats.syncRate}%`,
   };
 
   // Search is sent with the query now (§3.1), so it matches every record in the
@@ -681,15 +688,9 @@ const TransactionSummaryTab = ({ campaignNumber, dateRange, refreshToken, stockS
       {/* Data Sync Card */}
       <DataSyncCard
         items={[
-          {
-            label: "HCM_TOTAL_WAREHOUSE_MANAGERS",
-            value: dataSyncStats.totalManagers.toLocaleString(),
-          },
-          {
-            label: "HCM_TOTAL_WH_MANAGERS_SYNCED",
-            value: dataSyncStats.syncedManagers.toLocaleString(),
-          },
-          { label: "HCM_SYNC_RATE", value: `${dataSyncStats.syncRate}%` },
+          { label: "HCM_TOTAL_WAREHOUSE_MANAGERS", value: dataSyncStats.totalManagers },
+          { label: "HCM_TOTAL_WH_MANAGERS_SYNCED", value: dataSyncStats.syncedManagers },
+          { label: "HCM_SYNC_RATE", value: dataSyncStats.syncRate },
         ]}
       />
 

@@ -286,8 +286,7 @@ const PendingTransactionsTab = ({
           createdTime: createdTime || 0,
           sentFrom:
             resolveTransactionName(facilityNameMap[stock?.senderId], stock?.senderName, stock?.senderId),
-          // §3.1 sends no `facilities[]`; the record carries the only name
-          // there is for a facility outside the facility API lookup.
+          // No facilities[] on this list, so fall back to the name on the record.
           sentTo:
             resolveTransactionName(facilityNameMap[stock?.receiverId], stock?.receiverName, stock?.receiverId),
           senderId: stock?.senderId || "",
@@ -414,13 +413,12 @@ const PendingTransactionsTab = ({
       } catch (error) {
         console.error("Stock update error:", error);
 
-        // The write endpoint stamps every failure `VALIDATION_ERROR`, so the
-        // name that matters sits in the message text (see stockWriteErrorCode).
-        // INVALID_STOCK_STATUS_CHANGE means somebody already accepted or
-        // rejected this return; MISMATCHED_ROW_VERSION means somebody changed
-        // it after this screen loaded. Either way the row here is stale, so it
-        // stays locked — retrying would only write the same stale row again —
-        // and the list is refreshed to show what the return actually became.
+        // Did this return already change? The update API always sends
+        // code "VALIDATION_ERROR", so the real name is in the message text.
+        //
+        // If so, the row on screen is out of date. Hide it, tell the user, and
+        // reload the list. Keep the id locked: a retry would write the same
+        // stale row again.
         if (isStockAlreadyActioned(error)) {
           if (onStockActioned) onStockActioned(stockId);
           setShowToast({
@@ -429,8 +427,8 @@ const PendingTransactionsTab = ({
           });
           refetchRecords();
         } else {
-          // A genuine failure: nothing was written, or we cannot tell. Unlock
-          // so the user can retry — the same action writes the same status.
+          // A real failure: nothing was written, or we can't tell.
+          // Unlock so the user can try again.
           lockedIdsRef.current.delete(stockId);
           setShowToast({
             key: "error",

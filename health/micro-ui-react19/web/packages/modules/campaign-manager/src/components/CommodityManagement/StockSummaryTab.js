@@ -421,15 +421,21 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
   // Use per-facility summaries when available, otherwise fall back to global
   const { commoditySummaries: globalCommoditySummaries = [], dataSyncStats: syncStats } = stockSummary || {};
   const commoditySummaries = facilityCommoditySummaries.length > 0 ? facilityCommoditySummaries : globalCommoditySummaries;
+  // If the sync counts failed to load, show a dash instead of 0.
+  const syncFailed = !!(syncStats && syncStats.failed);
+  const syncFigure = (value) =>
+    syncFailed || typeof value !== "number" ? NO_FIGURE : value.toLocaleString();
   const dataSyncStats = {
-    total: syncStats?.totalFacilities || 0,
-    synced: syncStats?.syncedFacilities || 0,
-    syncRate: syncStats?.syncRate || 0,
+    total: syncFigure(syncStats && syncStats.totalFacilities),
+    synced: syncFigure(syncStats && syncStats.syncedFacilities),
+    syncRate:
+      syncFailed || typeof (syncStats && syncStats.syncRate) !== "number"
+        ? NO_FIGURE
+        : `${syncStats.syncRate}%`,
   };
 
-  // Helper: build a boundary display string from one record's own
-  // boundaryHierarchyCode. Iterates from the lowest hierarchy level upward to
-  // find the most specific boundary available.
+  // Builds the boundary label from one record's boundaryHierarchyCode.
+  // Walks from the lowest level up and uses the first boundary it finds.
   const boundaryDisplayFromCode = useCallback((bhc) => {
     if (!bhc || !sortedHierarchy?.length) return "N/A";
 
@@ -443,9 +449,8 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
     return "N/A";
   }, [sortedHierarchy, t]);
 
-  // Same, for a facility id whose own record is not to hand. Only for rows that
-  // carry no boundaryHierarchyCode of their own — the map keeps first
-  // occurrence per id, so it can answer with a different record's boundary.
+  // Fallback for rows with no boundaryHierarchyCode of their own. The map
+  // keeps only the first value seen per facility, so prefer the record.
   const getBoundaryDisplay = useCallback(
     (facilityId) => boundaryDisplayFromCode(facilityBoundaryHierarchyMap[facilityId]),
     [facilityBoundaryHierarchyMap, boundaryDisplayFromCode]
@@ -498,11 +503,9 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
       }
 
       return {
-        // §3.1 does not return a `facilities[]` block on this list, so for an
-        // id the facility API was not asked about, the record's own name is
-        // the only one there is. `senderName`/`receiverName` already follow
-        // the direction of the transaction — reading `facilityName` directly
-        // would label an inbound row with the wrong end's name.
+        // No facilities[] on this list, so fall back to the name on the
+        // record. Use senderName/receiverName, which already match the
+        // direction — facilityName alone would be wrong on inbound rows.
         warehouseName: resolveTransactionName(
           facilityNameMap[senderId] || userNameMap[senderId],
           stock.senderName,
@@ -516,10 +519,8 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
         ),
         toFacilityId: receiverId || "N/A",
         type: rowType,
-        // Likewise the boundary: each record carries its own
-        // boundaryHierarchyCode, which is the one that belongs to this
-        // transaction. Going through the per-facility map would answer with
-        // whichever record for that facility happened to arrive first.
+        // Use the boundary on this record. The per-facility map keeps only
+        // the first one seen, which may belong to a different transaction.
         boundary: stock.boundaryHierarchyCode
           ? boundaryDisplayFromCode(stock.boundaryHierarchyCode)
           : getBoundaryDisplay(senderId),
@@ -556,8 +557,8 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
    * `nameOfUser` where a facility name would otherwise be.
    */
   const transformFacilityRowForExport = useCallback(
-    // `noMeasuresOverride` is for the export, which makes its own calls and so
-    // gets its own noMeasuresMatched back rather than the screen's.
+    // The export makes its own API calls, so it passes its own
+    // noMeasuresMatched here instead of using the screen's.
     (row, noMeasuresOverride) => {
     const noMeasures = noMeasuresOverride === undefined ? summaryNoMeasures : noMeasuresOverride;
     const getBoundaryHierarchyDisplay = (fId) => {
@@ -568,12 +569,10 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
       return codes.map((code) => t(code)).join(", ");
     };
 
-    // A row belongs to a staff member when the facility API knows nothing about
-    // its id. For those rows §3.4 sends `nameOfUser`, the display name, and
-    // `facilityName`, which is that person's login name. `nameOfUser` can come
-    // back null, so fall through to the login name rather than show a bare
-    // UUID. A name that is just the id echoed back is skipped: the API does
-    // that when it holds neither.
+    // A row is a staff member when the facility API does not know its id.
+    // For staff, nameOfUser is the display name and facilityName is the login
+    // name. nameOfUser can be null, so fall back to the login name instead of
+    // showing a UUID. Skip a name that is just the id repeated.
     const resolveName = (fId, embedded) => {
       if (facilityNameMap[fId]) return facilityNameMap[fId];
       if (userNameMap[fId]) return userNameMap[fId];
@@ -581,10 +580,8 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
       return fId;
     };
 
-    // §3.4 can report noMeasuresMatched for this list too, which means the
-    // totals were not calculated. A column of zeros would read as "this
-    // facility holds nothing", which is a different claim from "we could not
-    // work it out", so every figure on the row is withheld instead.
+    // noMeasuresMatched means the server could not work out the totals.
+    // Show a dash, not 0 — "we don't know" is not "this facility has none".
     const figure = (value) => (noMeasures ? NO_FIGURE : value || 0);
 
     // §3.3/§3.4: availability is received - issued - returned, NOT `balance`,
@@ -593,9 +590,8 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
     return {
         facilityId: row.facilityId,
         facilityName: resolveName(row.facilityId, row.facilityName),
-        // For a staff row, §3.4's `facilityName` is that person's login name.
-        // Kept separately so the cell can show it under the display name, and
-        // dropped when it is only the id echoed back.
+        // For staff, facilityName is their login name. Kept so the cell can
+        // show it under the display name. Dropped if it is just the id.
         staffName:
           !facilityNameMap[row.facilityId] && row.facilityName && row.facilityName !== row.facilityId
             ? row.facilityName
@@ -775,9 +771,8 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
 
   const summaryCellRenderer = {
     facilityName: (row) => (
-      // Second line is the login name for a staff row that has one, and the id
-      // otherwise. Repeating the name already on the first line would say
-      // nothing and cost a screen reader a second reading of it.
+      // Second line: the login name for staff who have one, else the id.
+      // Never repeat the first line - a screen reader would read it twice.
       <div>
         <div>{row.facilityName}</div>
         <div style={{ fontSize: "0.75rem", color: "#505A5F" }}>
@@ -793,11 +788,10 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
     // the backend at our request). It is what makes a low balance explicable.
     totalInTransitIn: (row) => <span className="cm-cell-stock">{row.totalInTransitIn?.toLocaleString()}</span>,
     balance: (row) => {
-      // NO_FIGURE here means one of two things: the computed availability was
-      // negative, which is not a quantity and so is shown as a dash rather
-      // than as a number the user could read as stock on hand; or the server
-      // reported noMeasuresMatched and no total was computed at all. Only the
-      // first is a deficit, so only the first gets the deficit styling.
+      // A dash here means one of two things:
+      //   negative availability -> a shortfall, show it in the deficit style
+      //   noMeasuresMatched     -> no total was worked out, so plain text
+      // Only the first is a real shortfall.
       const unverified = typeof row.balance !== "number";
       const isDeficit = unverified && !summaryNoMeasures;
       return (
@@ -920,9 +914,8 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
         setShowToast({ key: "info", label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_NO_STOCK_DATA_FOUND) });
         return;
       }
-      // §3.4: when the server could not compute the totals, the file says so
-      // with a dash in every figure. A column of zeros in a spreadsheet outlives
-      // any warning shown on screen and would be read as real stock.
+      // If the totals could not be worked out, write dashes in the file too.
+      // Zeros in a spreadsheet outlive any warning shown on screen.
       if (noMeasuresMatched) {
         setShowToast({ key: "warning", label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_NO_MEASURES_MATCHED) });
       }
@@ -1169,15 +1162,9 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
     <div ref={fullPageRef}>
       <DataSyncCard
         items={[
-          {
-            label: "HCM_TOTAL_WAREHOUSES",
-            value: dataSyncStats.total.toLocaleString(),
-          },
-          {
-            label: "HCM_TOTAL_WH_MANAGERS_SYNCED",
-            value: dataSyncStats.synced.toLocaleString(),
-          },
-          { label: "HCM_SYNC_RATE", value: `${dataSyncStats.syncRate}%` },
+          { label: "HCM_TOTAL_WAREHOUSES", value: dataSyncStats.total },
+          { label: "HCM_TOTAL_WH_MANAGERS_SYNCED", value: dataSyncStats.synced },
+          { label: "HCM_SYNC_RATE", value: dataSyncStats.syncRate },
         ]}
       />
 

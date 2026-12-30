@@ -155,8 +155,8 @@ const useCommodityExport = ({ campaignNumber, tenantId }) => {
 
           const stockSummary = {
             facilityScope: roots.length ? { rootFacilityIds: roots, includeRoots } : {},
-            // §3.4: `page` is mandatory — without it the facility list simply
-            // does not come back, and the export would write an empty file.
+            // `page` is required. Without it the facility list comes back
+            // empty and the export would write an empty file.
             page: { size: EXPORT_FACILITY_PAGE_SIZE },
             productLimit: productLimitFor(EXPORT_FACILITY_PAGE_SIZE),
           };
@@ -178,9 +178,8 @@ const useCommodityExport = ({ campaignNumber, tenantId }) => {
           const pageRows = (summary && summary.rows) || [];
           rows.push(...pageRows);
 
-          // §3.4 can report this on the facility list as well as on the cards.
-          // It means the totals were not computed, so the caller must not
-          // write those columns out as zeros. One page saying so is enough.
+          // The server could not work out the totals. The caller must write
+          // dashes, not zeros. One page reporting it is enough.
           if (summary && summary.noMeasuresMatched) noMeasuresMatched = true;
 
           const pageFacilities = (summary && summary.facilities) || [];

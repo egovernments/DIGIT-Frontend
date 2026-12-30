@@ -486,7 +486,13 @@ const CommodityDashboard = () => {
     });
   }, []);
 
-  const { totalManagers, syncedManagers, syncRate, isLoading: syncLoading } = useWarehouseManagerSync({
+  const {
+    totalManagers,
+    syncedManagers,
+    syncRate,
+    hasFailed: syncFailed,
+    isLoading: syncLoading,
+  } = useWarehouseManagerSync({
     enabled: useKibanaFlag,
     dateRange: effectiveDateRange,
     campaignNumber,
@@ -502,16 +508,23 @@ const CommodityDashboard = () => {
    * — a figure that says nothing and is wrong twice. useWarehouseManagerSync
    * asks the server for the real counts, so it is now the only source, and when
    * it has nothing the card says so rather than showing an invented pair.
+   *
+   * Three cases, kept apart:
+   *   failed        -> card shows dashes
+   *   nothing yet   -> no card
+   *   real counts   -> card shows them
+   *
+   * Mixing the first into the others makes a failure look like a measurement.
    */
   const enrichedStockSummary = useMemo(() => {
-    const haveCounts = !syncLoading && (totalManagers > 0 || syncedManagers > 0);
-    return {
-      commoditySummaries: [],
-      dataSyncStats: haveCounts
-        ? { totalFacilities: totalManagers, syncedFacilities: syncedManagers, syncRate }
-        : null,
-    };
-  }, [syncLoading, totalManagers, syncedManagers, syncRate]);
+    let dataSyncStats = null;
+    if (syncFailed) {
+      dataSyncStats = { totalFacilities: null, syncedFacilities: null, syncRate: null, failed: true };
+    } else if (!syncLoading && (totalManagers > 0 || syncedManagers > 0)) {
+      dataSyncStats = { totalFacilities: totalManagers, syncedFacilities: syncedManagers, syncRate };
+    }
+    return { commoditySummaries: [], dataSyncStats };
+  }, [syncLoading, syncFailed, totalManagers, syncedManagers, syncRate]);
 
   const handleDateRangeSelect = (name, { startDate, endDate }) => {
     setDateRange({

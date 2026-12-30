@@ -189,14 +189,12 @@ const errorMessageOf = (error) => {
 };
 
 /**
- * The two ways a pending return can refuse to be accepted or rejected.
+ * The two errors that mean "this return already changed".
  *
- * INVALID_STOCK_STATUS_CHANGE - somebody already accepted or rejected it.
- * MISMATCHED_ROW_VERSION      - somebody changed it after this screen loaded.
+ * INVALID_STOCK_STATUS_CHANGE - someone already accepted or rejected it.
+ * MISMATCHED_ROW_VERSION      - someone edited it after this screen loaded.
  *
- * Both mean the same thing to the user: the return has moved on, and the row
- * in front of them is stale. Retrying writes the same stale row again, so
- * neither is worth a retry.
+ * Either way the row on screen is out of date, so a retry would not help.
  */
 export const STOCK_WRITE_CONFLICT_CODES = [
   "INVALID_STOCK_STATUS_CHANGE",
@@ -204,13 +202,13 @@ export const STOCK_WRITE_CONFLICT_CODES = [
 ];
 
 /**
- * Pulls the real error name out of a stock write failure.
+ * Finds the real error name in a stock update failure.
  *
- * `/stock/v1/_update` answers every failure with `Errors[0].code` set to
- * `VALIDATION_ERROR`, so that field cannot tell two failures apart. The name
- * that can is written into the *text* of `Errors[0].message`, as
- * `errorCode=SOMETHING`. This is specific to the stock write endpoint — the
- * getChartV2 contract (§2.4) does put its code in `Errors[0].code`.
+ * /stock/v1/_update always sets Errors[0].code to "VALIDATION_ERROR", so that
+ * field tells us nothing. The useful name is inside the message text, written
+ * as `errorCode=SOMETHING`.
+ *
+ * Only for this endpoint. getChartV2 does put its code in Errors[0].code.
  */
 export const stockWriteErrorCode = (error) => {
   const message = errorMessageOf(error);
@@ -261,11 +259,19 @@ export const readChartResponse = ({ response, error, sentNewFields = true }) => 
     return { failure: FAILURE.STALE_BACKEND, errorCode: "STALE_BACKEND", customData: null };
   }
 
-  // 5. The search store refused the query. The list is empty but this is not "no data".
-  const completeness = customData.completeness && customData.completeness[DATASET];
-  if (completeness && completeness.queryFailed === true) {
+  // 5. The search store refused the query. Empty, but NOT "no data".
+  //
+  // Check every dataset, not just this chart's. Other charts use their own
+  // dataset name, so looking only for `stockBalanceTransformer` would miss the
+  // failure and show a refused query as an empty result.
+  const allCompleteness = customData.completeness || {};
+  const refused = Object.keys(allCompleteness).some(
+    (key) => allCompleteness[key] && allCompleteness[key].queryFailed === true
+  );
+  if (refused) {
     return { failure: FAILURE.QUERY_FAILED, errorCode: "QUERY_FAILED", customData: null };
   }
+  const completeness = allCompleteness[DATASET];
 
   return { failure: FAILURE.NONE, errorCode: undefined, customData, completeness };
 };
@@ -303,14 +309,12 @@ export const mapStockRecord = (record) => {
   const stockEntryType = record.stockEntryType || "";
   const eventType = record.eventType || record.transactionType || "";
 
-  // RETURNED: facilityId is always the returner (sender), transactingFacilityId
-  // the receiver. Otherwise direction follows transactionType.
+  // Who sent and who received.
+  // RETURNED: facilityId is always the sender. Otherwise it depends on eventType.
   //
-  // The names travel with the ids. §3.1 returns no `facilities[]` block, so
-  // `facilityName` and `transactingFacilityName` on the record are the only
-  // names there are — and which of them is the sender's flips with direction.
-  // Pairing them here is what stops each screen re-deriving it and getting an
-  // inbound row backwards.
+  // Each name is set next to its id, because which name belongs to the sender
+  // changes with the direction. Screens should use senderName/receiverName and
+  // never read facilityName directly, or inbound rows show the wrong name.
   let senderId;
   let receiverId;
   let senderName;
@@ -356,15 +360,16 @@ export const mapStockRecord = (record) => {
 };
 
 /**
- * Picks the best name available for one end of a transaction.
+ * Picks the best name we have for one end of a transaction.
  *
- * §3.1 returns no `facilities[]` block, so when the facility API has not been
- * asked about an id — a staff member, or a facility outside the project scope
- * — the record's own name is all there is. Without this the cell falls through
- * to a raw UUID even though the name arrived with the row.
+ * Order: name from the facility API, then the name on the record, then the id.
  *
- * `embedded` is skipped when it is only the id echoed back, which the API does
- * when it holds no name at all.
+ * The record's own name matters because §3.1 sends no facilities[] list. For a
+ * staff member, or a facility outside the project, it is the only name we get —
+ * without it the cell would show a raw UUID.
+ *
+ * `embedded` is ignored when it is just the id repeated, which is what the API
+ * sends when it has no name.
  */
 export const resolveTransactionName = (lookupName, embedded, id) => {
   if (lookupName) return lookupName;

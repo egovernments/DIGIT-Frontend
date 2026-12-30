@@ -305,3 +305,32 @@ and the balance cell drops its deficit styling, because an uncomputed total is n
 The §5 export gets its own flag back from `exportFacilityStock()` — it makes its own calls, so
 the screen's flag would not be the right one — and writes dashes in the file for the same
 reason: a column of zeros in a spreadsheet outlives any warning on screen.
+
+---
+
+## 8. The last screen reading getChartV2 without the ladder
+
+Not a contract correction — a gap found by applying §2.4 consistently across the module.
+
+`useWarehouseManagerSync`, which feeds the **Data Sync card**, calls two charts outside the
+stock contract (`commodityWarehouseManagerTotal`, `commodityWarehouseManagerSynced`). It was
+still reading `data?.responseData?.customData?.rawResponse || {}` and then coercing with
+`|| 0` — so a refused query rendered as **"0 of 0 synced, 0%"**. That is precisely the
+conflation §2.4 exists to remove, surviving in the one place the migration had not touched.
+
+| | Before | Now |
+|---|---|---|
+| Decoding | `rawResponse \|\| {}` | `readChartResponse(..., { sentNewFields: false })` |
+| Failure detection | an error only when **both** calls returned `undefined` | each call judged on its own |
+| A failed figure | `0` | `null` → both tabs render `—` |
+| `syncRate` | derived even when one call failed | `null` unless both succeeded |
+| Card on failure | silently showed zeros | shows dashes |
+
+`sentNewFields: false` because these two calls send none of the fields the contract added;
+the `apiVersion` rung would otherwise condemn every response they give.
+
+One supporting change in `readChartResponse`: the `queryFailed` check now scans **every**
+dataset in the `completeness` block instead of only `stockBalanceTransformer`. Charts outside
+the stock contract report completeness under their own dataset name, so looking for the wrong
+key found nothing and read a refused query as a clean empty answer. For the stock charts,
+which report one dataset, behaviour is unchanged.

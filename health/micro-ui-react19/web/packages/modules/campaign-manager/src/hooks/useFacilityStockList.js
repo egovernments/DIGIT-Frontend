@@ -52,9 +52,8 @@ const useFacilityStockList = ({
       // §3.4: a user with no own facility sends an empty scope, and then every
       // receiver comes back — the same breadth the screen shows today.
       facilityScope: roots.length ? { rootFacilityIds: roots, includeRoots } : {},
-      // §3.4: `page` is mandatory. Leave it out and no facility list comes back
-      // at all — not an error, just an empty answer. Send it even when there is
-      // nothing to put in it (`page: {}`).
+      // `page` is required. Without it the facility list comes back empty -
+      // no error, just nothing. Send it even if empty: page: {}.
       page: { size: pageSize },
       productLimit: productLimitFor(pageSize),
     };

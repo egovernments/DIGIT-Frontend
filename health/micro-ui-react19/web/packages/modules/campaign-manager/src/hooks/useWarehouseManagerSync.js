@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { readChartResponse, FAILURE } from "../utils/commodityApi";
 
 /**
  * Fetches warehouse manager sync stats via getChartV2 API.
@@ -7,7 +8,16 @@ import { useMemo } from "react";
  * 1. "commodityWarehouseManagerTotal" → totalManagers (from ba-project-staff-index-v1)
  * 2. "commodityWarehouseManagerSynced" → syncedManagers, syncRate
  *
- * Returns: { totalManagers, syncedManagers, syncRate, isLoading, error }
+ * Both calls go through the §2.4 failure ladder. Without it a refused query
+ * came back as {} and every figure showed as 0, so the card read
+ * "0 of 0 synced, 0%" when the real answer was "we don't know".
+ *
+ * sentNewFields is false: these two calls don't send any of the new contract
+ * fields, so the apiVersion check does not apply to them.
+ *
+ * Returns: { totalManagers, syncedManagers, syncRate, hasFailed, failure,
+ *            totalFailed, syncedFailed, isLoading, error }
+ * A figure that failed is null, never 0. Callers should show a dash.
  */
 const useWarehouseManagerSync = ({ enabled = true, dateRange, campaignNumber } = {}) => {
   const tenantId = Digit.ULBService.getCurrentTenantId();
@@ -50,7 +60,8 @@ const useWarehouseManagerSync = ({ enabled = true, dateRange, campaignNumber } =
       },
       config: {
         enabled: enabled && !!tenantId && !!campaignNumber,
-        select: (data) => data?.responseData?.customData?.rawResponse || {},
+        // Keep the whole response - the ladder needs more than rawResponse.
+        select: (data) => data,
       },
       changeQueryName: `warehouseManagerTotal_${tenantId}_${campaignNumber}_${startDate}_${endDate}`,
     };
@@ -80,28 +91,69 @@ const useWarehouseManagerSync = ({ enabled = true, dateRange, campaignNumber } =
       },
       config: {
         enabled: enabled && !!tenantId && !!campaignNumber,
-        select: (data) => data?.responseData?.customData?.rawResponse || {},
+        // Keep the whole response - the ladder needs more than rawResponse.
+        select: (data) => data,
       },
       changeQueryName: `warehouseManagerSync_${tenantId}_${campaignNumber}_${startDate}_${endDate}`,
     };
   }, [tenantId, enabled, commonReqFields, campaignNumber]);
 
-  const { data: totalData, isLoading: totalLoading } = Digit.Hooks.useCustomAPIHook(totalReqCriteria);
-  const { data: syncData, isLoading: syncLoading } = Digit.Hooks.useCustomAPIHook(syncReqCriteria);
+  const {
+    data: totalData,
+    isLoading: totalLoading,
+    error: totalError,
+  } = Digit.Hooks.useCustomAPIHook(totalReqCriteria);
+  const {
+    data: syncData,
+    isLoading: syncLoading,
+    error: syncError,
+  } = Digit.Hooks.useCustomAPIHook(syncReqCriteria);
 
   const isLoading = totalLoading || syncLoading;
 
   const result = useMemo(() => {
-    const totalManagers = totalData?.totalManagers || 0;
-    const syncedManagers = syncData?.syncedManagers || 0;
-    const rawSyncRate = syncData?.syncRate || (totalManagers > 0 ? (syncedManagers / totalManagers) * 100 : 0);
-    const syncRate = Math.round(rawSyncRate * 100) / 100;
-    return { totalManagers, syncedManagers, syncRate };
-  }, [totalData, syncData]);
+    // Check each call separately. Before, one failing left the other's number
+    // next to a 0 - "50 managers, 0 synced" - which looks like a real count.
+    const totalRead = readChartResponse({ response: totalData, error: totalError, sentNewFields: false });
+    const syncRead = readChartResponse({ response: syncData, error: syncError, sentNewFields: false });
 
-  const error = (!isLoading && enabled && !!tenantId && totalData === undefined && syncData === undefined)
-    ? new Error("getChartV2 WM sync request failed")
-    : null;
+    const totalFailed = totalRead.failure !== FAILURE.NONE;
+    const syncedFailed = syncRead.failure !== FAILURE.NONE;
+
+    const totalRaw = totalRead.customData && totalRead.customData.rawResponse;
+    const syncRaw = syncRead.customData && syncRead.customData.rawResponse;
+
+    const totalManagers = totalFailed ? null : (totalRaw && totalRaw.totalManagers) || 0;
+    const syncedManagers = syncedFailed ? null : (syncRaw && syncRaw.syncedManagers) || 0;
+
+    // A rate needs both numbers. Working it out from one turns a failure
+    // into a confident-looking percentage.
+    let syncRate = null;
+    if (!totalFailed && !syncedFailed) {
+      const reported = syncRaw && syncRaw.syncRate;
+      const rawSyncRate =
+        typeof reported === "number" && reported
+          ? reported
+          : totalManagers > 0
+          ? (syncedManagers / totalManagers) * 100
+          : 0;
+      syncRate = Math.round(rawSyncRate * 100) / 100;
+    }
+
+    return {
+      totalManagers,
+      syncedManagers,
+      syncRate,
+      totalFailed,
+      syncedFailed,
+      hasFailed: totalFailed || syncedFailed,
+      failure: totalFailed ? totalRead.failure : syncRead.failure,
+    };
+  }, [totalData, syncData, totalError, syncError]);
+
+  // For callers that only want to know "did anything break". Use the
+  // per-call flags above to decide whether a figure can be shown.
+  const error = !isLoading && result.hasFailed ? new Error("getChartV2 WM sync request failed") : null;
 
   return {
     ...result,
