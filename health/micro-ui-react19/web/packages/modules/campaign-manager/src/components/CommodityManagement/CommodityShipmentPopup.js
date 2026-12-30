@@ -186,7 +186,12 @@ const CommodityShipmentPopup = ({
     }
     if (!isTopLevel && selectedCommodity && qty > 0 && qty <= 10000000) {
       const available = warehouseStock[selectedCommodity.productVariantId] || 0;
-      if (qty > available) {
+      if (available < 0) {
+        // A negative balance is not a quantity owed, it means the figure could
+        // not be computed. Block, but do not show the number: printing
+        // "exceeds available stock (-1411)" tells the user nothing they can act on.
+        newErrors.quantity = t(COMMODITY_KEYS.HCM_STOCK_COULD_NOT_BE_VERIFIED);
+      } else if (qty > available) {
         newErrors.quantity = `${t(
           COMMODITY_KEYS.HCM_QUANTITY_EXCEEDS_STOCK,
         )} (${available})`;
@@ -207,12 +212,16 @@ const CommodityShipmentPopup = ({
     ]);
     setSelectedCommodity(null);
     setQuantity("");
-    setErrors((prev) => ({ ...prev, commodity: null, quantity: null, items: null }));
+    setErrors((prev) => ({ ...prev, commodity: null, quantity: null, items: null, itemStock: null }));
   }, [selectedCommodity, quantity, warehouseStock, t]);
 
   // Remove commodity from shipment list
   const handleRemoveItem = useCallback((index) => {
     setShipmentItems((prev) => prev.filter((_, i) => i !== index));
+    // These errors describe the list as it was before the removal. Clearing them
+    // stops a message about an item the user has just deleted from surfacing
+    // later, once the list is empty and the render guard below turns true.
+    setErrors((prev) => ({ ...prev, items: null, itemStock: null }));
   }, []);
   useEffect(() => {
   if (defaultCommodityId && productVariants.length) {
@@ -243,7 +252,13 @@ const CommodityShipmentPopup = ({
         newErrors.quantity = t(COMMODITY_KEYS.HCM_QUANTITY_EXCEEDS_MAX) || "Quantity cannot exceed 10,000,000";
       } else if (qty > 0 && !shipmentItems.some((item) => item.productVariantId === selectedCommodity.productVariantId)) {
         const available = warehouseStock[selectedCommodity.productVariantId] || 0;
-        if (!isTopLevel && available > 0 && qty > available) {
+        // `available > 0` was wrong here: 0 > 0 is false, so a facility with a
+        // genuinely empty balance skipped validation and auto-added any quantity.
+        // It only ever looked harmless because the re-validation loop below
+        // caught the case afterwards.
+        if (!isTopLevel && available < 0) {
+          newErrors.quantity = t(COMMODITY_KEYS.HCM_STOCK_COULD_NOT_BE_VERIFIED);
+        } else if (!isTopLevel && qty > available) {
           newErrors.quantity = `${t(COMMODITY_KEYS.HCM_QUANTITY_EXCEEDS_STOCK)} (${available})`;
         } else {
           const autoItem = {
@@ -261,7 +276,12 @@ const CommodityShipmentPopup = ({
       }
     } else if (selectedCommodity && !quantity) {
       newErrors.quantity = t(COMMODITY_KEYS.HCM_QUANTITY_MUST_BE_POSITIVE);
-    } else if (!selectedCommodity && parseInt(quantity, 10) > 0) {
+    } else if (!selectedCommodity && parseInt(quantity, 10) > 0 && !shipmentItems.length) {
+      // A leftover quantity in the entry row is only a problem when there is
+      // nothing in the list to ship. The dropdown resets after Add but the
+      // quantity field does not, so without this guard a user who added a
+      // commodity and then typed a number is told to "select a commodity"
+      // while the thing they want to ship is already listed below.
       newErrors.commodity = t(COMMODITY_KEYS.HCM_PLEASE_SELECT_COMMODITY);
     }
 
@@ -273,8 +293,14 @@ const CommodityShipmentPopup = ({
     if (!isTopLevel) {
       effectiveItems.forEach((item) => {
         const available = warehouseStock[item.productVariantId] || 0;
-        if (item.quantity > available) {
-          newErrors.items = `${item.name}: ${t(COMMODITY_KEYS.HCM_QUANTITY_EXCEEDS_STOCK)} (${available})`;
+        // Deliberately a different key from `items`. That one renders only when
+        // the list is empty, and this error can only ever be set while the list
+        // is non-empty, so routing it through `items` made it unreachable on
+        // screen: the button did nothing and said nothing.
+        if (available < 0) {
+          newErrors.itemStock = `${item.name}: ${t(COMMODITY_KEYS.HCM_STOCK_COULD_NOT_BE_VERIFIED)}`;
+        } else if (item.quantity > available) {
+          newErrors.itemStock = `${item.name}: ${t(COMMODITY_KEYS.HCM_QUANTITY_EXCEEDS_STOCK)} (${available})`;
         }
       });
     }
@@ -592,6 +618,11 @@ const CommodityShipmentPopup = ({
           )}
           {errors.items && !shipmentItems.length && !selectedCommodity && (
             <ErrorMessage message={errors.items} showIcon={true} />
+          )}
+          {/* Rendered unconditionally. Stock errors are raised while the list is
+              non-empty, so they cannot share the guard above. */}
+          {errors.itemStock && (
+            <ErrorMessage message={errors.itemStock} showIcon={true} />
           )}
         </Card>
 
