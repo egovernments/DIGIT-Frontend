@@ -77,6 +77,14 @@ const transformStock = (stock, facilityNameMap = {}, productNameMap = {}) => {
     else status = "Return Initiated"; // IN_TRANSIT or unset
   } else if (stockEntryType === "RECEIPT" || stockEntryType === "EXCESS" || stockEntryType === "LESS") {
     status = "Received";
+  } else if (rawStatus === "LOST") {
+    // §3.1: entry type LOSS carries status LOST, DAMAGED carries DAMAGED.
+    // Keyed on the status rather than the entry type, because that is the
+    // field the contract names. Fixed words by agreement with the backend
+    // team: no localisation key, so nothing has to be seeded for them.
+    status = "Lost";
+  } else if (rawStatus === "DAMAGED") {
+    status = "Damaged";
   }
 
   // Transaction type: RETURNED → "Reverse - Logistics", everything else → "Logistics"
@@ -589,6 +597,8 @@ const TransactionSummaryTab = ({ campaignNumber, dateRange, refreshToken, stockS
       "Return Initiated": "warning",
       Rejected: "error",
       "Return Rejected": "error",
+      Lost: "error",
+      Damaged: "error",
     };
     return typeMap[status] || "monochrome";
   };

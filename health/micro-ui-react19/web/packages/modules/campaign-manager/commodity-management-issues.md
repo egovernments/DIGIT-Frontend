@@ -914,11 +914,59 @@ Three causes together:
 
 ---
 
+## 12. Three screens crashed on an identifier that was never declared
+
+> **Status: fixed.** All three found and fixed on 31 December 2026. The first was reported by
+> backend; the other two came out of auditing for the same class.
+
+### Context
+
+JavaScript gives no warning for a reference to a name that does not exist. The code parses, the
+bundle builds, and the failure arrives at runtime as a `ReferenceError` the moment that line is
+reached — taking the whole React subtree with it.
+
+### How it occurred
+
+Three separate cases, two of them the same mistake:
+
+| Where | Reference | When it fired |
+|---|---|---|
+| `NewShipmentPopup.js` | `seen` — the memo declares `seenIds` and `seenNames` | Campaign with no delivery rules, so the MDMS fallback runs |
+| `BulkStockUpload.js` | `seen`, identical defect on the same fallback path | Same condition |
+| `CommodityDashboard.js` | `useStockIndexSync`, used but never imported | **Every mount of the dashboard** |
+
+The first two sit on a fallback branch that only runs for a campaign whose delivery rules are
+not configured yet, which is why normal testing never reached them. The third is in the
+component body and ran unconditionally: the dashboard could not render at all.
+
+### Why the existing check did not catch it
+
+A TypeScript pass over the module had been reporting no undeclared identifiers. It was not
+checking. The TypeScript version pinned in this repository cannot parse the type definitions the
+imports pull in, so it stopped at those syntax errors and skipped the semantic pass — on **55 of
+62** files, while exiting as though the module were clean.
+
+Re-run as a scope analysis over the parsed syntax tree, all 62 files were examined and all three
+references appeared immediately.
+
+### The fix
+
+The two `seen` sites now use `seenIds` and `seenNames`, mirroring the dedup the delivery-rules
+branch already does. `CommodityDashboard` imports `useStockIndexSync`.
+
+### Worth keeping
+
+A check that cannot fail is worse than no check: it was cited as evidence the module was clean.
+Any future "no problems found" from a tool needs a control case proving the tool would have
+spoken up.
+
+---
+
 ## What needs to be done
 
 ### Done in this branch
 
-Issues 5, 6 (clamp), 7, 8, 9, 11. See
+Issues 5, 6 (clamp), 7, 8, 9, 11, 12. See
 [What changed in this branch](#what-changed-in-this-branch).
 
 ### Next — Phase 1, READY items
@@ -946,6 +994,9 @@ filter and search (§3.1).
 - Product sign-off on the deliberate regressions in
   [Backend changes](#backend-changes-the-api-contract)
 - Seed the localisation codes in issue [10](#10-missing-localisation-codes)
+- **Reword `HCM_TOTAL_ACCEPTED`** to "Dispatches accepted" in all three locales. Backend asked
+  for this on 31 December 2026, because the figure excludes accepted returns. It is a seeded
+  message, not a string in the code — hardcoding the English would break `fr_MZ` and `pt_MZ`.
 - Diff our breadth-first facility derivation against §3.4's output on one real campaign
 - Smoke test `termFilters` with a non-existent product id — confirm zero rows, not all rows
 

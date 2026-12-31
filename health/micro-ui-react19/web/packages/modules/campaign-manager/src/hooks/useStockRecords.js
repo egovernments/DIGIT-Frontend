@@ -100,7 +100,16 @@ const useStockRecords = ({
     totalRef.current = completeness.matched;
   }
 
-  const canNext = hasNextPage(completeness, pageSize);
+  // §3.1: the server sends a cursor on every non-empty page, so a full last
+  // page still offers Next and the page after it comes back empty. The contract
+  // allows that and says to recover from it, but when the total is known the
+  // dead Next can simply be withheld -- which is what the "exact multiple of
+  // the page size" case in §6 is about. `total` is undefined whenever the
+  // server could not count, and then this check must not restrict paging.
+  const knownTotal = totalRef.current;
+  const beyondKnownTotal =
+    typeof knownTotal === "number" && (pageIndex + 1) * pageSize >= knownTotal;
+  const canNext = hasNextPage(completeness, pageSize) && !beyondKnownTotal;
   const canPrev = pageIndex > 0;
 
   const goNext = useCallback(() => {

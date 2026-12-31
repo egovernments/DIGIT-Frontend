@@ -430,6 +430,19 @@ Known 400 codes: `INVALID_PAGINATION`, `INVALID_RANGE_FILTER`, `INVALID_REQUEST_
 **A refused query is never rendered as 0 or "no data"** — issue 3 of Part I, closed. Callers
 check `hasFailed` and render `CommodityDataState` *instead of* their table, never alongside it.
 
+### A failed call must not look like a call still running
+
+The ladder only runs once the request has settled, so the "still in flight" test in front of it
+decides whether a response is judged at all. It asks `isFetching`, not `!error`.
+
+The two look equivalent and are not. When a call fails without the hook surfacing an error
+object, `data` is undefined and `!error` is true — so an `!error` test calls the request "in
+flight" **for ever**, the ladder never runs, and the screen renders an empty list captioned
+"no transactions". That is Part I issue 3 again, arriving through the loading state instead of
+through the response. `isFetching` answers the question actually being asked — is a request
+running right now — and once it settles an empty, error-less answer is reported as
+`NO_RESPONSE_DATA` with a Retry.
+
 ### The ladder applies to every getChartV2 call, not just the stock contract
 
 `useWarehouseManagerSync` (the Data Sync card) calls two *other* charts —
@@ -461,6 +474,12 @@ work and are gone. `CursorPagination.js` renders Previous, Next and a range.
 
 `hasNextPage` requires **both** a token and a full page. `truncated` is true on every page
 including the last, so it must not drive this.
+
+A full *last* page still carries a token, so that rule alone leaves Next live and the page after
+it comes back empty — visible whenever the total is an exact multiple of the page size. Where
+the server gave a total, `useStockRecords` also withholds Next once `(pageIndex + 1) * pageSize`
+reaches `completeness.matched`. `matched` is null whenever the count is inexact (the `gte`
+relation), and then the cursor rule stands alone and paging is not restricted.
 
 §3.4 pages count **facilities**, not rows, so `CursorPagination` takes a `rangeLabel` override
 there — otherwise a 50-facility page holding 137 rows reads "1–137 of 42".
@@ -846,14 +865,19 @@ record ids, which made paging results hard to read.)
   `HCM_IN_TRANSIT_IN`, `HCM_EXPORTING`, `HCM_EXPORT_FAILED`, `HCM_SHIPMENT_SYNCING`,
   `HCM_SHIPMENT_SYNC_TIMEOUT`. Three pre-existing keys are also unseeded: `HCM_UPDATING`,
   `HCM_STOCK_UPDATE_FAILED`, `HCM_STOCK_RECORD_NOT_FOUND`.
+- **Reword one existing key.** Backend asked on 31 December 2026 for the `totalAccepted` tile to
+  read "Dispatches accepted", because the figure excludes accepted *returns*. The label is
+  `HCM_TOTAL_ACCEPTED`, rendered through the message service, so this is a change to the seeded
+  message in all three locales — not a code change. Hardcoding the English would break `fr_MZ`
+  and `pt_MZ`.
 
 ### Verification not yet run
 
-- **The −1411 figure.** Cause **identified** on 31 December 2026 by reading
-  `StockSummaryAggregation`: it is what an accepted-based formula returns for a facility that
-  has had stock returned to it, and the server's `balance` still computes it that way. Neither
-  transformer truncation nor a browser arithmetic slip. Confirming it against
-  `CMP-2026-12-11-008181` is now a sanity check rather than an investigation.
+- **The −1411 figure.** Investigation **closed** on 31 December 2026. It is what an
+  accepted-based formula returns for a facility that has had stock returned to it — neither
+  transformer truncation nor a browser arithmetic slip. It came from the old browser
+  arithmetic; no screen has ever displayed the server's `balance`, though that field shared the
+  same defect until backend changed it the same day. Nothing is left to verify here.
 - **Diff the old BFS facility set against §3.4 output** on one campaign, to confirm the server's
   dispatch-graph rule matches what the browser used to derive.
 - **Smoke-test `termFilters` with a non-existent product id** — expect 0 rows, not all rows.

@@ -65,11 +65,20 @@ const useCommodityChart = ({
       return { failure: FAILURE.NONE, customData: null, completeness: null };
     }
     // Still in flight: report nothing rather than a spurious failure.
-    if (isLoading || (data === undefined && !error)) {
+    //
+    // This asks `isFetching`, not `!error`. They look equivalent and are not:
+    // when a call fails without the hook surfacing an error object, `data` is
+    // undefined and `!error` is true, so the old test called it "in flight"
+    // forever. The screen then rendered an empty list and said "no
+    // transactions" for what was actually a failed request. `isFetching`
+    // answers the question being asked -- is a request running right now -- so
+    // once it settles the response goes through the §2.4 ladder and an empty,
+    // error-less answer is reported as NO_RESPONSE_DATA with a Retry.
+    if (isLoading || (data === undefined && isFetching)) {
       return { failure: FAILURE.NONE, customData: null, completeness: null };
     }
     return readChartResponse({ response: data, error, sentNewFields });
-  }, [canCall, isLoading, data, error, sentNewFields]);
+  }, [canCall, isLoading, isFetching, data, error, sentNewFields]);
 
   return {
     customData: decoded.customData,

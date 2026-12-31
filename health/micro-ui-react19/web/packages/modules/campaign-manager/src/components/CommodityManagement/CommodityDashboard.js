@@ -11,6 +11,7 @@ import useWarehouseManagerSync from "../../hooks/useWarehouseManagerSync";
 import { useCommodityProject } from "./CommodityProjectContext";
 import NewShipmentPopup from "./NewShipmentPopup";
 import useBatchStockCreation from "../../hooks/useBatchStockCreation";
+import useStockIndexSync from "../../hooks/useStockIndexSync";
 
 const saveSheetToSession = (key, sheetData, clientRefToRowIndex) => {
   try {

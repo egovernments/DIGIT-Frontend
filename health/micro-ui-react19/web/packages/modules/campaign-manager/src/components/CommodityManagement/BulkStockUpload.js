@@ -626,9 +626,11 @@ const BulkStockUpload = () => {
     const matchedType = projectTypes.find((pt) => pt?.code === projectType);
     if (!matchedType?.resources) return [];
     matchedType.resources.forEach((r) => {
-      if (r?.productVariantId && !seen.has(r.productVariantId)) {
-        seen.add(r.productVariantId);
-        variants.push({ productVariantId: r.productVariantId, name: r.name || r.productVariantId });
+      const displayName = r?.name || r?.productVariantId;
+      if (r?.productVariantId && !seenIds.has(r.productVariantId) && !seenNames.has(displayName)) {
+        seenIds.add(r.productVariantId);
+        seenNames.add(displayName);
+        variants.push({ productVariantId: r.productVariantId, name: displayName });
       }
     });
     return variants;

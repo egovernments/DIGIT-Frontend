@@ -1,6 +1,6 @@
 # Commodity Management — migration to the getChartV2 API contract
 
-**Branch:** `FEATURE/HCMPRE-4876` · **Base:** `81cd372493` · **Contract:** *Commodity Management: API Contracts for the Console*, v4 (30 December 2026), plus the five corrections of 30 December 2026 recorded in §7
+**Branch:** `FEATURE/HCMPRE-4876` · **Base:** `81cd372493` · **Contract:** *Commodity Management: API Contracts for the Console*, v5 (31 December 2026), `apiVersion` 3. The v4 corrections of 30 December 2026 are recorded in §7; what v5 changed is in §12.
 
 This document records what the backend team built, what we changed in the console to
 use it, and what each change actually fixes. It is the companion to
@@ -668,15 +668,73 @@ same call would fail identically three times and only delay the error the user n
 | `productLimit` 85 / 42 / 21 by page size | `productLimitFor` |
 | Tiles: `total` may exceed the other four | Documented, never asserted |
 
-### 12.6 Still open — `LOST` and `DAMAGED` show as "N/A"
+### 12.6 `LOST` and `DAMAGED` had no display text — closed
 
-§3.1 says `status` can also be `LOST` (entry type `LOSS`) or `DAMAGED`. The status derivation in
-`TransactionSummaryTab` handles `ISSUED`, `RETURNED`, `RECEIPT`, `EXCESS` and `LESS`; anything
-else falls through to `"N/A"`. So a `LOSS` or `DAMAGED` record renders with no status at all.
+§3.1 says `status` can also be `LOST` (entry type `LOSS`) or `DAMAGED`. The status derivation
+handled `ISSUED`, `RETURNED`, `RECEIPT`, `EXCESS` and `LESS`; anything else fell through to
+`"N/A"`, so those records rendered with no status at all — in the transaction table, in the
+stock table, and in the CSV export, which shares `statusDisplayMap`.
 
-Both test campaigns are described as having "all types and statuses", so this **will** appear in
-testing against `CMP-2026-12-11-008181`.
+Left open at first because displaying them looked like it needed two new localisation keys, and
+seeding is an external step. Backend settled it on 31 December 2026: show them as the fixed
+words "Lost" and "Damaged", no seeding. Both are now tagged as errors, so they read as problems
+rather than as ordinary movements. Test campaign: `CMP-2026-12-31-008202`.
 
-Not fixed here, because displaying them needs two new localisation keys, and §5 of the contract
-says to keep the status text rule the screen uses today. It needs a decision on the wording
-first, then seeding — the same external step as the other keys.
+---
+
+## 13. Backend review of 31 December 2026
+
+Backend reviewed the console against v5 and reported four defects. All four were real and are
+fixed. Auditing for the *class* of one of them turned up two more.
+
+### 13.1 The four they found
+
+| # | Where | Defect | Effect |
+|---|---|---|---|
+| 1 | `TransactionSummaryTab`, `StockSummaryTab` | `LOST` / `DAMAGED` had no display text | Blank status on screen and in the export. §12.6 |
+| 2 | `useCommodityChart` | in-flight test was `!error`, not `isFetching` | A failed call was reported as "no transactions" for ever |
+| 3 | `useStockRecords` | `canNext` ignored the known total | Next stayed live on a full last page |
+| 4 | `NewShipmentPopup` | undeclared `seen` on the MDMS fallback | `ReferenceError` for a campaign with no delivery rules |
+
+### 13.2 Two more of the same kind
+
+`NewShipmentPopup` failed on an identifier that was never declared — the memo declares `seenIds`
+and `seenNames`. That is a whole class of defect, so we looked for the rest of it.
+
+Our existing check could not have found any of them. The TypeScript version pinned in this
+repository cannot parse the type definitions our imports pull in; it stops at the syntax errors
+and skips the semantic pass, which it did on **55 of 62** files while reporting nothing. The
+check had been passing without checking.
+
+Re-run as a scope analysis over the parsed syntax tree, all 62 files were examined and two more
+undeclared references appeared:
+
+- **`CommodityDashboard` called `useStockIndexSync` without importing it.** It is imported in
+  `StockSummaryTab` and `PendingTransactionsTab`, but not here. The call sits in the component
+  body, so this threw on **every mount of the dashboard** — the screen could not render at all.
+- **`BulkStockUpload` had the identical `seen` defect**, on the same MDMS fallback path.
+
+The dashboard crash would have stopped browser testing at the first click.
+
+### 13.3 One point that is not a code change
+
+Backend asked for the `totalAccepted` tile's label to become "Dispatches accepted", since the
+figure excludes accepted returns. The tile itself is unchanged and correct. The label is not a
+string in the component: it is `t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_TOTAL_ACCEPTED)`, rendered
+through the message service at `StockSummaryTab.js:795` and `:1236`.
+
+Writing the English in would break `fr_MZ` and `pt_MZ`. This is a change to the seeded message
+for `HCM_TOTAL_ACCEPTED` in all three locales, which is the same external step as the other
+keys. The key itself stays.
+
+### 13.4 Confirmed as needing nothing
+
+- The Data Sync card no longer counts removed managers — a backend change; the card reads what
+  it is given. Example `CMP-2026-12-31-008203` (2 managers, 1 synced).
+- "Synced" staying 0 on dev for managers who only save stock records is a dev setting, not a
+  defect in the page.
+
+### 13.5 Release step, restated
+
+With `MIN_API_VERSION` at 3 the console refuses any older backend outright, by design. For QA
+and UAT: **backend first, console last.**

@@ -498,10 +498,15 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
   const transformRecordForExport = useCallback(
     (stock) => {
       // Map raw status to display status
+      // Must stay in step with the screen's own mapping, or an exported row
+      // reads differently from the row it was copied from. §3.1 adds LOST and
+      // DAMAGED; they are fixed words, with no localisation key.
       const statusDisplayMap = {
         ACCEPTED: "Completed",
         IN_TRANSIT: "In-Transit",
         REJECTED: "Rejected",
+        LOST: "Lost",
+        DAMAGED: "Damaged",
       };
       const senderId = stock.senderId;
       const receiverId = stock.receiverId;
@@ -1097,6 +1102,8 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
       Completed: "success",
       "In-Transit": "warning",
       Rejected: "error",
+      Lost: "error",
+      Damaged: "error",
     };
     return typeMap[status] || "monochrome";
   };

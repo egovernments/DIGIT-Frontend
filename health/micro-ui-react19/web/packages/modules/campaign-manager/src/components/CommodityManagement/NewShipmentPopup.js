@@ -180,10 +180,16 @@ const NewShipmentPopup = ({
     const projectTypes = projectTypeData?.["HCM-PROJECT-TYPES"]?.projectTypes || [];
     const matchedType = projectTypes.find((pt) => pt?.code === campaignProjectType);
     if (!matchedType?.resources) return [];
+    // Mirrors the de-duplication of the delivery-rules path above. `seenIds`
+    // and `seenNames` are the sets declared at the top of this memo; an earlier
+    // version referenced an undeclared `seen` here, which threw a ReferenceError
+    // and broke the whole popup for any campaign with no delivery rules.
     matchedType.resources.forEach((r) => {
-      if (r?.productVariantId && !seen.has(r.productVariantId)) {
-        seen.add(r.productVariantId);
-        variants.push({ productVariantId: r.productVariantId, name: r.name || r.productVariantId });
+      const displayName = r?.name || r?.productVariantId;
+      if (r?.productVariantId && !seenIds.has(r.productVariantId) && !seenNames.has(displayName)) {
+        seenIds.add(r.productVariantId);
+        seenNames.add(displayName);
+        variants.push({ productVariantId: r.productVariantId, name: displayName });
       }
     });
     return variants;
