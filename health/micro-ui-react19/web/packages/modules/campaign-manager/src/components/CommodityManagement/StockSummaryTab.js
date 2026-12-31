@@ -21,6 +21,7 @@ import {
   buildRangeFilters,
   availableFromRow,
   resolveTransactionName,
+  clampSearchText,
 } from "../../utils/commodityApi";
 
 /** §5 — do not send a search on every keystroke. */
@@ -1124,7 +1125,7 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
 
   const handleSearch = (e) => {
     const value = e.target.value;
-    setSearchQuery(value);
+    setSearchQuery(clampSearchText(value));
   };
 
   /**
@@ -1330,7 +1331,7 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
           showSearch={true}
           className={"digit-stock-transactions-summary-tab"}
           subHeader={""}
-          onChange={(e) => setSummarySearchQuery(e.target.value)}
+          onChange={(e) => setSummarySearchQuery(clampSearchText(e.target.value))}
           exportButton={
             summaryFilteredData.length > 0 ? (
               <Button

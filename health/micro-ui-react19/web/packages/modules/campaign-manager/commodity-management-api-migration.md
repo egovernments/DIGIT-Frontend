@@ -389,3 +389,82 @@ the row mapper, so the file is not limited to the areas of the facilities on scr
 | `CMP-2026-12-16-008192` | 10 | Tiles, cards, both lists |
 
 Expected figures for both are in **section 6 of the contract**.
+
+---
+
+## 10. Sorting and filtering: the chart projection, verified
+
+The one question reading the backend source could not settle. `RawQueryEnhancer.requireAllowed`
+checks every caller-named sort, filter and search field against the chart's own `_source`
+projection, and refuses an unlisted one with `400 INVALID_REQUEST_FIELD` — a code our ladder
+classes as `BAD_REQUEST`, so the user gets a dead end with no Retry. The projection is not in
+the service repository; it is provisioned from the settings repository. Until it was read, all
+eight `SORT_FIELDS` were unverified.
+
+It has now been read.
+
+**Where it lives:** `egovernments/health-campaign-config`, branch `DEMO`, file
+`egov-dss-dashboards/dashboard-analytics/ChartApiConfig.json`, key
+`commodityFacilityStockBalance`. The service reads the projection from the chart's `aggrQuery`
+string (`Constants.JsonPaths.AGGREGATION_QUERY = "aggrQuery"`), which parses cleanly and
+carries a 17-entry `_source` array — so the restriction is live, not bypassed.
+
+### Three rules that decide the match
+
+These are not in the contract and are not obvious from the request shape:
+
+- **`.keyword` is stripped before comparison.** `Data.id.keyword` is tested as `Data.id`. A
+  projection never lists the `.keyword` subfield, so without this rule every sort field we
+  send would be refused.
+- **A trailing `*` is a prefix match.** A projection of `Data.*` would allow anything beneath it.
+- **An empty, absent or unparseable projection imposes no restriction at all.** `projectedFields`
+  catches the parse error, logs a warning and returns an empty set, and `requireAllowed` returns
+  early on an empty set. A malformed chart config therefore fails *open*. That is in our favour,
+  but it also means a passing result does not by itself prove the config is well-formed — here
+  it was confirmed to parse, so the result below is real.
+
+### Result
+
+Every field the console sends, and every field the backend injects on its own behalf, resolves
+against the projection. **22 of 22 pass, 0 refused.**
+
+| Fields | Count | Outcome |
+|---|---|---|
+| `SORT_FIELDS` (§2.3 sorting) | 8 | all allowed |
+| `TERM_FIELDS` (§2.3 term filters) | 5 | all allowed |
+| `Data.createdTime` (§2.3 range filters) | 1 | allowed |
+| `SEARCH_FIELDS` (injected by `searchText`) | 5 | all allowed |
+| `facilityFilter` + `transactionCounts` internals | 5 | all allowed |
+
+The projected fields:
+
+```
+Data.facilityId      Data.transactingFacilityId    Data.eventType
+Data.physicalCount   Data.productVariant           Data.productName
+Data.additionalDetails.stockEntryType              Data.additionalDetails.status
+Data.campaignId      Data.facilityName             Data.transactingFacilityName
+Data.id              Data.dateOfEntry              Data.createdTime
+Data.nameOfUser      Data.userName                 Data.boundaryHierarchyCode
+```
+
+Two things this confirms in passing: `Data.boundaryHierarchyCode` is projected, so §9's
+boundary work is in the configuration and not only in the code; and `requestQueryMap` is
+`{"campaignNumber": "Data.campaignNumber.keyword"}`, which is what makes `requireCampaign`
+treat `filters.campaignNumber` as mandatory — we always send it.
+
+### Still to confirm with backend
+
+**The chart is only on the `DEMO` branch.** `commodityFacilityStockBalance` is absent from
+`master`, `DEV`, `QA`, `moz-health-dev` and `dev-codeowner`. The console proxies to
+`unified-dev` (`webpack.dev.js`), and the dashboard works there, so whichever branch serves
+that environment must carry the entry — but which branch that is cannot be determined from
+outside. It matters beyond dev: if the environment we promote to is served from `DEV` or
+`master`, the same chart entry has to be added there first, or every commodity screen fails
+at once.
+
+### Noted, not acted on
+
+`Data.userName` is projected, and `mapStockRecord` already captures it, but nothing displays
+it. Per correction §7.3 the "Created by" column falls back to `facilityName` for the staff
+login name. If `userName` turns out to hold that login name more dependably, swapping the
+fallback is a one-line change — but that needs a look at real records, not a guess.

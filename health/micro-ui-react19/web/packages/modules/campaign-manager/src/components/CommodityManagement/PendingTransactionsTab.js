@@ -10,7 +10,7 @@ import { I18N_KEYS } from "../../utils/i18nKeyConstants";
 import usePaginatedSearch from "../../hooks/usePaginatedSearch";
 import useStockRecords from "../../hooks/useStockRecords";
 import useStockIndexSync from "../../hooks/useStockIndexSync";
-import { SORT_FIELDS, TERM_FIELDS, isStockAlreadyActioned, resolveTransactionName } from "../../utils/commodityApi";
+import { SORT_FIELDS, TERM_FIELDS, isStockAlreadyActioned, resolveTransactionName, clampSearchText } from "../../utils/commodityApi";
 
 /** §5 — do not send a search on every keystroke. */
 const SEARCH_DEBOUNCE_MS = 400;
@@ -563,7 +563,7 @@ const PendingTransactionsTab = ({
   };
 
   const handleSearch = (e) => {
-    setSearchQuery(e.target.value);
+    setSearchQuery(clampSearchText(e.target.value));
   };
 
   /**

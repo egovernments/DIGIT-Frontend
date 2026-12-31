@@ -13,7 +13,7 @@ import usePaginatedSearch from "../../hooks/usePaginatedSearch";
 import useStockRecords from "../../hooks/useStockRecords";
 import useTransactionCounts from "../../hooks/useTransactionCounts";
 import useCommodityExport from "../../hooks/useCommodityExport";
-import { SORT_FIELDS, buildRangeFilters, resolveTransactionName } from "../../utils/commodityApi";
+import { SORT_FIELDS, buildRangeFilters, resolveTransactionName, clampSearchText } from "../../utils/commodityApi";
 
 /** §5 — do not send a search on every keystroke. */
 const SEARCH_DEBOUNCE_MS = 400;
@@ -162,8 +162,9 @@ const TransactionSummaryTab = ({ campaignNumber, dateRange, refreshToken, stockS
    *
    * A user whose project has no facilities saw nothing here before, because the
    * local filter returned false for every row. That is preserved by not running
-   * the query at all rather than by sending an empty id list, which the server
-   * would read as "no facility restriction" and answer with the whole campaign.
+   * the query at all. An empty id list is not an option either way: the server
+   * refuses it with 400 INVALID_FACILITY_FILTER, precisely so it can never be
+   * mistaken for "no restriction" and answered with the whole campaign.
    */
   const facilityFilter = useMemo(() => {
     if (projectFacilityIds.size === 0) return undefined;
@@ -657,7 +658,7 @@ const TransactionSummaryTab = ({ campaignNumber, dateRange, refreshToken, stockS
 
   const handleSearch = (e) => {
     const value = e.target.value;
-    setSearchQuery(value);
+    setSearchQuery(clampSearchText(value));
   };
 
   if (isLoading) {

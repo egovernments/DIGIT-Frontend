@@ -86,6 +86,22 @@ export const productLimitFor = (facilityCount) => {
   return 21;
 };
 
+/**
+ * Longest search text the server accepts, for both `searchText` and
+ * `stockSummary.facilitySearchText`.
+ *
+ * Over this the server answers 400 INVALID_SEARCH_TEXT, which the ladder treats
+ * as a console bug and offers no Retry for - a dead end the user cannot escape
+ * by editing the box. Cut the text here instead, so the request is always valid.
+ */
+export const MAX_SEARCH_LENGTH = 100;
+
+/** Keeps search text within what the server will accept. */
+export const clampSearchText = (text) => {
+  if (typeof text !== "string") return "";
+  return text.length > MAX_SEARCH_LENGTH ? text.slice(0, MAX_SEARCH_LENGTH) : text;
+};
+
 /** §3.3 — "1 to 200 ids. For more ids, make more calls." Chunk at 50 for the 85 ceiling. */
 export const FACILITY_CHUNK_SIZE = 50;
 
@@ -218,6 +234,13 @@ export const stockWriteErrorCode = (error) => {
   // Tolerate a build that names the code without the `errorCode=` prefix.
   for (const known of STOCK_WRITE_CONFLICT_CODES) {
     if (message.indexOf(known) !== -1) return known;
+  }
+  // Last resort: the validator's own wording, in case only its plain message
+  // reaches us. Its text is "Return is already ACCEPTED, its status cannot be
+  // changed" - no code in it at all. Matching the sentence keeps the user on
+  // the "already updated" path instead of a retry that cannot work.
+  if (/already\s+(ACCEPTED|REJECTED)/i.test(message) && /status cannot be changed/i.test(message)) {
+    return "INVALID_STOCK_STATUS_CHANGE";
   }
   return undefined;
 };
