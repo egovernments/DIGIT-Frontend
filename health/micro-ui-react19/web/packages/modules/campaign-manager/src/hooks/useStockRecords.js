@@ -14,6 +14,18 @@ import { hasNextPage, mapStockRecord, recordsOf } from "../utils/commodityApi";
  *
  * Any change to filters, search, sort or page size returns to page 1 (§3.1).
  *
+ * Two details that are easy to get wrong:
+ *
+ *   - Next needs the token AND a full page. The server sends `nextPageToken`
+ *     on every non-empty page, the last one included, so the token alone would
+ *     always offer a Next that leads nowhere. `hasNextPage` checks both.
+ *     The §3.4 facility list is the opposite: there, the token's presence is
+ *     the whole rule, because it is absent on the last page.
+ *   - `matched` is only exact on page 1, which is the only page that asks for
+ *     it with `trackTotalHits`. Later pages get a lower bound, which the server
+ *     reports as null rather than a misleading number, so the page-1 total is
+ *     cached and reused until the query changes.
+ *
  * @param {Object} params
  * @param {number} params.pageSize       10, 20, 50 or 100 for screens.
  * @param {Object} params.sort           { field, order }. Required for paging.

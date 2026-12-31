@@ -13,9 +13,16 @@ import { productLimitFor, stockSummaryOf } from "../utils/commodityApi";
  *   - It is always sorted by facility name A to Z. There is no sort field, so
  *     sorting must be turned off on every column of this table.
  *   - Paging is by cursor (`nextPage`), so there is no last page or page number.
+ *     Unlike the §3.1 record lists, the cursor's presence is the whole Next
+ *     rule here: the server omits `nextPage` on the last page.
  *
  * A page counts FACILITIES, not table rows: one facility with three products
  * produces three rows.
+ *
+ * `page` is mandatory. Leave it out and `facilities[]` does not come back at
+ * all -- no error, just a response missing the names and areas the table needs.
+ * It is sent even when empty, and always alongside `facilityScope`, which the
+ * server requires for both `page` and `facilitySearchText`.
  */
 const useFacilityStockList = ({
   campaignNumber,

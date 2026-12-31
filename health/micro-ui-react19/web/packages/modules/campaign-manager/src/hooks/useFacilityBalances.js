@@ -17,7 +17,15 @@ const MAX_FACILITIES_PER_CALL = 200;
  * stock check, and the New Shipment stock check. The two shipment screens pass
  * a single facility, so the cap below only ever bites on the cards.
  *
- * Never sends a date (§2.3): a balance needs every earlier movement.
+ * Never sends a date (§2.3): a balance needs every earlier movement. Filtering
+ * these totals to a window would silently drop the stock that arrived before it.
+ *
+ * Rows are summed per product across facilities, `balance` included, so the
+ * cards show one figure per commodity across everything the user owns.
+ * `getAvailability` returns the raw figure and a clamped one: a negative
+ * balance is a real state (stock left before the incoming stock was accepted),
+ * not a failed measurement, so callers show 0 and block rather than refusing
+ * with "could not be verified".
  *
  * @param {Array}  params.facilityIds   Facilities to total up.
  * @param {Array}  params.productVariantIds  For a shipment check, the products

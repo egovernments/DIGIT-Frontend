@@ -1,18 +1,29 @@
 /**
- * Commodity Management — backend API contract (v4, 30 December 2026).
+ * Commodity Management - backend API contract (v5, 31 December 2026).
  *
  * Every commodity screen goes through POST /dashboard-analytics/dashboard/getChartV2
- * with the chart `commodityFacilityStockBalance`. What differs per screen is which
- * block of the request is populated:
+ * with the chart `commodityFacilityStockBalance`. One endpoint, one chart: what
+ * differs per screen is only which block of the request is filled in.
  *
  *   §3.1  pagination + facilityFilter + searchText   -> record lists
  *   §3.2  transactionCounts: true                    -> the four tiles
  *   §3.3  stockSummary.facilityIds                   -> balances for known facilities
  *   §3.4  stockSummary.facilityScope                 -> facility list with balances
  *
- * This module owns the request shapes, the response envelope, and the §2.4 error
+ * This module owns the request shapes, the response envelope and the §2.4 error
  * ladder, so no component has to know about `stockBalanceTransformer` or where
  * `apiVersion` lives.
+ *
+ * Two rules worth knowing before changing anything here:
+ *
+ * 1. A refused query is not an empty list. The server can answer 200 with no
+ *    rows because the search store turned the query down. Rendering that as
+ *    "no data" is the bug this whole migration exists to remove, so every read
+ *    goes through `readChartResponse` and nothing reads `rawResponse` directly.
+ *
+ * 2. An old backend answers in the same shape. It accepts the request, ignores
+ *    the fields it does not know, and returns whole-campaign data that looks
+ *    correct. `apiVersion` is the only thing that gives it away.
  */
 
 export const CHART_URL = "/dashboard-analytics/dashboard/getChartV2";
@@ -259,12 +270,28 @@ export const isStockAlreadyActioned = (error) =>
  * Applies the §2.4 ladder, in the order the contract gives, and returns the
  * decoded customData when the call is usable.
  *
- * Callers must branch on `failure` before reading anything else: an empty
- * `records` with failure QUERY_FAILED is a refused query, not an empty result.
+ * The order matters. Each rung rules out a different way a response can look
+ * fine and not be:
+ *
+ *   1-3. HTTP 400 with a code we know   -> we built the request wrong, no retry
+ *        HTTP 400 with anything else    -> the server or search store broke, retry
+ *   4.   HTTP 200 with no responseData  -> tenant missing, retry
+ *   5.   apiVersion missing or too low  -> an old build answered with
+ *                                          whole-campaign data, refuse it
+ *   6.   completeness.queryFailed       -> the search store turned the query
+ *                                          down; the list is empty and that is
+ *                                          not the same as "no data"
+ *
+ * Callers must branch on `failure` before reading anything else. An empty
+ * `records` with failure QUERY_FAILED is a refused query, not an empty result,
+ * and showing it as 0 is the defect this ladder exists to prevent.
+ *
+ * @param sentNewFields false only for a call that sends none of the contract's
+ *   request blocks. The server emits no `apiVersion` for those, so rung 5 would
+ *   condemn every answer they give. Only the two warehouse-sync charts qualify.
  */
 export const readChartResponse = ({ response, error, sentNewFields = true }) => {
-  // 1-3. HTTP 400. A recognised code means we built the request wrong; anything
-  //      else (unhandled exception on the server) is worth a Retry.
+  // Rungs 1-3.
   if (error) {
     const code = errorCodeOf(error);
     return {
@@ -275,24 +302,27 @@ export const readChartResponse = ({ response, error, sentNewFields = true }) => 
     };
   }
 
-  // 4. HTTP 200 with no responseData: tenant missing.
+  // Rung 4. No responseData at all: the tenant header did not reach the server.
   const customData = response && response.responseData && response.responseData.customData;
   if (!customData) {
     return { failure: FAILURE.RETRYABLE, errorCode: "NO_RESPONSE_DATA", customData: null };
   }
 
-  // An old backend ignored every NEW field we sent, so facilityFilter had no
-  // effect and this is whole-campaign data wearing the wrong label (§2.2).
+  // Rung 5. An old backend ignored every new field we sent, so facilityFilter
+  // and searchText had no effect: this is whole-campaign data wearing the wrong
+  // label (§2.2). Since 31 December 2026 it also catches a build whose `balance`
+  // still means the old thing, which is otherwise invisible.
   const apiVersion = customData.apiVersion;
   if (sentNewFields && !(typeof apiVersion === "number" && apiVersion >= MIN_API_VERSION)) {
     return { failure: FAILURE.STALE_BACKEND, errorCode: "STALE_BACKEND", customData: null };
   }
 
-  // 5. The search store refused the query. Empty, but NOT "no data".
+  // Rung 6. The search store refused the query. The answer is empty, and that
+  // is NOT the same as "no data".
   //
-  // Check every dataset, not just this chart's. Other charts use their own
-  // dataset name, so looking only for `stockBalanceTransformer` would miss the
-  // failure and show a refused query as an empty result.
+  // Check every dataset, not only this chart's. Other charts report under their
+  // own dataset name, so looking just for `stockBalanceTransformer` would miss
+  // the failure and render a refused query as an empty result.
   const allCompleteness = customData.completeness || {};
   const refused = Object.keys(allCompleteness).some(
     (key) => allCompleteness[key] && allCompleteness[key].queryFailed === true
@@ -330,19 +360,32 @@ export const hasNextPage = (completeness, pageSize) => {
 /**
  * Normalises a §3.1 record into the shape the commodity screens already consume.
  *
- * The sender/receiver derivation is deliberately carried over from the deleted
- * useKibanaStockSearch — §5 says to keep it, and `facilityFilter.role` on the
- * server side applies the same rule, so the two agree about direction.
+ * What arrives here is already flat. The chart config renames the index fields
+ * on the way out (`Data.eventType` -> `transactionType`,
+ * `Data.additionalDetails.status` -> `status`, `Data.physicalCount` ->
+ * `quantity`), so a record never carries a nested `additionalDetails` block
+ * even though the filter and sort paths we send are written against one.
+ *
+ * The sender/receiver derivation is carried over from the deleted
+ * useKibanaStockSearch. §5 says to keep it, and it has to agree exactly with
+ * `facilityFilter.role` on the server, which decides direction with the same
+ * rule: a record counts as saved by the receiver when its event type is
+ * RECEIVED and its entry type is not RETURNED.
  */
 export const mapStockRecord = (record) => {
   const stockEntryType = record.stockEntryType || "";
+  // `transactionType` is the index's eventType under its renamed key. The
+  // `eventType` fallback is only for a config that does not rename it.
   const eventType = record.eventType || record.transactionType || "";
 
   // Who sent and who received.
-  // RETURNED: facilityId is always the sender. Otherwise it depends on eventType.
+  //
+  // A RETURNED record always keeps the sender in facilityId, whichever end
+  // saved it. Every other record flips with the event type: RECEIVED means the
+  // receiving end wrote it down, so facilityId is the receiver, not the sender.
   //
   // Each name is set next to its id, because which name belongs to the sender
-  // changes with the direction. Screens should use senderName/receiverName and
+  // changes with the direction. Screens must use senderName/receiverName and
   // never read facilityName directly, or inbound rows show the wrong name.
   let senderId;
   let receiverId;

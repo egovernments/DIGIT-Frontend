@@ -673,9 +673,10 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
    * double-counting rules by hand. §3.3 returns the same totals, so the figure
    * the dialog blocks on is now the one the server computed.
    *
-   * The raw value is passed through WITHOUT clamping: a negative means the
-   * balance could not be verified, and the dialog has to be able to tell that
-   * apart from a genuine zero so it can say so rather than silently refusing.
+   * The raw value is passed through WITHOUT clamping, so the dialog can tell a
+   * deficit from a genuine zero. It clamps to 0 itself when showing the figure
+   * (§3.3) and pairs it with the quantity in transit, which is what makes the
+   * zero explicable rather than arbitrary.
    */
   const facilityStockMap = useMemo(() => {
     const map = {};
