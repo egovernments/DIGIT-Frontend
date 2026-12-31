@@ -684,7 +684,8 @@ When available stock is below 0: **show 0, block the shipment, and show the quan
 
 Four more §3.3 rules for the shipment check:
 
-- **Do not use `balance`** — it omits accepted returns. Use the subtraction above.
+- **Use `balance`** — since 31 December 2026 it is `totalReceived - totalIssued - totalReturned`,
+  the same figure as the subtraction above. Before that date it omitted accepted returns.
 - **Send the shipment's products in `termFilters`** — `"Data.productVariant.keyword": [...]` — so a
   needed product cannot be dropped by `productLimit`.
 - **If the call fails, block and show an error.** Do not treat missing stock as 0 or unlimited.
@@ -958,17 +959,23 @@ filter and search (§3.1).
 
 ### Answered (31 December 2026)
 
-**Where did `-1411` come from — the in-transit asymmetry or truncation?** Neither, strictly: it is
-what the server's own `balance` field returns for a facility that has had stock returned to it.
-`balance = accepted - issued - returned`, but the rule for a return arriving back at its sender
-(`returnedReceivedCounterparty`) credits `RECEIVED` without `ACCEPTED`, so accepted returns never
-reach `totalAccepted`. A facility that issued 1,411 units and had all of them returned and accepted
-scores `issued = 1411`, `accepted = 0`, giving exactly `-1411`. Computing from `totalReceived`
-instead gives 0. The defect is the same asymmetry described in issue
-[6](#6-available-stock-shows-a-negative-number), present in the server's formula as well as the old
-browser one. Derivation in `commodity-management-api-migration.md` §11.1.
+**Where did `-1411` come from — the in-transit asymmetry or truncation?** The asymmetry, not
+truncation. It came from the **old browser arithmetic**, which credited a receiver only on
+`ACCEPTED` — the `totalAccepted - totalIssued - totalReturned` shape listed as the third of the
+three competing definitions above. A store that issued 1,411 units and had all of them returned
+and accepted scored `issued = 1411`, `accepted = 0`, giving exactly `-1411`, where the stock had
+in fact come back.
 
-This is why the console keeps its own subtraction rather than displaying `balance`.
+The server's `balance` field carried the same defect until 31 December 2026, when backend changed
+it to `totalReceived - totalIssued - totalReturned`. The console now reads that field instead of
+subtracting by hand.
+
+> **Earlier note corrected.** We briefly recorded that the −1411 *was* the server's `balance`.
+> It was not: no screen has ever displayed that field. The two formulas shared a defect; the
+> figure came from the browser. See `commodity-management-api-migration.md` §11.1.
+
+The campaign, store and product behind the original sighting are not recorded — only the product
+(ITN) is known.
 
 ### Still open
 

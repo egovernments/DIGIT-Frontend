@@ -203,8 +203,8 @@ RECEIPT / EXCESS / LESS      : skipped
 ```
 
 This is the fifth tally of the same arithmetic. It credits the receiver only on `ACCEPTED`,
-which is the asymmetry that produced the −1411 figure — and the same asymmetry the server's
-`balance` field still carries today.
+which is the asymmetry that produced the −1411 figure. The server's `balance` shared that
+asymmetry until backend corrected it on 31 December 2026.
 
 ### Pending Returns — the list
 
@@ -364,7 +364,7 @@ unit-tested.
 | `buildRangeFilters(mode, dateRange)` | §2.3 date rule: `cumulative` / `window` / `upTo` / `none`. |
 | `mapStockRecord(record)` | Normalises a §3.1 record; derives `senderId`/`senderName` and `receiverId`/`receiverName` together. |
 | `resolveTransactionName(lookup, embedded, id)` | One name-resolution order for all three lists. |
-| `availableFromRow(row)` | `totalReceived − totalIssued − totalReturned`. **Not** `balance`. |
+| `availableFromRow(row)` | The server's `balance`; falls back to `totalReceived − totalIssued − totalReturned`. |
 | `productLimitFor(n)`, `chunkFacilityIds()` | §3.3 ceilings: 85 products for ≤50 facilities, 42 for ≤100, 21 for ≤200. |
 | `hasNextPage(completeness, pageSize)` | Next is offered only when a token came back **and** the page was full. |
 | `stockWriteErrorCode()`, `isStockAlreadyActioned()` | Parse the real error name out of a stock-write failure message. |
@@ -373,9 +373,9 @@ Constants: `EXPORT_PAGE_SIZE = 5000`, `EXPORT_FACILITY_PAGE_SIZE = 200`,
 `FACILITY_CHUNK_SIZE = 50`, `MIN_API_VERSION = 2`.
 
 **One tally, server-side.** The five browser tallies of Part I are gone. There is now exactly
-one definition of availability — `availableFromRow` — and it is deliberately not `balance`,
-which omits returns accepted back in and is the confirmed source of the −1411
-(`commodity-management-api-migration.md` §11.1).
+one definition of availability, and the server owns it: `availableFromRow` returns the server's
+`balance`, which since 31 December 2026 is `totalReceived − totalIssued − totalReturned`. The
+subtraction survives only as a fallback for a response that omits the field.
 
 ## II.4 The hooks
 
@@ -551,10 +551,10 @@ that are `ACCEPTED` or `IN_TRANSIT`, while `totalReceived` counts only confirmed
 A negative is **not a quantity of stock**, so it is never rendered as one.
 
 The −1411 seen in the field came from a *different* formula — one built on `totalAccepted`, the
-third row of the table in Part I. The server's `balance` is built the same way, which is why this
-page does not use it: a return accepted back at its sender credits `RECEIVED` but never
-`ACCEPTED`, so `balance` reads the returned stock as still owed. The same facility computes to 0
-under the formula above. Derivation in `commodity-management-api-migration.md` §11.1.
+third row of the table in Part I. The server's `balance` carried the same defect until
+31 December 2026, when backend changed it to `totalReceived − totalIssued − totalReturned`. The
+page now reads that field rather than subtracting by hand. Derivation in
+`commodity-management-api-migration.md` §11.1.
 
 - Commodity cards and Stock Summary List show `—`, with deficit styling.
 - Shipment dialogs block and say the stock could not be verified, rather than printing

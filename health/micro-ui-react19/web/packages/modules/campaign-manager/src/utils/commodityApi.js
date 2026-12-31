@@ -411,8 +411,18 @@ export const chunkFacilityIds = (facilityIds, size = FACILITY_CHUNK_SIZE) => {
 };
 
 /**
- * §3.3 shipment check. Deliberately NOT `balance`, which leaves out accepted
- * returns.
+ * §3.3 availability, used by the commodity cards, the Stock Summary List and
+ * both shipment checks.
+ *
+ * Reads the server's `balance`. Since 31 December 2026 that field is
+ * totalReceived - totalIssued - totalReturned, so the server and this console
+ * agree on one definition. Before that date it was built on totalAccepted and
+ * left out returns a store had accepted back, which is why this used to
+ * subtract by hand.
+ *
+ * The subtraction is kept only as a fallback for a response with no `balance`.
+ * Note that an older server still sends the field, with the old meaning, so the
+ * fallback cannot detect a stale backend -- see the note in the migration doc.
  *
  * This can still go negative: totalIssued counts dispatches that are ACCEPTED or
  * IN_TRANSIT, while totalReceived counts only accepted arrivals. A facility that
@@ -423,6 +433,7 @@ export const chunkFacilityIds = (facilityIds, size = FACILITY_CHUNK_SIZE) => {
  */
 export const availableFromRow = (row) => {
   if (!row) return 0;
+  if (typeof row.balance === "number") return row.balance;
   const received = row.totalReceived || 0;
   const issued = row.totalIssued || 0;
   const returned = row.totalReturned || 0;

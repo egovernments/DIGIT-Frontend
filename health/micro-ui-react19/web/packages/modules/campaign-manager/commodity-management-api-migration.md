@@ -43,7 +43,7 @@ block is populated.
 | 3 | **Server-side `searchText`**, now including `nameOfUser` (§3.1) | Search is debounced 400 ms and sent with the query | Search covers every matching record, not only the loaded page |
 | 4 | **A fixed list of sortable fields** (§3.1) | `SORT_FIELDS` in `commodityApi.js`; a column with no backing field refuses to sort rather than sorting one page | Sorting is campaign-wide and honest. A column that cannot sort correctly no longer pretends to. |
 | 5 | **`transactionCounts` block** (§3.2) | `useTransactionCounts` asks the server for the tile figures | Tiles count the whole campaign instead of the loaded array |
-| 6 | **`stockSummary` balances** (§3.3) | `useFacilityBalances` returns `totalReceived − totalIssued − totalReturned` | Gives a true availability figure. `balance` alone omits accepted returns, which is the confirmed cause of the negative figures seen in the field (§11.1). |
+| 6 | **`stockSummary` balances** (§3.3) | `useFacilityBalances` returns the server's `balance` | One availability figure, defined by the server. Until 31 December 2026 `balance` omitted accepted returns, so the console subtracted by hand; backend has since corrected the formula (§11.1). |
 | 7 | **`totalInTransitIn`** added to §3.3/§3.4 *(added at our request)* | Surfaced next to availability | The user can see stock that is on the way, so "0 available" stops looking like a data error |
 | 8 | **Facility stock list** (§3.4) | `useFacilityStockList`, with its own cursor | Stock Summary List no longer derives facilities in the browser |
 | 9 | **`customData.apiVersion: 2`** *(added at our request)* | `readChartResponse` refuses anything below 2 | An old backend silently drops every new field. We now show "could not load" instead of rendering a response that is quietly missing its filters. |
@@ -489,50 +489,63 @@ No change was needed: both record lists already read `row.userName` for the logi
 Seven answers to the questions in §10. Five needed no code change; one corrects a claim we
 made; one is an open disagreement about a number on screen.
 
-### 11.1 `balance` — we do not recommend adopting it
+### 11.1 `balance` — objected to, fixed by backend, now adopted
 
-**Backend asked:** the page still calculates the balance; show the backend `balance` as it is.
-
-**Our position: this reintroduces the −1411.** Not a style preference — the server's `balance`
-is wrong for any facility that has had stock returned to it, and that is exactly the figure the
-field reported.
-
-The derivation, from `StockSummaryAggregation` on the contract branch:
-
-```
-row.put("balance", accepted - issued - returned);          // line 430
-```
-
-and the rule that classifies a return arriving back at its sender:
+**Backend first asked** that the page stop calculating and show the server's `balance`. We
+objected, because at that point `balance` was `accepted - issued - returned` and a return
+accepted back at its sender credited `RECEIVED` without `ACCEPTED`:
 
 ```java
 new Rule("returnedReceivedCounterparty", FIELD_TRANSACTING_FACILITY,
          ENTRY_RETURNED, ACCEPTED_ONLY, null,
-         Measure.RECEIVED);                                // RECEIVED only — not ACCEPTED
+         Measure.RECEIVED);                 // RECEIVED only — not ACCEPTED
 ```
 
-Every other inbound rule (`receivedIn`, `receivedCounterparty`) adds **both** `RECEIVED` and
-`ACCEPTED`. This one adds `RECEIVED` alone. So accepted returns land in `totalReceived` but
-never in `totalAccepted`, and `balance`, which is built from `accepted`, cannot see them.
+Every other inbound rule (`receivedIn`, `receivedCounterparty`) adds **both**. So accepted
+returns reached `totalReceived` but never `totalAccepted`, and a store that had stock returned
+to it read as still owing that stock.
 
-Trace a facility that issued 1,411 units and had all of them returned and accepted:
+**Backend fixed it** the same day. `StockSummaryAggregation` line 430 now reads:
 
-| Measure | Rule that fires | Value |
-|---|---|---|
-| `ISSUED` | `issuedOut` | 1,411 |
-| `RECEIVED` | `returnedReceivedCounterparty` | 1,411 |
-| `ACCEPTED` | — none fires | 0 |
+```java
+row.put("balance", received - issued - returned);
+```
 
-- Server: `balance = 0 − 1411 − 0 =` **−1411**
-- Ours: `availableFromRow = 1411 − 1411 − 0 =` **0** ✓
+which is exactly what `availableFromRow` had been computing. Verified against the source on the
+contract branch, and live on `unified-dev`.
 
-The stock went out and came back; the facility holds what it started with. −1411 is not a
-quantity of anything. This is the §6 open data check, closed by reading the source.
+**So the console now reads `balance`** in the commodity cards, the Stock Summary List and both
+shipment checks. `availableFromRow` returns `row.balance` when it is a number and keeps the
+subtraction only as a fallback for a response that omits the field. One definition, owned by the
+server.
 
-`availableFromRow` therefore stays as `totalReceived − totalIssued − totalReturned`. If backend
-would rather own the arithmetic, the fix on their side is one word — have
-`returnedReceivedCounterparty` add `Measure.ACCEPTED` as well — and we would switch to `balance`
-the day that ships.
+Negative values have not gone away and are still handled as before: clamp the display to a dash,
+block the shipment, show `totalInTransitIn` alongside. On dev, `CMP-2026-12-16-008192` /
+QA4812 Store Mixed Pair reads −1,225 (−1,270 before the fix).
+
+#### A correction to what we claimed
+
+We wrote that the −1411 "is what the server's `balance` returns". Backend rightly pushed back:
+**no screen has ever displayed that field**, so it cannot be the origin. The accurate statement
+is narrower:
+
+- The −1411 came from the **old browser arithmetic**, which credited a receiver only on
+  `ACCEPTED` — the `totalAccepted - totalIssued - totalReturned` shape listed as the third of
+  three competing definitions in `DATA_FLOW.md` Part I.
+- The server's `balance` *used to share that defect*, which is why adopting it then would have
+  reproduced the figure. That reasoning held; the attribution did not.
+
+The specific campaign, store and product behind the original −1411 are not recorded — the
+sighting was a screen recording, and only the product (ITN) is known. Backend has offered to
+trace it given those three values.
+
+#### One risk worth noting
+
+An older dashboard-analytics build still returns a `balance` field, with the old meaning, and
+neither the field name nor `apiVersion` changes. The console therefore **cannot detect** a
+stale backend and would display the old figures as though they were correct. This makes the
+§11.7 deployment prerequisite load-bearing rather than procedural: QA and UAT must get the new
+build before this page reaches them.
 
 ### 11.2 Null `clientReferenceId` — our report was wrong
 

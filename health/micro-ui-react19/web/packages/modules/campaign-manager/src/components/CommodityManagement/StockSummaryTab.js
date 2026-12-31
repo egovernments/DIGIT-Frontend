@@ -421,8 +421,8 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
   const facilityCommoditySummaries = useMemo(() => {
     if (isTopLevel || !ownFacilityIdList.length || balancesFailed) return [];
     return Object.values(balancesByProduct).map((row) => {
-      // §3.3: availability is received - issued - returned. NOT the `balance`
-      // field, which leaves out returns that were accepted back in.
+      // §3.3: availability is the server's `balance`, which since
+      // 31 December 2026 includes returns a store accepted back.
       const available = availableFromRow(row);
       return {
         name: productNameMap[row.productVariantId] || row.productVariantId,
@@ -615,8 +615,8 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
     // Show a dash, not 0 — "we don't know" is not "this facility has none".
     const figure = (value) => (noMeasures ? NO_FIGURE : value || 0);
 
-    // §3.3/§3.4: availability is received - issued - returned, NOT `balance`,
-    // which leaves out returns that were accepted back in.
+    // §3.3/§3.4: availability is the server's `balance`, which since
+    // 31 December 2026 includes returns a store accepted back.
     const available = availableFromRow(row);
     return {
         facilityId: row.facilityId,
