@@ -34,29 +34,55 @@ import {
  * Progress is reported per page so a long export can show where it has got to,
  * and `cancel` stops the walk between pages.
  */
+/** §5: three tries for one page before the export gives up. */
+const EXPORT_PAGE_ATTEMPTS = 3;
+/** Multiplied by the attempt number, so the waits are 1s then 2s. */
+const RETRY_DELAY_MS = 1000;
+
 const useCommodityExport = ({ campaignNumber, tenantId }) => {
   const [isExporting, setIsExporting] = useState(false);
   const [progress, setProgress] = useState(null); // { fetched, total }
   const cancelRef = useRef(false);
 
+  /**
+   * One page of the walk, retried up to EXPORT_PAGE_ATTEMPTS times.
+   *
+   * §5: a page that fails is sent again with the same `searchAfter`, so the
+   * rows already read stay valid; only after the last attempt does the export
+   * give up, and it then writes no file at all rather than a short one.
+   *
+   * A BAD_REQUEST or STALE_BACKEND answer is not retried. Those describe the
+   * request or the deployed backend, so the same call would fail the same way
+   * three times and only delay the error the user needs to see.
+   */
   const call = useCallback(
     async (extra) => {
       const body = buildChartRequest({ campaignNumber, tenantId, extra });
-      let response;
-      let error;
-      try {
-        response = await Digit.CustomService.getResponse({ url: CHART_URL, params: {}, body });
-      } catch (e) {
-        error = e;
+      let lastFailure;
+      for (let attempt = 1; attempt <= EXPORT_PAGE_ATTEMPTS; attempt += 1) {
+        if (cancelRef.current) break;
+        let response;
+        let error;
+        try {
+          response = await Digit.CustomService.getResponse({ url: CHART_URL, params: {}, body });
+        } catch (e) {
+          error = e;
+        }
+        const decoded = readChartResponse({ response, error, sentNewFields: true });
+        if (decoded.failure === FAILURE.NONE) return decoded;
+
+        lastFailure = decoded;
+        if (decoded.failure === FAILURE.BAD_REQUEST || decoded.failure === FAILURE.STALE_BACKEND) break;
+        if (attempt < EXPORT_PAGE_ATTEMPTS) {
+          await new Promise((resolve) => setTimeout(resolve, attempt * RETRY_DELAY_MS));
+        }
       }
-      const decoded = readChartResponse({ response, error, sentNewFields: true });
-      if (decoded.failure !== FAILURE.NONE) {
-        const failure = new Error(decoded.errorCode || decoded.failure);
-        failure.failure = decoded.failure;
-        failure.errorCode = decoded.errorCode;
-        throw failure;
+      const failure = new Error((lastFailure && (lastFailure.errorCode || lastFailure.failure)) || "EXPORT_CANCELLED");
+      if (lastFailure) {
+        failure.failure = lastFailure.failure;
+        failure.errorCode = lastFailure.errorCode;
       }
-      return decoded;
+      throw failure;
     },
     [campaignNumber, tenantId]
   );

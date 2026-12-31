@@ -221,13 +221,12 @@ const CommodityShipmentPopup = ({
         // nothing to do with what the user typed.
         newErrors.quantity = t(COMMODITY_KEYS.HCM_STOCK_CHECK_FAILED);
       } else {
-        const available = warehouseStock[selectedCommodity.productVariantId] || 0;
-        if (available < 0) {
-          // A negative balance is not a quantity owed, it means the figure could
-          // not be computed. Block, but do not show the number: printing
-          // "exceeds available stock (-1411)" tells the user nothing they can act on.
-          newErrors.quantity = t(COMMODITY_KEYS.HCM_STOCK_COULD_NOT_BE_VERIFIED);
-        } else if (qty > available) {
+        // §3.3: a negative balance is a real figure -- stock went out before the
+        // incoming stock was accepted. Show 0, never the negative, and let
+        // stockErrorFor add what is on the way so the zero is explicable.
+        const raw = warehouseStock[selectedCommodity.productVariantId] || 0;
+        const available = raw < 0 ? 0 : raw;
+        if (qty > available) {
           newErrors.quantity = stockErrorFor(selectedCommodity.productVariantId, available);
         }
       }
@@ -286,15 +285,15 @@ const CommodityShipmentPopup = ({
       if (qty > 10000000) {
         newErrors.quantity = t(COMMODITY_KEYS.HCM_QUANTITY_EXCEEDS_MAX) || "Quantity cannot exceed 10,000,000";
       } else if (qty > 0 && !shipmentItems.some((item) => item.productVariantId === selectedCommodity.productVariantId)) {
-        const available = warehouseStock[selectedCommodity.productVariantId] || 0;
+        // §3.3: clamp a negative to 0; it is a real figure, not a failure.
+        const rawAuto = warehouseStock[selectedCommodity.productVariantId] || 0;
+        const available = rawAuto < 0 ? 0 : rawAuto;
         // `available > 0` was wrong here: 0 > 0 is false, so a facility with a
         // genuinely empty balance skipped validation and auto-added any quantity.
         // It only ever looked harmless because the re-validation loop below
         // caught the case afterwards.
         if (!isTopLevel && stockCheckFailed) {
           newErrors.quantity = t(COMMODITY_KEYS.HCM_STOCK_CHECK_FAILED);
-        } else if (!isTopLevel && available < 0) {
-          newErrors.quantity = t(COMMODITY_KEYS.HCM_STOCK_COULD_NOT_BE_VERIFIED);
         } else if (!isTopLevel && qty > available) {
           newErrors.quantity = stockErrorFor(selectedCommodity.productVariantId, available);
         } else {
@@ -333,14 +332,14 @@ const CommodityShipmentPopup = ({
       newErrors.itemStock = t(COMMODITY_KEYS.HCM_STOCK_CHECK_FAILED);
     } else if (!isTopLevel) {
       effectiveItems.forEach((item) => {
-        const available = warehouseStock[item.productVariantId] || 0;
+        // §3.3: clamp a negative to 0; it is a real figure, not a failure.
+        const rawItem = warehouseStock[item.productVariantId] || 0;
+        const available = rawItem < 0 ? 0 : rawItem;
         // Deliberately a different key from `items`. That one renders only when
         // the list is empty, and this error can only ever be set while the list
         // is non-empty, so routing it through `items` made it unreachable on
         // screen: the button did nothing and said nothing.
-        if (available < 0) {
-          newErrors.itemStock = `${item.name}: ${t(COMMODITY_KEYS.HCM_STOCK_COULD_NOT_BE_VERIFIED)}`;
-        } else if (item.quantity > available) {
+        if (item.quantity > available) {
           newErrors.itemStock = `${item.name}: ${stockErrorFor(item.productVariantId, available)}`;
         }
       });

@@ -46,7 +46,7 @@ block is populated.
 | 6 | **`stockSummary` balances** (§3.3) | `useFacilityBalances` returns the server's `balance` | One availability figure, defined by the server. Until 31 December 2026 `balance` omitted accepted returns, so the console subtracted by hand; backend has since corrected the formula (§11.1). |
 | 7 | **`totalInTransitIn`** added to §3.3/§3.4 *(added at our request)* | Surfaced next to availability | The user can see stock that is on the way, so "0 available" stops looking like a data error |
 | 8 | **Facility stock list** (§3.4) | `useFacilityStockList`, with its own cursor | Stock Summary List no longer derives facilities in the browser |
-| 9 | **`customData.apiVersion: 2`** *(added at our request)* | `readChartResponse` refuses anything below 2 | An old backend silently drops every new field. We now show "could not load" instead of rendering a response that is quietly missing its filters. |
+| 9 | **`customData.apiVersion`** *(added at our request; 3 since 31 December 2026)* | `readChartResponse` refuses anything below 3 | An old backend silently drops every new field. We now show "could not load" instead of rendering a response that is quietly missing its filters. |
 | 10 | **400 with a typed error code** *(added at our request)* | `BAD_REQUEST_CODES` distinguishes our bug from a transient fault | A malformed request no longer renders as an empty table. Retry is offered only where retrying can help. |
 | 11 | **`completeness.<ds>.queryFailed`** (§2.4) | Rendered as a failure state, never as 0 | **The core fix.** A refused query is no longer indistinguishable from "no data". |
 | 12 | **`Data.id.keyword` term filter** (§3.1) | `useStockIndexSync` polls by record ID until the write appears | Replaces the fixed 2-second refetch that raced the indexing pipeline and lost |
@@ -176,7 +176,7 @@ exported from the module's hook registry.
 ### Before release
 
 - **Seed the new localisation keys** in `en_MZ`, `fr_MZ`, `pt_MZ`. French and Portuguese need
-  a native speaker. Added by this work: `HCM_STOCK_COULD_NOT_BE_VERIFIED`,
+  a native speaker. Added by this work:
   `HCM_PAGINATION_PREVIOUS`, `HCM_PAGINATION_NEXT`, `HCM_PAGINATION_RANGE`,
   `HCM_DATA_LOAD_FAILED`, `HCM_RETRY`, `HCM_PRODUCTS_DROPPED`, `HCM_NO_MEASURES_MATCHED`,
   `HCM_STOCK_CHECK_FAILED`, `HCM_AVAILABLE_WITH_IN_TRANSIT`, `HCM_RETURN_ALREADY_ACTIONED`,
@@ -593,3 +593,90 @@ the §10 verification stands unchanged and no configuration work is needed.
 
 Before this page goes to QA or UAT, the new **dashboard-analytics** and **stock** builds must be
 deployed there. This is now the only environment-side dependency.
+
+---
+
+## 12. Contract v5 (31 December 2026) and the `apiVersion` 3 bump
+
+Backend raised `apiVersion` to 3 because the meaning of `balance` changed, and reissued the
+contract. Reviewing our implementation against v5 found four gaps; all four are fixed here.
+
+### 12.1 `MIN_API_VERSION` is now 3
+
+`readChartResponse` refuses anything below 3. This is what makes the `balance` change safe to
+depend on: an older build answers with the same field names, the same shape and no error, so
+the version number is the **only** thing that distinguishes the old meaning from the new one.
+Without the bump a console pointed at a stale environment would have rendered old balances as
+though they were current.
+
+Calls that send none of the contract's new fields — the two warehouse-sync charts — stay exempt
+via `sentNewFields: false`, because the server emits no `apiVersion` for them.
+
+### 12.2 A negative balance now shows 0, not "could not be verified"
+
+Previously, every shipment check treated a negative as a figure that could not be trusted and
+refused with *"available stock could not be verified"*. That was a reasonable reading while the
+console owned the arithmetic and a negative implied the sum was wrong.
+
+It is wrong now. §3.3 states plainly that `balance` **can** be below 0 — "for example when
+stock was sent out before the incoming stock was accepted" — and §6 gives the expected
+behaviour as a test case: *shows 0, never a negative number, shows 1,500 on the way, shipment
+is blocked*. The figure is not unknown; it is known and negative.
+
+Saying "could not be verified" also collided with the genuine failure case, which has its own
+message (`HCM_STOCK_CHECK_FAILED`, "available stock could not be checked"). Two different
+situations were reaching the user as one sentence.
+
+Both dialogs now clamp to 0 at every validation site — four in `CommodityShipmentPopup`
+(add, auto-add, re-validation) and one in `NewShipmentPopup` — and `HCM_AVAILABLE_WITH_IN_TRANSIT`
+continues to show what is on the way, so the zero stays explicable.
+
+`HCM_STOCK_COULD_NOT_BE_VERIFIED` is now unused and has been removed from
+`i18nKeyConstants.js`. It is one fewer key to seed.
+
+The Stock Summary List still shows a dash for a negative rather than 0, which backend confirmed
+on 31 December. The list reports a state; the dialog blocks an action. They are allowed to
+differ.
+
+### 12.3 The Data Sync card shows 0 instead of hiding
+
+§4.3 asks for 0 when both counts are 0. The card was hidden in that case, which left the user
+unable to tell "nobody has synced" from "the card did not load" — the same conflation §2.4
+exists to remove, in the one place the earlier pass had reversed it. The failure case still
+shows dashes.
+
+### 12.4 Export retries a failed page three times
+
+§5 requires that a failed page be re-sent with the same `searchAfter`, with the rows already
+read staying valid, and that the export give up only after three tries — writing no file rather
+than a short one. The walk aborted on the first failure, so one transient hiccup lost an entire
+multi-page export.
+
+`useCommodityExport` now retries up to three times with a 1s then 2s wait. `BAD_REQUEST` and
+`STALE_BACKEND` are **not** retried: they describe the request or the deployed backend, so the
+same call would fail identically three times and only delay the error the user needs.
+
+### 12.5 Checked and already correct
+
+| v5 point | State |
+|---|---|
+| §3.4 Next uses `nextPage` presence alone, §3.1 uses token **and** a full page | Two distinct rules, both right |
+| `balance` used as sent, not recomputed | §11.1 |
+| `page` always sent on §3.4, `facilityScope` always alongside | `useFacilityStockList` |
+| `searchText` and `facilitySearchText` capped at 100 | Both |
+| `stockDataProcessor.js` deleted | Gone |
+| `productLimit` 85 / 42 / 21 by page size | `productLimitFor` |
+| Tiles: `total` may exceed the other four | Documented, never asserted |
+
+### 12.6 Still open — `LOST` and `DAMAGED` show as "N/A"
+
+§3.1 says `status` can also be `LOST` (entry type `LOSS`) or `DAMAGED`. The status derivation in
+`TransactionSummaryTab` handles `ISSUED`, `RETURNED`, `RECEIPT`, `EXCESS` and `LESS`; anything
+else falls through to `"N/A"`. So a `LOSS` or `DAMAGED` record renders with no status at all.
+
+Both test campaigns are described as having "all types and statuses", so this **will** appear in
+testing against `CMP-2026-12-11-008181`.
+
+Not fixed here, because displaying them needs two new localisation keys, and §5 of the contract
+says to keep the status text rule the screen uses today. It needs a decision on the wording
+first, then seeding — the same external step as the other keys.

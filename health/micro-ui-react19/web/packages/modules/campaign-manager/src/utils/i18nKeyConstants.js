@@ -1032,7 +1032,6 @@ export const I18N_KEYS = {
     HCM_QUANTITY_EXCEEDS_MAX: "HCM_QUANTITY_EXCEEDS_MAX",
     // Shown instead of a negative available-stock figure, which is never a real
     // quantity and must not be presented to the user as one.
-    HCM_STOCK_COULD_NOT_BE_VERIFIED: "HCM_STOCK_COULD_NOT_BE_VERIFIED",
 
     // Cursor pagination (contract §3.1). Jumping to page N is impossible, so the
     // table shows only Previous/Next and a range.

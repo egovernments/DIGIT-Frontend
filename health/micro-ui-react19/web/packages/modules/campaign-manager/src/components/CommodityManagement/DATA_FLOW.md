@@ -370,7 +370,7 @@ unit-tested.
 | `stockWriteErrorCode()`, `isStockAlreadyActioned()` | Parse the real error name out of a stock-write failure message. |
 
 Constants: `EXPORT_PAGE_SIZE = 5000`, `EXPORT_FACILITY_PAGE_SIZE = 200`,
-`FACILITY_CHUNK_SIZE = 50`, `MIN_API_VERSION = 2`.
+`FACILITY_CHUNK_SIZE = 50`, `MIN_API_VERSION = 3`.
 
 **One tally, server-side.** The five browser tallies of Part I are gone. There is now exactly
 one definition of availability, and the server owns it: `availableFromRow` returns the server's
@@ -418,7 +418,7 @@ Applied in this order; order matters.
 1. HTTP 400 with a known code → `BAD_REQUEST`. A console bug; **no Retry offered**.
 2. HTTP 400, unrecognised → `RETRYABLE`.
 3. HTTP 200 with no `responseData` → tenant missing, `RETRYABLE`.
-4. `customData.apiVersion` missing or `< 2` → `STALE_BACKEND`. An old backend answered and
+4. `customData.apiVersion` missing or `< 3` → `STALE_BACKEND`. An old backend answered and
    silently dropped every new field, so `facilityFilter` had no effect — this is whole-campaign
    data wearing the wrong label.
 5. `completeness.<ds>.queryFailed === true` → `QUERY_FAILED`.
@@ -557,8 +557,9 @@ page now reads that field rather than subtracting by hand. Derivation in
 `commodity-management-api-migration.md` §11.1.
 
 - Commodity cards and Stock Summary List show `—`, with deficit styling.
-- Shipment dialogs block and say the stock could not be verified, rather than printing
-  "exceeds available stock (-1411)", which tells the user nothing they can act on.
+- Shipment dialogs show **0**, never the negative, and block. §3.3 requires the zero rather
+  than a dash here: a negative is a real figure, not a failed measurement, so saying the
+  stock "could not be verified" would describe the wrong problem.
 - `totalInTransitIn` is shown alongside, so being refused at zero is explicable.
 
 ### `noMeasuresMatched`
@@ -838,7 +839,7 @@ record ids, which made paging results hard to read.)
 ### Before release
 
 - **Seed the localisation keys** in `en_MZ`, `fr_MZ`, `pt_MZ`. French and Portuguese need a
-  native speaker. Added by this work: `HCM_STOCK_COULD_NOT_BE_VERIFIED`,
+  native speaker. Added by this work:
   `HCM_PAGINATION_PREVIOUS`, `HCM_PAGINATION_NEXT`, `HCM_PAGINATION_RANGE`,
   `HCM_DATA_LOAD_FAILED`, `HCM_RETRY`, `HCM_PRODUCTS_DROPPED`, `HCM_NO_MEASURES_MATCHED`,
   `HCM_STOCK_CHECK_FAILED`, `HCM_AVAILABLE_WITH_IN_TRANSIT`, `HCM_RETURN_ALREADY_ACTIONED`,

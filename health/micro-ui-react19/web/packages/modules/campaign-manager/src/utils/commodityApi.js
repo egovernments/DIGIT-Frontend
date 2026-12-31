@@ -21,8 +21,14 @@ export const VISUALIZATION_CODE = "commodityFacilityStockBalance";
 /** Every block of customData is keyed by the dataset name. */
 const DATASET = "stockBalanceTransformer";
 
-/** Responses below this came from a backend that silently ignored our NEW fields. */
-const MIN_API_VERSION = 2;
+/**
+ * Responses below this came from a backend that silently ignored our NEW fields.
+ *
+ * Raised to 3 on 31 December 2026, when the meaning of `balance` changed. An
+ * older build still answers with the same field names and no error, so the
+ * version is the only thing that tells the two apart.
+ */
+const MIN_API_VERSION = 3;
 
 /** §2.3 — the only date field. Never fall back to dateOfEntry. */
 export const DATE_FIELD = "Data.createdTime";

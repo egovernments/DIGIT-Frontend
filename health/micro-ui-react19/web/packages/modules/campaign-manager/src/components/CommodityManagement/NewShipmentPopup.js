@@ -1208,21 +1208,17 @@ const NewShipmentPopup = ({
           const raw = facilityStockMap[senderId]?.[productVariantId] || 0;
           const facilityName = facilityNameMap[senderId] || senderId;
 
-          // A negative figure is not an amount of stock: it means dispatches
-          // have outrun confirmed arrivals at that facility. Reporting it as
-          // "only -1411 available" tells the user nothing they can act on.
-          if (raw < 0) {
-            errors.push(`"${name}" from "${facilityName}": ${t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_STOCK_COULD_NOT_BE_VERIFIED)}`);
-            return;
-          }
-          if (total > raw) {
+          // §3.3: a negative balance is a real figure -- dispatches went out
+          // before the incoming stock was accepted. Show 0, never the negative.
+          const available = raw < 0 ? 0 : raw;
+          if (total > available) {
             const inTransit = getAvailability(senderId, productVariantId).inTransitIn;
             // Mention stock on the way in, so a refusal at zero is explicable
             // rather than looking like missing data (§3.3 totalInTransitIn).
             const suffix = inTransit > 0
               ? ` ${t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_AVAILABLE_WITH_IN_TRANSIT)} (${inTransit})`
               : "";
-            errors.push(`"${name}" from "${facilityName}": shipping ${total} but only ${raw} available${suffix}`);
+            errors.push(`"${name}" from "${facilityName}": shipping ${total} but only ${available} available${suffix}`);
           }
         });
       }

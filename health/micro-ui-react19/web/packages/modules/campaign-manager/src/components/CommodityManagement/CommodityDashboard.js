@@ -541,7 +541,9 @@ const CommodityDashboard = () => {
     let dataSyncStats = null;
     if (syncFailed) {
       dataSyncStats = { totalFacilities: null, syncedFacilities: null, syncRate: null, failed: true };
-    } else if (!syncLoading && (totalManagers > 0 || syncedManagers > 0)) {
+    } else if (!syncLoading) {
+      // §4.3: when both counts are 0, show 0. Hiding the card instead would
+      // leave the user unable to tell "none synced" from "did not load".
       dataSyncStats = { totalFacilities: totalManagers, syncedFacilities: syncedManagers, syncRate };
     }
     return { commoditySummaries: [], dataSyncStats };

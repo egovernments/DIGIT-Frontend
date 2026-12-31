@@ -65,9 +65,10 @@ The six issues below were fixed first, before the contract landed. All are conso
 
 Issue 11 was fixed on another branch and is applied here by cherry-picking `00eef93dc7`.
 
-**One new message key** — `HCM_STOCK_COULD_NOT_BE_VERIFIED` — is added to
-`utils/i18nKeyConstants.js:1033` and must be seeded in localisation before release. See issue
-[10](#10-missing-localisation-codes).
+A message key `HCM_STOCK_COULD_NOT_BE_VERIFIED` was added here and later **removed** — contract
+v5 replaced that behaviour with "show 0" (see
+`commodity-management-api-migration.md` §12.2). The other new keys still need seeding before
+release; see issue [10](#10-missing-localisation-codes).
 
 ---
 
@@ -127,7 +128,7 @@ Previous. Reset to page 1 on any filter, search, sort or page-size change.
 | `200`, no `responseData` | Tenant missing | "Could not load" + Retry |
 | `200`, `completeness.<dataset>.queryFailed: true` | Store refused the query | **Never** 0 or "no data found" |
 
-**Check `apiVersion` on every response.** If it is missing or below 2, an old backend answered and
+**Check `apiVersion` on every response.** If it is missing or below 3, an old backend answered and
 every NEW field we sent was silently ignored — meaning `facilityFilter` had no effect and the user
 is looking at the whole campaign rather than their own facilities. Show "could not load" instead.
 
@@ -560,10 +561,9 @@ A distinct `errors.itemStock` key, whose render condition matches when it is set
 `CommodityShipmentPopup.js:294-305` sets it:
 
 ```js
-if (available < 0) {
-  newErrors.itemStock = `${item.name}: ${t(COMMODITY_KEYS.HCM_STOCK_COULD_NOT_BE_VERIFIED)}`;
-} else if (item.quantity > available) {
-  newErrors.itemStock = `${item.name}: ${t(COMMODITY_KEYS.HCM_QUANTITY_EXCEEDS_STOCK)} (${available})`;
+const available = rawItem < 0 ? 0 : rawItem;   // v5 §3.3: clamp, do not refuse
+if (item.quantity > available) {
+  newErrors.itemStock = `${item.name}: ${stockErrorFor(item.productVariantId, available)}`;
 }
 ```
 
@@ -652,16 +652,23 @@ where the stock went — and that the contract mandates how to present it.
 
 ### The fix in this branch — clamp and explain
 
-Never show the negative. `CommodityShipmentPopup.js` now treats it as "could not be verified" at all
-three validation sites — `:193` (Add), `:260` (auto-add on submit), `:301` (re-validation loop):
+Never show the negative. `CommodityShipmentPopup.js` clamps it to 0 at all three validation
+sites — Add, auto-add on submit, and the re-validation loop:
 
 ```js
-if (available < 0) {
-  newErrors.quantity = t(COMMODITY_KEYS.HCM_STOCK_COULD_NOT_BE_VERIFIED);
-} else if (qty > available) {
-  newErrors.quantity = `${t(COMMODITY_KEYS.HCM_QUANTITY_EXCEEDS_STOCK)} (${available})`;
+const raw = warehouseStock[productVariantId] || 0;
+const available = raw < 0 ? 0 : raw;
+if (qty > available) {
+  newErrors.quantity = stockErrorFor(productVariantId, available);
 }
 ```
+
+> **Changed on 31 December 2026.** This first refused with "available stock could not be
+> verified". Contract v5 §3.3 states that `balance` can legitimately be below 0, and §6 gives
+> the expected behaviour as a test case: show 0, show what is on the way, block the shipment.
+> A negative is a known figure, not a failed measurement, so the old wording described the
+> wrong problem — and collided with `HCM_STOCK_CHECK_FAILED`, which is the real
+> "could not be checked" case. See `commodity-management-api-migration.md` §12.2.
 
 The auto-add path at `:260` also had a separate bug, fixed at the same time. It read:
 
@@ -827,15 +834,13 @@ Seed the codes in `hcm-campaignmanager` for all three locales. No frontend chang
   "messages": [
     { "code": "HCM_UPDATING", "message": "Updating…", "module": "hcm-campaignmanager", "locale": "en_MZ" },
     { "code": "HCM_STOCK_UPDATE_FAILED", "message": "Could not update the stock record. Please try again.", "module": "hcm-campaignmanager", "locale": "en_MZ" },
-    { "code": "HCM_STOCK_RECORD_NOT_FOUND", "message": "This stock record could not be found. It may have already been actioned.", "module": "hcm-campaignmanager", "locale": "en_MZ" },
-    { "code": "HCM_STOCK_COULD_NOT_BE_VERIFIED", "message": "Available stock could not be verified for this facility.", "module": "hcm-campaignmanager", "locale": "en_MZ" }
+    { "code": "HCM_STOCK_RECORD_NOT_FOUND", "message": "This stock record could not be found. It may have already been actioned.", "module": "hcm-campaignmanager", "locale": "en_MZ" }
   ]
 }
 ```
 
-`HCM_STOCK_COULD_NOT_BE_VERIFIED` is **new in this branch** and is required by issue
-[6](#6-available-stock-shows-a-negative-number). Without it the dialog shows a raw code where it
-should explain why a shipment is blocked.
+`HCM_STOCK_CHECK_FAILED` covers the case where the §3.3 call itself fails. A negative balance is
+**not** that case: since contract v5 it is clamped to 0, so no separate key is needed for it.
 
 ### Codes the migration will add
 
@@ -940,8 +945,7 @@ filter and search (§3.1).
 - The blocking product decision on issue [6](#6-available-stock-shows-a-negative-number)
 - Product sign-off on the deliberate regressions in
   [Backend changes](#backend-changes-the-api-contract)
-- Seed the localisation codes in issue [10](#10-missing-localisation-codes), including the new
-  `HCM_STOCK_COULD_NOT_BE_VERIFIED`
+- Seed the localisation codes in issue [10](#10-missing-localisation-codes)
 - Diff our breadth-first facility derivation against §3.4's output on one real campaign
 - Smoke test `termFilters` with a non-existent product id — confirm zero rows, not all rows
 
