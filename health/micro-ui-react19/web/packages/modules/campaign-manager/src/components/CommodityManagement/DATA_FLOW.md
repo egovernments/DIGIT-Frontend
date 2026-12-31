@@ -202,7 +202,9 @@ RETURNED, status != REJECTED : sender -= qty ; if ACCEPTED, receiver += qty
 RECEIPT / EXCESS / LESS      : skipped
 ```
 
-This is the fifth tally of the same arithmetic, and the one that produced the −1411 figure.
+This is the fifth tally of the same arithmetic. It credits the receiver only on `ACCEPTED`,
+which is the asymmetry that produced the −1411 figure — and the same asymmetry the server's
+`balance` field still carries today.
 
 ### Pending Returns — the list
 
@@ -371,8 +373,9 @@ Constants: `EXPORT_PAGE_SIZE = 5000`, `EXPORT_FACILITY_PAGE_SIZE = 200`,
 `FACILITY_CHUNK_SIZE = 50`, `MIN_API_VERSION = 2`.
 
 **One tally, server-side.** The five browser tallies of Part I are gone. There is now exactly
-one definition of availability — `availableFromRow` — and it is not `balance`, which omits
-returns accepted back in.
+one definition of availability — `availableFromRow` — and it is deliberately not `balance`,
+which omits returns accepted back in and is the confirmed source of the −1411
+(`commodity-management-api-migration.md` §11.1).
 
 ## II.4 The hooks
 
@@ -541,11 +544,17 @@ and must not be styled the same.
 
 ### A negative availability
 
-Availability is `totalReceived − totalIssued − totalReturned`. It goes negative when a facility
-ships onward before accepting its own incoming stock: `totalIssued` counts dispatches that are
-`ACCEPTED` or `IN_TRANSIT`, while `totalReceived` counts only confirmed arrivals.
+Availability is `totalReceived − totalIssued − totalReturned`. It can still go negative when a
+facility ships onward before accepting its own incoming stock: `totalIssued` counts dispatches
+that are `ACCEPTED` or `IN_TRANSIT`, while `totalReceived` counts only confirmed arrivals.
 
-A negative is **not a quantity of stock**. Rendering it as one is what produced −1411.
+A negative is **not a quantity of stock**, so it is never rendered as one.
+
+The −1411 seen in the field came from a *different* formula — one built on `totalAccepted`, the
+third row of the table in Part I. The server's `balance` is built the same way, which is why this
+page does not use it: a return accepted back at its sender credits `RECEIVED` but never
+`ACCEPTED`, so `balance` reads the returned stock as still owed. The same facility computes to 0
+under the formula above. Derivation in `commodity-management-api-migration.md` §11.1.
 
 - Commodity cards and Stock Summary List show `—`, with deficit styling.
 - Shipment dialogs block and say the stock could not be verified, rather than printing
@@ -629,8 +638,9 @@ The API echoes the id back as a name when it holds neither, so an id-shaped name
 rather than displayed.
 
 **The login name lives in a different field in each list.** In a §3.1 record list it is
-`userName`; in the §3.4 facility list it is `facilityName`. Both lists show the display name
-with the login name beneath it, and neither prints the same string twice.
+`userName`; in the §3.4 facility list it is `facilityName`, because `facilities[]` carries no
+`userName`. Both lists show the display name with the login name beneath it, and neither prints
+the same string twice. Backend confirmed this split on 31 December 2026.
 
 ---
 
@@ -838,10 +848,11 @@ record ids, which made paging results hard to read.)
 
 ### Verification not yet run
 
-- **The −1411 figure has never been checked against data.** Both a browser calculation error
-  (Part I, issue 6) and transformer truncation remain plausible; the cause is **unconfirmed**.
-  The check — call §3.3 for that facility and product and read `totalInTransitIn` — is now
-  runnable against `CMP-2025-09-18-006990`.
+- **The −1411 figure.** Cause **identified** on 31 December 2026 by reading
+  `StockSummaryAggregation`: it is what an accepted-based formula returns for a facility that
+  has had stock returned to it, and the server's `balance` still computes it that way. Neither
+  transformer truncation nor a browser arithmetic slip. Confirming it against
+  `CMP-2026-12-11-008181` is now a sanity check rather than an investigation.
 - **Diff the old BFS facility set against §3.4 output** on one campaign, to confirm the server's
   dispatch-graph rule matches what the browser used to derive.
 - **Smoke-test `termFilters` with a non-existent product id** — expect 0 rows, not all rows.
@@ -864,8 +875,12 @@ The contract makes some previous behaviour impossible to keep. These are deliber
   directions (left off).
 - Users with no facility of their own lose the commodity cards.
 
-### Blocking product decision
+### Product decision — open, not blocking
 
 Contract §6: **may a facility ship stock that is on the way but not yet accepted?** This decides
 whether the shipment check uses availability alone or availability plus `totalInTransitIn`.
-No owner and no date are assigned yet.
+
+Backend gave an interim rule on 31 December 2026: build to §3.3 as written — in-transit stock is
+not available, the shipment is blocked, and `totalInTransitIn` is shown alongside as on the way.
+That is already what the dialogs do, so nothing is waiting on this. A later "yes" adds one term
+to `availableFromRow`. A supply-chain owner is still needed for the permanent answer.
