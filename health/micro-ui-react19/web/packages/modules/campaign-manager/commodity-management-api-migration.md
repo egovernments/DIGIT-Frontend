@@ -208,18 +208,25 @@ a decision, not a bug report:
   sort last in **both** directions.
 - Users with no facility of their own lose the commodity cards.
 
-### Blocking product decision
+### Product decision — no longer blocking
 
-Contract §6: **can a facility ship stock that is on the way but not yet accepted?** This decides
-whether the shipment check uses availability alone or availability plus `totalInTransitIn`.
-No owner and no date are assigned yet.
+Contract §6: **can a facility ship stock that is on the way but not yet accepted?** The decision
+is still open, but backend has given an interim rule (31 December 2026): build to contract §3.3
+as written — stock in transit does **not** count as available, the shipment is blocked, and
+`totalInTransitIn` is shown alongside as on the way. If the answer later turns out to be yes,
+the only change is adding `totalInTransitIn` to the formula.
 
-### Open data check
+This is already what the code does, so nothing was blocked and nothing had to change. See §11.3.
 
-The −1411 availability figure seen in the field has **not** been verified against data; the
-cause remains unconfirmed. Both a frontend calculation error and transformer truncation remain
-plausible explanations. The check — call §3.3 for that facility and product and read
-`totalInTransitIn` — is now **runnable**, against `CMP-2025-09-18-006990`.
+### Open data check — cause now identified
+
+The −1411 availability figure seen in the field is **explained**, by reading the aggregation
+rules rather than the data: it is what the server's own `balance` field returns for a facility
+that has had stock returned to it. Neither a frontend calculation error nor transformer
+truncation. The derivation is in §11.1.
+
+Confirming it against `CMP-2025-09-18-006990` is still worth doing, but it is now a
+confirmation rather than an investigation.
 
 ---
 
@@ -403,11 +410,16 @@ eight `SORT_FIELDS` were unverified.
 
 It has now been read.
 
-**Where it lives:** `egovernments/health-campaign-config`, branch `DEMO`, file
+**Where it lives:** `egovernments/configs`, file
 `egov-dss-dashboards/dashboard-analytics/ChartApiConfig.json`, key
-`commodityFacilityStockBalance`. The service reads the projection from the chart's `aggrQuery`
+`commodityFacilityStockBalance`, on the branch each environment reads — `UNIFIED-DEV`,
+`UNIFIED-QA`, `UNIFIED-UAT`. The service reads the projection from the chart's `aggrQuery`
 string (`Constants.JsonPaths.AGGREGATION_QUERY = "aggrQuery"`), which parses cleanly and
 carries a 17-entry `_source` array — so the restriction is live, not bypassed.
+
+An identical copy sits in `egovernments/health-campaign-config` on the `DEMO` branch, which is
+where we first found it. That repository is not what the environments read; `egovernments/configs`
+is. Confirmed by backend on 31 December 2026.
 
 ### Three rules that decide the match
 
@@ -452,19 +464,119 @@ boundary work is in the configuration and not only in the code; and `requestQuer
 `{"campaignNumber": "Data.campaignNumber.keyword"}`, which is what makes `requireCampaign`
 treat `filters.campaignNumber` as mandatory — we always send it.
 
-### Still to confirm with backend
+### What promotion needs
 
-**The chart is only on the `DEMO` branch.** `commodityFacilityStockBalance` is absent from
-`master`, `DEV`, `QA`, `moz-health-dev` and `dev-codeowner`. The console proxies to
-`unified-dev` (`webpack.dev.js`), and the dashboard works there, so whichever branch serves
-that environment must carry the entry — but which branch that is cannot be determined from
-outside. It matters beyond dev: if the environment we promote to is served from `DEV` or
-`master`, the same chart entry has to be added there first, or every commodity screen fails
-at once.
+The chart entry is already present on all three environment branches, so **no configuration
+change is needed** to promote. What is needed instead: the new **dashboard-analytics** and
+**stock** builds must be deployed to QA and UAT before the page goes there. Without them the
+service is the pre-contract version, every call fails the `apiVersion` rung of §2.4, and all
+three tabs show the stale-backend message at once.
 
-### Noted, not acted on
+### `Data.userName`, confirmed
 
-`Data.userName` is projected, and `mapStockRecord` already captures it, but nothing displays
-it. Per correction §7.3 the "Created by" column falls back to `facilityName` for the staff
-login name. If `userName` turns out to hold that login name more dependably, swapping the
-fallback is a one-line change — but that needs a look at real records, not a guess.
+Backend confirmed `Data.userName` is the login name of the person who saved the record, and
+that it should be the "Created by" login name — except in the Stock Summary List, where
+`facilities[]` carries no `userName` and `facilityName` stays the fallback.
+
+No change was needed: both record lists already read `row.userName` for the login line and
+`nameOfUser` for the display line, and the Stock Summary List already falls back to
+`facilityName`. The §7.3 rule stands, scoped to the facility list.
+
+---
+
+## 11. Backend answers of 31 December 2026
+
+Seven answers to the questions in §10. Five needed no code change; one corrects a claim we
+made; one is an open disagreement about a number on screen.
+
+### 11.1 `balance` — we do not recommend adopting it
+
+**Backend asked:** the page still calculates the balance; show the backend `balance` as it is.
+
+**Our position: this reintroduces the −1411.** Not a style preference — the server's `balance`
+is wrong for any facility that has had stock returned to it, and that is exactly the figure the
+field reported.
+
+The derivation, from `StockSummaryAggregation` on the contract branch:
+
+```
+row.put("balance", accepted - issued - returned);          // line 430
+```
+
+and the rule that classifies a return arriving back at its sender:
+
+```java
+new Rule("returnedReceivedCounterparty", FIELD_TRANSACTING_FACILITY,
+         ENTRY_RETURNED, ACCEPTED_ONLY, null,
+         Measure.RECEIVED);                                // RECEIVED only — not ACCEPTED
+```
+
+Every other inbound rule (`receivedIn`, `receivedCounterparty`) adds **both** `RECEIVED` and
+`ACCEPTED`. This one adds `RECEIVED` alone. So accepted returns land in `totalReceived` but
+never in `totalAccepted`, and `balance`, which is built from `accepted`, cannot see them.
+
+Trace a facility that issued 1,411 units and had all of them returned and accepted:
+
+| Measure | Rule that fires | Value |
+|---|---|---|
+| `ISSUED` | `issuedOut` | 1,411 |
+| `RECEIVED` | `returnedReceivedCounterparty` | 1,411 |
+| `ACCEPTED` | — none fires | 0 |
+
+- Server: `balance = 0 − 1411 − 0 =` **−1411**
+- Ours: `availableFromRow = 1411 − 1411 − 0 =` **0** ✓
+
+The stock went out and came back; the facility holds what it started with. −1411 is not a
+quantity of anything. This is the §6 open data check, closed by reading the source.
+
+`availableFromRow` therefore stays as `totalReceived − totalIssued − totalReturned`. If backend
+would rather own the arithmetic, the fix on their side is one word — have
+`returnedReceivedCounterparty` add `Measure.ACCEPTED` as well — and we would switch to `balance`
+the day that ships.
+
+### 11.2 Null `clientReferenceId` — our report was wrong
+
+We reported that `Collectors.toMap(Stock::getClientReferenceId, ...)` would throw on a null key
+and fail the whole bulk request. It does not: `toMap` accepts a null key, and only a null
+*value* throws. Backend tested a bulk request containing such records and only the offending
+record was refused.
+
+The real consequence is narrower and still worth knowing: **a return with no
+`clientReferenceId` is not covered by the accepted/rejected check at all.** It can be actioned
+twice without the server objecting. This is the reason to keep sending back exactly what
+`/stock/v1/_search` returned rather than reconstructing the record — which the write path
+already does.
+
+### 11.3 Stock in transit — build to §3.3, no change needed
+
+Interim rule while the product decision stays open: in-transit stock is not available, the
+shipment is blocked, and `totalInTransitIn` is displayed as on the way.
+
+Already implemented. `NewShipmentPopup` blocks when the requested total exceeds availability
+and appends `HCM_AVAILABLE_WITH_IN_TRANSIT` when there is stock inbound;
+`CommodityShipmentPopup.stockErrorFor` does the same for the per-product message. Adding
+`totalInTransitIn` to the formula later is a one-line change in `availableFromRow`.
+
+### 11.4 Same-status resend — confirmed intended
+
+Re-sending the status a record already has succeeds silently; only the opposite action raises
+`INVALID_STOCK_STATUS_CHANGE`. Backend confirms this is deliberate and that our handling is
+correct: on the conflict we show "This return was already updated", keep the row locked and
+refetch; on a silent success the refetch settles it.
+
+### 11.5 `Data.userName` — confirmed, already correct
+
+See §10. It is the login name of the person who saved the record, and both record lists already
+use it. The Stock Summary List keeps `facilityName` because `facilities[]` carries no
+`userName`.
+
+### 11.6 Configuration — right repository, wrong one found first
+
+The environments read `egovernments/configs`, not `health-campaign-config`. The chart entry is
+identical in both and is already present on `UNIFIED-DEV`, `UNIFIED-QA` and `UNIFIED-UAT`, so
+the §10 verification stands unchanged and no configuration work is needed.
+
+### 11.7 Promotion prerequisite
+
+Before this page goes to QA or UAT, the new **dashboard-analytics** and **stock** builds must be
+deployed there. This is now the only environment-side dependency.
