@@ -215,6 +215,7 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
   const {
     rows: facilityStockRows,
     pageIndex: summaryPageIndex,
+    facilities: summaryFacilities,
     canNext: summaryCanNext,
     canPrev: summaryCanPrev,
     goNext: summaryGoNext,
@@ -312,24 +313,44 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
 
   const facilityUsageMap = facilityMaps?.usageMap || {};
 
-  // Map facilityId/senderId/receiverId → boundaryHierarchyCode object.
-  // First occurrence wins (avoids overwriting with a less relevant record).
-  //
-  // Built from what is on screen now rather than from the whole campaign. Each
-  // §3.1 record carries its own boundaryHierarchyCode and §3.4 returns one per
-  // facility row, so every row on a page can still resolve its own boundary.
+  /**
+   * facilityId -> its own area, from the §3.4 facilities[] block.
+   *
+   * This is the only source that says where a facility actually is, so the
+   * Stock Summary List uses it first. A store that received stock would
+   * otherwise pick up the sender's area from a transaction record - that is
+   * why RG Store Aliero 0027 showed Aliero when it sits in Bagidara.
+   */
+  const facilityBoundaryFromApi = useMemo(() => {
+    const map = {};
+    (summaryFacilities || []).forEach((facility) => {
+      if (!facility) return;
+      const id = facility.facilityId || facility.id;
+      const bhc = facility.boundaryHierarchyCode || facility.boundaryHierarchy;
+      if (id && bhc && !map[id]) map[id] = bhc;
+    });
+    return map;
+  }, [summaryFacilities]);
+
+  /**
+   * Fallback areas, for ids that facilities[] does not cover.
+   *
+   * A record's boundaryHierarchyCode belongs to that record's own facilityId,
+   * not to both ends of the transaction. Giving it to senderId and receiverId
+   * as well is what let one facility show another's area.
+   *
+   * First match wins, and only what is on screen is used.
+   */
   const facilityBoundaryHierarchyMap = useMemo(() => {
     const map = {};
     const take = (id, bhc) => {
       if (id && bhc && !map[id]) map[id] = bhc;
     };
-    records.forEach((stock) => {
-      take(stock.facilityId, stock.boundaryHierarchyCode);
-      take(stock.senderId, stock.boundaryHierarchyCode);
-      take(stock.receiverId, stock.boundaryHierarchyCode);
-    });
     facilityStockRows.forEach((row) => {
       take(row.facilityId, row.boundaryHierarchyCode);
+    });
+    records.forEach((stock) => {
+      take(stock.facilityId, stock.boundaryHierarchyCode);
     });
     return map;
   }, [records, facilityStockRows]);
@@ -558,11 +579,20 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
    */
   const transformFacilityRowForExport = useCallback(
     // The export makes its own API calls, so it passes its own
-    // noMeasuresMatched here instead of using the screen's.
-    (row, noMeasuresOverride) => {
-    const noMeasures = noMeasuresOverride === undefined ? summaryNoMeasures : noMeasuresOverride;
+    // noMeasuresMatched and its own facilities[] areas in `opts`.
+    (row, opts) => {
+    const options = opts || {};
+    const noMeasures =
+      options.noMeasures === undefined ? summaryNoMeasures : options.noMeasures;
+    const boundaryFromApi = options.boundaryByFacility || facilityBoundaryFromApi;
+
+    // The facility's own area. facilities[] first - it is the only source that
+    // says where this facility is. Only then the row, then the shared map.
+    const areaOf = (fId) =>
+      boundaryFromApi[fId] || row.boundaryHierarchyCode || facilityBoundaryHierarchyMap[fId];
+
     const getBoundaryHierarchyDisplay = (fId) => {
-      const bhc = facilityBoundaryHierarchyMap[fId];
+      const bhc = areaOf(fId);
       if (!bhc) return "N/A";
       const codes = Object.values(bhc).filter(Boolean);
       if (!codes.length) return "N/A";
@@ -599,9 +629,7 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
         facilityType:
           facilityUsageMap[row.facilityId] ||
           (!facilityNameMap[row.facilityId] ? t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_STAFF) : "\u2014"),
-        boundary: row.boundaryHierarchyCode
-          ? boundaryDisplayFromCode(row.boundaryHierarchyCode)
-          : getBoundaryDisplay(row.facilityId),
+        boundary: boundaryDisplayFromCode(areaOf(row.facilityId)),
         boundaryHierarchy: getBoundaryHierarchyDisplay(row.facilityId),
         productVariantId: row.productVariantId,
         commodity: productNameMap[row.productVariantId] || row.productName || "Unknown",
@@ -621,8 +649,8 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
       facilityUsageMap,
       userNameMap,
       productNameMap,
-      getBoundaryDisplay,
       boundaryDisplayFromCode,
+      facilityBoundaryFromApi,
       facilityBoundaryHierarchyMap,
       summaryNoMeasures,
       t,
@@ -903,7 +931,7 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
   const handleSummaryExport = useCallback(async () => {
     const label = t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_STOCK_SUMMARY_LIST);
     try {
-      const { cancelled, rows, noMeasuresMatched } = await exportFacilityStock({
+      const { cancelled, rows, noMeasuresMatched, facilities } = await exportFacilityStock({
         rootFacilityIds: ownFacilityIdList,
         includeRoots: false,
         facilitySearchText: debouncedSummarySearch,
@@ -919,8 +947,22 @@ const StockSummaryTab = ({ stockSummary, dateRange, refreshToken, tenantId, camp
       if (noMeasuresMatched) {
         setShowToast({ key: "warning", label: t(I18N_KEYS.COMMODITY_MANAGEMENT.HCM_NO_MEASURES_MATCHED) });
       }
+      // The export walked every page, so it knows more areas than the screen.
+      const boundaryByFacility = {};
+      (facilities || []).forEach((facility) => {
+        if (!facility) return;
+        const id = facility.facilityId || facility.id;
+        const bhc = facility.boundaryHierarchyCode || facility.boundaryHierarchy;
+        if (id && bhc && !boundaryByFacility[id]) boundaryByFacility[id] = bhc;
+      });
+
       exportTableToXlsx(
-        rows.map((row) => transformFacilityRowForExport(row, !!noMeasuresMatched)),
+        rows.map((row) =>
+          transformFacilityRowForExport(row, {
+            noMeasures: !!noMeasuresMatched,
+            boundaryByFacility,
+          })
+        ),
         summaryColumns,
         label,
         label

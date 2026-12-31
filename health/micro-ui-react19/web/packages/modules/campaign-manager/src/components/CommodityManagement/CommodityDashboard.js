@@ -106,6 +106,27 @@ const CommodityDashboard = () => {
 
   const hierarchyType = selectedProject?.additionalDetails?.hierarchyType || null;
 
+  // Load the boundary names so the Boundary column can show "Aliero" instead
+  // of the code BOUNDARYTEST138_NI_01_01_ALIERO.
+  //
+  // t(code) only works once this store is loaded. Module.js cannot load it,
+  // because the hierarchyType is not known until the project is fetched. This
+  // runs once here, for the whole dashboard - NewShipmentPopup used to be the
+  // only screen doing it, which is why only that popup showed real names.
+  const stateCode = Digit.ULBService.getStateId();
+  const language = Digit.StoreData.getCurrentLanguage();
+  const boundaryModuleCode = useMemo(
+    () => (hierarchyType ? [`boundary-${hierarchyType}`] : null),
+    [hierarchyType]
+  );
+  Digit.Services.useStore({
+    stateCode,
+    moduleCode: boundaryModuleCode || [],
+    language,
+    modulePrefix: "hcm",
+    config: { enabled: !!boundaryModuleCode },
+  });
+
   // Fetch hierarchy definition based on the project's hierarchyType
   const hierarchyDefCriteria = useMemo(() => ({
     url: `/boundary-service/boundary-hierarchy-definition/_search`,

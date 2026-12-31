@@ -334,3 +334,58 @@ dataset in the `completeness` block instead of only `stockBalanceTransformer`. C
 the stock contract report completeness under their own dataset name, so looking for the wrong
 key found nothing and read a refused query as a clean empty answer. For the stock charts,
 which report one dataset, behaviour is unchanged.
+
+---
+
+## 9. Boundary column fixes (31 December 2026)
+
+Backend confirmed the dev environment now indexes new writes — shipments, accepts and
+rejects all appear on the dashboard — and that records carry province, district and village.
+Two problems with the Boundary column came with that.
+
+### 9.1 The column showed a code, not a name
+
+It read `BOUNDARYTEST138_NI_01_01_ALIERO` where it should read `Aliero`.
+
+The name comes from the localisation store via `t(code)`. When that store is not loaded,
+`t()` hands the code straight back. `Module.js` cannot load it, because the store name depends
+on the campaign's `hierarchyType`, which is unknown until the project is fetched.
+
+`NewShipmentPopup` was loading it for itself — the one screen that showed real names.
+`CommodityDashboard` now does the same, once, so all three tabs benefit:
+
+```js
+Digit.Services.useStore({
+  stateCode, language, modulePrefix: "hcm",
+  moduleCode: [`boundary-${hierarchyType}`],
+});
+```
+
+### 9.2 A facility could show another facility's area
+
+In the small campaign, RG Store Aliero 0027 showed **Aliero**; it sits in **Bagidara**.
+
+The shared boundary map assigned each record's `boundaryHierarchyCode` to `facilityId`,
+`senderId` **and** `receiverId`. A record's area belongs to its own `facilityId` only, so a
+store that had *received* stock picked up the *sender's* area, and first-match-wins made it
+stick.
+
+Fixed in two parts:
+
+- The Stock Summary List now takes the area from the §3.4 **`facilities[]`** block first.
+  That is the only block that says where a facility itself is. Order is `facilities[]` → the
+  row's own code → the shared fallback map.
+- The fallback map no longer attributes a record's area to the other end of the transaction.
+  It reads `facilityId` only.
+
+The §5 export collects `facilities[]` across every page it walks and passes its own lookup to
+the row mapper, so the file is not limited to the areas of the facilities on screen.
+
+### 9.3 Test campaigns
+
+| Campaign number | Records | Use for |
+|---|---|---|
+| `CMP-2026-12-11-008181` | 12,240 | Paging past 10,000; export |
+| `CMP-2026-12-16-008192` | 10 | Tiles, cards, both lists |
+
+Expected figures for both are in **section 6 of the contract**.

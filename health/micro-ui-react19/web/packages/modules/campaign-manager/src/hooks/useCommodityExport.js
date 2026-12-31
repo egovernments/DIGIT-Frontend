@@ -148,6 +148,10 @@ const useCommodityExport = ({ campaignNumber, tenantId }) => {
         let facilitiesSeen = 0;
         let pageIndex = 0;
         let noMeasuresMatched = false;
+        // Kept so the file can show each facility's own area, the same way the
+        // screen does. Without it the export would only know the areas of the
+        // facilities currently on screen.
+        const facilities = [];
         const MAX_PAGES = 2000;
 
         while (pageIndex < MAX_PAGES) {
@@ -183,6 +187,7 @@ const useCommodityExport = ({ campaignNumber, tenantId }) => {
           if (summary && summary.noMeasuresMatched) noMeasuresMatched = true;
 
           const pageFacilities = (summary && summary.facilities) || [];
+          facilities.push(...pageFacilities);
           facilitiesSeen += pageFacilities.length;
           if (pageIndex === 0 && summary && typeof summary.totalFacilities === "number") {
             total = summary.totalFacilities;
@@ -196,7 +201,7 @@ const useCommodityExport = ({ campaignNumber, tenantId }) => {
           pageIndex++;
         }
 
-        return { cancelled: false, rows, total, noMeasuresMatched };
+        return { cancelled: false, rows, total, noMeasuresMatched, facilities };
       } finally {
         setIsExporting(false);
         setProgress(null);

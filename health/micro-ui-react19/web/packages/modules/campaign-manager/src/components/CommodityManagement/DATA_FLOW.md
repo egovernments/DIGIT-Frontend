@@ -36,6 +36,7 @@ the five corrections of the same date.
   - [II.11 When a figure is withheld](#ii11-when-a-figure-is-withheld)
   - [II.12 Export (§5)](#ii12-export-5)
   - [II.13 Naming people and facilities](#ii13-naming-people-and-facilities)
+  - [II.14 The Boundary column](#the-boundary-column)
 - **Part III — Reference**
   - [III.1 Component tree](#iii1-component-tree)
   - [III.2 Every API the module calls](#iii2-every-api-the-module-calls)
@@ -401,6 +402,7 @@ so callers can reach `completeness`.
 | Pending Returns list | Browser filter `RETURNED` + `IN_TRANSIT` | §3.1 `termFilters`, no date filter |
 | "In transit in" | Not shown — a low balance was inexplicable | §3.3 `totalInTransitIn`, added by the backend at our request |
 | Data Sync card | `totalFacilities === syncedFacilities`, `syncRate: 0` — always "N of N, 0%" | `useWarehouseManagerSync` only, now through the §2.4 ladder; `—` on failure, no card when nothing was measured |
+| Boundary column | Raw code (`..._ALIERO`); a facility could show another's area | Name via `t(code)`, store loaded on open; facility areas from `facilities[]` |
 | Export | The rows currently on screen | Cursor walked to the end (§5) |
 
 The Data Sync fallback was **removed rather than fixed**: it rendered a figure that said
@@ -596,9 +598,9 @@ facility API name → the record's own name → the id. The fallback matters bec
 `facilities[]` block, every staff member and every facility outside the project scope is
 absent from the facility API lookup and would otherwise render as a raw UUID.
 
-Each record also carries its own `boundaryHierarchyCode`, and that is the one to display.
-Going through a per-facility map answers with whichever record for that facility arrived first,
-which is a different transaction's boundary.
+Each record also carries its own `boundaryHierarchyCode`, and that is the one to display for a
+*transaction*. Going through a per-facility map answers with whichever record for that facility
+arrived first, which is a different transaction's boundary.
 
 ### A row in the Stock Summary List (§3.4)
 
@@ -629,6 +631,54 @@ rather than displayed.
 **The login name lives in a different field in each list.** In a §3.1 record list it is
 `userName`; in the §3.4 facility list it is `facilityName`. Both lists show the display name
 with the login name beneath it, and neither prints the same string twice.
+
+---
+
+## The Boundary column
+
+### Showing the name, not the code
+
+A `boundaryHierarchyCode` holds codes like `BOUNDARYTEST138_NI_01_01_ALIERO`. The readable
+name — `Aliero` — comes from the localisation store, through `t(code)`. If that store is not
+loaded, `t()` returns the code unchanged and the column shows the raw code.
+
+`Module.js` cannot load it, because the store's name depends on the campaign's
+`hierarchyType`, which is not known until the project is fetched. So `CommodityDashboard`
+loads it itself, once, for every tab:
+
+```js
+Digit.Services.useStore({
+  stateCode, language, modulePrefix: "hcm",
+  moduleCode: [`boundary-${hierarchyType}`],
+});
+```
+
+`NewShipmentPopup` does the same for itself. It used to be the only screen that did, which is
+why names appeared there and codes appeared everywhere else.
+
+### Which area belongs to which row
+
+Two different questions, two different sources:
+
+| Showing | Use | Because |
+|---|---|---|
+| **A transaction** (§3.1 lists) | the record's own `boundaryHierarchyCode` | It is that transaction's area. |
+| **A facility** (§3.4 Stock Summary List) | `facilities[]` first | It is the only block that says where the facility itself is. |
+
+A record's `boundaryHierarchyCode` belongs to that record's own `facilityId` — **not to both
+ends of the transaction**. Attributing it to `senderId` and `receiverId` alike meant a store
+that had *received* stock inherited the *sender's* area: RG Store Aliero 0027 showed Aliero
+when it sits in Bagidara.
+
+So the Stock Summary List resolves a facility's area in this order:
+
+1. `facilities[]` from the §3.4 response,
+2. the row's own `boundaryHierarchyCode`,
+3. the shared fallback map (built from `facilityId` only, never from the other end).
+
+The export walks every page, so it collects `facilities[]` across all of them and passes its
+own lookup in — otherwise the file would only know the areas of the facilities that happened
+to be on screen.
 
 ---
 ---
@@ -764,13 +814,16 @@ The suffix is the last segment of the facility ID after the final hyphen.
 
 | Campaign number | What it is | Use it for |
 |---|---|---|
-| `CMP-2025-09-18-006990` | Large — 16,420 stock records. Old test data, so some record ids repeat. | Cursor paging past the old 10,000 ceiling; §5 export. |
-| `CMP-2026-07-19-007743` | Small — 3 shipments. | Tiles (§3.2), cards (§3.3), both lists (§3.1, §3.4). |
+| `CMP-2026-12-11-008181` | Large — 12,240 records. | Cursor paging past the old 10,000 ceiling; §5 export. |
+| `CMP-2026-12-16-008192` | Small — 10 records. | Tiles (§3.2), cards (§3.3), both lists (§3.1, §3.4). |
 
-**Dev does not yet index new writes.** A shipment or an accepted return is saved but does not
-appear on the dashboard. Every index-sync poll therefore runs to its 60-second timeout on dev
-and reports it. That is the environment, not this code — and it is precisely the state the poll
-exists to surface rather than hide. Backend will say when it is fixed.
+Expected figures for both are in **section 6 of the contract** — check against those, not
+against what the screen happens to show.
+
+New writes now index on dev: a new shipment, an accept and a reject all appear on the
+dashboard, and records carry province, district and village. (Earlier test campaigns
+`CMP-2025-09-18-006990` and `CMP-2026-07-19-007743` are superseded; the first had repeating
+record ids, which made paging results hard to read.)
 
 ### Before release
 
