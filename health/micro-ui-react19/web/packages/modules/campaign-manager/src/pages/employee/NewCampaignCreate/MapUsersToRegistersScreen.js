@@ -15,6 +15,7 @@ import TagComponent from "../../../components/TagComponent";
 import NoResultsFound from "../../../components/NoResultsFound";
 import DataTable from "react-data-table-component";
 import { I18N_KEYS } from "../../../utils/i18nKeyConstants";
+import { activateOnKey } from "../../../utils";
 import { tableCustomStyle } from "../../../components/tableCustomStyle";
 
 const BLUE = "#0B4B66";
@@ -283,6 +284,10 @@ const MapUsersToRegistersScreen = () => {
         <span
           title={row.name}
           onClick={() => handleMapUsers(row)}
+          // Opens the register's page, so it is a link for keyboard and screen-reader users.
+          role="link"
+          tabIndex={0}
+          onKeyDown={activateOnKey}
           style={{
             color: PRIMARY,
             cursor: "pointer",

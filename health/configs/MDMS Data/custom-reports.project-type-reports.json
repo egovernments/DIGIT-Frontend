@@ -1,0 +1,332 @@
+[
+  {
+    "id": "3b985419-8e1a-4a33-bdd1-16fda7cd8a6e",
+    "tenantId": "qa",
+    "schemaCode": "custom-reports.project-type-reports",
+    "uniqueIdentifier": "MR-DN",
+    "data": {
+      "projectType": "MR-DN",
+      "referral_report": {
+        "frequency": [
+          "DAILY",
+          "CUSTOM"
+        ],
+        "triggerTime": "17:50:00+0530"
+      },
+      "reportsVsFrequency": {
+        "stock_report": {
+          "frequency": [
+            "DAILY",
+            "CUSTOM"
+          ],
+          "triggerTime": "17:50:00+0530"
+        },
+        "anomaly_report": {
+          "frequency": [
+            "DAILY",
+            "CUSTOM"
+          ],
+          "triggerTime": "00:45:00+0530"
+        },
+        "attendance_report": {
+          "frequency": [
+            "DAILY",
+            "CUSTOM"
+          ],
+          "triggerTime": "17:50:00+0530"
+        },
+        "hhr_registered_report": {
+          "frequency": [
+            "DAILY",
+            "END_OF_CAMPAIGN"
+          ],
+          "triggerTime": "00:45:00+0530"
+        },
+        "beneficiary_visit_list": {
+          "frequency": [
+            "DAILY",
+            "CUSTOM",
+            "END_OF_CAMPAIGN"
+          ],
+          "triggerTime": "00:45:00+0530"
+        },
+        "adverse_reactions_report": {
+          "frequency": [
+            "DAILY",
+            "CUSTOM"
+          ],
+          "triggerTime": "17:50:00+0530"
+        }
+      },
+      "registration_distribution_report_SMC": {
+        "frequency": [
+          "DAILY",
+          "CUSTOM"
+        ],
+        "triggerTime": "17:50:00+0530"
+      }
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790055908892,
+      "lastModifiedTime": 1790055908892
+    }
+  },
+  {
+    "id": "2b31c36a-cbc0-4da8-be05-fc2ac3fef88a",
+    "tenantId": "qa",
+    "schemaCode": "custom-reports.project-type-reports",
+    "uniqueIdentifier": "Bednet",
+    "data": {
+      "projectType": "Bednet",
+      "referral_report": {
+        "frequency": [
+          "DAILY",
+          "CUSTOM"
+        ],
+        "triggerTime": "17:50:00+0530"
+      },
+      "reportsVsFrequency": {
+        "stock_report": {
+          "frequency": [
+            "DAILY",
+            "CUSTOM"
+          ],
+          "triggerTime": "17:50:00+0530"
+        },
+        "anomaly_report": {
+          "frequency": [
+            "DAILY",
+            "CUSTOM"
+          ],
+          "triggerTime": "00:45:00+0530"
+        },
+        "attendance_report": {
+          "frequency": [
+            "DAILY",
+            "CUSTOM"
+          ],
+          "triggerTime": "17:50:00+0530"
+        },
+        "hhr_registered_report": {
+          "frequency": [
+            "DAILY",
+            "END_OF_CAMPAIGN"
+          ],
+          "triggerTime": "00:45:00+0530"
+        }
+      },
+      "registration_distribution_report_SMC": {
+        "frequency": [
+          "DAILY",
+          "CUSTOM"
+        ],
+        "triggerTime": "17:50:00+0530"
+      }
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790055908824,
+      "lastModifiedTime": 1790055908824
+    }
+  },
+  {
+    "id": "20ad5418-0ac7-4035-89ab-f8490d9edfcb",
+    "tenantId": "qa",
+    "schemaCode": "custom-reports.project-type-reports",
+    "uniqueIdentifier": "CO-DELIVERY",
+    "data": {
+      "projectType": "CO-DELIVERY",
+      "referral_report": {
+        "frequency": [
+          "DAILY",
+          "CUSTOM"
+        ],
+        "triggerTime": "17:50:00+0530"
+      },
+      "reportsVsFrequency": {
+        "stock_report": {
+          "frequency": [
+            "DAILY",
+            "CUSTOM"
+          ],
+          "triggerTime": "17:50:00+0530"
+        },
+        "anomaly_report": {
+          "frequency": [
+            "DAILY",
+            "CUSTOM"
+          ],
+          "triggerTime": "00:45:00+0530"
+        },
+        "attendance_report": {
+          "frequency": [
+            "DAILY",
+            "CUSTOM"
+          ],
+          "triggerTime": "17:50:00+0530"
+        },
+        "hhr_registered_report": {
+          "frequency": [
+            "DAILY",
+            "END_OF_CAMPAIGN"
+          ],
+          "triggerTime": "00:45:00+0530"
+        },
+        "beneficiary_visit_list": {
+          "frequency": [
+            "DAILY",
+            "CUSTOM",
+            "END_OF_CAMPAIGN"
+          ],
+          "triggerTime": "00:45:00+0530"
+        },
+        "adverse_reactions_report": {
+          "frequency": [
+            "DAILY",
+            "CUSTOM"
+          ],
+          "triggerTime": "17:50:00+0530"
+        }
+      },
+      "registration_distribution_report_SMC": {
+        "frequency": [
+          "DAILY",
+          "CUSTOM"
+        ],
+        "triggerTime": "17:50:00+0530"
+      }
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790055908769,
+      "lastModifiedTime": 1790055908769
+    }
+  },
+  {
+    "id": "9b527934-c976-498b-a2e1-d466e654644e",
+    "tenantId": "qa",
+    "schemaCode": "custom-reports.project-type-reports",
+    "uniqueIdentifier": "Oncho",
+    "data": {
+      "projectType": "Oncho",
+      "referral_report": {
+        "frequency": [
+          "DAILY",
+          "CUSTOM"
+        ],
+        "triggerTime": "17:50:00+0530"
+      },
+      "reportsVsFrequency": {
+        "stock_report": {
+          "frequency": [
+            "DAILY",
+            "CUSTOM"
+          ],
+          "triggerTime": "17:50:00+0530"
+        },
+        "anomaly_report": {
+          "frequency": [
+            "DAILY",
+            "CUSTOM"
+          ],
+          "triggerTime": "00:45:00+0530"
+        },
+        "attendance_report": {
+          "frequency": [
+            "DAILY",
+            "CUSTOM"
+          ],
+          "triggerTime": "17:50:00+0530"
+        },
+        "hhr_registered_report": {
+          "frequency": [
+            "DAILY",
+            "END_OF_CAMPAIGN"
+          ],
+          "triggerTime": "00:45:00+0530"
+        }
+      },
+      "registration_distribution_report_SMC": {
+        "frequency": [
+          "DAILY",
+          "CUSTOM"
+        ],
+        "triggerTime": "17:50:00+0530"
+      }
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790055908708,
+      "lastModifiedTime": 1790055908708
+    }
+  },
+  {
+    "id": "70c5f641-ad74-4253-9472-839cb07595a9",
+    "tenantId": "qa",
+    "schemaCode": "custom-reports.project-type-reports",
+    "uniqueIdentifier": "POLIO",
+    "data": {
+      "projectType": "POLIO",
+      "referral_report": {
+        "frequency": [
+          "DAILY",
+          "CUSTOM"
+        ],
+        "triggerTime": "17:50:00+0530"
+      },
+      "reportsVsFrequency": {
+        "stock_report": {
+          "frequency": [
+            "DAILY",
+            "CUSTOM"
+          ],
+          "triggerTime": "17:50:00+0530"
+        },
+        "anomaly_report": {
+          "frequency": [
+            "DAILY",
+            "CUSTOM"
+          ],
+          "triggerTime": "00:45:00+0530"
+        },
+        "attendance_report": {
+          "frequency": [
+            "DAILY",
+            "CUSTOM"
+          ],
+          "triggerTime": "17:50:00+0530"
+        },
+        "hhr_registered_report": {
+          "frequency": [
+            "DAILY",
+            "END_OF_CAMPAIGN"
+          ],
+          "triggerTime": "00:45:00+0530"
+        }
+      },
+      "registration_distribution_report_SMC": {
+        "frequency": [
+          "DAILY",
+          "CUSTOM"
+        ],
+        "triggerTime": "17:50:00+0530"
+      }
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790055908655,
+      "lastModifiedTime": 1790055908655
+    }
+  }
+]

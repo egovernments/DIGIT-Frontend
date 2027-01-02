@@ -26,12 +26,19 @@ const EqualHeightWrapper = ({ className = "module-card", children, deps = [] }) 
   useEffect(() => {
     const handleResize = () => {
       const cards = document.querySelectorAll(`.${className}`);
-      cards.forEach((card) => (card.style.height = "auto")); // reset
+      // reset to natural height
+      cards.forEach((card) => {
+        card.style.height = "auto";
+        card.style.minHeight = "";
+      });
       let maxHeight = 0;
       cards.forEach((card) => {
         maxHeight = Math.max(maxHeight, card.offsetHeight);
       });
-      cards.forEach((card) => (card.style.height = `${maxHeight}px`));
+      // min-height, not height: the cards still line up at the tallest one, but a card can grow when
+      // its text gets bigger or more spaced (browser text zoom, user stylesheets) instead of the text
+      // spilling out of it - nothing re-measures in that case, as no resize event fires (WCAG 1.4.4/1.4.12).
+      cards.forEach((card) => (card.style.minHeight = `${maxHeight}px`));
     };
 
     const timeout = setTimeout(handleResize, 50); // slight delay to ensure DOM is ready

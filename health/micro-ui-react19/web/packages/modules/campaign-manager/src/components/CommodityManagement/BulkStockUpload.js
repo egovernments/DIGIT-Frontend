@@ -1255,7 +1255,7 @@ const BulkStockUpload = () => {
                         <div>
                           <span>{f.name !== f.id ? `${f.name} (${f.id})` : f.id}</span>
                           {f.boundaryType && (
-                            <span style={{ marginLeft: "0.5rem", fontSize: "0.75rem", color: "#787878", backgroundColor: "#F0F0F0", padding: "0.125rem 0.375rem", borderRadius: "0.25rem" }}>
+                            <span style={{ marginLeft: "0.5rem", fontSize: "0.75rem", color: "#6B6B6B", backgroundColor: "#F0F0F0", padding: "0.125rem 0.375rem", borderRadius: "0.25rem" }}>
                               {t(f.boundaryType)}{f.boundary ? `: ${f.boundary}` : ""}
                             </span>
                           )}
@@ -1340,7 +1340,7 @@ const BulkStockUpload = () => {
                             <div>
                               <span>{f.name !== f.id ? `${f.name} (${f.id})` : f.id}</span>
                               {f.boundaryType && (
-                                <span style={{ marginLeft: "0.5rem", fontSize: "0.75rem", color: "#787878", backgroundColor: "#F0F0F0", padding: "0.125rem 0.375rem", borderRadius: "0.25rem" }}>
+                                <span style={{ marginLeft: "0.5rem", fontSize: "0.75rem", color: "#6B6B6B", backgroundColor: "#F0F0F0", padding: "0.125rem 0.375rem", borderRadius: "0.25rem" }}>
                                   {t(f.boundaryType)}{f.boundary ? `: ${f.boundary}` : ""}
                                 </span>
                               )}

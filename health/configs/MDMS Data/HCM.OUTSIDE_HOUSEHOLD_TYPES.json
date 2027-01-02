@@ -1,0 +1,53 @@
+[
+  {
+    "id": "228a04a8-4d0f-4cf6-ac1a-704ab31f5334",
+    "tenantId": "qa",
+    "schemaCode": "HCM.OUTSIDE_HOUSEHOLD_TYPES",
+    "uniqueIdentifier": "OUTSIDE_HOUSEHOLD_PLACES",
+    "data": {
+      "code": "OUTSIDE_HOUSEHOLD_PLACES",
+      "active": true,
+      "categories": [
+        "SCHOOL",
+        "MARKET",
+        "HEALTH_POST",
+        "COMMUNITY_CENTRE",
+        "OTHER"
+      ],
+      "isPermanentByDefault": true
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "05475c6f-4c5f-4b60-94d6-b89804cee889",
+      "lastModifiedBy": "05475c6f-4c5f-4b60-94d6-b89804cee889",
+      "createdTime": 1793263922276,
+      "lastModifiedTime": 1793263922276
+    }
+  },
+  {
+    "id": "e2597e93-1c46-4090-8690-85977ec55492",
+    "tenantId": "qa",
+    "schemaCode": "HCM.OUTSIDE_HOUSEHOLD_TYPES",
+    "uniqueIdentifier": "TRANSIT_POST",
+    "data": {
+      "code": "TRANSIT_POST",
+      "active": true,
+      "categories": [
+        "BUS_STATION",
+        "BORDER_CROSSING",
+        "CHECKPOINT",
+        "FERRY_TERMINAL",
+        "OTHER",
+        "WATERING_POINT"
+      ],
+      "isPermanentByDefault": false
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "05475c6f-4c5f-4b60-94d6-b89804cee889",
+      "lastModifiedBy": "b43b260c-f620-45d3-a43f-f53148f87f15",
+      "createdTime": 1793263922213,
+      "lastModifiedTime": 1793349725683
+    }
+  }
+]

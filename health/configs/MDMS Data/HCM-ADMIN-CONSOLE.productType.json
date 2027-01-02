@@ -1,0 +1,70 @@
+[
+  {
+    "id": "9accd778-a450-454b-ace6-daf3c5e01b8c",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.productType",
+    "uniqueIdentifier": "1",
+    "data": {
+      "key": 1,
+      "code": "BEDNET"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538942247,
+      "lastModifiedTime": 1790055979817
+    }
+  },
+  {
+    "id": "1e429047-49ba-4b4a-b3f0-05b84b6438f5",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.productType",
+    "uniqueIdentifier": "2",
+    "data": {
+      "key": 2,
+      "code": "TABLET"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538942185,
+      "lastModifiedTime": 1790055979763
+    }
+  },
+  {
+    "id": "057c2066-400f-47fe-bf45-18084b05a4bf",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.productType",
+    "uniqueIdentifier": "3",
+    "data": {
+      "key": 3,
+      "code": "TONIC"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538942106,
+      "lastModifiedTime": 1790055979704
+    }
+  },
+  {
+    "id": "2b755888-5d24-44f5-966f-31da96c7e360",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.productType",
+    "uniqueIdentifier": "4",
+    "data": {
+      "key": 4,
+      "code": "RESIDUAL_SPRAY"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538942045,
+      "lastModifiedTime": 1790055979649
+    }
+  }
+]

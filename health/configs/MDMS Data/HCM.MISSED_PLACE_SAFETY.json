@@ -1,0 +1,32 @@
+[
+  {
+    "tenantId": "qa",
+    "schemaCode": "HCM.MISSED_PLACE_SAFETY",
+    "uniqueIdentifier": "SAFE",
+    "data": {
+      "code": "SAFE",
+      "active": true
+    },
+    "isActive": true
+  },
+  {
+    "tenantId": "qa",
+    "schemaCode": "HCM.MISSED_PLACE_SAFETY",
+    "uniqueIdentifier": "CAUTION",
+    "data": {
+      "code": "CAUTION",
+      "active": true
+    },
+    "isActive": true
+  },
+  {
+    "tenantId": "qa",
+    "schemaCode": "HCM.MISSED_PLACE_SAFETY",
+    "uniqueIdentifier": "NOT_SAFE",
+    "data": {
+      "code": "NOT_SAFE",
+      "active": true
+    },
+    "isActive": true
+  }
+]

@@ -1,0 +1,313 @@
+{
+  "id": "428a9f87-7031-48a3-8b9b-a1fd78b164ed",
+  "tenantId": "qa",
+  "schemaCode": "HCM-ADMIN-CONSOLE.FormConfigTemplate",
+  "uniqueIdentifier": "STOCKRECONCILIATION.Oncho",
+  "data": {
+    "name": "STOCKRECONCILIATION",
+    "flows": [
+      {
+        "name": "stockReconciliationDetails",
+        "order": 1,
+        "pages": [
+          {
+            "page": "stockRecon",
+            "type": "object",
+            "label": "STOCKRECONCILIATION_STOCKRECONCILIATION_HEADING",
+            "order": 1,
+            "value": null,
+            "hidden": null,
+            "endDate": null,
+            "tooltip": null,
+            "helpText": null,
+            "readOnly": null,
+            "required": null,
+            "charCount": null,
+            "startDate": null,
+            "autoEnable": null,
+            "innerLabel": null,
+            "properties": [
+              {
+                "type": "dynamic",
+                "enums": [],
+                "label": "STOCKRECONCILIATION_STOCKRECONCILIATION_stockReconciliationCard_LABEL",
+                "order": 1,
+                "value": "",
+                "format": "custom",
+                "hidden": false,
+                "tooltip": "",
+                "helpText": "STOCKRECONCILIATION_STOCKRECONCILIATION_stockReconciliationCard_HELP_TEXT",
+                "infoText": "",
+                "readOnly": false,
+                "fieldName": "stockReconciliationCard",
+                "deleteFlag": false,
+                "innerLabel": "",
+                "systemDate": false,
+                "validations": [
+                  {
+                    "type": "required",
+                    "value": true,
+                    "message": "STOCKRECONCILIATION_STOCKRECONCILIATION_stockReconciliationCard_REQUIRED_ERROR"
+                  }
+                ],
+                "errorMessage": "STOCKRECONCILIATION_STOCKRECONCILIATIONDETAILS_stockReconciliationCard_ERROR",
+                "includeInForm": true,
+                "isMultiSelect": false
+              },
+              {
+                "type": "integer",
+                "label": "STOCKRECONCILIATION_STOCKRECONCILIATION_manualCount_LABEL",
+                "order": 2,
+                "value": "",
+                "format": "text",
+                "hidden": false,
+                "tooltip": "",
+                "helpText": "STOCKRECONCILIATION_STOCKRECONCILIATION_manualCount_HELP_TEXT",
+                "infoText": "",
+                "readOnly": false,
+                "fieldName": "manualCount",
+                "deleteFlag": false,
+                "innerLabel": "",
+                "systemDate": false,
+                "validations": [
+                  {
+                    "type": "required",
+                    "value": true,
+                    "message": "STOCKRECONCILIATION_STOCKRECONCILIATION_manualCount_REQUIRED_ERROR"
+                  },
+                  {
+                    "type": "min",
+                    "value": 0,
+                    "message": "STOCKRECONCILIATION_STOCKRECONCILIATION_manualCount_MIN_ERROR"
+                  }
+                ],
+                "errorMessage": "STOCKRECONCILIATION_STOCKRECONCILIATIONDETAILS_manualCount_ERROR",
+                "includeInForm": true,
+                "isMultiSelect": false
+              },
+              {
+                "type": "integer",
+                "label": "STOCK_IN_HAND",
+                "order": 2,
+                "value": 0,
+                "format": "text",
+                "hidden": true,
+                "tooltip": "",
+                "helpText": "",
+                "infoText": "",
+                "readOnly": true,
+                "fieldName": "stockInHand",
+                "deleteFlag": false,
+                "innerLabel": "",
+                "systemDate": false,
+                "validations": [],
+                "errorMessage": "",
+                "includeInForm": true,
+                "isMultiSelect": false
+              },
+              {
+                "type": "string",
+                "enums": [],
+                "label": "STOCKRECONCILIATION_STOCKRECONCILIATION_comments_LABEL",
+                "order": 3,
+                "value": "",
+                "format": "textArea",
+                "hidden": false,
+                "tooltip": "",
+                "helpText": "STOCKRECONCILIATION_STOCKRECONCILIATION_comments_HELP_TEXT",
+                "infoText": "",
+                "readOnly": false,
+                "fieldName": "comments",
+                "deleteFlag": false,
+                "innerLabel": "",
+                "systemDate": false,
+                "validations": [
+                  {
+                    "type": "required",
+                    "value": true,
+                    "message": "STOCKRECONCILIATION_STOCKRECONCILIATION_comments_REQUIRED_ERROR"
+                  }
+                ],
+                "errorMessage": "STOCKRECONCILIATION_STOCKRECONCILIATIONDETAILS_comments_ERROR",
+                "includeInForm": true,
+                "isMultiSelect": false,
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "type": "custom",
+                      "condition": "stockRecon.manualCount != stockRecon.stockInHand && stockRecon.stockReconciliationCard != ''"
+                    }
+                  ]
+                }
+              }
+            ],
+            "systemDate": null,
+            "actionLabel": "STOCKRECONCILIATION_STOCKRECONCILIATION_ACTION_LABEL",
+            "description": "STOCKRECONCILIATION_STOCKRECONCILIATION_DESCRIPTION",
+            "validations": null,
+            "includeInForm": null,
+            "isMultiSelect": null,
+            "includeInSummary": null
+          }
+        ],
+        "project": "LLIN-mz",
+        "version": 1,
+        "category": "STOCKRECONCILIATION",
+        "disabled": false,
+        "onAction": [
+          {
+            "actionType": "FETCH_TRANSFORMER_CONFIG",
+            "properties": {
+              "data": [],
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "STOCKRECONCILIATION_STOCKRECONCILIATIONDETAILS_MESSAGE"
+                  }
+                }
+              ],
+              "configName": "stockReconciliation"
+            }
+          },
+          {
+            "actionType": "CREATE_EVENT",
+            "properties": {
+              "entity": "STOCK_RECONCILIATION",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Failed to create stock."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [],
+              "name": "stockReconciliationSuccess",
+              "type": "TEMPLATE",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "STOCKRECONCILIATION_STOCKRECONCILIATIONSUCCESS_MESSAGE"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "isSelected": true,
+        "screenType": "FORM",
+        "initActions": [
+          {
+            "actionType": "SEARCH_EVENT",
+            "properties": {
+              "data": [
+                {
+                  "key": "projectId",
+                  "value": "{{singleton.selectedProject.id}}",
+                  "operation": "equals"
+                }
+              ],
+              "name": "projectFacility",
+              "type": "SEARCH_EVENT"
+            }
+          }
+        ],
+        "wrapperConfig": {
+          "filters": [],
+          "relations": [
+            {
+              "name": "facility",
+              "match": {
+                "field": "id",
+                "equalsFrom": "facilityId"
+              },
+              "entity": "FacilityModel"
+            },
+            {
+              "name": "productVariant",
+              "match": {
+                "field": "id",
+                "equalsFrom": "resource"
+              },
+              "entity": "ProductVariantModel"
+            }
+          ],
+          "rootEntity": "ProjectFacilityModel",
+          "groupByType": true,
+          "wrapperName": "InventoryWrapper",
+          "searchConfig": {
+            "select": [
+              "projectFacility",
+              "facility",
+              "productVariant",
+              "stock"
+            ],
+            "primary": "projectFacility"
+          }
+        }
+      },
+      {
+        "body": [
+          {
+            "type": "template",
+            "label": "STOCKRECONCILIATION_STOCKRECONCILIATIONSUCCESS_HEADING",
+            "format": "panelCard",
+            "fieldName": "stockReconciliationSuccessPanelCard",
+            "properties": {
+              "type": "success"
+            },
+            "description": "STOCKRECONCILIATION_STOCKRECONCILIATIONSUCCESS_DESCRIPTION",
+            "primaryAction": {
+              "type": "template",
+              "label": "STOCKRECONCILIATION_STOCKRECONCILIATIONSUCCESS_PRIMARY_ACTION_LABEL",
+              "format": "button",
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "type": "HOME"
+                  }
+                }
+              ],
+              "fieldName": "stockreconciliationsuccess_primaryAction",
+              "properties": {
+                "type": "primary"
+              }
+            }
+          }
+        ],
+        "name": "stockReconciliationSuccess",
+        "order": 2,
+        "footer": [],
+        "header": [],
+        "heading": "",
+        "category": "STOCKRECONCILIATION",
+        "screenType": "TEMPLATE",
+        "description": "",
+        "initActions": [],
+        "isSuccessorErrorScreen": true
+      }
+    ],
+    "order": 6,
+    "active": true,
+    "project": "Oncho",
+    "version": 1,
+    "disabled": false,
+    "isSelected": true,
+    "initialPage": "stockReconciliationDetails"
+  },
+  "isActive": true,
+  "auditDetails": {
+    "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "createdTime": 1777538672181,
+    "lastModifiedTime": 1791523981768
+  }
+}

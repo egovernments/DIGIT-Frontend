@@ -150,7 +150,8 @@
 
     .browse-text {
       text-align: center;
-      text-decoration: none;
+      text-decoration: underline;
+      font-weight: var(--digitv2-fontWeight-bold);
       color: var(--digitv2-lightTheme-primary);
       transition: color 0.3s;
     }
@@ -167,7 +168,7 @@
   margin-left: 0rem;
 
   .drag-drop {
-    color: #C5C5C5;
+    color: #6B6B6B;
   }
 
   .browse-text {

@@ -1,0 +1,306 @@
+[
+  {
+    "id": "0c9f2ae5-d160-47f9-bab8-5746597839e2",
+    "tenantId": "qa",
+    "schemaCode": "common-masters.CountryCodes",
+    "uniqueIdentifier": "ET",
+    "data": {
+      "code": "ET",
+      "name": "Ethiopia",
+      "active": true,
+      "dialCode": "+251"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1794375623227,
+      "lastModifiedTime": 1794375623227
+    }
+  },
+  {
+    "id": "14abee60-6c08-4a10-9b9d-e74fc9af8ed1",
+    "tenantId": "qa",
+    "schemaCode": "common-masters.CountryCodes",
+    "uniqueIdentifier": "PK",
+    "data": {
+      "code": "PK",
+      "name": "Pakistan",
+      "active": true,
+      "dialCode": "+92"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1794375623024,
+      "lastModifiedTime": 1794375623024
+    }
+  },
+  {
+    "id": "dd4b7cbb-927a-45e2-b808-0fe33502c22b",
+    "tenantId": "qa",
+    "schemaCode": "common-masters.CountryCodes",
+    "uniqueIdentifier": "NP",
+    "data": {
+      "code": "NP",
+      "name": "Nepal",
+      "active": true,
+      "dialCode": "+977"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1794375622924,
+      "lastModifiedTime": 1794375622924
+    }
+  },
+  {
+    "id": "ac38522c-e9d6-43a0-9fe6-5d26808c0ac2",
+    "tenantId": "qa",
+    "schemaCode": "common-masters.CountryCodes",
+    "uniqueIdentifier": "LK",
+    "data": {
+      "code": "LK",
+      "name": "Sri Lanka",
+      "active": true,
+      "dialCode": "+94"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1794375622727,
+      "lastModifiedTime": 1794375622727
+    }
+  },
+  {
+    "id": "0c97ec5b-3839-4799-ae4d-07e66e50f477",
+    "tenantId": "qa",
+    "schemaCode": "common-masters.CountryCodes",
+    "uniqueIdentifier": "BD",
+    "data": {
+      "code": "BD",
+      "name": "Bangladesh",
+      "active": true,
+      "dialCode": "+880"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1794375622621,
+      "lastModifiedTime": 1794375622621
+    }
+  },
+  {
+    "id": "977baa8d-e504-4bab-a761-a14efbbc3b95",
+    "tenantId": "qa",
+    "schemaCode": "common-masters.CountryCodes",
+    "uniqueIdentifier": "SA",
+    "data": {
+      "code": "SA",
+      "name": "Saudi Arabia",
+      "active": true,
+      "dialCode": "+966"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1794375622426,
+      "lastModifiedTime": 1794375622426
+    }
+  },
+  {
+    "id": "e48863ad-6a7a-4892-bdcd-e99f167347fc",
+    "tenantId": "qa",
+    "schemaCode": "common-masters.CountryCodes",
+    "uniqueIdentifier": "AE",
+    "data": {
+      "code": "AE",
+      "name": "UAE",
+      "active": true,
+      "dialCode": "+971"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1794375622325,
+      "lastModifiedTime": 1794375622325
+    }
+  },
+  {
+    "id": "0532b589-4345-488d-ac2d-4bb0429cbb67",
+    "tenantId": "qa",
+    "schemaCode": "common-masters.CountryCodes",
+    "uniqueIdentifier": "SG",
+    "data": {
+      "code": "SG",
+      "name": "Singapore",
+      "active": true,
+      "dialCode": "+65"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1794375622122,
+      "lastModifiedTime": 1794375622122
+    }
+  },
+  {
+    "id": "32a5cc8f-55ae-4ed2-bc15-2cd3ddd93487",
+    "tenantId": "qa",
+    "schemaCode": "common-masters.CountryCodes",
+    "uniqueIdentifier": "JP",
+    "data": {
+      "code": "JP",
+      "name": "Japan",
+      "active": true,
+      "dialCode": "+81"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1794375621923,
+      "lastModifiedTime": 1794375621923
+    }
+  },
+  {
+    "id": "636a1d53-9524-4306-a89b-516ba87c0ac3",
+    "tenantId": "qa",
+    "schemaCode": "common-masters.CountryCodes",
+    "uniqueIdentifier": "FR",
+    "data": {
+      "code": "FR",
+      "name": "France",
+      "active": true,
+      "dialCode": "+33"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1794375621825,
+      "lastModifiedTime": 1794375621825
+    }
+  },
+  {
+    "id": "9c46b6a9-c8ed-4359-a8c8-fdfee7d66e9d",
+    "tenantId": "qa",
+    "schemaCode": "common-masters.CountryCodes",
+    "uniqueIdentifier": "DE",
+    "data": {
+      "code": "DE",
+      "name": "Germany",
+      "active": true,
+      "dialCode": "+49"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1794375621723,
+      "lastModifiedTime": 1794375621723
+    }
+  },
+  {
+    "id": "24a2504e-0a2b-447e-8304-8c02fac2bd9e",
+    "tenantId": "qa",
+    "schemaCode": "common-masters.CountryCodes",
+    "uniqueIdentifier": "CA",
+    "data": {
+      "code": "CA",
+      "name": "Canada",
+      "active": true,
+      "dialCode": "+1"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1794375621534,
+      "lastModifiedTime": 1794375621534
+    }
+  },
+  {
+    "id": "48389c6e-13d0-4dde-8666-3506d0795c53",
+    "tenantId": "qa",
+    "schemaCode": "common-masters.CountryCodes",
+    "uniqueIdentifier": "AU",
+    "data": {
+      "code": "AU",
+      "name": "Australia",
+      "active": true,
+      "dialCode": "+61"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1794375621420,
+      "lastModifiedTime": 1794375621420
+    }
+  },
+  {
+    "id": "515f7766-4845-404a-a02f-58412f520f24",
+    "tenantId": "qa",
+    "schemaCode": "common-masters.CountryCodes",
+    "uniqueIdentifier": "GB",
+    "data": {
+      "code": "GB",
+      "name": "United Kingdom",
+      "active": true,
+      "dialCode": "+44"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1794375621222,
+      "lastModifiedTime": 1794375621222
+    }
+  },
+  {
+    "id": "49192e12-7bf3-45b4-8c68-661c63f16a2b",
+    "tenantId": "qa",
+    "schemaCode": "common-masters.CountryCodes",
+    "uniqueIdentifier": "US",
+    "data": {
+      "code": "US",
+      "name": "United States",
+      "active": true,
+      "dialCode": "+1"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1794375621029,
+      "lastModifiedTime": 1794375621029
+    }
+  },
+  {
+    "id": "ae977d21-6224-49ed-a289-2d3d6ae6f2f9",
+    "tenantId": "qa",
+    "schemaCode": "common-masters.CountryCodes",
+    "uniqueIdentifier": "IN",
+    "data": {
+      "code": "IN",
+      "name": "India",
+      "active": true,
+      "dialCode": "+91"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1794375620724,
+      "lastModifiedTime": 1794375620724
+    }
+  }
+]

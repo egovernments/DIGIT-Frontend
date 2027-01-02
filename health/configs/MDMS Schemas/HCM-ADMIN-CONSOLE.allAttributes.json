@@ -1,0 +1,52 @@
+{
+  "id": "bf0d271b-993b-43ab-9d50-4231e9e8a0b5",
+  "tenantId": "qa",
+  "code": "HCM-ADMIN-CONSOLE.allAttributes",
+  "description": null,
+  "definition": {
+    "type": "object",
+    "title": "Generated schema for Root",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "required": [
+      "key",
+      "code",
+      "i18nKey"
+    ],
+    "x-unique": [
+      "code"
+    ],
+    "properties": {
+      "key": {
+        "type": "number"
+      },
+      "code": {
+        "type": "string"
+      },
+      "i18nKey": {
+        "type": "string"
+      },
+      "projectTypes": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "valuesSchema": {
+        "type": "string"
+      },
+      "allowedOperators": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "isActive": true,
+  "auditDetails": {
+    "createdBy": "2f5ff063-7d48-419d-9d9d-2c30ef66d199",
+    "lastModifiedBy": "2f5ff063-7d48-419d-9d9d-2c30ef66d199",
+    "createdTime": 1777529931886,
+    "lastModifiedTime": 1777529931886
+  }
+}

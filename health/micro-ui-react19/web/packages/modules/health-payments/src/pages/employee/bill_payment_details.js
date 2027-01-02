@@ -1622,7 +1622,7 @@ const downloadOptions = [
               type="primary"
               style={{ flex: 1, textAlign: "center", padding: "1rem" }}
             >
-              <div style={{ fontSize: "13px", color: "#787878", marginBottom: "0.4rem" }}>
+              <div style={{ fontSize: "13px", color: "#6B6B6B", marginBottom: "0.4rem" }}>
                 {item.label}
               </div>
               <div style={{ fontSize: "22px", fontWeight: "700", color: "#0B4B66" }}>

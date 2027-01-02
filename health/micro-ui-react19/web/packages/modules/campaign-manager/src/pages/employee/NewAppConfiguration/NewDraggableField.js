@@ -1,7 +1,6 @@
 import React, { useRef } from "react";
 import PanelFieldDisplay from "./PanelFieldDisplay";
 import { useDrag, useDrop } from "react-dnd";
-import { HTML5Backend } from "react-dnd-html5-backend";
 import { useCustomT, useCustomTranslate } from "./hooks/useCustomT";
 const FIELD_TYPE = "FIELD";
 

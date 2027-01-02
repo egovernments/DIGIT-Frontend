@@ -13,7 +13,7 @@ import { downloadExcelWithCustomName } from "../../../utils";
 import { convertEpochToNewDateFormat } from "../../../utils/convertEpochToNewDateFormat";
 import QRButton from "../../../components/CreateCampaignComponents/QRButton";
 import { I18N_KEYS } from "../../../utils/i18nKeyConstants";
-import { srOnlyStyle } from "../../../utils";
+import { srOnlyStyle, activateOnKey } from "../../../utils";
 import useCampaignStore from "../../../hooks/useCampaignStore";
 import { getCampaignDeliveryMethods, getRoundType, usesDeliveryMethods } from "../../../utils/deliveryMethods";
 import { resetCreateCampaignData, campaignStore } from "../../../store/campaignStore";
@@ -905,6 +905,11 @@ const CampaignDetails = () => {
             <div
               className="hover"
               id={"campaign-details-edit-campaign-name"}
+              // Keyboard access for the pencil icon: Tab reaches it, Enter/Space click it.
+              role="button"
+              tabIndex={0}
+              aria-label={`${t(I18N_KEYS.APP_CONFIGURATION.EDIT)}: ${campaignData?.campaignName || ""}`}
+              onKeyDown={activateOnKey}
               onClick={() => {
                 navigate(
                   `/${window.contextPath}/employee/campaign/create-campaign?key=2&editName=${true}&id=${campaignData?.id}&draft=${isDraft}`
@@ -933,6 +938,11 @@ const CampaignDetails = () => {
         <div
           className="hover"
           style={{ height: "20px", width: "20px",display:"flex",alignItems:"center",justifyContent:"center",marginTop:"6px" }}
+          // Keyboard access for the pencil icon: Tab reaches it, Enter/Space click it.
+          role="button"
+          tabIndex={0}
+          aria-label={`${t(I18N_KEYS.APP_CONFIGURATION.EDIT)}: ${week || ""}`}
+          onKeyDown={activateOnKey}
           onClick={() => {
             if (campaignData?.status === "created") {
               navigate(
@@ -954,6 +964,11 @@ const CampaignDetails = () => {
           <div
             className="hover"
             style={{ height: "20px", width: "20px",display:"flex",alignItems:"center",justifyContent:"center",marginTop:"6px"}}
+            // Keyboard access for the pencil icon: Tab reaches it, Enter/Space click it.
+            role="button"
+            tabIndex={0}
+            aria-label={`${t(I18N_KEYS.APP_CONFIGURATION.EDIT)}: ${t(campaignData?.hierarchyType) || ""}`}
+            onKeyDown={activateOnKey}
             onClick={() => {
               navigate(
                 `/${window.contextPath}/employee/campaign/create-campaign?key=4&editName=${true}&id=${campaignData?.id}&draft=${isDraft}`

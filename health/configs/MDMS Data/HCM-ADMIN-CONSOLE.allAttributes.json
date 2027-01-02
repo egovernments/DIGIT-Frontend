@@ -1,0 +1,206 @@
+[
+  {
+    "id": "686d24f7-7cde-4835-b4f6-2465afc22c2e",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.allAttributes",
+    "uniqueIdentifier": "isPregnant",
+    "data": {
+      "key": 7,
+      "code": "isPregnant",
+      "i18nKey": "CAMPAIGN_ISPREGNANT_LABEL",
+      "projectTypes": ["Oncho", "DEFAULT", "Schisto", "NTD1"],
+      "valuesSchema": "HCM-ADMIN-CONSOLE.isPregnant",
+      "allowedOperators": ["EQUAL_TO"]
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777534089463,
+      "lastModifiedTime": 1790055930772
+    }
+  },
+  {
+    "id": "282799be-ebf2-4040-b8d9-248dd674e76a",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.allAttributes",
+    "uniqueIdentifier": "maxCount",
+    "data": {
+      "key": 2,
+      "code": "maxCount",
+      "i18nKey": "CAMPAIGN_MAXCOUNT_BEDNET_INDIVIDUAL_LABEL",
+      "projectTypes": ["Bednet", "DEFAULT"],
+      "allowedOperators": [
+        "IN_BETWEEN",
+        "EQUAL_TO",
+        "NOT_EQUAL_TO",
+        "GREATER_THAN_EQUAL_TO",
+        "LESS_THAN_EQUAL_TO",
+        "LESS_THAN",
+        "GREATER_THAN"
+      ]
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777534089385,
+      "lastModifiedTime": 1790055930825
+    }
+  },
+  {
+    "id": "b5f0520d-dc0e-4561-897b-c2f2de72407b",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.allAttributes",
+    "uniqueIdentifier": "memberCount",
+    "data": {
+      "key": 1,
+      "code": "memberCount",
+      "i18nKey": "CAMPAIGN_BEDNET_INDIVIDUAL_LABEL",
+      "projectTypes": ["DEFAULT", "Bednet"],
+      "allowedOperators": [
+        "IN_BETWEEN",
+        "EQUAL_TO",
+        "NOT_EQUAL_TO",
+        "GREATER_THAN_EQUAL_TO",
+        "LESS_THAN_EQUAL_TO",
+        "LESS_THAN",
+        "GREATER_THAN"
+      ]
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777534089268,
+      "lastModifiedTime": 1790055930934
+    }
+  },
+  {
+    "id": "b0373faa-f508-4cfa-aebb-684f28ed75c5",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.allAttributes",
+    "uniqueIdentifier": "type_of_structure",
+    "data": {
+      "key": 2,
+      "code": "type_of_structure",
+      "i18nKey": "TYPE_OF_STRUCTURE",
+      "projectTypes": ["DEFAULT", "IRS-mz"],
+      "valuesSchema": "HCM.HOUSE_STRUCTURE_TYPES",
+      "allowedOperators": ["EQUAL_TO"]
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777534089190,
+      "lastModifiedTime": 1790055931033
+    }
+  },
+  {
+    "id": "b645ada6-43c5-400b-b324-f175de0c9763",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.allAttributes",
+    "uniqueIdentifier": "age",
+    "data": {
+      "key": 3,
+      "code": "age",
+      "i18nKey": "CAMPAIGN_ATTRIBUTE_AGE",
+      "projectTypes": [
+        "MR-DN",
+        "DEFAULT",
+        "NTD1",
+        "Oncho",
+        "Schisto",
+        "POLIO",
+        "Immunisation",
+        "CO-DELIVERY",
+        "AZT"
+      ],
+      "allowedOperators": [
+        "IN_BETWEEN",
+        "EQUAL_TO",
+        "NOT_EQUAL_TO",
+        "GREATER_THAN_EQUAL_TO",
+        "LESS_THAN_EQUAL_TO",
+        "LESS_THAN",
+        "GREATER_THAN"
+      ]
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
+      "createdTime": 1777534089112,
+      "lastModifiedTime": 1796022612615
+    }
+  },
+  {
+    "id": "d6775a91-7f3b-4afb-b568-6244a4a90a85",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.allAttributes",
+    "uniqueIdentifier": "height",
+    "data": {
+      "key": 4,
+      "code": "height",
+      "i18nKey": "CAMPAIGN_ATTRIBUTE_HEIGHT",
+      "projectTypes": ["DEFAULT", "Oncho", "INT-CAMP", "CO-DELIVERY", "AZT"]
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
+      "createdTime": 1777534089020,
+      "lastModifiedTime": 1796022637827
+    }
+  },
+  {
+    "id": "78a9613c-a490-4295-a95b-f9b9ea69e868",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.allAttributes",
+    "uniqueIdentifier": "weight",
+    "data": {
+      "key": 5,
+      "code": "weight",
+      "i18nKey": "CAMPAIGN_ATTRIBUTE_WEIGHT",
+      "projectTypes": ["DEFAULT", "Oncho", "INT-CAMP", "CO-DELIVERY", "AZT"],
+      "allowedOperators": [
+        "IN_BETWEEN",
+        "EQUAL_TO",
+        "NOT_EQUAL_TO",
+        "GREATER_THAN_EQUAL_TO",
+        "LESS_THAN_EQUAL_TO",
+        "LESS_THAN",
+        "GREATER_THAN"
+      ]
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
+      "createdTime": 1777534088950,
+      "lastModifiedTime": 1796022657023
+    }
+  },
+  {
+    "id": "c02b40b8-8836-4d08-af5f-4f1b76673dda",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.allAttributes",
+    "uniqueIdentifier": "gender",
+    "data": {
+      "key": 6,
+      "code": "gender",
+      "i18nKey": "CAMPAIGN_ATTRIBUTE_GENDER",
+      "projectTypes": ["DEFAULT", "Oncho"],
+      "valuesSchema": "common-masters.GenderType",
+      "allowedOperators": ["EQUAL_TO"]
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777534088883,
+      "lastModifiedTime": 1790055931331
+    }
+  }
+]

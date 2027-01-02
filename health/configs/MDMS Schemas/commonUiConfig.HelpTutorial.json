@@ -1,0 +1,67 @@
+{
+  "id": "6225ecb3-3287-4c78-b777-e5b747fcff3c",
+  "tenantId": "qa",
+  "code": "commonUiConfig.HelpTutorial",
+  "description": null,
+  "definition": {
+    "type": "object",
+    "title": "Generated schema for Root",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "required": [
+      "module",
+      "helpContent"
+    ],
+    "x-unique": [
+      "module"
+    ],
+    "properties": {
+      "module": {
+        "type": "string"
+      },
+      "helpContent": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "url",
+            "title",
+            "icon"
+          ],
+          "properties": {
+            "url": {
+              "type": "string"
+            },
+            "icon": {
+              "type": "string"
+            },
+            "order": {
+              "type": "number"
+            },
+            "pages": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "title": {
+              "type": "string"
+            },
+            "actionText": {
+              "type": "string"
+            },
+            "iconBackground": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "isActive": true,
+  "auditDetails": {
+    "createdBy": "2f5ff063-7d48-419d-9d9d-2c30ef66d199",
+    "lastModifiedBy": "2f5ff063-7d48-419d-9d9d-2c30ef66d199",
+    "createdTime": 1777023153303,
+    "lastModifiedTime": 1777023153303
+  }
+}

@@ -20,7 +20,7 @@ const SummaryCard = ({ card, index }) => {
     <Card style={{ borderRadius: "12px" }}>
       <div style={{ fontSize: "14px", fontWeight: 700, color: "#505A5F" }}>{t(card.label)}</div>
       <div style={{ fontSize: "32px", fontWeight: 700, color: isWarning ? "#C84C0E" : "#0B4B66" }}>{card.value}</div>
-      <div style={{ fontSize: "12px", color: "#787878" }}>{t(card.description)}</div>
+      <div style={{ fontSize: "12px", color: "#6B6B6B" }}>{t(card.description)}</div>
     </Card>
   );
 };
@@ -237,7 +237,7 @@ const UserActivity = () => {
       cell: (row) => (
         <div>
           <div style={{ fontWeight: 600, color: "#0B4B66" }}>{row.userName}</div>
-          <div style={{ fontSize: "12px", color: "#787878" }}>{row.userId}</div>
+          <div style={{ fontSize: "12px", color: "#6B6B6B" }}>{row.userId}</div>
         </div>
       ),
       sortable: true,
@@ -335,7 +335,7 @@ const UserActivity = () => {
               </span>
             </HeaderComponent>
 
-            <div style={{ fontSize: "14px", color: "#787878", marginTop: "8px" }}>
+            <div style={{ fontSize: "14px", color: "#6B6B6B", marginTop: "8px" }}>
               {t(I18N_KEYS.USER_ACTIVITY.DEVICE_MANAGEMENT_DESC)}
             </div>
           </div>
@@ -387,7 +387,7 @@ const UserActivity = () => {
               select={(val) => setBoundaryFilter(val.code)}
             />
           </div>
-          <div style={{ marginLeft: "auto", fontSize: "13px", color: "#787878" }}>
+          <div style={{ marginLeft: "auto", fontSize: "13px", color: "#6B6B6B" }}>
             {`${t(I18N_KEYS.USER_ACTIVITY.SHOWING)} {filteredData.length} ${t(I18N_KEYS.USER_ACTIVITY.OF)} {enrichedData.length} ${t(I18N_KEYS.USER_ACTIVITY.USERS)}`}
           </div>
         </div>
@@ -400,7 +400,7 @@ const UserActivity = () => {
             pagination
             paginationPerPage={5}
             progressComponent={<Loader />}
-            noDataComponent={<div style={{ padding: "24px", color: "#787878" }}>{t(I18N_KEYS.USER_ACTIVITY.NO_DATA)}</div>}
+            noDataComponent={<div style={{ padding: "24px", color: "#6B6B6B" }}>{t(I18N_KEYS.USER_ACTIVITY.NO_DATA)}</div>}
             className={`data-table user-tracking-inbox-table`}
             sortIcon={<SVG.ArrowUpward width={"16px"} height={"16px"} fill={"#0b4b66"} />}
             persistTableHead

@@ -339,7 +339,7 @@ const UserProfilePopup = ({ user, onClose, dateRange }) => {
       selector: (row) => row.gps,
       minWidth: "140px",
       grow: 1,
-      style: { color: "#787878" },
+      style: { color: "#6B6B6B" },
     },
   ], [t]);
 
@@ -371,7 +371,7 @@ const UserProfilePopup = ({ user, onClose, dateRange }) => {
               <span style={{ color: "#0b4b66" }}>{user.userName}</span>
               <Tag label={online ? t(I18N_KEYS.USER_ACTIVITY.ONLINE) : t(I18N_KEYS.USER_ACTIVITY.OFFLINE)} type={online ? "success" : "error"} showIcon={true} className={"user-profile-popup-tag"} stroke={true}/>
             </div>
-            <span style={{ color: "#787878", fontSize: "14px" }}>{`${user.userId} · ${t("HCM_ROLE_" + (user.role || "").toUpperCase())} · ${user.geoBoundary}`}</span>
+            <span style={{ color: "#6B6B6B", fontSize: "14px" }}>{`${user.userId} · ${t("HCM_ROLE_" + (user.role || "").toUpperCase())} · ${user.geoBoundary}`}</span>
           </div>
         </div>
       }
@@ -393,7 +393,7 @@ const UserProfilePopup = ({ user, onClose, dateRange }) => {
           <Card key={card.label} style={{ borderRadius: "12px", border: "1px solid #D6D5D4" }}>
             <div style={{ fontSize: "14px", fontWeight: 700, color: "#505A5F" }}>{t(card.label)}</div>
             <div style={{ fontSize: "24px", fontWeight: 700, color: card.color }}>{card.value}</div>
-            <div style={{ fontSize: "12px", color: "#787878" }}>{card.description}</div>
+            <div style={{ fontSize: "12px", color: "#6B6B6B" }}>{card.description}</div>
           </Card>
         ))}
       </div>
@@ -458,7 +458,7 @@ const UserProfilePopup = ({ user, onClose, dateRange }) => {
           pagination
           paginationPerPage={10}
           progressComponent={<Loader />}
-          noDataComponent={<div style={{ padding: "24px", color: "#787878" }}>{t(I18N_KEYS.USER_ACTIVITY.NO_DATA)}</div>}
+          noDataComponent={<div style={{ padding: "24px", color: "#6B6B6B" }}>{t(I18N_KEYS.USER_ACTIVITY.NO_DATA)}</div>}
           sortIcon={<SVG.ArrowUpward width={"14px"} height={"14px"} fill={"#0b4b66"} />}
           persistTableHead
           paginationComponentOptions={{ rowsPerPageText: t(I18N_KEYS.COMMON.CS_COMMON_ROWS_PER_PAGE) }}

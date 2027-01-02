@@ -2,7 +2,13 @@ import React, { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { I18N_KEYS } from "../../../utils/i18nKeyConstants";
 import { useNavigate } from "react-router-dom";
-import { Tag, Button, CardText, Card, Toast } from "@egovernments/digit-ui-components";
+import {
+  Tag,
+  Button,
+  CardText,
+  Card,
+  Toast,
+} from "@egovernments/digit-ui-components";
 import getMDMSUrl from "../../../utils/getMDMSUrl";
 import useCampaignStore from "../../../hooks/useCampaignStore";
 import {
@@ -32,7 +38,10 @@ const CampaignTemplateRowCard = ({ key, rowData, tabData }) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const tenantId = Digit.ULBService.getCurrentTenantId();
-  const [params, setParams, clearParams] = useCampaignStore("HCM_ADMIN_CONSOLE_DATA", {});
+  const [params, setParams, clearParams] = useCampaignStore(
+    "HCM_ADMIN_CONSOLE_DATA",
+    {},
+  );
   const [showToast, setShowToast] = useState(null);
 
   const templateName = rowData?.data?.name || "NA";
@@ -42,22 +51,25 @@ const CampaignTemplateRowCard = ({ key, rowData, tabData }) => {
   const disease = rowData?.data?.disease || "";
 
   // Fetch project types from MDMS to get full project type data
-  const reqCriteria = useMemo(() => ({
-    url: `${getMDMSUrl(true)}/v1/_search`,
-    params: { tenantId },
-    body: {
-      MdmsCriteria: {
-        tenantId: tenantId,
-        moduleDetails: [
-          {
-            moduleName: "HCM-PROJECT-TYPES",
-            masterDetails: [{ name: "projectTypes" }],
-          },
-        ],
+  const reqCriteria = useMemo(
+    () => ({
+      url: `${getMDMSUrl(true)}/v1/_search`,
+      params: { tenantId },
+      body: {
+        MdmsCriteria: {
+          tenantId: tenantId,
+          moduleDetails: [
+            {
+              moduleName: "HCM-PROJECT-TYPES",
+              masterDetails: [{ name: "projectTypes" }],
+            },
+          ],
+        },
       },
-    },
-    changeQueryName: `projectTypes_${projectTypeCode}`,
-  }), [tenantId, projectTypeCode]);
+      changeQueryName: `projectTypes_${projectTypeCode}`,
+    }),
+    [tenantId, projectTypeCode],
+  );
 
   const { data: projectTypesData } = Digit.Hooks.useCustomAPIHook({
     ...reqCriteria,
@@ -68,7 +80,8 @@ const CampaignTemplateRowCard = ({ key, rowData, tabData }) => {
 
   // Find the matching project type from MDMS data
   const projectTypeData = useMemo(() => {
-    const projectTypes = projectTypesData?.MdmsRes?.["HCM-PROJECT-TYPES"]?.projectTypes || [];
+    const projectTypes =
+      projectTypesData?.MdmsRes?.["HCM-PROJECT-TYPES"]?.projectTypes || [];
     return projectTypes.find((pt) => pt.code === projectTypeCode);
   }, [projectTypesData, projectTypeCode]);
 
@@ -119,9 +132,15 @@ const CampaignTemplateRowCard = ({ key, rowData, tabData }) => {
       {/* Left side - Image */}
       <div className="campaign-template-image-container">
         {imageUrl ? (
-          <img src={imageUrl} alt={imageAlt} className="campaign-template-image" />
+          <img
+            src={imageUrl}
+            alt={imageAlt}
+            className="campaign-template-image"
+          />
         ) : (
-          <div className="campaign-template-no-image">{t(I18N_KEYS.COMPONENTS.NO_IMAGE)}</div>
+          <div className="campaign-template-no-image">
+            {t(I18N_KEYS.COMPONENTS.NO_IMAGE)}
+          </div>
         )}
       </div>
 
@@ -159,19 +178,28 @@ const CampaignTemplateRowCard = ({ key, rowData, tabData }) => {
               onClick={() => {
                 // Check if project type data is loaded
                 if (!projectTypesData) {
-                  setShowToast({ key: "warning", label: t(I18N_KEYS.COMPONENTS.HCM_PROJECT_TYPE_LOADING) });
+                  setShowToast({
+                    key: "warning",
+                    label: t(I18N_KEYS.COMPONENTS.HCM_PROJECT_TYPE_LOADING),
+                  });
                   return;
                 }
 
                 // Get project types from the API response
-                const projectTypes = projectTypesData?.MdmsRes?.["HCM-PROJECT-TYPES"]?.projectTypes || [];
-                const matchedProjectType = projectTypes.find((pt) => pt.code === projectTypeCode);
+                const projectTypes =
+                  projectTypesData?.MdmsRes?.["HCM-PROJECT-TYPES"]
+                    ?.projectTypes || [];
+                const matchedProjectType = projectTypes.find(
+                  (pt) => pt.code === projectTypeCode,
+                );
 
                 // Check if the project type from template exists in available options
                 if (!matchedProjectType) {
                   setShowToast({
                     key: "error",
-                    label: t("HCM_PROJECT_TYPE_NOT_FOUND", { projectType: projectTypeCode })
+                    label: t("HCM_PROJECT_TYPE_NOT_FOUND", {
+                      projectType: projectTypeCode,
+                    }),
                   });
                   return;
                 }
@@ -222,7 +250,6 @@ const CampaignTemplateRowCard = ({ key, rowData, tabData }) => {
               }}
             />
           </div>
-
         </div>
 
         <div className="campaign-template-tit-des-wrap">

@@ -1,0 +1,36 @@
+[
+  {
+    "id": "83661c4f-09b8-4bc3-a49f-79f0578086bc",
+    "tenantId": "qa",
+    "schemaCode": "HCM.ID_TYPE_OPTIONS_POPULATOR",
+    "uniqueIdentifier": "DEFAULT",
+    "data": {
+      "code": "DEFAULT",
+      "name": "DEFAULT"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777540013686,
+      "lastModifiedTime": 1790056006635
+    }
+  },
+  {
+    "id": "a1116b09-af97-4c6d-a4e4-ef46f197f803",
+    "tenantId": "qa",
+    "schemaCode": "HCM.ID_TYPE_OPTIONS_POPULATOR",
+    "uniqueIdentifier": "UNIQUE_BENEFICIARY_ID",
+    "data": {
+      "code": "UNIQUE_BENEFICIARY_ID",
+      "name": "UNIQUE_BENEFICIARY_ID"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "b43b260c-f620-45d3-a43f-f53148f87f15",
+      "createdTime": 1777540013636,
+      "lastModifiedTime": 1792401283759
+    }
+  }
+]

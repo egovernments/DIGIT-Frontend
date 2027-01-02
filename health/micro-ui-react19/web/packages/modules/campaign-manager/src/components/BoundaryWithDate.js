@@ -4,6 +4,7 @@ import { LabelFieldPair, Header } from "@egovernments/digit-ui-react-components"
 import { Card, FieldV1 } from "@egovernments/digit-ui-components";
 import { DustbinIcon } from "./icons/DustbinIcon";
 import { I18N_KEYS } from "../utils/i18nKeyConstants";
+import { activateOnKey } from "../utils";
 
 const BoundaryWithDate = ({ project, props, onSelect, dateReducerDispatch, canDelete, onDeleteCard, usesDeliveryStrategies }) => {
   const { t } = useTranslation();
@@ -130,7 +131,15 @@ const BoundaryWithDate = ({ project, props, onSelect, dateReducerDispatch, canDe
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <Header className="header">{t(`${project?.address?.boundary}`)}</Header>
         {canDelete && (
-          <div className="delete-resource-icon" onClick={onDeleteCard}>
+          <div
+            className="delete-resource-icon"
+            onClick={onDeleteCard}
+            // Keyboard access for the dustbin icon: Tab reaches it, Enter/Space click it.
+            role="button"
+            tabIndex={0}
+            aria-label={`${t(I18N_KEYS.COMMON.DELETE)}: ${t(`${project?.address?.boundary}`)}`}
+            onKeyDown={activateOnKey}
+          >
             <DustbinIcon />
           </div>
         )}

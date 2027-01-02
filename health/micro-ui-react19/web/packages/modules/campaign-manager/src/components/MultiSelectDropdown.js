@@ -310,7 +310,14 @@ const Menu = ({
         <div style={style} key={index} className={`digit-nested-category ${addSelectAllCheck ? "selectAll" : ""}`}>
           <div className="digit-category-name">{t(option[optionsKey])}</div>
           {addCategorySelectAllCheck && (
-            <div className="digit-category-selectAll" onClick={() => handleCategorySelection(option)}>
+            <label
+              className="digit-category-selectAll"
+              onClick={(e) => {
+                // A click on the label text would also click the checkbox; stop that so it toggles once.
+                if (e.target.tagName !== "INPUT") e.preventDefault();
+                handleCategorySelection(option);
+              }}
+            >
               <div className="category-selectAll-label">{categorySelectAllLabel ? categorySelectAllLabel : t(I18N_KEYS.COMMON.SELECT_ALL)}</div>
               {/* Named for screen readers: the visible text sits in a sibling div, so the checkbox
                   itself had no accessible name (axe label). */}
@@ -322,7 +329,7 @@ const Menu = ({
               <div className={`digit-multiselectdropodwn-custom-checkbox-selectAll`}>
                 <SVG.Check width="20px" height="20px" fill={primaryIconColor} />
               </div>
-            </div>
+            </label>
           )}
         </div>
       );
@@ -946,7 +953,7 @@ const MultiSelectDropdown = ({
     const isSelected = selectedCodesSet.has(option.code);
     const isFrozen = disableClearAll === false ? false : frozenCodesSet.has(option.code);
     return (
-      <div
+      <label
         key={index}
         className={`digit-multiselectdropodwn-menuitem ${variant ? variant : ""} ${isSelected ? "checked" : ""} ${
           index === optionIndex && !isSelected ? "keyChange" : ""
@@ -991,12 +998,12 @@ const MultiSelectDropdown = ({
           </div>
           {variant === "nestedtextmultiselect" && option.description && <div className="option-description">{option.description}</div>}
         </div>
-      </div>
+      </label>
     );
   });
 
   const selectAllOption = addSelectAllCheck && (
-    <div className={`digit-multiselectdropodwn-menuitem ${variant ? variant : ""} ${addSelectAllCheck ? "selectAll" : ""}`}>
+    <label className={`digit-multiselectdropodwn-menuitem ${variant ? variant : ""} ${addSelectAllCheck ? "selectAll" : ""}`}>
       {/* Named for screen readers: the visible text sits in a sibling <p> (axe label). */}
       <input
         type="checkbox"
@@ -1008,7 +1015,7 @@ const MultiSelectDropdown = ({
         <SVG.Check width="20px" height="20px" fill={primaryIconColor} />
       </div>
       <p className={`digit-label ${addSelectAllCheck ? "selectAll" : ""}`}>{selectAllLabel ? selectAllLabel : t(I18N_KEYS.COMMON.SELECT_ALL)}</p>
-    </div>
+    </label>
   );
   return (
     <div style={{ position: "relative" }}>

@@ -1,0 +1,104 @@
+[
+  {
+    "id": "00152b72-635b-454a-af10-5fb784bbe166",
+    "tenantId": "qa",
+    "schemaCode": "commonUiConfig.HelpTutorial",
+    "uniqueIdentifier": "campaign",
+    "data": {
+      "module": "campaign",
+      "helpContent": [
+        {
+          "url": "https://app.supademo.com/demo/cmdmpgj9c2htk1c4cakldghl9?preview=true&step=28",
+          "icon": "https://egov-dev-assets.s3.ap-south-1.amazonaws.com/hcm/helpimages/proximity.png",
+          "order": 0,
+          "pages": [
+            "app-modules",
+            "app-features",
+            "app-configuration-redesign"
+          ],
+          "title": "CMN_CAMP_START_CONFIG_FORMS",
+          "iconBackground": "#F6F0E8"
+        },
+        {
+          "url": "https://app.supademo.com/demo/cmdmpgj9c2htk1c4cakldghl9?preview=true&step=28",
+          "icon": "https://egov-dev-assets.s3.ap-south-1.amazonaws.com/hcm/helpimages/mapView.png",
+          "order": 1,
+          "pages": [
+            "app-modules",
+            "app-features",
+            "app-configuration-redesign"
+          ],
+          "title": "CMN_CAMP_HOW_TO_CONFIG_MAPVIEW",
+          "iconBackground": "#F6EBE8"
+        },
+        {
+          "url": "https://youtu.be/_yxD9Wjqkfw?feature=shared",
+          "icon": "https://egov-dev-assets.s3.ap-south-1.amazonaws.com/hcm/helpimages/qrScanner.png",
+          "order": 2,
+          "pages": [
+            "app-modules",
+            "app-features",
+            "app-configuration-redesign"
+          ],
+          "title": "CMN_CAMP_PREVIEW_APPLICATIONS",
+          "iconBackground": "#F1F6E8"
+        },
+        {
+          "url": "https://youtu.be/_yxD9Wjqkfw?feature=shared",
+          "icon": "https://egov-dev-assets.s3.ap-south-1.amazonaws.com/hcm/helpimages/proximity.png",
+          "order": 3,
+          "pages": [
+            "app-modules",
+            "app-features",
+            "app-configuration-redesign"
+          ],
+          "title": "CMN_CAMP_OFFLINE_QR_SCANNER",
+          "iconBackground": "#E8F4F6"
+        },
+        {
+          "url": "https://youtu.be/md9fSJU0BSo?feature=shared",
+          "icon": "https://egov-dev-assets.s3.ap-south-1.amazonaws.com/hcm/helpimages/qrScanner.png",
+          "order": 4,
+          "pages": [
+            "app-modules",
+            "app-features",
+            "app-configuration-redesign"
+          ],
+          "title": "CMN_CAMP_OFFLINE_DATA_SHARING",
+          "iconBackground": "#F1F6E8"
+        },
+        {
+          "url": "https://youtu.be/_yxD9Wjqkfw?feature=shared",
+          "icon": "https://egov-dev-assets.s3.ap-south-1.amazonaws.com/hcm/helpimages/mapView.png",
+          "order": 5,
+          "pages": [
+            "app-modules",
+            "app-features",
+            "app-configuration-redesign"
+          ],
+          "title": "CMN_CAMP_HOW_TO_CONFIG_LOCATIONTAG",
+          "iconBackground": "#F6EBE8"
+        },
+        {
+          "url": "https://youtu.be/_yxD9Wjqkfw?feature=shared",
+          "icon": "https://egov-dev-assets.s3.ap-south-1.amazonaws.com/hcm/helpimages/mapView.png",
+          "order": 6,
+          "pages": [
+            "app-modules",
+            "app-features",
+            "app-configuration-redesign"
+          ],
+          "title": "CMN_CAMP_HOW_TO_CONFIG_ADMIN_AREA",
+          "iconBackground": "#F6EBE8"
+        }
+      ]
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777528743883,
+      "lastModifiedTime": 1790055906403
+    }
+  }
+]

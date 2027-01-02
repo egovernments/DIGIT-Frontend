@@ -51,7 +51,9 @@ const HCMCommodityRowCard = ({ key, rowData, tabData }) => {
       <Card className={"digit-results-card-component"}>
         {/* Heading and Tags */}
         <div className="digit-results-card-heading-tags-wrapper">
-          <div className="digit-results-card-heading">{rowData?.name}</div>
+          {/* role="heading" lets screen-reader users jump between cards by heading. Kept a <div>
+              so its styling is unchanged. */}
+          <div className="digit-results-card-heading" role="heading" aria-level={2}>{rowData?.name}</div>
           <div className="digit-results-card-tags">
             {tagElements &&
               Object.entries(tagElements)?.map(([key, tag]) => (

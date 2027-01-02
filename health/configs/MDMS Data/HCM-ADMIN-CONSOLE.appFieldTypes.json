@@ -1,0 +1,78 @@
+[
+  {
+    "id": "f4f64985-78a8-443a-890d-1e31d2127ab7",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.appFieldTypes",
+    "uniqueIdentifier": "Short Answer",
+    "data": {
+      "code": "Short Answer",
+      "type": [
+        "checklist"
+      ]
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790055933124,
+      "lastModifiedTime": 1790055933124
+    }
+  },
+  {
+    "id": "fedf3114-ce71-435f-8df5-15c2b90fa21e",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.appFieldTypes",
+    "uniqueIdentifier": "Number",
+    "data": {
+      "code": "Number",
+      "type": [
+        "checklist"
+      ]
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790055933068,
+      "lastModifiedTime": 1790055933068
+    }
+  },
+  {
+    "id": "8cd77765-3854-4bc0-9b0c-257eaec14c80",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.appFieldTypes",
+    "uniqueIdentifier": "SingleValueList",
+    "data": {
+      "code": "SingleValueList",
+      "type": [
+        "checklist"
+      ]
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777534144855,
+      "lastModifiedTime": 1790055933373
+    }
+  },
+  {
+    "id": "2fcbb2d0-96ca-4bdb-99be-9ece40e07db0",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.appFieldTypes",
+    "uniqueIdentifier": "MultiValueList",
+    "data": {
+      "code": "MultiValueList",
+      "type": [
+        "checklist"
+      ]
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777534144747,
+      "lastModifiedTime": 1790055933324
+    }
+  }
+]

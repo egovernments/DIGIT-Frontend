@@ -129,6 +129,8 @@ export const useProcessData = async (data, hierarchyType, type, tenantId, id, ba
             }
         } catch (error) {
             console.error("Error while fetching data:", error);
+            // Wait before retrying, so a failing request does not turn into a tight loop.
+            await new Promise((resolve) => setTimeout(resolve, retryInterval));
         }
     }
     if (Error.isError) {

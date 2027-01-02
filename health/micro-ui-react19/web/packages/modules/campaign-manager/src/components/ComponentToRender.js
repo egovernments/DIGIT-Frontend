@@ -137,12 +137,6 @@ const ComponentToRender = ({ field, t: customT, selectedField, isSelected }) => 
   // its code, so editing a name does not disturb the preview.
   const optionCodes = useMemo(() => (options || []).map((option) => option?.code).join("|"), [options]);
 
-  // TEMPORARY diagnostic - remove once the stale selection count is confirmed fixed
-  if (typeof window !== "undefined" && window.__appConfig_debugOptions) {
-    // eslint-disable-next-line no-console
-    console.log("[preview]", field?.fieldName, "optionCount=", (options || []).length, "key=", optionCodes);
-  }
-
   return (
     <div ref={fieldRef}>
       <FieldV1

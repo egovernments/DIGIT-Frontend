@@ -1,0 +1,26 @@
+{
+  "id": "21bc356a-da57-4323-81cb-a36a663c520a",
+  "tenantId": "qa",
+  "code": "HCM-ADMIN-CONSOLE.FormConfigTemplate",
+  "description": null,
+  "definition": {
+    "type": "object",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "required": [
+      "name",
+      "project"
+    ],
+    "x-unique": [
+      "name",
+      "project"
+    ],
+    "additionalProperties": true
+  },
+  "isActive": true,
+  "auditDetails": {
+    "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "lastModifiedBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "createdTime": 1777538599721,
+    "lastModifiedTime": 1777538599721
+  }
+}

@@ -336,8 +336,12 @@ const AppConfigurationWrapper = ({ flow = "REGISTRATION-DELIVERY", flowName, pag
                         fieldLabel: field?.label || field?.fieldName || "Unknown Field",
                         panelLabel: panelItem.label,
                         message: `VALIDATION_TOGGLE_VALUE_REQUIRED`,
+                        // toggleName is the switch that was turned on, fieldName the field it sits
+                        // on. Named the same way everywhere, so one message reads the same wherever
+                        // it comes from.
                         messageParams: {
-                          fieldName: t(Digit.Utils.locale.getTransformedLocale(`FIELD_DRAWER_LABEL_${panelItem.label}`)) || panelItem.label
+                          toggleName: t(Digit.Utils.locale.getTransformedLocale(`FIELD_DRAWER_LABEL_${panelItem.label}`)) || panelItem.label,
+                          fieldName: translateFieldLabel(field)
                         },
                         tab: tabKey,
                       });
@@ -354,7 +358,8 @@ const AppConfigurationWrapper = ({ flow = "REGISTRATION-DELIVERY", flowName, pag
                             panelLabel: panelItem.label,
                             message: `VALIDATION_TOGGLE_LOCALIZED_VALUE_EMPTY`,
                             messageParams: {
-                              fieldName: t(Digit.Utils.locale.getTransformedLocale(`FIELD_DRAWER_LABEL_${panelItem.label}`)) || panelItem.label
+                              toggleName: t(Digit.Utils.locale.getTransformedLocale(`FIELD_DRAWER_LABEL_${panelItem.label}`)) || panelItem.label,
+                              fieldName: translateFieldLabel(field)
                             },
                             tab: tabKey,
                           });
@@ -410,6 +415,11 @@ const AppConfigurationWrapper = ({ flow = "REGISTRATION-DELIVERY", flowName, pag
                   fieldLabel: field?.label || field?.fieldName || "Unknown Field",
                   panelLabel: panelItem.label,
                   message: "AT_LEAST_ONE_FIELD_MUST_BE_SELECTED",
+                  // Names the card the user has to go and fix. A page can hold several label pair
+                  // lists, so without it the message is the same for all of them.
+                  messageParams: {
+                    fieldName: translateFieldLabel(field)
+                  },
                   tab: tabKey,
                 });
               }

@@ -3,7 +3,6 @@ import React, { useState, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router-dom";
 import { Toast } from "@egovernments/digit-ui-components";
-import _ from "lodash";
 import { ConfigureAppConfig } from "../../configs/ConfigureAppConfig";
 import { I18N_KEYS } from "../../utils/i18nKeyConstants";
 

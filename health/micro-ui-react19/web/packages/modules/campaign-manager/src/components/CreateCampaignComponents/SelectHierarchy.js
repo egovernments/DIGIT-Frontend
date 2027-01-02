@@ -16,6 +16,7 @@ import {
 } from "@egovernments/digit-ui-components";
 
 const MAX_VISIBLE_LEVELS = 5;
+const SELECT_HIERARCHY_HINT_ID = "select-hierarchy-hint";
 
 const hasDependentData = (formData) => {
   // Check for actual data content, not just key existence — IndexedDB keys
@@ -245,13 +246,14 @@ const SelectHierarchy = ({ onSelect, formData, ...props }) => {
             }}
           />
         </div> */}
-        <HeaderComponent
+        <HeaderComponent headingLevel={2}
           styles={{}}
           className="digit-header-content digit-card-section-header titleStyle date-selection"
         >
           {t(I18N_KEYS.CAMPAIGN_CREATE.HCM_SELECT_HIERARCHY_HEADER)}
         </HeaderComponent>
-        <p className="dates-description digit-header-content SubHeadingClass" style={{marginBottom:"0rem",width:"100%",maxWidth:"100%"}}>
+        {/* id: the hierarchy select buttons below reference this hint via aria-describedby (WCAG 1.3.1) */}
+        <p id={SELECT_HIERARCHY_HINT_ID} className="dates-description digit-header-content SubHeadingClass" style={{marginBottom:"0rem",width:"100%",maxWidth:"100%"}}>
           {t(I18N_KEYS.CAMPAIGN_CREATE.HCM_SELECT_HIERARCHY_DESC)}
         </p>
         <LabelFieldPair
@@ -306,6 +308,7 @@ const SelectHierarchy = ({ onSelect, formData, ...props }) => {
                     className="select-hierarchy-campaign-selection-card-name"
                     style={{ textAlign: "left", cursor: "pointer" }}
                     aria-pressed={isSelected}
+                    aria-describedby={SELECT_HIERARCHY_HINT_ID}
                     disabled={isDisabled}
                     onClick={(e) => {
                       e.stopPropagation();

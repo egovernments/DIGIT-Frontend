@@ -1,0 +1,32 @@
+{
+  "id": "f9d58b6d-0922-4985-bb65-5579742847ee",
+  "tenantId": "qa",
+  "code": "common-masters.GenderType",
+  "description": null,
+  "definition": {
+    "type": "object",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "required": [
+      "code",
+      "active"
+    ],
+    "x-unique": [
+      "code"
+    ],
+    "properties": {
+      "code": {
+        "type": "string"
+      },
+      "active": {
+        "type": "boolean"
+      }
+    }
+  },
+  "isActive": true,
+  "auditDetails": {
+    "createdBy": "2f5ff063-7d48-419d-9d9d-2c30ef66d199",
+    "lastModifiedBy": "2f5ff063-7d48-419d-9d9d-2c30ef66d199",
+    "createdTime": 1777022681004,
+    "lastModifiedTime": 1777022681004
+  }
+}

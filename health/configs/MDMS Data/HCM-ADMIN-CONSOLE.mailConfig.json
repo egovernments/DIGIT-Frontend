@@ -1,0 +1,34 @@
+[
+  {
+    "id": "149a5001-6718-47c0-bbe2-97860ffaefa7",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.mailConfig",
+    "uniqueIdentifier": "akhil.siddharth@egovernments.org",
+    "data": {
+      "mailId": "akhil.siddharth@egovernments.org"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790055977452,
+      "lastModifiedTime": 1790055977452
+    }
+  },
+  {
+    "id": "9d797b9f-66e8-4b42-b598-b4a2ab880929",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.mailConfig",
+    "uniqueIdentifier": "HCM Support Team",
+    "data": {
+      "mailId": "HCM Support Team"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "createdTime": 1777538675278,
+      "lastModifiedTime": 1777538675278
+    }
+  }
+]

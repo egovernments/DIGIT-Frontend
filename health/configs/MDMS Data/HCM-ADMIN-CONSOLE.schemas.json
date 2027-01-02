@@ -1,0 +1,2297 @@
+[
+  {
+    "id": "cd631a8b-3ce3-458f-8367-420fb03f4a38",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.schemas",
+    "uniqueIdentifier": "target-AZT",
+    "data": {
+      "title": "target-AZT",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {
+        "numberProperties": [
+          {
+            "name": "HCM_ADMIN_CONSOLE_AZT_TARGET_1_11_MONTH",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 0,
+            "isRequired": true,
+            "multipleOf": 1,
+            "description": "AZT 1 to 11",
+            "orderNumber": 1,
+            "unFreezeColumnTillData": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_AZT_TARGET_12_59_month",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 0,
+            "isRequired": true,
+            "description": "AZT 12 to 59",
+            "orderNumber": 2,
+            "unFreezeColumnTillData": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_TARGET_AZT_PRODUCT",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 0,
+            "isRequired": false,
+            "description": "AZT",
+            "orderNumber": 4,
+            "unFreezeColumnTillData": true
+          }
+        ]
+      }
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "lastModifiedBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+      "createdTime": 1796202041750,
+      "lastModifiedTime": 1796202041750
+    }
+  },
+  {
+    "id": "74ebac8d-ed04-49e2-a873-f474b6fff4ce",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.schemas",
+    "uniqueIdentifier": "target-Immunisation",
+    "data": {
+      "title": "target-Immunisation",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {
+        "numberProperties": [
+          {
+            "name": "HCM_ADMIN_CONSOLE_TARGET_IMMUNISATION_AGE1",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 1,
+            "isRequired": true,
+            "multipleOf": 1,
+            "description": "MR vaccine age",
+            "orderNumber": 1,
+            "unFreezeColumnTillData": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_TARGET_IMMUNISATION_AGE2",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 1,
+            "isRequired": false,
+            "multipleOf": 1,
+            "description": "Vitamin A Blue capsule age",
+            "orderNumber": 1,
+            "unFreezeColumnTillData": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_TARGET_IMMUNISATION_AGE3",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 1,
+            "isRequired": false,
+            "multipleOf": 1,
+            "description": "Vitamin A Red capsule age",
+            "orderNumber": 1,
+            "unFreezeColumnTillData": true
+          }
+        ]
+      }
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "b2be1420-4656-407a-9176-5486a964c326",
+      "lastModifiedBy": "b2be1420-4656-407a-9176-5486a964c326",
+      "createdTime": 1793773656008,
+      "lastModifiedTime": 1793773656008
+    }
+  },
+  {
+    "id": "0ce6234a-84c4-4326-b5fb-930ec2546367",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.schemas",
+    "uniqueIdentifier": "outside-household-microplan-ingestion",
+    "data": {
+      "title": "outside-household-microplan-ingestion",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {
+        "enumProperties": [
+          {
+            "enum": [
+              "OUTSIDE_HOUSEHOLD_PLACES",
+              "TRANSIT_POST"
+            ],
+            "name": "HCM_ADMIN_CONSOLE_OUTSIDE_HOUSEHOLD_TYPE",
+            "color": "#93c47d",
+            "uniqueKey": "outsideHouseholdType",
+            "isRequired": true,
+            "description": "Site type",
+            "orderNumber": 2,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "enum": [
+              "SCHOOL",
+              "MARKET",
+              "HEALTH_POST",
+              "COMMUNITY_CENTRE",
+              "BUS_STATION",
+              "BORDER_CROSSING",
+              "CHECKPOINT",
+              "FERRY_TERMINAL",
+              "OTHER",
+              "WATERING_POINT"
+            ],
+            "name": "HCM_ADMIN_CONSOLE_OUTSIDE_HOUSEHOLD_CATEGORY",
+            "color": "#93c47d",
+            "uniqueKey": "outsideHouseholdCategory",
+            "isRequired": true,
+            "description": "Category",
+            "orderNumber": 3,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "enum": [
+              "Temporary",
+              "Permanent"
+            ],
+            "name": "HCM_ADMIN_CONSOLE_OUTSIDE_HOUSEHOLD_STATUS",
+            "color": "#93c47d",
+            "uniqueKey": "outsideHouseholdStatus",
+            "isRequired": true,
+            "description": "Site status",
+            "orderNumber": 5,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "enum": [
+              "Active",
+              "Inactive"
+            ],
+            "name": "HCM_ADMIN_CONSOLE_OUTSIDE_HOUSEHOLD_USAGE",
+            "color": "#93c47d",
+            "uniqueKey": "outsideHouseholdUsage",
+            "isRequired": true,
+            "description": "Site usage",
+            "orderNumber": 6
+          }
+        ],
+        "numberProperties": [
+          {
+            "name": "HCM_ADMIN_CONSOLE_OUTSIDE_HOUSEHOLD_WORKER_PHONE",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 9999999999,
+            "minimum": 6000000000,
+            "pattern": "^[6-9][0-9]{9}$",
+            "uniqueKey": "outsideHouseholdWorkerPhone",
+            "isRequired": false,
+            "description": "Frontline worker phone number (optional, this campaign only)",
+            "orderNumber": 8,
+            "errorMessage": "Phone Number must be a 10-digit number starting from 6,7,8,9 digit"
+          }
+        ],
+        "stringProperties": [
+          {
+            "name": "HCM_ADMIN_CONSOLE_OUTSIDE_HOUSEHOLD_CLIENT_REFERENCE_ID",
+            "type": "string",
+            "color": "#93c47d",
+            "isUnique": true,
+            "maxLength": 2000,
+            "uniqueKey": "outsideHouseholdClientReferenceId",
+            "hideColumn": true,
+            "description": "Site client reference id",
+            "orderNumber": 1,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_OUTSIDE_HOUSEHOLD_NAME",
+            "type": "string",
+            "color": "#93c47d",
+            "maxLength": 200,
+            "minLength": 2,
+            "uniqueKey": "outsideHouseholdName",
+            "isRequired": true,
+            "description": "Site Name",
+            "orderNumber": 4,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_OUTSIDE_HOUSEHOLD_WORKER_NAME",
+            "type": "string",
+            "color": "#93c47d",
+            "pattern": "^[\\p{L}\\p{M}0-9 '\\-]{2,128}$",
+            "maxLength": 128,
+            "minLength": 2,
+            "uniqueKey": "outsideHouseholdWorkerName",
+            "isRequired": false,
+            "description": "Frontline worker name (optional, this campaign only)",
+            "orderNumber": 7,
+            "errorMessage": "Please enter a valid name using letters, numbers, spaces, apostrophes, or hyphens."
+          }
+        ]
+      }
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
+      "lastModifiedBy": "f4dd0b5d-5ed0-4633-80ec-d8c760cbc5f6",
+      "createdTime": 1793264542258,
+      "lastModifiedTime": 1793957277149
+    }
+  },
+  {
+    "id": "5cf8782d-cc72-4fe9-a1ac-d13c02dd516c",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.schemas",
+    "uniqueIdentifier": "target-POLIO",
+    "data": {
+      "title": "target-POLIO",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {
+        "numberProperties": [
+          {
+            "name": "HCM_ADMIN_CONSOLE_TARGET_POLIO_AGE",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 1,
+            "isRequired": true,
+            "multipleOf": 1,
+            "description": "POLIO Age",
+            "orderNumber": 1,
+            "unFreezeColumnTillData": true
+          }
+        ]
+      }
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790055983590,
+      "lastModifiedTime": 1790055983590
+    }
+  },
+  {
+    "id": "3e9dde3d-1c43-47e7-afd1-da8841395073",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.schemas",
+    "uniqueIdentifier": "target-INT-CAMP",
+    "data": {
+      "title": "target-INT-CAMP",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {
+        "numberProperties": [
+          {
+            "name": "HCM_ADMIN_CONSOLE_TARGET_INT_CAMP_AGE_1_TO_11",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 1,
+            "isRequired": true,
+            "multipleOf": 1,
+            "description": "INT 1 to 11",
+            "orderNumber": 1,
+            "unFreezeColumnTillData": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_TARGET_INT_CAMP_AGE_12_TO_59",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 1,
+            "isRequired": true,
+            "description": "INT 12 to 59",
+            "orderNumber": 2,
+            "unFreezeColumnTillData": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_TARGET_INT_CAMP_COLUUM_HOUSEHOLD",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 1,
+            "isRequired": false,
+            "description": "HOUSEHOLD",
+            "orderNumber": 3,
+            "unFreezeColumnTillData": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_TARGET_INT_CAMP_COLUUM_PRODUCT",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 1,
+            "isRequired": false,
+            "description": "PRODUCT",
+            "orderNumber": 3,
+            "unFreezeColumnTillData": true
+          }
+        ]
+      }
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790055983505,
+      "lastModifiedTime": 1790055983505
+    }
+  },
+  {
+    "id": "6be5c86c-9bc8-492e-a929-fcca130fac76",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.schemas",
+    "uniqueIdentifier": "attendance-register-attendee-approver",
+    "data": {
+      "title": "attendance-register-attendee-approver",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {
+        "stringProperties": [
+          {
+            "name": "HCM_ADMIN_CONSOLE_USER_WORKER_ID",
+            "color": "#93c47d",
+            "width": 20,
+            "hideColumn": false,
+            "isRequired": false,
+            "description": "Cross Campaign User ID",
+            "orderNumber": 1,
+            "freezeColumn": true,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_USER_NAME",
+            "color": "#93c47d",
+            "width": 25,
+            "hideColumn": false,
+            "isRequired": false,
+            "description": "User Name",
+            "orderNumber": 2,
+            "freezeColumn": true,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "UserName",
+            "color": "#93c47d",
+            "width": 20,
+            "hideColumn": false,
+            "isRequired": false,
+            "description": "User login ID",
+            "orderNumber": 3,
+            "freezeColumn": true,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_USER_ROLE",
+            "color": "#93c47d",
+            "prefix": "ACCESSCONTROL_ROLES_ROLES_",
+            "uniqueKey": "userRoles",
+            "hideColumn": true,
+            "description": "User Role",
+            "orderNumber": 4,
+            "errorMessage": "At least one user role is required.",
+            "freezeColumn": true,
+            "freezeTillData": true,
+            "multiSelectDetails": {
+              "enum": [
+                "DISTRIBUTOR",
+                "HEALTH_FACILITY_WORKER",
+                "WAREHOUSE_MANAGER",
+                "NATIONAL_SUPERVISOR",
+                "DISTRICT_SUPERVISOR",
+                "TEAM_SUPERVISOR",
+                "PROVINCIAL_SUPERVISOR",
+                "DASHBOARD_VIEWER",
+                "PROXIMITY_SUPERVISOR",
+                "CAMPAIGN_SUPERVISOR",
+                "PAYMENT_EDITOR",
+                "PAYMENT_REVIEWER",
+                "PAYMENT_APPROVER",
+                "FIELD_SUPPORT"
+              ],
+              "maxSelections": 5,
+              "minSelections": 1
+            },
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_BOUNDARY_NAME",
+            "color": "#93c47d",
+            "width": 25,
+            "hideColumn": false,
+            "isRequired": false,
+            "description": "Boundary Name",
+            "orderNumber": 5,
+            "freezeColumn": true,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_BOUNDARY_CODE_MANDATORY",
+            "color": "#93c47d",
+            "width": 25,
+            "hideColumn": true,
+            "isRequired": false,
+            "description": "Boundary Code (Mandatory)",
+            "orderNumber": 6,
+            "freezeColumn": true,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ATTENDANCE_REGISTER_ID",
+            "color": "#93c47d",
+            "width": 30,
+            "hideColumn": false,
+            "isRequired": true,
+            "description": "Register ID",
+            "orderNumber": 7,
+            "freezeColumn": true,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ATTENDANCE_ATTENDEE_ENROLLMENT_DATE",
+            "color": "#93c47d",
+            "width": 20,
+            "hideColumn": false,
+            "isRequired": false,
+            "description": "Enrollment Date",
+            "orderNumber": 8,
+            "freezeColumn": false,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ATTENDANCE_ATTENDEE_DEENROLLMENT_DATE",
+            "color": "#93c47d",
+            "width": 20,
+            "hideColumn": false,
+            "isRequired": false,
+            "description": "De-enrollment Date",
+            "orderNumber": 9,
+            "freezeColumn": false,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "#status#",
+            "type": "string",
+            "color": "#ffff00",
+            "isUpdate": true,
+            "hideColumn": true,
+            "description": "status",
+            "orderNumber": 10,
+            "freezeColumn": true,
+            "showInProcessed": true
+          },
+          {
+            "name": "#errorDetails#",
+            "type": "string",
+            "color": "#ffff00",
+            "isUpdate": true,
+            "hideColumn": true,
+            "description": "error details",
+            "orderNumber": 11,
+            "freezeColumn": true,
+            "showInProcessed": true
+          }
+        ]
+      }
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790055983446,
+      "lastModifiedTime": 1790055983446
+    }
+  },
+  {
+    "id": "9e2af14c-414b-4f87-8821-bc03ef865aa5",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.schemas",
+    "uniqueIdentifier": "attendance-register-attendee-marker",
+    "data": {
+      "title": "attendance-register-attendee-marker",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {
+        "stringProperties": [
+          {
+            "name": "HCM_ADMIN_CONSOLE_USER_WORKER_ID",
+            "color": "#93c47d",
+            "width": 20,
+            "hideColumn": false,
+            "isRequired": false,
+            "description": "Cross Campaign User ID",
+            "orderNumber": 1,
+            "freezeColumn": true,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_USER_NAME",
+            "color": "#93c47d",
+            "width": 25,
+            "hideColumn": false,
+            "isRequired": false,
+            "description": "User Name",
+            "orderNumber": 2,
+            "freezeColumn": true,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "UserName",
+            "color": "#93c47d",
+            "width": 20,
+            "hideColumn": false,
+            "isRequired": false,
+            "description": "User login ID",
+            "orderNumber": 3,
+            "freezeColumn": true,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_USER_ROLE",
+            "color": "#93c47d",
+            "prefix": "ACCESSCONTROL_ROLES_ROLES_",
+            "uniqueKey": "userRoles",
+            "hideColumn": true,
+            "description": "User Role",
+            "orderNumber": 4,
+            "errorMessage": "At least one user role is required.",
+            "freezeColumn": true,
+            "freezeTillData": true,
+            "multiSelectDetails": {
+              "enum": [
+                "DISTRIBUTOR",
+                "HEALTH_FACILITY_WORKER",
+                "WAREHOUSE_MANAGER",
+                "NATIONAL_SUPERVISOR",
+                "DISTRICT_SUPERVISOR",
+                "TEAM_SUPERVISOR",
+                "PROVINCIAL_SUPERVISOR",
+                "DASHBOARD_VIEWER",
+                "PROXIMITY_SUPERVISOR",
+                "CAMPAIGN_SUPERVISOR",
+                "PAYMENT_EDITOR",
+                "PAYMENT_REVIEWER",
+                "PAYMENT_APPROVER",
+                "FIELD_SUPPORT"
+              ],
+              "maxSelections": 5,
+              "minSelections": 1
+            },
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_BOUNDARY_NAME",
+            "color": "#93c47d",
+            "width": 25,
+            "hideColumn": false,
+            "isRequired": false,
+            "description": "Boundary Name",
+            "orderNumber": 5,
+            "freezeColumn": true,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_BOUNDARY_CODE_MANDATORY",
+            "color": "#93c47d",
+            "width": 25,
+            "hideColumn": true,
+            "isRequired": false,
+            "description": "Boundary Code (Mandatory)",
+            "orderNumber": 6,
+            "freezeColumn": true,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ATTENDANCE_REGISTER_ID",
+            "color": "#93c47d",
+            "width": 30,
+            "hideColumn": false,
+            "isRequired": true,
+            "description": "Register ID",
+            "orderNumber": 7,
+            "freezeColumn": true,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ATTENDANCE_ATTENDEE_ENROLLMENT_DATE",
+            "color": "#93c47d",
+            "width": 20,
+            "hideColumn": false,
+            "isRequired": false,
+            "description": "Enrollment Date",
+            "orderNumber": 8,
+            "freezeColumn": false,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ATTENDANCE_ATTENDEE_DEENROLLMENT_DATE",
+            "color": "#93c47d",
+            "width": 20,
+            "hideColumn": false,
+            "isRequired": false,
+            "description": "De-enrollment Date",
+            "orderNumber": 9,
+            "freezeColumn": false,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "#status#",
+            "type": "string",
+            "color": "#ffff00",
+            "isUpdate": true,
+            "hideColumn": true,
+            "description": "status",
+            "orderNumber": 10,
+            "freezeColumn": true,
+            "showInProcessed": true
+          },
+          {
+            "name": "#errorDetails#",
+            "type": "string",
+            "color": "#ffff00",
+            "isUpdate": true,
+            "hideColumn": true,
+            "description": "error details",
+            "orderNumber": 11,
+            "freezeColumn": true,
+            "showInProcessed": true
+          }
+        ]
+      }
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790055983386,
+      "lastModifiedTime": 1790055983386
+    }
+  },
+  {
+    "id": "1b191c9e-fe45-460e-a457-2732aefd96b3",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.schemas",
+    "uniqueIdentifier": "attendance-register-attendee-worker",
+    "data": {
+      "title": "attendance-register-attendee-worker",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {
+        "stringProperties": [
+          {
+            "name": "HCM_ADMIN_CONSOLE_USER_WORKER_ID",
+            "color": "#93c47d",
+            "width": 30,
+            "hideColumn": false,
+            "isRequired": false,
+            "description": "Cross Campaign User ID",
+            "orderNumber": 1,
+            "freezeColumn": true,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_USER_NAME",
+            "color": "#93c47d",
+            "width": 25,
+            "hideColumn": false,
+            "isRequired": false,
+            "description": "User Name",
+            "orderNumber": 2,
+            "freezeColumn": true,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "UserName",
+            "color": "#93c47d",
+            "width": 20,
+            "hideColumn": false,
+            "isRequired": false,
+            "description": "User login ID",
+            "orderNumber": 3,
+            "freezeColumn": true,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_USER_ROLE",
+            "color": "#93c47d",
+            "prefix": "ACCESSCONTROL_ROLES_ROLES_",
+            "uniqueKey": "userRoles",
+            "hideColumn": true,
+            "description": "User Role",
+            "orderNumber": 5,
+            "errorMessage": "At least one user role is required.",
+            "freezeColumn": true,
+            "freezeTillData": true,
+            "multiSelectDetails": {
+              "enum": [
+                "DISTRIBUTOR",
+                "HEALTH_FACILITY_WORKER",
+                "WAREHOUSE_MANAGER",
+                "NATIONAL_SUPERVISOR",
+                "DISTRICT_SUPERVISOR",
+                "TEAM_SUPERVISOR",
+                "PROVINCIAL_SUPERVISOR",
+                "DASHBOARD_VIEWER",
+                "PROXIMITY_SUPERVISOR",
+                "CAMPAIGN_SUPERVISOR",
+                "PAYMENT_EDITOR",
+                "PAYMENT_REVIEWER",
+                "PAYMENT_APPROVER",
+                "FIELD_SUPPORT"
+              ],
+              "maxSelections": 5,
+              "minSelections": 1
+            },
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_BOUNDARY_NAME",
+            "color": "#93c47d",
+            "width": 25,
+            "hideColumn": false,
+            "isRequired": false,
+            "description": "Boundary Name",
+            "orderNumber": 5,
+            "freezeColumn": true,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_BOUNDARY_CODE_MANDATORY",
+            "color": "#93c47d",
+            "width": 64,
+            "hideColumn": true,
+            "isRequired": false,
+            "description": "Boundary Code (Mandatory)",
+            "orderNumber": 6,
+            "freezeColumn": true,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ATTENDANCE_REGISTER_ID",
+            "color": "#93c47d",
+            "width": 64,
+            "hideColumn": false,
+            "isRequired": true,
+            "description": "Register ID",
+            "orderNumber": 7,
+            "freezeColumn": true,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ATTENDANCE_ATTENDEE_ENROLLMENT_DATE",
+            "color": "#93c47d",
+            "width": 20,
+            "hideColumn": false,
+            "isRequired": false,
+            "description": "Enrollment Date",
+            "orderNumber": 8,
+            "freezeColumn": false,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ATTENDANCE_ATTENDEE_DEENROLLMENT_DATE",
+            "color": "#93c47d",
+            "width": 20,
+            "hideColumn": false,
+            "isRequired": false,
+            "description": "De-enrollment Date",
+            "orderNumber": 9,
+            "freezeColumn": false,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ATTENDANCE_ATTENDEE_TEAM_CODE",
+            "color": "#93c47d",
+            "width": 20,
+            "hideColumn": false,
+            "isRequired": false,
+            "description": "Team Code",
+            "orderNumber": 10,
+            "freezeColumn": false
+          },
+          {
+            "name": "#status#",
+            "type": "string",
+            "color": "#ffff00",
+            "isUpdate": true,
+            "hideColumn": true,
+            "description": "status",
+            "orderNumber": 11,
+            "freezeColumn": true,
+            "showInProcessed": true
+          },
+          {
+            "name": "#errorDetails#",
+            "type": "string",
+            "color": "#ffff00",
+            "isUpdate": true,
+            "hideColumn": true,
+            "description": "error details",
+            "orderNumber": 12,
+            "freezeColumn": true,
+            "showInProcessed": true
+          }
+        ]
+      }
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790055983330,
+      "lastModifiedTime": 1790055983330
+    }
+  },
+  {
+    "id": "a44d22b4-8684-4d8a-9772-8d085d21d004",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.schemas",
+    "uniqueIdentifier": "attendance-register-readme",
+    "data": {
+      "title": "attendance-register-readme",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {
+        "stringProperties": [
+          {
+            "name": "HCM_ATTENDANCE_REGISTER_README_INSTRUCTIONS",
+            "type": "string",
+            "width": 100,
+            "wrapText": true,
+            "isRequired": false,
+            "description": "Instructions for filling the attendance register template",
+            "orderNumber": 1,
+            "adjustHeight": true,
+            "freezeColumn": true
+          }
+        ]
+      }
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790055983231,
+      "lastModifiedTime": 1790055983231
+    }
+  },
+  {
+    "id": "a60255b9-8bdf-41cd-a50d-9df6032a7b7b",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.schemas",
+    "uniqueIdentifier": "attendance-register",
+    "data": {
+      "title": "attendance-register",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {
+        "enumProperties": [
+          {
+            "enum": [
+              "Training",
+              "Registration",
+              "Distribution"
+            ],
+            "name": "HCM_ATTENDANCE_REGISTER_EVENT_TYPE",
+            "color": "#93c47d",
+            "wrapText": false,
+            "uniqueKey": "eventType",
+            "hideColumn": false,
+            "isRequired": false,
+            "description": "Event Type",
+            "orderNumber": 10,
+            "errorMessage": "Event Type is missing or invalid.",
+            "freezeColumn": false,
+            "showInProcessed": true
+          }
+        ],
+        "numberProperties": [
+          {
+            "enum": [
+              1,
+              2
+            ],
+            "name": "HCM_ATTENDANCE_REGISTER_SESSIONS",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 2,
+            "minimum": 1,
+            "wrapText": false,
+            "hideColumn": false,
+            "isRequired": false,
+            "description": "SESSIONS",
+            "orderNumber": 11,
+            "freezeColumn": false,
+            "showInProcessed": true
+          }
+        ],
+        "stringProperties": [
+          {
+            "name": "HCM_ATTENDANCE_REGISTER_ID",
+            "type": "string",
+            "color": "#93c47d",
+            "width": 40,
+            "wrapText": false,
+            "maxLength": 64,
+            "minLength": 3,
+            "hideColumn": false,
+            "isRequired": true,
+            "description": "Unique identifier for the attendance register",
+            "orderNumber": 8,
+            "errorMessage": "HCM_ATTENDANCE_REGISTER_VALIDATION_EMPTY_ID",
+            "freezeColumn": false,
+            "showInProcessed": true
+          },
+          {
+            "name": "#status#",
+            "type": "string",
+            "color": "#ffff00",
+            "isUpdate": true,
+            "hideColumn": true,
+            "description": "status",
+            "orderNumber": 12,
+            "freezeColumn": true,
+            "showInProcessed": true
+          },
+          {
+            "name": "#errorDetails#",
+            "type": "string",
+            "color": "#ffff00",
+            "isUpdate": true,
+            "hideColumn": true,
+            "description": "error details",
+            "orderNumber": 13,
+            "freezeColumn": true,
+            "showInProcessed": true
+          }
+        ]
+      }
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790055983134,
+      "lastModifiedTime": 1790055983134
+    }
+  },
+  {
+    "id": "669c7077-0063-4b53-82a8-f8df60226cf5",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.schemas",
+    "uniqueIdentifier": "target-CO-DELIVERY",
+    "data": {
+      "title": "target-CO-DELIVERY",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {
+        "numberProperties": [
+          {
+            "name": "HCM_ADMIN_CONSOLE_TARGET_CO-DELIVERY_AGE_3_TO_59",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 1,
+            "isRequired": true,
+            "multipleOf": 1,
+            "description": "CO-DELIVERY 3 to 59",
+            "orderNumber": 1,
+            "unFreezeColumnTillData": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_TARGET_CO-DELIVERY_AGE_6_TO_59",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 1,
+            "isRequired": true,
+            "description": "CO-DELIVERY 6 to 59",
+            "orderNumber": 2,
+            "unFreezeColumnTillData": true
+          }
+        ]
+      }
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1790055983048,
+      "lastModifiedTime": 1790055983048
+    }
+  },
+  {
+    "id": "dfe6ab27-1bc4-447c-8ec0-fa8269a8499c",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.schemas",
+    "uniqueIdentifier": "facility-microplan-ingestion",
+    "data": {
+      "title": "facility-microplan-ingestion",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {
+        "enumProperties": [
+          {
+            "enum": [
+              "Warehouse",
+              "Health Facility",
+              "Storing Resource"
+            ],
+            "name": "HCM_ADMIN_CONSOLE_FACILITY_TYPE",
+            "color": "#93c47d",
+            "uniqueKey": "facilityType",
+            "isRequired": true,
+            "description": "Facility type",
+            "orderNumber": 3,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "enum": [
+              "Temporary",
+              "Permanent"
+            ],
+            "name": "HCM_ADMIN_CONSOLE_FACILITY_STATUS",
+            "color": "#93c47d",
+            "uniqueKey": "facilityStatus",
+            "isRequired": true,
+            "description": "Facility status",
+            "orderNumber": 4,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "enum": [
+              "Active",
+              "Inactive"
+            ],
+            "name": "HCM_ADMIN_CONSOLE_FACILITY_USAGE",
+            "color": "#93c47d",
+            "uniqueKey": "facilityUsage",
+            "isRequired": true,
+            "description": "Facility usage",
+            "orderNumber": 7
+          }
+        ],
+        "numberProperties": [
+          {
+            "name": "HCM_ADMIN_CONSOLE_FACILITY_CAPACITY",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 10000000,
+            "minimum": 1,
+            "uniqueKey": "facilityCapacity",
+            "isRequired": true,
+            "description": "Capacity",
+            "orderNumber": 5,
+            "errorMessage": "HCM_ADMIN_CONSOLE_FACILITY_CAPACITY_ERROR",
+            "freezeColumnIfFilled": true
+          }
+        ],
+        "stringProperties": [
+          {
+            "name": "HCM_ADMIN_CONSOLE_FACILITY_NAME",
+            "type": "string",
+            "color": "#93c47d",
+            "isUnique": true,
+            "maxLength": 200,
+            "minLength": 2,
+            "uniqueKey": "facilityName",
+            "isRequired": true,
+            "description": "Facility Name",
+            "orderNumber": 2,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_FACILITY_CODE",
+            "type": "string",
+            "color": "#93c47d",
+            "isUnique": true,
+            "maxLength": 2000,
+            "minLength": 1,
+            "uniqueKey": "facilityCode",
+            "hideColumn": true,
+            "description": "Facility Code",
+            "orderNumber": 1
+          }
+        ]
+      }
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538944710,
+      "lastModifiedTime": 1790055983734
+    }
+  },
+  {
+    "id": "42a4d478-6597-46e7-a261-9bfa981bf317",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.schemas",
+    "uniqueIdentifier": "user-microplan-ingestion",
+    "data": {
+      "title": "user-microplan-ingestion",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {
+        "enumProperties": [
+          {
+            "enum": [
+              "Temporary",
+              "Permanent"
+            ],
+            "name": "HCM_ADMIN_CONSOLE_USER_EMPLOYMENT_TYPE",
+            "color": "#93c47d",
+            "uniqueKey": "userEmployementType",
+            "isRequired": true,
+            "description": "Employement Type",
+            "orderNumber": 4,
+            "errorMessage": "Employment Type is missing or invalid.",
+            "freezeColumnIfFilled": true
+          },
+          {
+            "enum": [
+              "Active",
+              "Inactive"
+            ],
+            "name": "HCM_ADMIN_CONSOLE_USER_USAGE",
+            "color": "#93c47d",
+            "uniqueKey": "userUsage",
+            "isRequired": true,
+            "description": "User Usage",
+            "orderNumber": 5,
+            "errorMessage": "User usage is missing or invalid."
+          },
+          {
+            "enum": [
+              "BANK"
+            ],
+            "name": "HCM_ADMIN_CONSOLE_USER_PAYMENT_PROVIDER",
+            "color": "#93c47d",
+            "uniqueKey": "userPaymentProvider",
+            "isRequired": false,
+            "description": "Payment Provider",
+            "orderNumber": 8,
+            "errorMessage": "Payment Provider must be BANK."
+          }
+        ],
+        "numberProperties": [
+          {
+            "name": "HCM_ADMIN_CONSOLE_USER_PHONE_NUMBER",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 9999999999,
+            "minimum": 6000000000,
+            "pattern": "^[6-9][0-9]{9}$",
+            "isUnique": true,
+            "uniqueKey": "userPhoneNumber",
+            "isRequired": true,
+            "description": "Phone Number",
+            "orderNumber": 2,
+            "errorMessage": "Phone Number must be a 10-digit number starting from 6,7,8,9 digit",
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_USER_PAYEE_PHONE_NUMBER",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 9999999999,
+            "minimum": 6000000000,
+            "pattern": "^[6-9][0-9]{9}$",
+            "uniqueKey": "userPayeePhoneNumber",
+            "isRequired": false,
+            "requiredIf": {
+              "column": "HCM_ADMIN_CONSOLE_USER_PAYMENT_PROVIDER",
+              "values": [
+                "MTN"
+              ]
+            },
+            "description": "Payee Phone Number",
+            "orderNumber": 9,
+            "errorMessage": "Payee Phone Number must be a valid 10 digit phone number starting from 6,7,8,9 digit."
+          }
+        ],
+        "stringProperties": [
+          {
+            "name": "HCM_ADMIN_CONSOLE_USER_ROLE",
+            "color": "#93c47d",
+            "prefix": "ACCESSCONTROL_ROLES_ROLES_",
+            "uniqueKey": "userRoles",
+            "hideColumn": true,
+            "description": "User Role",
+            "orderNumber": 3,
+            "errorMessage": "At least one user role is required.",
+            "freezeTillData": true,
+            "multiSelectDetails": {
+              "enum": [
+                "DISTRIBUTOR",
+                "TRANSIT_POST_VACCINATOR",
+                "COMMUNITY_CREATOR",
+                "HEALTH_FACILITY_WORKER",
+                "WAREHOUSE_MANAGER",
+                "NATIONAL_SUPERVISOR",
+                "DISTRICT_SUPERVISOR",
+                "TEAM_SUPERVISOR",
+                "PROVINCIAL_SUPERVISOR",
+                "DASHBOARD_VIEWER",
+                "PROXIMITY_SUPERVISOR",
+                "CAMPAIGN_SUPERVISOR",
+                "PAYMENT_EDITOR",
+                "PAYMENT_REVIEWER",
+                "PAYMENT_APPROVER",
+                "FIELD_SUPPORT"
+              ],
+              "maxSelections": 5,
+              "minSelections": 1
+            },
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_USER_NAME",
+            "type": "string",
+            "color": "#93c47d",
+            "pattern": "^[A-Za-z0-9 \\-]{2,128}$",
+            "maxLength": 128,
+            "minLength": 2,
+            "uniqueKey": "userPrefferedName",
+            "isRequired": true,
+            "description": "User Name",
+            "orderNumber": 1,
+            "errorMessage": "Name must be alphanumeric, can include spaces and hyphens, and be between 2 to 128 characters.",
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "UserName",
+            "type": "string",
+            "color": "#93c47d",
+            "pattern": "^[a-zA-Z][a-zA-Z0-9._-]{2,29}$",
+            "isUnique": true,
+            "uniqueKey": "userUserName",
+            "description": "user name",
+            "orderNumber": 6,
+            "errorMessage": "Username must be 3–30 characters long, start with a letter, and contain only letters, numbers, dots (.), underscores (_), or hyphens (-).",
+            "freezeColumn": false,
+            "freezeTillData": true,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_USER_WORKER_ID",
+            "type": "string",
+            "color": "#93c47d",
+            "isUpdate": false,
+            "maxLength": 64,
+            "uniqueKey": "userWorkerId",
+            "isRequired": false,
+            "description": "Worker Registry ID",
+            "orderNumber": 7,
+            "errorMessage": "Worker Registry ID must be a valid string.",
+            "freezeColumn": false,
+            "freezeTillData": true,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_USER_PAYEE_NAME",
+            "type": "string",
+            "color": "#93c47d",
+            "pattern": "^[A-Za-z0-9 ]{1,100}$",
+            "maxLength": 100,
+            "uniqueKey": "userPayeeName",
+            "isRequired": true,
+            "requiredIf": {
+              "column": "HCM_ADMIN_CONSOLE_USER_PAYMENT_PROVIDER",
+              "values": [
+                "BANK"
+              ]
+            },
+            "description": "Payee Name",
+            "orderNumber": 10,
+            "errorMessage": "Payee Name must be alphanumeric (spaces allowed) and max 100 characters."
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_USER_BANK_ACCOUNT",
+            "type": "string",
+            "color": "#93c47d",
+            "pattern": "^[0-9]{10}$",
+            "uniqueKey": "userBankAccount",
+            "isRequired": false,
+            "requiredIf": {
+              "column": "HCM_ADMIN_CONSOLE_USER_PAYMENT_PROVIDER",
+              "values": [
+                "BANK"
+              ]
+            },
+            "description": "Bank Account",
+            "orderNumber": 11,
+            "errorMessage": "Bank Account must be exactly 10 digits when provider is BANK."
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_USER_BANK_CODE",
+            "type": "string",
+            "color": "#93c47d",
+            "pattern": "^$|^[0-9]{3}$|^[0-9]{9}$",
+            "uniqueKey": "userBankCode",
+            "isRequired": false,
+            "requiredIf": {
+              "column": "HCM_ADMIN_CONSOLE_USER_PAYMENT_PROVIDER",
+              "values": [
+                "BANK"
+              ]
+            },
+            "description": "Bank Code",
+            "orderNumber": 12,
+            "errorMessage": "Bank Code must be blank, 3 digits, or 9 digits when provider is BANK."
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_USER_BENEFICIARY_CODE",
+            "type": "string",
+            "color": "#93c47d",
+            "pattern": "^[A-Za-z0-9]{1,35}$",
+            "maxLength": 35,
+            "uniqueKey": "userBeneficiaryCode",
+            "isRequired": false,
+            "requiredIf": {
+              "column": "HCM_ADMIN_CONSOLE_USER_PAYMENT_PROVIDER",
+              "values": [
+                "BANK"
+              ]
+            },
+            "description": "Beneficiary Code",
+            "orderNumber": 13,
+            "errorMessage": "Beneficiary Code must be alphanumeric and max 35 characters."
+          },
+          {
+            "name": "Password",
+            "type": "string",
+            "color": "#ffff00",
+            "pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[!@#$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>/?]).{8,}$",
+            "minLength": 8,
+            "uniqueKey": "userPassword",
+            "hideColumn": true,
+            "description": "password",
+            "orderNumber": 14,
+            "freezeColumn": true,
+            "showInProcessed": true
+          },
+          {
+            "name": "UserService Uuids",
+            "type": "string",
+            "color": "#ffff00",
+            "isUpdate": true,
+            "uniqueKey": "userServiceUuids",
+            "hideColumn": true,
+            "description": "uuid",
+            "orderNumber": 18,
+            "freezeColumn": true
+          },
+          {
+            "name": "#status#",
+            "type": "string",
+            "color": "#ffff00",
+            "isUpdate": true,
+            "hideColumn": true,
+            "description": "status",
+            "orderNumber": 19,
+            "freezeColumn": true,
+            "showInProcessed": true
+          },
+          {
+            "name": "#errorDetails#",
+            "type": "string",
+            "color": "#ffff00",
+            "isUpdate": true,
+            "hideColumn": true,
+            "description": "error details",
+            "orderNumber": 20,
+            "freezeColumn": true,
+            "showInProcessed": true
+          }
+        ]
+      }
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "github:ritikegov",
+      "createdTime": 1777538944658,
+      "lastModifiedTime": 1793274334679
+    }
+  },
+  {
+    "id": "7a72acf8-f584-4bb4-a278-508dc1570fe2",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.schemas",
+    "uniqueIdentifier": "target-Oncho",
+    "data": {
+      "title": "target-Oncho",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {
+        "numberProperties": [
+          {
+            "name": "HCM_ADMIN_CONSOLE_TARGET_ONCHO_COLUMN_1",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 0,
+            "isRequired": true,
+            "multipleOf": 1,
+            "description": "Target at village level - for age less than 5 and height less than 94",
+            "orderNumber": 2,
+            "unFreezeColumnTillData": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_TARGET_ONCHO_COLUMN_2",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 0,
+            "isRequired": true,
+            "multipleOf": 1,
+            "description": "Target at village level - for age equal or more than 5 and height equal or more than 94",
+            "orderNumber": 3,
+            "unFreezeColumnTillData": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_TARGET_ONCHO_COLUMN_3",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 0,
+            "isRequired": false,
+            "multipleOf": 1,
+            "description": "Total Households",
+            "orderNumber": 4,
+            "unFreezeColumnTillData": true
+          }
+        ]
+      }
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538944601,
+      "lastModifiedTime": 1790055983844
+    }
+  },
+  {
+    "id": "87fa2cda-b9d9-4512-90c8-12ef52c0c21d",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.schemas",
+    "uniqueIdentifier": "target-ITN",
+    "data": {
+      "title": "target-ITN",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {
+        "numberProperties": [
+          {
+            "name": "HCM_ADMIN_CONSOLE_TARGET",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 1,
+            "isRequired": true,
+            "multipleOf": 1,
+            "description": "Target at the Selected Boundary Level",
+            "orderNumber": 1,
+            "unFreezeColumnTillData": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_TARGET_BEDNET_COLUMN_2",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 1,
+            "isRequired": false,
+            "description": "Target Population",
+            "orderNumber": 2,
+            "unFreezeColumnTillData": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_TARGET_BEDNET_COLUMN_3",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 1,
+            "isRequired": false,
+            "description": "Number of Bednets to be Distributed",
+            "orderNumber": 3,
+            "unFreezeColumnTillData": true
+          }
+        ]
+      }
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538944552,
+      "lastModifiedTime": 1790055983893
+    }
+  },
+  {
+    "id": "e2757a54-0bda-4115-b653-369a5e4bf16f",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.schemas",
+    "uniqueIdentifier": "target-DEFAULT",
+    "data": {
+      "title": "target-DEFAULT",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {
+        "numberProperties": [
+          {
+            "name": "HCM_ADMIN_CONSOLE_TARGET_INDIVIDUAL",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 1,
+            "isRequired": true,
+            "multipleOf": 1,
+            "description": "Total population",
+            "orderNumber": 1,
+            "unFreezeColumnTillData": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_TARGET_HOUSEHOLD",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 1,
+            "isRequired": true,
+            "description": "Total rooms",
+            "orderNumber": 2,
+            "unFreezeColumnTillData": true
+          }
+        ]
+      }
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538944499,
+      "lastModifiedTime": 1790055983943
+    }
+  },
+  {
+    "id": "fc95912e-0750-4fac-b0b2-00481d81b86c",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.schemas",
+    "uniqueIdentifier": "target-IRS-mz",
+    "data": {
+      "title": "target-IRS-mz",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {
+        "numberProperties": [
+          {
+            "name": "HCM_ADMIN_CONSOLE_TARGET_IRS_TOTAL_POPULATION",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 1,
+            "isRequired": true,
+            "multipleOf": 1,
+            "description": "Total population",
+            "orderNumber": 1,
+            "unFreezeColumnTillData": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_TARGET_IRS_TOTAL_ROOM",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 1,
+            "isRequired": true,
+            "description": "Total rooms",
+            "orderNumber": 2,
+            "unFreezeColumnTillData": true
+          }
+        ]
+      }
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538944445,
+      "lastModifiedTime": 1790055984010
+    }
+  },
+  {
+    "id": "5be3c4f0-e90f-4d21-9ca5-d5d63e0bc944",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.schemas",
+    "uniqueIdentifier": "target-MR-DN",
+    "data": {
+      "title": "target-MR-DN",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {
+        "numberProperties": [
+          {
+            "name": "HCM_ADMIN_CONSOLE_TARGET_SMC_AGE_3_TO_11",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 1,
+            "isRequired": true,
+            "multipleOf": 1,
+            "description": "SMC 3 to 11",
+            "orderNumber": 1,
+            "unFreezeColumnTillData": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_TARGET_SMC_AGE_12_TO_59",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 1,
+            "isRequired": true,
+            "description": "SMC 12 to 59",
+            "orderNumber": 2,
+            "unFreezeColumnTillData": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_TARGET_SMC_COLUUM_HOUSEHOLD",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 1,
+            "isRequired": false,
+            "description": "HOUSEHOLD",
+            "orderNumber": 3,
+            "unFreezeColumnTillData": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_TARGET_SMC_COLUUM_PRODUCT",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 1,
+            "isRequired": false,
+            "description": "PRODUCT",
+            "orderNumber": 3,
+            "unFreezeColumnTillData": true
+          }
+        ]
+      }
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538944394,
+      "lastModifiedTime": 1790055984134
+    }
+  },
+  {
+    "id": "37f40a42-c7aa-4854-b28b-09b3f00731b1",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.schemas",
+    "uniqueIdentifier": "facility",
+    "data": {
+      "title": "facility",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {
+        "enumProperties": [
+          {
+            "enum": [
+              "Warehouse",
+              "Health Facility",
+              "Storing Resource"
+            ],
+            "name": "HCM_ADMIN_CONSOLE_FACILITY_TYPE",
+            "color": "#93c47d",
+            "uniqueKey": "facilityType",
+            "isRequired": true,
+            "description": "Facility type",
+            "orderNumber": 3,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "enum": [
+              "Temporary",
+              "Permanent"
+            ],
+            "name": "HCM_ADMIN_CONSOLE_FACILITY_STATUS",
+            "color": "#93c47d",
+            "uniqueKey": "facilityStatus",
+            "isRequired": true,
+            "description": "Facility status",
+            "orderNumber": 4,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "enum": [
+              "Active",
+              "Inactive"
+            ],
+            "name": "HCM_ADMIN_CONSOLE_FACILITY_USAGE",
+            "color": "#93c47d",
+            "uniqueKey": "facilityUsage",
+            "isRequired": true,
+            "description": "Facility usage",
+            "orderNumber": 7
+          }
+        ],
+        "numberProperties": [
+          {
+            "name": "HCM_ADMIN_CONSOLE_FACILITY_CAPACITY",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 1,
+            "uniqueKey": "facilityCapacity",
+            "isRequired": true,
+            "description": "Capacity",
+            "orderNumber": 5,
+            "freezeColumnIfFilled": true
+          }
+        ],
+        "stringProperties": [
+          {
+            "name": "HCM_ADMIN_CONSOLE_FACILITY_NAME",
+            "type": "string",
+            "color": "#93c47d",
+            "isUnique": true,
+            "maxLength": 2000,
+            "minLength": 1,
+            "uniqueKey": "facilityName",
+            "isRequired": true,
+            "description": "Facility Name",
+            "orderNumber": 2,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_FACILITY_CODE",
+            "type": "string",
+            "color": "#93c47d",
+            "isUnique": true,
+            "maxLength": 2000,
+            "minLength": 1,
+            "uniqueKey": "facilityCode",
+            "hideColumn": true,
+            "description": "Facility Code",
+            "orderNumber": 1
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_BOUNDARY_CODE_MANDATORY",
+            "type": "string",
+            "color": "#93c47d",
+            "uniqueKey": "boundaryCodes",
+            "isRequired": true,
+            "description": "Boundary Code",
+            "orderNumber": 6
+          },
+          {
+            "name": "#status#",
+            "type": "string",
+            "color": "#ffff00",
+            "isUpdate": true,
+            "hideColumn": true,
+            "description": "status",
+            "orderNumber": 8,
+            "freezeColumn": true,
+            "showInProcessed": true
+          },
+          {
+            "name": "#errorDetails#",
+            "type": "string",
+            "color": "#ffff00",
+            "isUpdate": true,
+            "hideColumn": true,
+            "description": "error details",
+            "orderNumber": 9,
+            "freezeColumn": true,
+            "showInProcessed": true
+          }
+        ]
+      }
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538944331,
+      "lastModifiedTime": 1790055984180
+    }
+  },
+  {
+    "id": "1e7297f0-3fb3-4bfd-9f48-94a2cb443fbc",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.schemas",
+    "uniqueIdentifier": "facility-readme",
+    "data": {
+      "title": "facility-readme",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {
+        "stringProperties": [
+          {
+            "name": "FACILITYWITHBOUNDARY_README_MAINHEADER",
+            "type": "string",
+            "color": "#f25449",
+            "width": 120,
+            "wrapText": true,
+            "description": "Readme header",
+            "orderNumber": 1,
+            "adjustHeight": true,
+            "freezeColumn": true
+          }
+        ]
+      }
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538944280,
+      "lastModifiedTime": 1790055984233
+    }
+  },
+  {
+    "id": "2547d482-50b8-4828-873c-57ae9d6b209a",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.schemas",
+    "uniqueIdentifier": "target-readme",
+    "data": {
+      "title": "target-readme",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {
+        "stringProperties": [
+          {
+            "name": "BOUNDARY_README_MAINHEADER",
+            "type": "string",
+            "color": "#f25449",
+            "width": 120,
+            "wrapText": true,
+            "uniqueKey": "boundaryReadmeHeader",
+            "description": "Readme header",
+            "orderNumber": 1,
+            "adjustHeight": true,
+            "freezeColumn": true
+          }
+        ]
+      }
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538944227,
+      "lastModifiedTime": 1790055984284
+    }
+  },
+  {
+    "id": "83e94502-37ca-48da-90b1-855f25c8d71e",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.schemas",
+    "uniqueIdentifier": "boundary-data",
+    "data": {
+      "title": "boundary-data",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {
+        "stringProperties": [
+          {
+            "name": "HCM_ADMIN_CONSOLE_BOUNDARY_CODE",
+            "type": "string",
+            "color": "#f3842d",
+            "width": 40,
+            "uniqueKey": "boundaryCodes",
+            "description": "Boundary Code Header",
+            "orderNumber": 1,
+            "freezeColumn": true
+          }
+        ]
+      }
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538944169,
+      "lastModifiedTime": 1790055984334
+    }
+  },
+  {
+    "id": "00987b32-90da-47a5-92e7-69fc7f720eda",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.schemas",
+    "uniqueIdentifier": "user",
+    "data": {
+      "title": "user",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {
+        "enumProperties": [
+          {
+            "enum": [
+              "Temporary",
+              "Permanent"
+            ],
+            "name": "HCM_ADMIN_CONSOLE_USER_EMPLOYMENT_TYPE",
+            "color": "#93c47d",
+            "uniqueKey": "userEmployementType",
+            "isRequired": true,
+            "description": "Employement Type",
+            "orderNumber": 4,
+            "errorMessage": "Employment Type is missing or invalid.",
+            "freezeColumnIfFilled": true
+          },
+          {
+            "enum": [
+              "Active",
+              "Inactive"
+            ],
+            "name": "HCM_ADMIN_CONSOLE_USER_USAGE",
+            "color": "#93c47d",
+            "uniqueKey": "userUsage",
+            "isRequired": true,
+            "description": "User Usage",
+            "orderNumber": 5,
+            "errorMessage": "User usage is missing or invalid."
+          },
+          {
+            "enum": [
+              "BANK",
+              "MTN"
+            ],
+            "name": "HCM_ADMIN_CONSOLE_USER_PAYMENT_PROVIDER",
+            "color": "#93c47d",
+            "uniqueKey": "userPaymentProvider",
+            "isRequired": false,
+            "description": "Payment Provider",
+            "orderNumber": 9,
+            "errorMessage": "Payment Provider must be BANK or MTN."
+          }
+        ],
+        "stringProperties": [
+          {
+            "name": "HCM_ADMIN_CONSOLE_USER_NAME",
+            "type": "string",
+            "color": "#93c47d",
+            "pattern": "^[A-Za-z0-9 \\-]{2,128}$",
+            "uniqueKey": "userPrefferedName",
+            "isRequired": true,
+            "description": "User Name",
+            "orderNumber": 1,
+            "errorMessage": "Name must be alphanumeric, can include spaces and hyphens, and be between 2 to 128 characters.",
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_USER_PHONE_NUMBER",
+            "type": "string",
+            "color": "#93c47d",
+            "pattern": "^[6-9][0-9]{9}$",
+            "isUnique": true,
+            "uniqueKey": "userPhoneNumber",
+            "isRequired": true,
+            "description": "Phone Number",
+            "orderNumber": 2,
+            "errorMessage": "Phone Number must be 10 digits.",
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_USER_ROLE",
+            "color": "#93c47d",
+            "prefix": "ACCESSCONTROL_ROLES_ROLES_",
+            "uniqueKey": "userRoles",
+            "hideColumn": true,
+            "description": "User Role",
+            "orderNumber": 3,
+            "errorMessage": "At least one user role is required.",
+            "freezeTillData": true,
+            "multiSelectDetails": {
+              "enum": [
+                "DISTRIBUTOR",
+                "HEALTH_FACILITY_WORKER",
+                "WAREHOUSE_MANAGER",
+                "NATIONAL_SUPERVISOR",
+                "DISTRICT_SUPERVISOR",
+                "TEAM_SUPERVISOR",
+                "PROVINCIAL_SUPERVISOR",
+                "DASHBOARD_VIEWER",
+                "PROXIMITY_SUPERVISOR",
+                "CAMPAIGN_SUPERVISOR",
+                "PAYMENT_EDITOR",
+                "PAYMENT_REVIEWER",
+                "PAYMENT_APPROVER",
+                "FIELD_SUPPORT"
+              ],
+              "maxSelections": 5,
+              "minSelections": 1
+            },
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_BOUNDARY_CODE_MANDATORY",
+            "type": "string",
+            "color": "#93c47d",
+            "uniqueKey": "boundaryCodes",
+            "isRequired": true,
+            "description": "Boundary Code (Mandatory)",
+            "orderNumber": 6,
+            "errorMessage": "Boundary Code is required and must be a valid string."
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_USER_WORKER_ID",
+            "type": "string",
+            "color": "#93c47d",
+            "isUpdate": false,
+            "uniqueKey": "userWorkerId",
+            "hideColumn": false,
+            "description": "Worker Registry ID",
+            "orderNumber": 8,
+            "freezeColumn": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_USER_PAYEE_PHONE_NUMBER",
+            "type": "string",
+            "color": "#93c47d",
+            "uniqueKey": "userPayeePhoneNumber",
+            "isRequired": false,
+            "requiredIf": {
+              "column": "HCM_ADMIN_CONSOLE_USER_PAYMENT_PROVIDER",
+              "values": [
+                "MTN"
+              ]
+            },
+            "description": "Payee Phone Number",
+            "orderNumber": 10,
+            "errorMessage": "Payee Phone Number must be a valid string."
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_USER_PAYEE_NAME",
+            "type": "string",
+            "color": "#93c47d",
+            "pattern": "^[A-Za-z0-9 ]{1,100}$",
+            "maxLength": 100,
+            "uniqueKey": "userPayeeName",
+            "isRequired": false,
+            "requiredIf": {
+              "column": "HCM_ADMIN_CONSOLE_USER_PAYMENT_PROVIDER",
+              "values": [
+                "BANK",
+                "MTN"
+              ]
+            },
+            "description": "Payee Name",
+            "orderNumber": 11,
+            "errorMessage": "Payee Name must be alphanumeric (spaces allowed) and max 100 characters."
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_USER_BANK_ACCOUNT",
+            "type": "string",
+            "color": "#93c47d",
+            "pattern": "^[0-9]{10}$",
+            "uniqueKey": "userBankAccount",
+            "isRequired": false,
+            "requiredIf": {
+              "column": "HCM_ADMIN_CONSOLE_USER_PAYMENT_PROVIDER",
+              "values": [
+                "BANK"
+              ]
+            },
+            "description": "Bank Account",
+            "orderNumber": 12,
+            "errorMessage": "Bank Account must be exactly 10 digits when provider is BANK."
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_USER_BANK_CODE",
+            "type": "string",
+            "color": "#93c47d",
+            "pattern": "^$|^[0-9]{3}$|^[0-9]{9}$",
+            "uniqueKey": "userBankCode",
+            "isRequired": false,
+            "requiredIf": {
+              "column": "HCM_ADMIN_CONSOLE_USER_PAYMENT_PROVIDER",
+              "values": [
+                "BANK"
+              ]
+            },
+            "description": "Bank Code",
+            "orderNumber": 13,
+            "errorMessage": "Bank Code must be blank, 3 digits, or 9 digits when provider is BANK."
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_USER_BENEFICIARY_CODE",
+            "type": "string",
+            "color": "#93c47d",
+            "pattern": "^[A-Za-z0-9]{1,35}$",
+            "maxLength": 35,
+            "uniqueKey": "userBeneficiaryCode",
+            "isRequired": false,
+            "requiredIf": {
+              "column": "HCM_ADMIN_CONSOLE_USER_PAYMENT_PROVIDER",
+              "values": [
+                "BANK"
+              ]
+            },
+            "description": "Beneficiary Code",
+            "orderNumber": 14,
+            "errorMessage": "Beneficiary Code must be alphanumeric and max 35 characters."
+          },
+          {
+            "name": "UserName",
+            "type": "string",
+            "color": "#93c47d",
+            "pattern": "^[a-zA-Z][a-zA-Z0-9._-]{2,29}$",
+            "isUnique": true,
+            "uniqueKey": "userUserName",
+            "description": "user name",
+            "orderNumber": 6,
+            "errorMessage": "Username must be 3–30 characters long, start with a letter, and contain only letters, numbers, dots (.), underscores (_), or hyphens (-).",
+            "freezeColumn": false,
+            "freezeTillData": true,
+            "freezeColumnIfFilled": true
+          },
+          {
+            "name": "Password",
+            "type": "string",
+            "color": "#ffff00",
+            "pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[!@#$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>/?]).{8,}$",
+            "minLength": 8,
+            "uniqueKey": "userPassword",
+            "hideColumn": true,
+            "description": "password",
+            "orderNumber": 15,
+            "freezeColumn": true,
+            "showInProcessed": true
+          },
+          {
+            "name": "#status#",
+            "type": "string",
+            "color": "#ffff00",
+            "isUpdate": true,
+            "hideColumn": false,
+            "description": "status",
+            "orderNumber": 16,
+            "freezeColumn": true,
+            "showInProcessed": true
+          },
+          {
+            "name": "#errorDetails#",
+            "type": "string",
+            "color": "#ffff00",
+            "isUpdate": true,
+            "hideColumn": false,
+            "description": "error details",
+            "orderNumber": 17,
+            "freezeColumn": true,
+            "showInProcessed": true
+          },
+          {
+            "name": "UserService Uuids",
+            "type": "string",
+            "color": "#ffff00",
+            "isUpdate": true,
+            "uniqueKey": "userServiceUuids",
+            "hideColumn": true,
+            "description": "uuid",
+            "orderNumber": 18,
+            "freezeColumn": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_BOUNDARY_NAME",
+            "type": "string",
+            "color": "#93C47D",
+            "uniqueKey": "boundaryName",
+            "hideColumn": true,
+            "isRequired": false,
+            "description": "Boundary Name",
+            "orderNumber": 7
+          }
+        ]
+      }
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538944113,
+      "lastModifiedTime": 1790055984391
+    }
+  },
+  {
+    "id": "3b513cbd-e1e3-4207-9bed-06c29c2ee814",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.schemas",
+    "uniqueIdentifier": "user-readme",
+    "data": {
+      "title": "user-readme",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {
+        "stringProperties": [
+          {
+            "name": "USERWITHBOUNDARY_README_MAINHEADER",
+            "type": "string",
+            "color": "#f25449",
+            "width": 120,
+            "wrapText": true,
+            "uniqueKey": "userReadmeHeader",
+            "description": "Readme header",
+            "orderNumber": 1,
+            "adjustHeight": true,
+            "freezeColumn": true
+          }
+        ]
+      }
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538944060,
+      "lastModifiedTime": 1790055984445
+    }
+  },
+  {
+    "id": "a1b27fad-68a7-4e97-987b-b330e5a54b2d",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.schemas",
+    "uniqueIdentifier": "target-Bednet",
+    "data": {
+      "title": "target-Bednet",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {
+        "numberProperties": [
+          {
+            "name": "HCM_ADMIN_CONSOLE_TARGET",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 1,
+            "isRequired": true,
+            "multipleOf": 1,
+            "description": "Target at the Selected Boundary Level",
+            "orderNumber": 1,
+            "unFreezeColumnTillData": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_TARGET_BEDNET_COLUMN_2",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 1,
+            "isRequired": false,
+            "description": "Target Population",
+            "orderNumber": 2,
+            "unFreezeColumnTillData": true
+          },
+          {
+            "name": "HCM_ADMIN_CONSOLE_TARGET_BEDNET_COLUMN_3",
+            "type": "number",
+            "color": "#93c47d",
+            "maximum": 100000000,
+            "minimum": 1,
+            "isRequired": false,
+            "description": "Number of Bednets to be Distributed",
+            "orderNumber": 3,
+            "unFreezeColumnTillData": true
+          }
+        ]
+      }
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777538944003,
+      "lastModifiedTime": 1790055984494
+    }
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "5b45c4f6-7e3e-4a81-bd89-d60b1d4b7391",
+    "tenantId": "qa",
+    "schemaCode": "HCM.REFERRAL_REASONS",
+    "uniqueIdentifier": "SICK",
+    "data": {
+      "code": "SICK",
+      "name": "Sick",
+      "active": true
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777546457874,
+      "lastModifiedTime": 1790056042210
+    }
+  },
+  {
+    "id": "078af132-8951-4677-90ed-6921a5d48435",
+    "tenantId": "qa",
+    "schemaCode": "HCM.REFERRAL_REASONS",
+    "uniqueIdentifier": "FEVER",
+    "data": {
+      "code": "FEVER",
+      "name": "Fever",
+      "active": true
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777546457816,
+      "lastModifiedTime": 1790056042159
+    }
+  },
+  {
+    "id": "561efccc-b77a-4114-a56b-8be09ab6c751",
+    "tenantId": "qa",
+    "schemaCode": "HCM.REFERRAL_REASONS",
+    "uniqueIdentifier": "DRUG_SE_PC",
+    "data": {
+      "code": "DRUG_SE_PC",
+      "name": "Drug Side Effect from the previous cycle",
+      "active": true
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777546457761,
+      "lastModifiedTime": 1790056042109
+    }
+  },
+  {
+    "id": "fe11f7e4-6503-45fb-b817-3122b63fbf2f",
+    "tenantId": "qa",
+    "schemaCode": "HCM.REFERRAL_REASONS",
+    "uniqueIdentifier": "DRUG_SE_CC",
+    "data": {
+      "code": "DRUG_SE_CC",
+      "name": "Drug Side Effect from the current cycle",
+      "active": true
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+      "createdTime": 1777546457704,
+      "lastModifiedTime": 1790056042056
+    }
+  }
+]

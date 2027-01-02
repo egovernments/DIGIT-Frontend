@@ -1,0 +1,43 @@
+{
+  "id": "31af325d-90b1-4153-bdc3-f3a57a2f8e72",
+  "tenantId": "qa",
+  "code": "HCM-ADMIN-CONSOLE.diseasesList",
+  "description": "Schema for maintaining list of supported diseases across campaign templates and project types",
+  "definition": {
+    "type": "object",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "required": [
+      "code",
+      "name",
+      "active"
+    ],
+    "x-unique": [
+      "code"
+    ],
+    "properties": {
+      "code": {
+        "type": "string",
+        "description": "Unique disease code (e.g., MALARIA, POLIO)"
+      },
+      "name": {
+        "type": "string",
+        "description": "Human-readable name of the disease"
+      },
+      "active": {
+        "type": "boolean",
+        "description": "Flag to indicate if the disease is active"
+      },
+      "description": {
+        "type": "string",
+        "description": "Optional detailed description of the disease"
+      }
+    }
+  },
+  "isActive": true,
+  "auditDetails": {
+    "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "lastModifiedBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "createdTime": 1777538436268,
+    "lastModifiedTime": 1777538436268
+  }
+}

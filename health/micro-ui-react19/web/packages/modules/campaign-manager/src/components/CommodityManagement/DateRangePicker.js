@@ -2,6 +2,7 @@ import React, { Fragment, useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { DateRange } from "react-date-range";
 import { format, isValid } from "date-fns";
+import { activateOnKey } from "../../utils";
 
 const DateRangePicker = ({ t, config, onSelect, userType, formData, props, minDate, maxDate }) => {
   const { pathname } = useLocation();
@@ -55,7 +56,15 @@ const DateRangePicker = ({ t, config, onSelect, userType, formData, props, minDa
 
   return (
     <div className="custom-daterange-wrapper commodity-management" ref={ref}>
-      <div className="custom-daterange-input commodity-management" onClick={() => setShowPicker((prev) => !prev)}>
+      <div
+        className="custom-daterange-input commodity-management"
+        onClick={() => setShowPicker((prev) => !prev)}
+        // Keyboard access: Tab reaches the date box, Enter/Space open or close the calendar.
+        role="button"
+        tabIndex={0}
+        aria-expanded={showPicker}
+        onKeyDown={activateOnKey}
+      >
         <span>
           {isValid(range.startDate) ? format(range.startDate, "dd/MM/yyyy") : "Start Date"} -{" "}
           {isValid(range.endDate) ? format(range.endDate, "dd/MM/yyyy") : "End Date"}

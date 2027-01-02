@@ -1,0 +1,19 @@
+[
+  {
+    "id": "b6edba8b-e022-4dba-bd86-112f1afada2e",
+    "tenantId": "qa",
+    "schemaCode": "HCM-ADMIN-CONSOLE.MobileAppLink",
+    "uniqueIdentifier": "MICROPLAN",
+    "data": {
+      "appLink": "https://drive.google.com/drive/folders/1jFGV9zFAxUvcK__aJAgtpEmj6b68zriz?usp=sharing",
+      "hierarchy": "MICROPLAN"
+    },
+    "isActive": true,
+    "auditDetails": {
+      "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+      "lastModifiedBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
+      "createdTime": 1777538676094,
+      "lastModifiedTime": 1795698216943
+    }
+  }
+]
